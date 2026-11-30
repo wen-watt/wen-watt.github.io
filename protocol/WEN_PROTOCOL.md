@@ -2379,3 +2379,12 @@ PR #13 (9737b70), решения владельца:
 - sources.html: раздел #wandering-wen, 27 карточек источников; Wen Media 677 плиток; sitemap +20; llms.txt. Данные: tools/media/wandering-wen-content.json, скрипт постеров tools/media/wandering_wen_posters.py.
 - wandering-wen-pinterest-271126.zip: 20 постеров, pinterest.md (доска «Wandering Wen · The Cat Who Walks the World», название, описание, alt, ключевые слова, ссылка на страницу места), pinterest-bulk.csv. Публикует владелец.
 - PR #41: на Wen Media в рамке-пояснении добавлены ссылки на «Wandering Wen» и «Wen says»; в боковом меню всех страниц — пункт «🌍 Wandering Wen» после Wen Media. Владелец одобрил исключение несовпадающих картинок. Дальше в «Wandering Wen» ведём заметки о странах: новые места добавлять в tools/media/wandering-wen-content.json (история, Solana с источниками или честное «не нашли», факт WEN только verified, пожелание).
+
+## §138 · 30.11.2026 · Повторение для dev.to/Hashnode, 10 картинок и три ролика (PR #44)
+
+- Статьи: `DEVTO-301126-whats-new.md` (техническая: Compare WEN, сверка IQ.wiki по адресу, конвейеры графики, 303 истории, релиз 0.2.0) и `HASHNODE-301126-whats-new.md` (для читателей: Wen says, Wandering Wen, истории, Compare). dev.to `published: false`, обложка и картинки берутся по прямым ссылкам из `wen-media-f/`.
+- По 5 картинок на статью в `wen-media-f/` (`devto-nov30-1…5`, 1000×420; `hashnode-nov30-1…5`, 1600×840). PR #44. Скриншот Compare снят в e2e-тесте с подставными данными сети, и это написано на картинке.
+- Видео по 30 с: «What's new» в горизонтальной (1920×1080) и вертикальной (1080×1920) версиях с подписями по обновлениям; «Wen says: wishes» вертикальное, без техники (Be strong · Share your light · Tell the truth · Love life · Be kind · Dream big → Believe in yourself). Музыка новая, синтезированная, без колоколов.
+- Правило: в вертикальных версиях вшитые подписи мест (PERU и др.) уводим за край кадра (масштаб ×1.14 с привязкой сверху), чтобы не накладывались на наши титры. Начальные кадры v1/v7 со статуей на вершине не берём: место не совпадает с подписью.
+- Тексты для YouTube, TikTok и X: `META-VIDEO-301126-whats-new-and-wishes.md`.
+- Далее: владелец публикует статьи и ролики → ссылки в sources.html и на страницу видео Lab (+ it/cn/ko).
