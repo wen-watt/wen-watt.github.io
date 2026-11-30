@@ -1,0 +1,122 @@
+[
+ {
+  "slug": "new-york",
+  "city": "New York",
+  "country": "USA",
+  "place": "Times Square"
+ },
+ {
+  "slug": "paris",
+  "city": "Paris",
+  "country": "France",
+  "place": "Seine River"
+ },
+ {
+  "slug": "tokyo",
+  "city": "Tokyo",
+  "country": "Japan",
+  "place": "Shibuya Crossing"
+ },
+ {
+  "slug": "london",
+  "city": "London",
+  "country": "United Kingdom",
+  "place": "Big Ben"
+ },
+ {
+  "slug": "rome",
+  "city": "Rome",
+  "country": "Italy",
+  "place": "Colosseum"
+ },
+ {
+  "slug": "cairo",
+  "city": "Cairo",
+  "country": "Egypt",
+  "place": "Pyramids of Giza"
+ },
+ {
+  "slug": "sydney",
+  "city": "Sydney",
+  "country": "Australia",
+  "place": "Opera House"
+ },
+ {
+  "slug": "rio-de-janeiro",
+  "city": "Rio de Janeiro",
+  "country": "Brazil",
+  "place": "Christ the Redeemer"
+ },
+ {
+  "slug": "new-delhi",
+  "city": "New Delhi",
+  "country": "India",
+  "place": "India Gate"
+ },
+ {
+  "slug": "toronto",
+  "city": "Toronto",
+  "country": "Canada",
+  "place": "CN Tower"
+ },
+ {
+  "slug": "reykjavik",
+  "city": "Reykjavik",
+  "country": "Iceland",
+  "place": "Hallgrímskirkja"
+ },
+ {
+  "slug": "stockholm",
+  "city": "Stockholm",
+  "country": "Sweden",
+  "place": "Old Town"
+ },
+ {
+  "slug": "helsinki",
+  "city": "Helsinki",
+  "country": "Finland",
+  "place": "Helsinki Cathedral"
+ },
+ {
+  "slug": "amsterdam",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "place": "Canals"
+ },
+ {
+  "slug": "berlin",
+  "city": "Berlin",
+  "country": "Germany",
+  "place": "Brandenburg Gate"
+ },
+ {
+  "slug": "zermatt",
+  "city": "Zermatt",
+  "country": "Switzerland",
+  "place": "Matterhorn"
+ },
+ {
+  "slug": "ouro-preto",
+  "city": "Ouro Preto",
+  "country": "Brazil",
+  "place": "Colonial town"
+ },
+ {
+  "slug": "galapagos",
+  "city": "Galápagos",
+  "country": "Ecuador",
+  "place": "Galápagos Islands"
+ },
+ {
+  "slug": "machu-picchu",
+  "city": "Machu Picchu",
+  "country": "Peru",
+  "place": "Inca citadel"
+ },
+ {
+  "slug": "montevideo",
+  "city": "Montevideo",
+  "country": "Uruguay",
+  "place": "Palacio Salvo"
+ }
+]
