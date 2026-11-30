@@ -95,7 +95,7 @@
 <li><strong>자유롭게 복사하고, Wen을 밝히세요.</strong> NOTICE가 붙은 Apache-2.0: Wen Open Lab과 Wen 사슬. 코드를 바꿨다면 변경된 빌드라고 밝히세요.</li>
 <li><strong>devnet에서 시범 운영하세요.</strong> 실제 돈을 쓰기 전에, 새 빈 지갑으로.</li>
 </ul>
-<aside class="wen-note" aria-label="Wen의 말"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나를 둘러싸고 큰 것을 만드세요. 다만 나에게 손은 달지 마세요. 손 달린 계산대는 다른 동물이에요.</p></aside>
+<aside class="wen-note" aria-label="Wen의 말 (2)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나를 둘러싸고 큰 것을 만드세요. 다만 나에게 손은 달지 마세요. 손 달린 계산대는 다른 동물이에요.</p></aside>
 <h2 id="tested">공개적으로 시험한 것</h2>
 <p>세 그룹의 검사, 모두 저장소에 있고, 상점 기능(유형 있는 번호 지갑, 본사 보기, 영수증, 환불 메모, 기간별 내보내기, 언어 사전)을 더한 뒤 2026년 11월 12일에 모두 통과했습니다. 여전히 읽기 요청은 세 가지뿐.</p>
 <h3>핵심 로직 · 검사 25개 · <code>node counter-core.test.js</code></h3>
@@ -106,7 +106,7 @@
 <p>테스트는 어떤 접촉이든 기록하는 가짜 지갑(Solana, Phantom, Solflare, Backpack, Jupiter)을 심고, 상점 이름과 메모에 악의적 텍스트를 입력하고, 네트워크에서 악의적 응답을 줍니다.</p>
 <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>검사</th><th>결과</th></tr></thead><tbody><tr><td>설정은 잠긴 채로 열림: 지갑 설정 숨김</td><td>✓</td></tr><tr><td>틀린 PIN 거부</td><td>✓</td></tr><tr><td>배포 PIN(1111)으로 설정 잠금 해제</td><td>✓</td></tr><tr><td>메모는 결제 요청(message와 memo)에 인코딩되어 실리며, 절대 실행되지 않음</td><td>✓</td></tr><tr><td>네트워크에서 온 악의적 "서명" 거부</td><td>✓</td></tr><tr><td>다른 주소로의 결제 거부</td><td>✓</td></tr><tr><td>상점 이름과 메모의 악의적 텍스트는 텍스트로 보여 주고 실행하지 않음</td><td>✓</td></tr><tr><td>메모는 글자 그대로 저장되고 표시됨</td><td>✓</td></tr><tr><td>결제 후 구매자에게 영수증 제공</td><td>✓</td></tr><tr><td>환불 버튼이 "refund:"와 원래 트랜잭션 ID를 줌</td><td>✓</td></tr><tr><td>기간별 내보내기는 파일 이름에 기간을 붙임</td><td>✓</td></tr><tr><td>판매 메모가 CSV에 들어감</td><td>✓</td></tr><tr><td>설정을 나가면 다시 잠김</td><td>✓</td></tr><tr><td>부서 지갑으로의 판매는 기본 지갑이 아니라 그 지갑을 기준으로 검증</td><td>✓</td></tr><tr><td>결제 화면에 지갑을 번호, 유형, 이름으로 표시</td><td>✓</td></tr><tr><td>본사 보기가 지갑별로 판매를 합산</td><td>✓</td></tr><tr><td>페이지에 심은 가짜 지갑은 한 번도 읽히거나 호출되지 않음</td><td>✓</td></tr><tr><td>네트워크에 닿은 것은 읽기 요청뿐</td><td>✓</td></tr><tr><td>스크립트 오류 없음</td><td>✓</td></tr></tbody></table></div>
 <h2 id="rerun">직접 다시 돌려 보기</h2>
-<pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>cd lab/counter
+<pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>cd lab/counter
 node counter-core.test.js        # 25 checks
 node counter-safety.test.js      # 13 checks
 python3 -m http.server 8771 &amp;

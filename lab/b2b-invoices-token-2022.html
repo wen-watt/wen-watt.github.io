@@ -87,7 +87,7 @@
     <p>The flow: the issuer creates the mint; each company opens a receiving account that requires a memo; the issuer approves (thaws) verified companies; the payer sends a memo <code>invoice:INV-…</code> and the transfer in the same transaction.</p>
 
     <h2>The code</h2>
-    <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">File: <a href="code/src/03-b2b-invoice.ts">lab/code/src/03-b2b-invoice.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Model 3: B2B settlement token with built-in rules (Token-2022, not the WNS program itself):
+    <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">File: <a href="code/src/03-b2b-invoice.ts">lab/code/src/03-b2b-invoice.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Model 3: B2B settlement token with built-in rules (Token-2022, not the WNS program itself):
 //   - Transfer Fees: a platform fee taken by the token itself;
 //   - Default Account State = Frozen: only accounts the issuer thaws (verified counterparties) can hold it;
 //   - Required Memo: the receiving account rejects any payment that carries no memo at all.

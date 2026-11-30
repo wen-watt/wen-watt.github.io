@@ -95,7 +95,7 @@
 <li><strong>自由复制，注明 Wen。</strong>Apache-2.0 加 NOTICE：Wen Open Lab 和 Wen 链条。如果你修改了代码，请说明这是修改版。</li>
 <li><strong>在 devnet 上试点，</strong>用全新的空钱包，再碰任何真钱。</li>
 </ul>
-<aside class="wen-note" aria-label="Wen 说"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>围绕我去建大东西吧。只是别给我装上手。长了手的收银台就是另一种动物了。</p></aside>
+<aside class="wen-note" aria-label="Wen 说 (2)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>围绕我去建大东西吧。只是别给我装上手。长了手的收银台就是另一种动物了。</p></aside>
 <h2 id="tested">我们公开测试了什么</h2>
 <p>三组检查，全部在代码仓库中，在加入商店功能（带类型的编号钱包、总部视图、收据、退款备注、按时段导出、语言词典）之后，于 2026 年 11 月 12 日全部通过。依然只有三种读取请求。</p>
 <h3>核心逻辑 · 25 项检查 · <code>node counter-core.test.js</code></h3>
@@ -106,7 +106,7 @@
 <p>测试会植入记录任何触碰的假钱包（Solana、Phantom、Solflare、Backpack、Jupiter），在店名和备注中输入恶意文本，并从网络返回恶意响应。</p>
 <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>检查项</th><th>结果</th></tr></thead><tbody><tr><td>设置打开时是锁定的：钱包设置被隐藏</td><td>✓</td></tr><tr><td>错误的 PIN 被拒绝</td><td>✓</td></tr><tr><td>部署 PIN（1111）可解锁设置</td><td>✓</td></tr><tr><td>备注经编码后随支付请求传送（message 和 memo），从不被执行</td><td>✓</td></tr><tr><td>来自网络的恶意“签名”被拒绝</td><td>✓</td></tr><tr><td>付给其他地址的款项被拒绝</td><td>✓</td></tr><tr><td>店名和备注中的恶意文本作为文本显示，从不被执行</td><td>✓</td></tr><tr><td>备注按原样保存和显示</td><td>✓</td></tr><tr><td>付款后向买家提供收据</td><td>✓</td></tr><tr><td>退款按钮给出“refund:”加原交易 ID</td><td>✓</td></tr><tr><td>按时段导出时，文件以时段命名</td><td>✓</td></tr><tr><td>销售备注进入 CSV</td><td>✓</td></tr><tr><td>离开设置后再次锁定</td><td>✓</td></tr><tr><td>进入部门钱包的销售，对照该钱包而不是主钱包核验</td><td>✓</td></tr><tr><td>付款界面按编号、类型和名称显示钱包</td><td>✓</td></tr><tr><td>总部视图按钱包汇总销售</td><td>✓</td></tr><tr><td>植入页面的假钱包从未被读取或调用</td><td>✓</td></tr><tr><td>只有读取请求到达了网络</td><td>✓</td></tr><tr><td>没有脚本错误</td><td>✓</td></tr></tbody></table></div>
 <h2 id="rerun">亲自重新运行</h2>
-<pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>cd lab/counter
+<pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>cd lab/counter
 node counter-core.test.js        # 25 checks
 node counter-safety.test.js      # 13 checks
 python3 -m http.server 8771 &amp;

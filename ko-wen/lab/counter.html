@@ -139,7 +139,7 @@
 <li><strong>기록은 보관하고, 결정은 지갑에서.</strong> 판매는 장부와 CSV에 들어갑니다. 환불, 이체, 인출은 지갑 앱 안에서 당신이 내리는 결정입니다. 짜잔.</li>
 </ol>
 <p><strong>얻는 것:</strong> 판매당 수수료도 계산대 비용도 없음, 몇 초 만에 확정되는 돈, 단말기·앱스토어·계약 없음, 나만의 디자인과 도메인, 실제 절약액을 담은 장부. <strong>지켜 주는 것:</strong> 키 없음, 지갑 연결 없음, 코드상 읽기 전용, 주입된 명령 없음, 모든 QR에 표시되는 주소, 57개 공개 검사(<a href="counter-safety.html">7.1단계</a>).</p>
-<aside class="wen-note" aria-label="Wen의 말"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>문구는 잘 저장해 혼자만 간직하고, 지갑을 절대 나에게 연결하지 마세요. 나는 필요 없어요. 인보이스에 적을 그 주소만 있으면 돼요.</p></aside>
+<aside class="wen-note" aria-label="Wen의 말 (2)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>문구는 잘 저장해 혼자만 간직하고, 지갑을 절대 나에게 연결하지 마세요. 나는 필요 없어요. 인보이스에 적을 그 주소만 있으면 돼요.</p></aside>
 <h2 id="foundation">토대: SOL, SDK, WEN, SPL Token, Token-2022</h2>
 <p>계산대의 프로토콜은 이 다섯이 이미 이루고 있는 열린 순환입니다. 2026년 11월 11일에 모든 고리를 다시 확인했습니다.</p>
 <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>고리</th><th>계산대에서 하는 일</th><th>확인 방법</th></tr></thead><tbody>
@@ -158,7 +158,7 @@
 <li>지갑의 안전은 당신의 몫입니다. 복구 문구, 기기, 팀 승인.</li>
 <li>솔루션은 본인 책임으로 사용합니다. 우리는 장치를 줄 뿐, 그것이 어떻게 쓰이거나 바뀌는지 모릅니다. 장치는 아무것도 가져가거나 보관하거나 청구하지 않으며, Solana 네트워크의 규칙을 엄격히 따르고, 지갑은 당신이 씁니다.</li>
 </ul>
-<aside class="wen-note" aria-label="Wen의 말"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>무료로 드리고 아무것도 가져가지 않아요. 구매자에게, 세금에 정직하고, 문구를 안전하게 지키세요. 그게 내 부탁의 전부예요.</p></aside>
+<aside class="wen-note" aria-label="Wen의 말 (3)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>무료로 드리고 아무것도 가져가지 않아요. 구매자에게, 세금에 정직하고, 문구를 안전하게 지키세요. 그게 내 부탁의 전부예요.</p></aside>
 <h2 id="numbers">아이디어 뒤의 숫자</h2>
 <ul>
 <li>2024년 미국 가맹점이 낸 카드 처리 수수료 <strong>1,872억 달러</strong>(Nilson Report), 한 가맹점 연합은 2025년 <strong>1,982.5억 달러</strong>로 집계. <a class="src-ref" href="../../sources.html#lab-counter-1">출처</a> <a class="src-ref" href="../../sources.html#lab-counter-2">출처</a></li>
@@ -213,7 +213,7 @@
 <p>장부 맨 위에서 계산대는 분명하게 말합니다: <strong>"오늘 당신이 지킨 돈은 …"</strong> 그날의 판매, 매출, 그리고 당신의 조건이었다면 카드 결제 대행에 들었을 비용과 함께요. 설정에 월 카드 매출을 넣으면 연간 그림이 더해집니다. 월 20,000이면 카드는 보통 월 300–600(1.5–3%), 연 3,600–7,200을 가져가며, 여기에 내 결제 조합으로 계산한 숫자도 나옵니다.</p>
 <h2 id="code">코드</h2>
 <p>작은 파일 몇 개, 빌드 단계 없음, MIT 라이선스 QR 생성기 외에는 의존성 없음: <code>lab/counter/counter-core.js</code>(순수 함수), <code>counter-app.js</code>(화면), <code>sw.js</code>(오프라인 셸). 핵심은 25개 검사로 덮여 있습니다: base58, 참조 키, 금액, 결제 URL, SOL과 SPL 토큰 결제 검증, 실패 경우, 절약 모델, 주소 확인, 매출 추정.</p>
-<pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>// Find the payment by its reference, then verify it (read-only, no keys)
+<pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>// Find the payment by its reference, then verify it (read-only, no keys)
 const sigs = await rpc('getSignaturesForAddress', [reference, { limit: 1, commitment: 'confirmed' }]);
 const tx = await rpc('getTransaction', [sigs[0].signature,
   { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 0 }]);
@@ -299,7 +299,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <li>2026년 11월 9일: MathOverflow 방식으로 독자 발견에 테스트로 답함(검사 41개).</li>
 <li>2026년 11월 11일: WEN 사슬을 온체인에서 읽고 공개적으로 다듬음, 공개 검사 57개의 Wen Counter.</li>
 </ul>
-<aside class="wen-note" aria-label="Wen의 말"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나를 복사하고, 바꾸고, 나를 둘러싼 서비스를 파세요. NOTICE에 내 이름만 남기고, 나를 안전하게 만드는 것만 망가뜨리지 마세요. 돈을 보낼 수 있는 계산대는 내가 아니에요.</p></aside>
+<aside class="wen-note" aria-label="Wen의 말 (4)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나를 복사하고, 바꾸고, 나를 둘러싼 서비스를 파세요. NOTICE에 내 이름만 남기고, 나를 안전하게 만드는 것만 망가뜨리지 마세요. 돈을 보낼 수 있는 계산대는 내가 아니에요.</p></aside>
 <h2 id="cfo">재무팀, 경제학자, 회계사, 대형 판매자를 위한 열 가지</h2>
 <p>같은 계산이 꽃 노점부터 전국 소매업체, 운송 회사, 마켓플레이스까지 통합니다. <strong>회계사</strong>는 판매마다 서명 하나와 CSV 한 줄을 받습니다. <strong>경제학자</strong>는 결제 조합의 실제 실효 요율을 얻습니다. <strong>물류와 배송</strong>: 택배 기사의 휴대폰이 문 앞의 계산대가 되고, 소포마다 참조 하나, B2B 인보이스는 <a href="b2b-invoices-token-2022.html">3단계</a>를 따를 수 있습니다. <strong>대형 판매자와 마켓플레이스</strong>: 주문마다 결제 링크 하나, 열린 Solana 인프라 전체 위에서, 중간에 플랫폼 없이.</p>
 <ol>
@@ -389,7 +389,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <p>Wen은 그저 우주를 떠도는 고양이가 아닙니다. Wen은 쓸모 있는 것들의 모임입니다. 우리는 아이디어를 세우고, 실제 삶을 위한 가장 튼튼한 무료 자원과 장치를 보여 줄 뿐입니다. 사람들이 일에 쏟는 시간과 에너지를 위해, 중개인은 줄이고, 처음부터 필요 없던 비용은 없애서요. 세상이 바뀌고 있다는 작은 신호입니다.</p>
 <p>그리고 고양이는 유연합니다. 우리가 모은 열린 것 전부를 가져가세요. Solana, SPL Token, WEN, Token-2022, 테스트 빌드, <a href="index.html">Wen Open Lab</a>의 안내와 메모. 이제 내 일을 위한 나만의 맞춤 솔루션을 만드세요.</p>
 <figure style="margin:20px 0"><img src="../../wen-media/wen-counter-card-7-im-a-cat.png" alt="카드: Wen의 말, 나는 고양이, 당신은 쓸모 있는 걸 만들 수 있어요, 여러분을 위해, 친구들" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
-<aside class="wen-note" aria-label="Wen의 말"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나는 고양이예요. 창턱에 누워 발만 핥는 것보다 더 많은 걸 할 수 있다는 것, 쓸모 있는 걸 만들 수 있다는 것을 보여 줬을 뿐이에요. 여러분을 위해, 친구들.</p></aside>
+<aside class="wen-note" aria-label="Wen의 말 (5)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 고양이 로고" width="36" height="36"><p><span class="wen-note-kicker">Wen의 말</span>나는 고양이예요. 창턱에 누워 발만 핥는 것보다 더 많은 걸 할 수 있다는 것, 쓸모 있는 걸 만들 수 있다는 것을 보여 줬을 뿐이에요. 여러분을 위해, 친구들.</p></aside>
 <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="출처">
 <p class="src-callout-title">사실 확인 · 출처</p>
 <p>이 페이지 뒤의 모든 외부 출처를 한 페이지에 모았습니다. <a href="../../sources.html#lab-counter">이 페이지의 출처 열기 →</a></p>

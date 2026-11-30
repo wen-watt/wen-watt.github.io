@@ -139,7 +139,7 @@
 <li><strong>保存记录，在钱包里做决定。</strong>销售记入你的账本和 CSV。退款、转账和提现由你决定，在你的钱包应用里完成。就这样。</li>
 </ol>
 <p><strong>你得到的：</strong>每笔销售零手续费，收银台零成本；资金数秒内最终确定；无需终端、应用商店或合同；你自己的设计和域名；一份记录真实节省的账本。<strong>保护你的：</strong>没有密钥，不连接钱包，代码中只读，不注入命令，每个二维码上都显示地址，57 项公开检查（<a href="counter-safety.html">第 7.1 阶段</a>）。</p>
-<aside class="wen-note" aria-label="Wen 说"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>保存好你的助记词，只留给自己，永远不要把钱包连接到我。我不需要它。我只需要你的地址，就是你会写在发票上的那个。</p></aside>
+<aside class="wen-note" aria-label="Wen 说 (2)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>保存好你的助记词，只留给自己，永远不要把钱包连接到我。我不需要它。我只需要你的地址，就是你会写在发票上的那个。</p></aside>
 <h2 id="foundation">基础：SOL、SDK、WEN、SPL Token、Token-2022</h2>
 <p>收银台的协议就是这五者早已构成的开放循环。我们在 2026 年 11 月 11 日重新核对了每一个环节。</p>
 <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>环节</th><th>在收银台中的作用</th><th>如何核验</th></tr></thead><tbody>
@@ -158,7 +158,7 @@
 <li>钱包的安全由你负责：助记词、设备、团队审批。</li>
 <li>你使用这个方案，责任自负。我们提供机制，不知道它如何被使用或修改。机制不拿取、不持有、不收取任何东西；它严格遵循 Solana 网络的规则，你的钱包由你自己使用。</li>
 </ul>
-<aside class="wen-note" aria-label="Wen 说"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>我免费给你，什么都不拿。对买家诚实，对税务诚实，保管好你的助记词。我只求这些。</p></aside>
+<aside class="wen-note" aria-label="Wen 说 (3)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>我免费给你，什么都不拿。对买家诚实，对税务诚实，保管好你的助记词。我只求这些。</p></aside>
 <h2 id="numbers">想法背后的数字</h2>
 <ul>
 <li>2024 年美国商户支付了 <strong>1,872 亿美元</strong>的银行卡处理费（Nilson Report）；一个商户联盟统计 2025 年为 <strong>1,982.5 亿美元</strong>。<a class="src-ref" href="../../sources.html#lab-counter-1">来源</a> <a class="src-ref" href="../../sources.html#lab-counter-2">来源</a></li>
@@ -213,7 +213,7 @@
 <p>收银台在账本顶部直截了当地写着：<strong>“今天你留下了……”</strong>，并列出当天的销售笔数、营业额，以及按你的条款银行卡收单本该花费多少。在设置中输入你每月的银行卡营业额，它还会加上全年图景：每月 20,000，银行卡通常每月抽走 300–600（1.5–3%），每年 3,600–7,200，此外还有按你自己订单组合算出的数字。</p>
 <h2 id="code">代码</h2>
 <p>几个小文件，无需构建步骤，除了一个 MIT 许可的二维码生成器外没有任何依赖：<code>lab/counter/counter-core.js</code>（纯函数）、<code>counter-app.js</code>（界面）和 <code>sw.js</code>（离线外壳）。核心由 25 项检查覆盖：base58、参考密钥、金额、支付 URL、SOL 和 SPL 代币的付款核验、失败情形、节省模型、地址检查和营业额估算。</p>
-<pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>// Find the payment by its reference, then verify it (read-only, no keys)
+<pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>// Find the payment by its reference, then verify it (read-only, no keys)
 const sigs = await rpc('getSignaturesForAddress', [reference, { limit: 1, commitment: 'confirmed' }]);
 const tx = await rpc('getTransaction', [sigs[0].signature,
   { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 0 }]);
@@ -299,7 +299,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <li>2026 年 11 月 9 日：以 MathOverflow 的方式，用测试回应读者发现（41 项检查）。</li>
 <li>2026 年 11 月 11 日：在链上读取并公开完善 WEN 链条；Wen Counter 带 57 项公开检查。</li>
 </ul>
-<aside class="wen-note" aria-label="Wen 说"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>复制我，修改我，围绕我出售你的服务。只要在 NOTICE 里保留我的名字，别破坏让我安全的东西。能转出钱的收银台就不是我。</p></aside>
+<aside class="wen-note" aria-label="Wen 说 (4)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>复制我，修改我，围绕我出售你的服务。只要在 NOTICE 里保留我的名字，别破坏让我安全的东西。能转出钱的收银台就不是我。</p></aside>
 <h2 id="cfo">给财务团队、经济学家、会计和大卖家：十点说明</h2>
 <p>同样的算术从花摊到全国性零售商、运输公司或交易市场都适用。<strong>会计</strong>为每笔销售得到一个签名和一行 CSV。<strong>经济学家</strong>得到订单组合的真实实际费率。<strong>物流与配送</strong>：快递员的手机就是门口的收银台，每个包裹一个参考号，B2B 发票可以沿用<a href="b2b-invoices-token-2022.html">第 3 阶段</a>。<strong>大卖家和交易市场</strong>：每笔订单一个支付链接，运行在整个开放的 Solana 基础设施上，中间没有平台。</p>
 <ol>
@@ -389,7 +389,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <p>Wen 不只是一只在太空中漂流的猫。Wen 是有用之物的汇聚。我们只是提出想法，并展示面向真实生活最有力的免费资源和机制：为人们在工作中付出的时间和精力，减少中间人，在本就不必要的地方取消成本。这是世界正在改变的一个小小信号。</p>
 <p>而且这只猫很灵活。拿走我们收集的所有开放资源：Solana、SPL Token、WEN、Token-2022、测试构建，以及 <a href="index.html">Wen Open Lab</a> 的说明和笔记。现在，为你自己的任务打造你自己的定制方案吧。</p>
 <figure style="margin:20px 0"><img src="../../wen-media/wen-counter-card-7-im-a-cat.png" alt="卡片：Wen 说，我是一只猫；你可以做点有用的东西；为了你们，朋友们" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
-<aside class="wen-note" aria-label="Wen 说"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>我是一只猫。我只是让你看到，你能做的不只是趴在窗台上舔爪子：你可以做点有用的东西。为了你们，朋友们。</p></aside>
+<aside class="wen-note" aria-label="Wen 说 (5)"><img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36"><p><span class="wen-note-kicker">Wen 说</span>我是一只猫。我只是让你看到，你能做的不只是趴在窗台上舔爪子：你可以做点有用的东西。为了你们，朋友们。</p></aside>
 <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="来源">
 <p class="src-callout-title">事件确认 · 来源</p>
 <p>本页背后的所有外部来源都汇集在一个页面上。<a href="../../sources.html#lab-counter">打开本页来源 →</a></p>

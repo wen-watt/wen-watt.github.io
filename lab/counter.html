@@ -164,7 +164,7 @@
       <li><strong>Keep the record, decide in your wallet.</strong> The sale goes into your ledger and CSV. Refunds, transfers and withdrawals are your decisions, made inside your wallet app. Voil&agrave;.</li>
     </ol>
     <p><strong>What you gain:</strong> no fee per sale and no counter cost; money final in seconds; no terminal, no app store, no contract; your own design and domain; a ledger with your real savings. <strong>What keeps you safe:</strong> no keys, no wallet connection, read-only in code, no injected commands, the address shown on every QR, 57 open checks (<a href="counter-safety.html">Stage 7.1</a>).</p>
-    <aside class="wen-note" aria-label="Wen says"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Save your phrase, keep it to yourself, and never connect your wallet to me. I don&rsquo;t need it. I only need your address, the same one you would write on an invoice.</p></aside>
+    <aside class="wen-note" aria-label="Wen says (2)"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Save your phrase, keep it to yourself, and never connect your wallet to me. I don&rsquo;t need it. I only need your address, the same one you would write on an invoice.</p></aside>
 
     <h2 id="foundation">The foundation: SOL, SDK, WEN, SPL Token, Token-2022</h2>
     <p>The protocol of the counter is the open cycle these five already form. We rechecked every link on November 11, 2026.</p>
@@ -185,7 +185,7 @@
       <li>Your wallet&rsquo;s safety is yours: the recovery phrase, the device, the team approvals.</li>
       <li>You use the solution on your own responsibility. We give the mechanism and do not know how it is used or changed. The mechanism does not take, hold or charge anything; it follows the Solana network&rsquo;s rules strictly, and your wallet is yours to use.</li>
     </ul>
-    <aside class="wen-note" aria-label="Wen says"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>I give it for free and take nothing. Be honest with your buyers and your taxes, and keep your phrase safe. That is all I ask.</p></aside>
+    <aside class="wen-note" aria-label="Wen says (3)"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>I give it for free and take nothing. Be honest with your buyers and your taxes, and keep your phrase safe. That is all I ask.</p></aside>
 
     <h2 id="numbers">The numbers behind the idea</h2>
     <ul>
@@ -246,7 +246,7 @@
 
     <h2 id="code">The code</h2>
     <p>A few small files, no build step, no dependencies beyond an MIT-licensed QR generator: <code>lab/counter/counter-core.js</code> (pure functions), <code>counter-app.js</code> (the screen) and <code>sw.js</code> (offline shell). The core is covered by 25 checks: base58, reference keys, amounts, the pay URL, payment verification for SOL and SPL tokens, failures, the savings model, the address check and the turnover estimate.</p>
-    <pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>// Find the payment by its reference, then verify it (read-only, no keys)
+    <pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>// Find the payment by its reference, then verify it (read-only, no keys)
 const sigs = await rpc('getSignaturesForAddress', [reference, { limit: 1, commitment: 'confirmed' }]);
 const tx = await rpc('getTransaction', [sigs[0].signature,
   { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 0 }]);
@@ -339,7 +339,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
       <li>November 9, 2026: reader findings answered with tests (41 checks), MathOverflow-style.</li>
       <li>November 11, 2026: the WEN chain read on-chain and refined in the open; Wen Counter with 57 open checks.</li>
     </ul>
-    <aside class="wen-note" aria-label="Wen says"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Copy me, change me, sell your services around me. Just keep my name in the notice and don&rsquo;t break what makes me safe. A till that can send money is not me.</p></aside>
+    <aside class="wen-note" aria-label="Wen says (4)"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Copy me, change me, sell your services around me. Just keep my name in the notice and don&rsquo;t break what makes me safe. A till that can send money is not me.</p></aside>
 
     <h2 id="cfo">For finance teams, economists, accountants and large sellers: ten points</h2>
     <p>The same arithmetic works from a flower stall to a national retailer, a transport company or a marketplace. <strong>Accountants</strong> get a signature and a CSV line for every sale. <strong>Economists</strong> get the real effective rate of a ticket mix. <strong>Logistics and delivery</strong>: a courier&rsquo;s phone becomes the counter at the door, one reference per parcel, and B2B invoices can follow <a href="b2b-invoices-token-2022.html">Stage 3</a>. <strong>Large sellers and marketplaces</strong>: one pay link per order, on the whole open Solana infrastructure, with no platform in the middle.</p>
@@ -438,7 +438,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
     <p>Wen is not just a cat drifting through space. Wen is a gathering of useful things. We only set the idea and show the strongest free pool and mechanism for real life: for the time and energy people spend at work, with fewer intermediaries and with costs cancelled where they were always unnecessary. It is a small sign that the world is changing.</p>
     <p>And the cat is flexible. Take everything open we gathered: Solana, SPL Token, WEN, Token-2022, the test builds, the instructions and notes of the <a href="index.html">Wen Open Lab</a>. Now build your own custom solutions for your own tasks.</p>
     <figure style="margin:20px 0"><img src="../wen-media/wen-counter-card-7-im-a-cat.png" alt="Card: Wen says, I am a cat; you can make something useful; for you, friends" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
-    <aside class="wen-note" aria-label="Wen says"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>I&rsquo;m a cat. I only showed you that you can do more than lie on the windowsill licking your paws: you can make something useful. For you, friends.</p></aside>
+    <aside class="wen-note" aria-label="Wen says (5)"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>I&rsquo;m a cat. I only showed you that you can do more than lie on the windowsill licking your paws: you can make something useful. For you, friends.</p></aside>
 
     <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="Sources">
       <p class="src-callout-title">Confirmation of events · Sources</p>

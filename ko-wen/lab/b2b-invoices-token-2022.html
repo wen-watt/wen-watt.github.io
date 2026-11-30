@@ -72,7 +72,7 @@
 </table>
 <p>흐름: 발행자가 민트를 만들고, 각 회사는 메모를 요구하는 수신 계정을 열고, 발행자는 검증된 회사를 승인(동결 해제)하고, 지불자는 같은 트랜잭션 안에서 메모 <code>invoice:INV-…</code>와 전송을 보냅니다.</p>
 <h2>코드</h2>
-<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">파일: <a href="../../lab/code/src/03-b2b-invoice.ts">lab/code/src/03-b2b-invoice.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Model 3: B2B settlement token with built-in rules (Token-2022, not the WNS program itself):
+<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">파일: <a href="../../lab/code/src/03-b2b-invoice.ts">lab/code/src/03-b2b-invoice.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Model 3: B2B settlement token with built-in rules (Token-2022, not the WNS program itself):
 //   - Transfer Fees: a platform fee taken by the token itself;
 //   - Default Account State = Frozen: only accounts the issuer thaws (verified counterparties) can hold it;
 //   - Required Memo: the receiving account rejects any payment that carries no memo at all.

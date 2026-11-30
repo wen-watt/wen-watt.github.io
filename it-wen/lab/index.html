@@ -96,7 +96,7 @@
 </ol>
 <h2 id="verification-log">Registro delle verifiche</h2>
 <p>I Modelli 1–6 vengono eseguiti dentro <strong>LiteSVM</strong>, una macchina virtuale Solana locale che esegue i veri programmi SPL Token-2022 e Memo, senza accesso alla rete e senza fondi reali. I casi negativi contano quanto quelli positivi: una ricevuta soulbound deve rifiutarsi di muoversi, un pagamento senza memo di fattura deve fallire. Output dell'ultima esecuzione (9 novembre 2026, 41 verifiche):</p>
-<pre class="lab-code"><code>PASS  M1 receipt minted (soulbound=true)
+<pre class="lab-code" tabindex="0"><code>PASS  M1 receipt minted (soulbound=true)
 PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 metadata inside the mint: name, order hash, warranty date  — warranty_until=2027-10-10
 PASS  M1 buyer holds the receipt
@@ -141,7 +141,7 @@ PASS  M6 a wallet address is refused, not parsed as a mint
 ALL CHECKS PASSED</code></pre>
 <p>Durante la costruzione sono emerse due insidie reali, ed è proprio per questo che la regola è «verifica il tuo modello»: il pacchetto npm <code>@wen-community/wen-new-standard</code> è stato rimosso perché malevolo, e le versioni recenti di <code>@solana/spl-memo</code> puntano a un programma memo diverso da quello canonico che Token-2022 controlla. Entrambe sono gestite nel codice.</p>
 <h2>Eseguilo tu stesso</h2>
-<pre class="lab-code"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
+<pre class="lab-code" tabindex="0"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
 npm install
 npm run typecheck   # TypeScript, strict mode
 npm test            # local Solana VM, no network, no real funds</code></pre>

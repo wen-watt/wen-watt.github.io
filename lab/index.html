@@ -115,7 +115,7 @@
 
     <h2 id="verification-log">Verification log</h2>
     <p>Models 1–6 are executed inside <strong>LiteSVM</strong>, a local Solana virtual machine that runs the real SPL Token-2022 and Memo programs, without network access and without real funds. The negative cases matter as much as the positive ones: a soulbound receipt must refuse to move, a payment without an invoice memo must fail. Output of the last run (November 9, 2026, 41 checks):</p>
-    <pre class="lab-code"><code>PASS  M1 receipt minted (soulbound=true)
+    <pre class="lab-code" tabindex="0"><code>PASS  M1 receipt minted (soulbound=true)
 PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 metadata inside the mint: name, order hash, warranty date  — warranty_until=2027-10-10
 PASS  M1 buyer holds the receipt
@@ -161,7 +161,7 @@ ALL CHECKS PASSED</code></pre>
     <p>Two real pitfalls were found while building, which is exactly why the rule is "verify your own model": the npm package <code>@wen-community/wen-new-standard</code> has been removed as malicious, and recent versions of <code>@solana/spl-memo</code> point to a different memo program than the canonical one Token-2022 checks. Both are handled in the code.</p>
 
     <h2>Run it yourself</h2>
-    <pre class="lab-code"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
+    <pre class="lab-code" tabindex="0"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
 npm install
 npm run typecheck   # TypeScript, strict mode
 npm test            # local Solana VM, no network, no real funds</code></pre>

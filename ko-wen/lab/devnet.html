@@ -67,7 +67,7 @@
 <li><strong>devnet 전용으로 새로 만든 빈 지갑</strong>. 실제 자금이 든 지갑은 절대 쓰지 마세요.</li>
 </ul>
 <h2>재현하기: 명령 다섯 개</h2>
-<pre class="lab-code"><code># 1. install the example project
+<pre class="lab-code" tabindex="0"><code># 1. install the example project
 npm install
 
 # 2. create a throwaway devnet wallet (it never holds real money)
@@ -88,7 +88,7 @@ KEYPAIR=./devnet-wallet.json npm run devnet</code></pre>
 <li><strong>모델 3:</strong> 수수료 0.25%, 상한 50단위, 계정 기본 동결인 정산 토큰을 만들고, 구매자와 판매자 계정을 열고(판매자는 인보이스 메모 필요), 둘 다 승인하고, 구매자에게 자금을 넣고, 인보이스 <code>INV-DEVNET-0001</code>을 지급한 다음, 인보이스 번호 없는 결제를 시도해 거부되는 것을 보여 줍니다.</li>
 <li>모든 트랜잭션과 주소의 익스플로러 링크를 출력합니다.</li>
 </ol>
-<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">파일: <a href="../../lab/code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
+<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">파일: <a href="../../lab/code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
 // Devnet only. Use a NEW, EMPTY wallet created just for this. No real funds are ever needed.
 // License: Apache-2.0. Example code, not audited.
 //

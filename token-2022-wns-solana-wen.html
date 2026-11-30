@@ -96,14 +96,14 @@
 <h3>Anchor/Rust template: enforced royalty and Transfer Hook</h3>
 <p>The Anchor (v0.30.1+) program below implements a custom Transfer Hook extension. Unlike basic hooks that only check text states, this sample catches token transfer events and enforces a royalty payout in native SOL or SPL tokens to a chosen creator account before the main transfer settles.</p>
 <p>Cargo.toml setup:</p>
-<pre><code>[dependencies]
+<pre tabindex="0"><code>[dependencies]
     anchor-lang = { version = "0.30.1", features = ["init-if-needed"] }
     anchor-spl = { version = "0.30.1", features = ["token_2022"] }
     spl-transfer-hook-interface = "0.6.3"
     spl-tlv-account-resolution = "0.6.3"</code></pre>
 <p>Use this code carefully. It shows what is possible and is not a finished product to use as is. Work with the API data according to the protocol's GitHub.</p>
 <p>Smart contract implementation (src/lib.rs):</p>
-<pre><code>use anchor_lang::prelude::*;
+<pre tabindex="0"><code>use anchor_lang::prelude::*;
     use anchor_lang::solana_program::program::invoke;
     use anchor_lang::solana_program::system_instruction;
     use anchor_spl::token_interface::{TokenAccount, Mint};
@@ -242,7 +242,7 @@
 <p>When working with assets protected by Token-2022 Transfer Hooks, client apps (dApps, marketplaces) cannot use the old token transfer instructions. The runtime needs to look up the ExtraAccountMetaList on-chain and add the extra validation accounts dynamically before sending.</p>
 <p>The code below uses the official stable Solana libraries to find and resolve the required royalty-hook accounts on the fly.</p>
 <p>JavaScript script (transfer-with-hook.ts):</p>
-<pre><code>import {
+<pre tabindex="0"><code>import {
       Connection,
       PublicKey,
       Transaction,
@@ -377,7 +377,7 @@
 <li><strong>Exact numbers.</strong> A transfer fee is rounded <em>up</em> by Token-2022, and <code>TransferCheckedWithFee</code> accepts only that exact value. A client must use the same formula, or read it from the mint.</li>
 <li><strong>A rule proves what it checks.</strong> The Required Memo extension guarantees that a memo is attached, not what it says. Invoice numbers and order references are matched off-chain, at reconciliation.</li>
 </ul>
-<pre class="lab-code"><code>// Model 3 · lab/code/src/03-b2b-invoice.ts (Apache-2.0, not audited)
+<pre class="lab-code" tabindex="0"><code>// Model 3 · lab/code/src/03-b2b-invoice.ts (Apache-2.0, not audited)
 // Fee exactly as Token-2022 computes it: rounded up, capped.
 export function expectedFee(amount: bigint): bigint {
   if (amount === 0n || FEE_BPS === 0) return 0n;

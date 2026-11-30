@@ -96,7 +96,7 @@
 </ol>
 <h2 id="verification-log">검증 기록</h2>
 <p>모델 1–6은 <strong>LiteSVM</strong> 안에서 실행됩니다. 실제 SPL Token-2022와 Memo 프로그램을 돌리는 로컬 Solana 가상 머신으로, 네트워크에 접속하지 않고 실제 자금도 쓰지 않습니다. 실패해야 하는 경우도 성공 경우만큼 중요합니다. 소울바운드 영수증은 이동을 거부해야 하고, 인보이스 메모 없는 결제는 실패해야 합니다. 마지막 실행 결과(2026년 11월 9일, 41개 검사):</p>
-<pre class="lab-code"><code>PASS  M1 receipt minted (soulbound=true)
+<pre class="lab-code" tabindex="0"><code>PASS  M1 receipt minted (soulbound=true)
 PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 metadata inside the mint: name, order hash, warranty date  — warranty_until=2027-10-10
 PASS  M1 buyer holds the receipt
@@ -141,7 +141,7 @@ PASS  M6 a wallet address is refused, not parsed as a mint
 ALL CHECKS PASSED</code></pre>
 <p>만드는 동안 실제 함정 두 가지가 드러났고, 그래서 규칙이 "내 모델은 직접 검증하라"입니다. npm 패키지 <code>@wen-community/wen-new-standard</code>는 악성으로 판명되어 삭제되었고, <code>@solana/spl-memo</code>의 최신 버전은 Token-2022가 확인하는 정식 메모 프로그램과 다른 프로그램을 가리킵니다. 두 가지 모두 코드에서 처리했습니다.</p>
 <h2>직접 실행하기</h2>
-<pre class="lab-code"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
+<pre class="lab-code" tabindex="0"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
 npm install
 npm run typecheck   # TypeScript, strict mode
 npm test            # local Solana VM, no network, no real funds</code></pre>

@@ -81,7 +81,7 @@
     </ul>
 
     <h2>Repeat it: five commands</h2>
-    <pre class="lab-code"><code># 1. install the example project
+    <pre class="lab-code" tabindex="0"><code># 1. install the example project
 npm install
 
 # 2. create a throwaway devnet wallet (it never holds real money)
@@ -103,7 +103,7 @@ KEYPAIR=./devnet-wallet.json npm run devnet</code></pre>
       <li><strong>Model 3:</strong> creates a settlement token with a 0.25% fee capped at 50 units and frozen-by-default accounts, opens a buyer and a seller account (the seller requires an invoice memo), approves both, funds the buyer, pays invoice <code>INV-DEVNET-0001</code>, then tries a payment without an invoice number and shows that it is rejected.</li>
       <li>Prints an explorer link for every transaction and every address.</li>
     </ol>
-    <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">File: <a href="code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
+    <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">File: <a href="code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
 // Devnet only. Use a NEW, EMPTY wallet created just for this. No real funds are ever needed.
 // License: Apache-2.0. Example code, not audited.
 //

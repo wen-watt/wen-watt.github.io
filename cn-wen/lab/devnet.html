@@ -67,7 +67,7 @@
 <li>一个<strong>只为 devnet 创建的全新空钱包</strong>。绝不要使用存有真实资金的钱包。</li>
 </ul>
 <h2>复现：五条命令</h2>
-<pre class="lab-code"><code># 1. install the example project
+<pre class="lab-code" tabindex="0"><code># 1. install the example project
 npm install
 
 # 2. create a throwaway devnet wallet (it never holds real money)
@@ -88,7 +88,7 @@ KEYPAIR=./devnet-wallet.json npm run devnet</code></pre>
 <li><strong>模型 3：</strong>创建一种手续费 0.25%、上限 50 个单位、账户默认冻结的结算代币，开设买方和卖方账户（卖方要求发票备注），批准双方，为买方注资，支付发票 <code>INV-DEVNET-0001</code>，然后尝试一笔没有发票号的付款，并展示它被拒绝。</li>
 <li>为每笔交易和每个地址打印浏览器链接。</li>
 </ol>
-<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">文件：<a href="../../lab/code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
+<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">文件：<a href="../../lab/code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Wen Open Lab: run Models 1 and 3 on PUBLIC DEVNET and print explorer links anyone can open.
 // Devnet only. Use a NEW, EMPTY wallet created just for this. No real funds are ever needed.
 // License: Apache-2.0. Example code, not audited.
 //
