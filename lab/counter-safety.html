@@ -110,7 +110,7 @@
       <li><strong>Copy freely, credit Wen.</strong> Apache-2.0 with the NOTICE: Wen Open Lab and the Wen chain. If you change the code, say it is a changed build.</li>
       <li><strong>Pilot on devnet,</strong> with new empty wallets, before any real money.</li>
     </ul>
-    <aside class="wen-note" aria-label="Wen says"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Build big things around me. Just don&rsquo;t give me hands. A till with hands is a different animal.</p></aside>
+    <aside class="wen-note" aria-label="Wen says (2)"><img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36"><p><span class="wen-note-kicker">Wen says</span>Build big things around me. Just don&rsquo;t give me hands. A till with hands is a different animal.</p></aside>
 
     <h2 id="tested">What we tested, openly</h2>
     <p>Three groups of checks, all in the repository, all passing on November 12, 2026, after the shop features (numbered wallets with types, head office view, receipts, refund notes, period exports, the language dictionary) were added. Still only three read requests.</p>
@@ -123,7 +123,7 @@
     <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Setup opens locked: the wallet settings are hidden</td><td>✓</td></tr><tr><td>a wrong PIN is refused</td><td>✓</td></tr><tr><td>the deployment PIN (1111) unlocks Setup</td><td>✓</td></tr><tr><td>the comment travels in the pay request (message and memo), encoded, never run</td><td>✓</td></tr><tr><td>a hostile “signature” from the network is refused</td><td>✓</td></tr><tr><td>a payment to another address is rejected</td><td>✓</td></tr><tr><td>hostile text in shop name and note is shown as text, never run</td><td>✓</td></tr><tr><td>the note is stored and shown literally</td><td>✓</td></tr><tr><td>a receipt is offered to the buyer after payment</td><td>✓</td></tr><tr><td>the refund button gives “refund:” plus the original transaction ID</td><td>✓</td></tr><tr><td>export by period names the file by the period</td><td>✓</td></tr><tr><td>the sale comment reaches the CSV</td><td>✓</td></tr><tr><td>Setup locks again after leaving it</td><td>✓</td></tr><tr><td>a sale to a department wallet is verified against that wallet, not the main one</td><td>✓</td></tr><tr><td>the payment screen names the wallet by number, type and name</td><td>✓</td></tr><tr><td>the head office view adds up sales per wallet</td><td>✓</td></tr><tr><td>fake wallets planted in the page were never read or called</td><td>✓</td></tr><tr><td>only read requests reached the network</td><td>✓</td></tr><tr><td>no script errors</td><td>✓</td></tr></tbody></table></div>
 
     <h2 id="rerun">Rerun it yourself</h2>
-    <pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>cd lab/counter
+    <pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>cd lab/counter
 node counter-core.test.js        # 25 checks
 node counter-safety.test.js      # 13 checks
 python3 -m http.server 8771 &amp;

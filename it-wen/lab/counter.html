@@ -139,7 +139,7 @@
 <li><strong>Conserva il registro, decidi nel tuo portafoglio.</strong> La vendita va nel tuo registro e nel CSV. Rimborsi, trasferimenti e prelievi sono decisioni tue, prese dentro l'app del tuo portafoglio. Voilà.</li>
 </ol>
 <p><strong>Cosa guadagni:</strong> nessuna commissione per vendita e nessun costo per la cassa; denaro definitivo in pochi secondi; nessun terminale, nessun app store, nessun contratto; il tuo design e il tuo dominio; un registro con i tuoi risparmi reali. <strong>Cosa ti protegge:</strong> nessuna chiave, nessuna connessione al portafoglio, sola lettura nel codice, nessun comando iniettato, l'indirizzo mostrato su ogni QR, 57 verifiche aperte (<a href="counter-safety.html">Fase 7.1</a>).</p>
-<aside class="wen-note" aria-label="Dice Wen"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Salva la tua frase, tienila per te e non collegare mai il tuo portafoglio a me. Non mi serve. Mi serve solo il tuo indirizzo, lo stesso che scriveresti su una fattura.</p></aside>
+<aside class="wen-note" aria-label="Dice Wen (2)"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Salva la tua frase, tienila per te e non collegare mai il tuo portafoglio a me. Non mi serve. Mi serve solo il tuo indirizzo, lo stesso che scriveresti su una fattura.</p></aside>
 <h2 id="foundation">Le fondamenta: SOL, SDK, WEN, SPL Token, Token-2022</h2>
 <p>Il protocollo della cassa è il ciclo aperto che questi cinque formano già. Abbiamo ricontrollato ogni collegamento l'11 novembre 2026.</p>
 <div style="overflow-x:auto"><table class="lab-table"><thead><tr><th>Anello</th><th>Cosa fa nella cassa</th><th>Come è stato verificato</th></tr></thead><tbody>
@@ -158,7 +158,7 @@
 <li>La sicurezza del tuo portafoglio è tua: la frase di recupero, il dispositivo, le approvazioni del team.</li>
 <li>Usi la soluzione sotto la tua responsabilità. Noi diamo il meccanismo e non sappiamo come viene usato o modificato. Il meccanismo non prende, non detiene e non addebita nulla; segue rigorosamente le regole della rete Solana, e il tuo portafoglio è tuo da usare.</li>
 </ul>
-<aside class="wen-note" aria-label="Dice Wen"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Te la do gratis e non prendo nulla. Sii onesto con i tuoi acquirenti e con le tasse, e tieni al sicuro la tua frase. È tutto ciò che chiedo.</p></aside>
+<aside class="wen-note" aria-label="Dice Wen (3)"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Te la do gratis e non prendo nulla. Sii onesto con i tuoi acquirenti e con le tasse, e tieni al sicuro la tua frase. È tutto ciò che chiedo.</p></aside>
 <h2 id="numbers">I numeri dietro l'idea</h2>
 <ul>
 <li><strong>187,2 miliardi di dollari</strong> di commissioni di elaborazione carte pagati dai commercianti statunitensi nel 2024 (Nilson Report); una coalizione di commercianti conta <strong>198,25 miliardi di dollari</strong> per il 2025. <a class="src-ref" href="../../sources.html#lab-counter-1">fonte</a> <a class="src-ref" href="../../sources.html#lab-counter-2">fonte</a></li>
@@ -213,7 +213,7 @@
 <p>In cima al registro la cassa lo dice chiaramente: <strong>«Oggi hai tenuto …»</strong>, con le vendite del giorno, il fatturato e quanto sarebbe costato l'acquiring con carta alle tue condizioni. Inserisci il tuo fatturato mensile con carta nelle Impostazioni e aggiunge il quadro annuale: a 20.000 al mese, le carte prendono in genere 300–600 al mese (1,5–3%), 3.600–7.200 all'anno, più la cifra calcolata sul tuo mix di scontrini.</p>
 <h2 id="code">Il codice</h2>
 <p>Pochi file piccoli, nessuna fase di build, nessuna dipendenza oltre a un generatore di QR con licenza MIT: <code>lab/counter/counter-core.js</code> (funzioni pure), <code>counter-app.js</code> (lo schermo) e <code>sw.js</code> (guscio offline). Il nucleo è coperto da 25 verifiche: base58, chiavi di riferimento, importi, l'URL di pagamento, la verifica dei pagamenti per SOL e token SPL, i fallimenti, il modello dei risparmi, il controllo dell'indirizzo e la stima del fatturato.</p>
-<pre class="lab-code" style="max-width:100%;overflow-x:auto"><code>// Find the payment by its reference, then verify it (read-only, no keys)
+<pre class="lab-code" style="max-width:100%;overflow-x:auto" tabindex="0"><code>// Find the payment by its reference, then verify it (read-only, no keys)
 const sigs = await rpc('getSignaturesForAddress', [reference, { limit: 1, commitment: 'confirmed' }]);
 const tx = await rpc('getTransaction', [sigs[0].signature,
   { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 0 }]);
@@ -299,7 +299,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <li>9 novembre 2026: le scoperte dei lettori ricevono risposta con test (41 verifiche), in stile MathOverflow.</li>
 <li>11 novembre 2026: la catena WEN letta on-chain e perfezionata in pubblico; Wen Counter con 57 verifiche aperte.</li>
 </ul>
-<aside class="wen-note" aria-label="Dice Wen"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Copiami, cambiami, vendi i tuoi servizi intorno a me. Mantieni solo il mio nome nel NOTICE e non rompere ciò che mi rende sicura. Una cassa che può inviare denaro non sono io.</p></aside>
+<aside class="wen-note" aria-label="Dice Wen (4)"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Copiami, cambiami, vendi i tuoi servizi intorno a me. Mantieni solo il mio nome nel NOTICE e non rompere ciò che mi rende sicura. Una cassa che può inviare denaro non sono io.</p></aside>
 <h2 id="cfo">Per team amministrativi, economisti, commercialisti e grandi venditori: dieci punti</h2>
 <p>La stessa aritmetica funziona da un banco di fiori a un rivenditore nazionale, un'azienda di trasporti o un marketplace. I <strong>commercialisti</strong> ottengono una firma e una riga CSV per ogni vendita. Gli <strong>economisti</strong> ottengono il tasso effettivo reale di un mix di scontrini. <strong>Logistica e consegne</strong>: il telefono di un corriere diventa la cassa alla porta, un riferimento per pacco, e le fatture B2B possono seguire la <a href="b2b-invoices-token-2022.html">Fase 3</a>. <strong>Grandi venditori e marketplace</strong>: un link di pagamento per ordine, su tutta l'infrastruttura aperta di Solana, senza alcuna piattaforma nel mezzo.</p>
 <ol>
@@ -389,7 +389,7 @@ const v = verifyPayment(tx, { recipient, reference, splToken, expected });
 <p>Wen non è solo un gatto che vaga nello spazio. Wen è un insieme di cose utili. Noi fissiamo soltanto l'idea e mostriamo il materiale e il meccanismo gratuiti più solidi per la vita reale: per il tempo e l'energia che le persone spendono al lavoro, con meno intermediari e con i costi cancellati là dove non sono mai stati necessari. È un piccolo segno che il mondo sta cambiando.</p>
 <p>E il gatto è flessibile. Prendi tutto ciò che di aperto abbiamo raccolto: Solana, SPL Token, WEN, Token-2022, le build di prova, le istruzioni e le note del <a href="index.html">Wen Open Lab</a>. Ora costruisci le tue soluzioni su misura per i tuoi compiti.</p>
 <figure style="margin:20px 0"><img src="../../wen-media/wen-counter-card-7-im-a-cat.png" alt="Scheda: dice Wen, sono un gatto; puoi creare qualcosa di utile; per voi, amici" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
-<aside class="wen-note" aria-label="Dice Wen"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Sono un gatto. Ti ho solo mostrato che puoi fare di più che stare sul davanzale a leccarti le zampe: puoi creare qualcosa di utile. Per voi, amici.</p></aside>
+<aside class="wen-note" aria-label="Dice Wen (5)"><img src="../../assets/icons/wen-logo-96.png" alt="Logo del gatto Wen" width="36" height="36"><p><span class="wen-note-kicker">Dice Wen</span>Sono un gatto. Ti ho solo mostrato che puoi fare di più che stare sul davanzale a leccarti le zampe: puoi creare qualcosa di utile. Per voi, amici.</p></aside>
 <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="Fonti">
 <p class="src-callout-title">Conferma degli eventi · Fonti</p>
 <p>Tutte le fonti esterne dietro questa pagina sono raccolte in un'unica pagina. <a href="../../sources.html#lab-counter">Apri le fonti di questa pagina →</a></p>

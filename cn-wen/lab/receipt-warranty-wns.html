@@ -70,7 +70,7 @@
 </ol>
 <p>要核验保修，任何人都可以对顾客出示的订单计算哈希，并与链上的 <code>order_hash</code> 比较。匹配即证明购买；日期字段证明期限。</p>
 <h2>代码</h2>
-<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">文件：<a href="../../lab/code/src/01-receipt-nft.ts">lab/code/src/01-receipt-nft.ts</a> · Apache-2.0</p><pre class="lab-code"><code>// Model 1: digital receipt and warranty card as a Token-2022 NFT (the same on-chain layout WNS uses:
+<p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">文件：<a href="../../lab/code/src/01-receipt-nft.ts">lab/code/src/01-receipt-nft.ts</a> · Apache-2.0</p><pre class="lab-code" tabindex="0"><code>// Model 1: digital receipt and warranty card as a Token-2022 NFT (the same on-chain layout WNS uses:
 // zero decimals, supply locked at 1, metadata stored inside the mint).
 // License: Apache-2.0. Example code, not audited. Devnet first.
 import {

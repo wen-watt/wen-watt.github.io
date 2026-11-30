@@ -85,7 +85,7 @@
     <p>Paper cards get lost and PDF receipts sink in an inbox. Token-2022 turns a purchase into a one-of-one token: zero decimals, supply locked at 1, the details stored inside the mint itself, and the <code>NonTransferable</code> extension so the warranty stays with the buyer. The chain keeps only a SHA-256 hash of the order, never the order: the buyer keeps the JSON and can prove the match later. It is the same light-NFT layout the Wen New Standard (WNS) uses.</p>
     <p><strong>The Wen thread.</strong> The layout is the Wen New Standard's: the same light NFT that WNS, born in the Wen community, put on Token-2022. Wen opened it for everyone, so a shop's receipt can use it as freely as a meme.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/01-receipt-nft.ts">lab/code/src/01-receipt-nft.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>// extensions first, then the mint, then the metadata
+    <pre class="lab-code" tabindex="0"><code>// extensions first, then the mint, then the metadata
 createInitializeMetadataPointerInstruction(mint, merchant, mint, TOKEN_2022_PROGRAM_ID),
 createInitializeNonTransferableMintInstruction(mint, TOKEN_2022_PROGRAM_ID),
 createInitializeMintInstruction(mint, 0, merchant, null, TOKEN_2022_PROGRAM_ID),
@@ -94,7 +94,7 @@ createMintToInstruction(mint, buyerAta, merchant, 1, [], TOKEN_2022_PROGRAM_ID),
 // lock supply at exactly 1
 createSetAuthorityInstruction(mint, merchant, AuthorityType.MintTokens, null, [], TOKEN_2022_PROGRAM_ID),</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M1 supply is exactly 1, decimals 0, mint authority removed
+    <pre class="lab-code" tabindex="0"><code>PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 soulbound receipt cannot be transferred
 PASS  M1 nobody can mint a second copy</code></pre>
     <div class="lab-box">
@@ -105,14 +105,14 @@ PASS  M1 nobody can mint a second copy</code></pre>
 
     <h2 id="w2">2 · A payment that needs an invoice number</h2>
     <figure><img src="../wen-media/wen-lab-payment-nft-web3-methon2.jpg" alt="Wen cat checks an invoice before a token payment" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>No invoice number, no payment</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (2)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>A payment can refuse to arrive without an invoice number.</p>
     </aside>
     <p>Accountants lose hours matching payments that arrive without a reference. Three Token-2022 extensions turn a plain token into a settlement rail with rules: the receiving account demands a memo (<code>MemoTransfer</code>), every new account starts frozen until the issuer approves it (<code>DefaultAccountState</code>), and a capped percentage fee is withheld by the token program itself (<code>TransferFeeConfig</code>). No custom on-chain program is needed. The memo must be the instruction right before the transfer.</p>
     <p><strong>The Wen thread.</strong> WNS showed that rules can live inside the token, not in each app. The invoice rail takes the same idea from the Wen community to bookkeeping: the token itself refuses a payment without a number.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/03-b2b-invoice.ts">lab/code/src/03-b2b-invoice.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>export function buildPayInvoice(args) {
+    <pre class="lab-code" tabindex="0"><code>export function buildPayInvoice(args) {
   return [
     ...(args.invoiceId ? [memoInstruction(`invoice:${args.invoiceId}`, args.payer)] : []),
     createTransferCheckedWithFeeInstruction(args.from, args.mint, args.to, args.payer,
@@ -120,7 +120,7 @@ PASS  M1 nobody can mint a second copy</code></pre>
   ];
 }</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M3 payment WITHOUT invoice number is rejected
+    <pre class="lab-code" tabindex="0"><code>PASS  M3 payment WITHOUT invoice number is rejected
 PASS  M3 payment to a NOT approved company is rejected (account frozen)
 PASS  M3 fee cap works (fee on 100,000 is 50, not 250)</code></pre>
     <div class="lab-box">
@@ -131,14 +131,14 @@ PASS  M3 fee cap works (fee on 100,000 is 50, not 250)</code></pre>
 
     <h2 id="w3">3 · A royalty rule inside the NFT</h2>
     <figure><img src="../wen-media/wen-lab-payment-nft-web3-methon3.jpg" alt="Wen cat reads the royalty rule of an NFT" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Read the rule before you move the token</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (3)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>An NFT can carry its royalty rule inside the token.</p>
     </aside>
     <p>A Token-2022 mint can carry a <code>TransferHook</code>: the address of a program that runs on every transfer, in every wallet and marketplace. If the program says no, the transfer does not happen. WNS uses this for creator royalties. The walkthrough shows the step every buyer and wallet should take first: read the hook, and also read its authority, because the authority decides who can change the rule tomorrow. Moving a hooked token needs <code>TransferChecked</code> with the hook's extra accounts.</p>
     <p><strong>The Wen thread.</strong> This is where Wen began technically: WNS enforces creator royalties with a transfer hook. The code uses the WNS royalty program address published in the open Wen Program Library.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/02-royalty-transfer.ts">lab/code/src/02-royalty-transfer.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>const info = await getMint(connection, mint, &#x27;confirmed&#x27;, TOKEN_2022_PROGRAM_ID);
+    <pre class="lab-code" tabindex="0"><code>const info = await getMint(connection, mint, &#x27;confirmed&#x27;, TOKEN_2022_PROGRAM_ID);
 const hook = getTransferHook(info);          // { programId, authority }
 const isWnsRoyalty = hook?.programId.equals(WNS_ROYALTY_PROGRAM_ID) ?? false;
 
@@ -146,7 +146,7 @@ const isWnsRoyalty = hook?.programId.equals(WNS_ROYALTY_PROGRAM_ID) ?? false;
 const ix = await createTransferCheckedWithTransferHookInstruction(
   connection, source, mint, destination, owner.publicKey, 1n, 0, [], &#x27;confirmed&#x27;, TOKEN_2022_PROGRAM_ID);</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M2 NFT mint created with a transfer hook
+    <pre class="lab-code" tabindex="0"><code>PASS  M2 NFT mint created with a transfer hook
 PASS  M2 hook program read from the mint = WNS royalty distribution</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Creators: a rule that travels with the work, not a promise from each marketplace.</li><li>Buyers and agents: the rule is machine-readable in one RPC call.</li></ul>
@@ -156,21 +156,21 @@ PASS  M2 hook program read from the mint = WNS royalty distribution</code></pre>
 
     <h2 id="w4">4 · One reference key per order</h2>
     <figure><img src="../wen-media/wen-lab-payment-nft-web3-methon4.jpg" alt="Wen cat matches a Solana Pay payment to its order" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Which order was that? The key knows</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (4)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>A small shop can match every payment to its order with no customer data.</p>
     </aside>
     <p>Solana Pay gives each order a fresh random <code>reference</code> key. The wallet adds it to the transfer as a read-only account, so the shop can find the transaction by that key, then validate recipient, amount, token, reference and memo before marking the order paid. Finding is not trusting: <code>findReference</code> only says a transaction mentions the key; <code>validateTransfer</code> checks the money. A webhook then tells the shop's own system, the role a card acquirer's callback plays.</p>
     <p><strong>The Wen thread.</strong> A Solana Pay link works for any token, and the Lab's code lists WEN by its one real address. The rule that comes from Wen applies here too: the shop checks the address, never the name.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/04-solana-pay-bridge.ts">lab/code/src/04-solana-pay-bridge.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>const reference = (await generateKeyPairSigner()).address;   // random, never reused
+    <pre class="lab-code" tabindex="0"><code>const reference = (await generateKeyPairSigner()).address;   // random, never reused
 const url = encodeURL({ recipient, amount, splToken, reference,
   label: &#x27;Wen Open Lab demo shop&#x27;, message: `Order ${orderId}`, memo: `order:${orderId}` });
 // later
 const found = await findReference(rpc, req.reference, { commitment: &#x27;confirmed&#x27; });
 await validateTransfer(rpc, found.signature, { recipient, amount, splToken, reference, memo }, { commitment: &#x27;confirmed&#x27; });</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M4 payment link round-trips: recipient, amount, token, reference, memo
+    <pre class="lab-code" tabindex="0"><code>PASS  M4 payment link round-trips: recipient, amount, token, reference, memo
 PASS  M4 every order gets a unique reference</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Small sellers: reconciliation without a processor account.</li><li>Customers: no card number and no personal data go to the shop's server.</li></ul>
@@ -180,14 +180,14 @@ PASS  M4 every order gets a unique reference</code></pre>
 
     <h2 id="w5">5 · Testing Token-2022 with no network</h2>
     <figure><img src="../wen-media/wen-lab-payment-nft-web3-methon5.jpg" alt="Wen cat runs Token-2022 tests in a local Solana VM" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>37 checks, one command, no network</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (5)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>A whole Solana runtime can run inside a test, in milliseconds.</p>
     </aside>
     <p>LiteSVM loads the real SPL Token-2022 and Memo programs into the test process. The Lab's harness is five helpers: <code>send</code>, <code>fund</code>, <code>rent</code>, <code>account</code> and <code>check</code>. One decoder bridges <code>@solana/web3.js</code> transactions to LiteSVM, the blockhash is expired after every send so repeated steps stay independent, and failures come back as values with their logs. The useful tests are the ones that expect a refusal and check the program log that explains it.</p>
     <p><strong>The Wen thread.</strong> Wen's launch was a public stress test that Solana passed. Testing in public, then repeating it, is the habit the Lab keeps from that day.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/test/run-litesvm.ts">lab/code/test/run-litesvm.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>function send(ixs, signers) {
+    <pre class="lab-code" tabindex="0"><code>function send(ixs, signers) {
   const tx = new Transaction().add(...ixs);
   tx.feePayer = signers[0].publicKey;
   tx.recentBlockhash = svm.latestBlockhash();
@@ -198,7 +198,7 @@ PASS  M4 every order gets a unique reference</code></pre>
     ? { ok: false, err: res.toString(), logs: res.meta().logs() } : { ok: true, logs: res.logs() };
 }</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>37 checks across six models
+    <pre class="lab-code" tabindex="0"><code>37 checks across six models
 ALL CHECKS PASSED</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Developers: a fast test loop for Token-2022 without airdrops or rate limits.</li><li>Reviewers: every claim on these pages has a test line behind it.</li></ul>
@@ -208,20 +208,20 @@ ALL CHECKS PASSED</code></pre>
 
     <h2 id="w6">6 · Card fees and on-chain fees, in five formulas</h2>
     <figure><img src="../wen-media/testing-jup-wen-solana.jpeg" alt="Wen network numbers on a world map" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Numbers instead of opinions</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (6)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>On-chain, the network fee is usually the smallest part of the cost.</p>
     </aside>
     <p>The Lab simulator compares card acquiring and on-chain payments with five public formulas and runs in the browser. With illustrative inputs (2,000 orders a month, $40 average, 2.9% + $0.30 card price, 0.5% chargebacks at $15, two settlement days) the card side costs about $3,470 a month and keeps about $5,333 in transit. On the on-chain side the network part is 0.02 SOL for the whole month, and almost the entire cost is the 0.5% conversion to fiat: $400. The point is not who wins; it is where the cost actually sits.</p>
     <p><strong>The Wen thread.</strong> If a shop ever accepts WEN, the simulator says it plainly: WEN brings community and attention to the checkout, stable amounts belong to stablecoins. Usefulness first, no promises.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="payment-simulator.html">the simulator page</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>Revenue                      = orders × average order
+    <pre class="lab-code" tabindex="0"><code>Revenue                      = orders × average order
 Card payment fees            = revenue × card fee % + orders × fixed fee
 Chargeback costs             = orders × chargeback rate × (average order + fee per chargeback)
 On-chain fees                = orders × network fee in SOL × SOL price + revenue × conversion %
 Money waiting for settlement = revenue ÷ 30 × settlement days</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>formulas shown on the page
+    <pre class="lab-code" tabindex="0"><code>formulas shown on the page
 calculation runs in the browser, nothing is sent</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Small businesses: a decision from arithmetic, not from adverts.</li><li>Everyone: a clear list of what the comparison leaves out.</li></ul>
@@ -231,14 +231,14 @@ calculation runs in the browser, nothing is sent</code></pre>
 
     <h2 id="w7">7 · Checking a warranty card like a machine</h2>
     <figure><img src="../wen-media/wen-space-crypto-cat.jpeg" alt="Wen cat in a space suit verifying a card" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Eight questions, one RPC call</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (7)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>A repair shop can verify a warranty card in one second, from public data only.</p>
     </aside>
     <p>New in the Lab: <strong>Model 5</strong>, the other half of walkthrough 1. A pure function takes the mint and the holder's account and answers eight questions: Token-2022 mint, one of one, soulbound, metadata inside the mint, issued by the expected shop, warranty still valid, order hash matches the buyer's order, held by the expected wallet. It returns every check with its name, so a person at the counter sees "expired" or "issued by someone else", not just "invalid". A thin wrapper reads both accounts in one RPC call.</p>
     <p><strong>The Wen thread.</strong> The verifier checks exactly the WNS-style card from walkthrough 1. What Wen opened, anyone can now also verify, without asking anyone's permission.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/05-verify-receipt.ts">lab/code/src/05-verify-receipt.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>add(&#x27;one of one: supply 1, decimals 0, mint authority removed&#x27;,
+    <pre class="lab-code" tabindex="0"><code>add(&#x27;one of one: supply 1, decimals 0, mint authority removed&#x27;,
   m.supply === 1n &amp;&amp; m.decimals === 0 &amp;&amp; m.mintAuthority === null);
 add(&#x27;soulbound: NonTransferable extension present&#x27;,
   getExtensionTypes(m.tlvData).includes(ExtensionType.NonTransferable));
@@ -246,7 +246,7 @@ add(&#x27;issued by the expected shop (update authority)&#x27;, !!md.updateAutho
 add(&#x27;warranty still valid&#x27;, typeof f.warranty_until === &#x27;string&#x27; &amp;&amp; f.warranty_until &gt;= today);
 if (exp.order) add(&quot;order hash matches the buyer&#x27;s order&quot;, f.order_hash === orderHash(exp.order));</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M5 genuine soulbound card passes every check
+    <pre class="lab-code" tabindex="0"><code>PASS  M5 genuine soulbound card passes every check
 PASS  M5 a different order is rejected (hash mismatch)
 PASS  M5 a card from another issuer is rejected
 PASS  M5 an expired warranty is rejected
@@ -260,14 +260,14 @@ PASS  M5 a transferable (not soulbound) card is flagged</code></pre>
 
     <h2 id="w8">8 · Reading any token like an auditor</h2>
     <figure><img src="../wen-media/new-crypto-standarts-wen-1.jpeg" alt="Wen cat next to the open Wen Program Library code" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Who can still mint, freeze or move your tokens?</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (8)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>Some tokens let one key move or burn tokens from any holder.</p>
     </aside>
     <p>New in the Lab: <strong>Model 6</strong>, a read-only inspector for any mint. It tells which program owns the token, who can still mint or freeze, which Token-2022 extensions it carries, and what each one means for a holder in plain words: a permanent delegate that can move or burn anyone's tokens, a transfer fee, a transfer hook and who can change it, accounts that start frozen, soulbound tokens, a mint that can be closed. It refuses wallet addresses instead of misreading them.</p>
     <p><strong>The Wen thread.</strong> Try it on the real WEN mint, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk, and read its powers yourself instead of trusting anyone's words, ours included.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/06-inspect-mint.ts">lab/code/src/06-inspect-mint.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>if (t === ExtensionType.PermanentDelegate) {
+    <pre class="lab-code" tabindex="0"><code>if (t === ExtensionType.PermanentDelegate) {
   const d = getPermanentDelegate(m);
   notes.push(`Permanent delegate ${d?.delegate.toBase58()}: can transfer or burn tokens from ANY holder.`);
 } else if (t === ExtensionType.TransferHook) {
@@ -276,7 +276,7 @@ PASS  M5 a transferable (not soulbound) card is flagged</code></pre>
     (h?.authority ? `; authority ${h.authority.toBase58()} can change it.` : &#x27;; it cannot be changed.&#x27;));
 }</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M6 classic SPL mint: no extensions, both authorities reported
+    <pre class="lab-code" tabindex="0"><code>PASS  M6 classic SPL mint: no extensions, both authorities reported
 PASS  M6 permanent delegate is flagged for holders
 PASS  M6 transfer fee is read from the mint (1% capped)
 PASS  M6 removed authorities are reported as none
@@ -289,20 +289,20 @@ PASS  M6 a wallet address is refused, not parsed as a mint</code></pre>
 
     <h2 id="w9">9 · A devnet run anyone can repeat</h2>
     <figure><img src="../wen-media/wen-ufo-style-coin.jpeg" alt="Wen cat in a park with a UFO overhead" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>From a throwaway wallet to Explorer links</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (9)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>You can repeat the Lab's models on a public network with a wallet that holds nothing of value.</p>
     </aside>
     <p>Local tests run on one machine; devnet moves the same instructions onto a public network where every step gets a public link. The Lab's devnet script refuses to run outside devnet, checks the balance of a new, empty wallet, issues a soulbound receipt, then builds the invoice-only settlement token, approves two accounts, pays an invoice with its number and shows that a payment without a number is rejected. Every step prints a Solana Explorer link with <code>?cluster=devnet</code>.</p>
     <p><strong>The Wen thread.</strong> The devnet run repeats in public what Wen's launch did on mainnet: ordinary people, one transaction each, and every step visible on an explorer.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/scripts/devnet-demo.ts">lab/code/scripts/devnet-demo.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>solana-keygen new -o devnet-wallet.json            # new throwaway wallet
+    <pre class="lab-code" tabindex="0"><code>solana-keygen new -o devnet-wallet.json            # new throwaway wallet
 solana airdrop 2 $(solana-keygen pubkey devnet-wallet.json) --url devnet
 npm install
 npm test                                           # LiteSVM first
 KEYPAIR=./devnet-wallet.json npm run devnet        # then devnet: Explorer links for every step</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>refuses to run outside devnet
+    <pre class="lab-code" tabindex="0"><code>refuses to run outside devnet
 payment WITHOUT invoice number was rejected, as designed</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Anyone: proof you can open in a browser instead of trusting a screenshot.</li><li>Teams: a shared, repeatable demo for reviews and classes.</li></ul>
@@ -312,14 +312,14 @@ payment WITHOUT invoice number was rejected, as designed</code></pre>
 
     <h2 id="w10">10 · Search the address, not the name</h2>
     <figure><img src="../wen-media/wen-crypto-memecoin-solana-ecosystem-angel.jpeg" alt="Wen cat on a cliff looking out carefully" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>Names can be copied; the address cannot</figcaption></figure>
-    <aside class="wen-note" aria-label="Did you know?">
+    <aside class="wen-note" aria-label="Did you know? (10)">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>Anyone can create a token with the same name, ticker and logo as a real one.</p>
     </aside>
     <p>The almanac's first safety rule, turned into three checks anyone can do. One: compare the mint address with the official source, character by character; the real WEN is <code>WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</code>. Two: check which program owns the mint and what powers it carries, with the inspector from walkthrough 8 or on an explorer. Three: no real team, airdrop or support chat ever needs a seed phrase. Names, tickers and pictures are decoration; the address is identity.</p>
     <p><strong>The Wen thread.</strong> The real WEN is one address: WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk. Wen is open to everyone, which is exactly why copies appear; the address is how the community stays itself.</p>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">Key lines · <a href="code/src/common.ts">lab/code/src/common.ts</a> · Apache-2.0</p>
-    <pre class="lab-code"><code>export async function detectTokenProgram(connection: Connection, mint: PublicKey): Promise&lt;PublicKey&gt; {
+    <pre class="lab-code" tabindex="0"><code>export async function detectTokenProgram(connection: Connection, mint: PublicKey): Promise&lt;PublicKey&gt; {
   const info = await connection.getAccountInfo(mint);
   if (!info) throw new Error(`Mint ${mint.toBase58()} not found on this cluster`);
   if (info.owner.equals(TOKEN_2022_PROGRAM_ID)) return TOKEN_2022_PROGRAM_ID;
@@ -327,7 +327,7 @@ payment WITHOUT invoice number was rejected, as designed</code></pre>
   throw new Error(`Account ${mint.toBase58()} is not a token mint`);
 }</code></pre>
     <p style="font-size:13px;color:var(--ink-dim);margin:0 0 6px;">How it was checked</p>
-    <pre class="lab-code"><code>PASS  M6 a wallet address is refused, not parsed as a mint
+    <pre class="lab-code" tabindex="0"><code>PASS  M6 a wallet address is refused, not parsed as a mint
 the same check runs before every model</code></pre>
     <div class="lab-box">
       <p style="margin:0 0 6px;"><strong>Useful for</strong></p><ul style="margin:0 0 10px;"><li>Everyone: a habit that stops the most common token scams.</li><li>Communities: one address to repeat everywhere, instead of a name that can be copied.</li></ul>
@@ -360,7 +360,7 @@ the same check runs before every model</code></pre>
     <p>Stage 8, Wen Counter for shops, is written up twice: <a href="../sources.html#lab-shop-integration-5" class="src-ref">a receive-only Solana Pay gateway for WooCommerce, and a skill that installs it</a> on dev.to and <a href="../sources.html#lab-shop-integration-6" class="src-ref">a free crypto checkout for your shop</a> on Hashnode. The stage itself: <a href="shop-integration.html">Stage 8 · Shops: plugin &amp; skill</a>.</p>
 
     <h2 id="log">The full test log</h2>
-    <pre class="lab-code"><code>PASS  M1 receipt minted (soulbound=true)
+    <pre class="lab-code" tabindex="0"><code>PASS  M1 receipt minted (soulbound=true)
 PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 metadata inside the mint: name, order hash, warranty date  — warranty_until=2027-10-10
 PASS  M1 buyer holds the receipt

@@ -82,7 +82,7 @@
 <p>On criticism, vulnerabilities and the tasks and fixes described here: if you use a solution, build something or deploy a system, always work from the technical documentation that was current on the day you checked the source.</p>
 <p>In the Anchor ecosystem (v0.30.1+), building a production-ready Transfer Hook template means following the Token-2022 architecture strictly. The main difficulty with such contracts is handling Cross-Program Invocations (CPI) correctly and stopping royalty evasion. Below is a full smart contract template in Rust/Anchor, presented as deployment-ready. It intercepts every token transfer, works out the royalty percentage and forces the payment of SOL or SPL tokens to the collection creator before the main transaction completes.</p>
 <h3>Anchor/Rust template: Transfer Hook and royalty enforcer</h3>
-<pre><code>use anchor_lang::{
+<pre tabindex="0"><code>use anchor_lang::{
         prelude::*,
         system_program::{transfer, Transfer},
     };

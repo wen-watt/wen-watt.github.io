@@ -96,7 +96,7 @@
 </ol>
 <h2 id="verification-log">核验记录</h2>
 <p>模型 1–6 在 <strong>LiteSVM</strong> 中执行。这是一个本地 Solana 虚拟机，运行真实的 SPL Token-2022 和 Memo 程序，不联网，也不使用真实资金。反例与正例同样重要：灵魂绑定收据必须拒绝转移，没有发票备注的付款必须失败。最近一次运行的输出（2026 年 11 月 9 日，41 项检查）：</p>
-<pre class="lab-code"><code>PASS  M1 receipt minted (soulbound=true)
+<pre class="lab-code" tabindex="0"><code>PASS  M1 receipt minted (soulbound=true)
 PASS  M1 supply is exactly 1, decimals 0, mint authority removed
 PASS  M1 metadata inside the mint: name, order hash, warranty date  — warranty_until=2027-10-10
 PASS  M1 buyer holds the receipt
@@ -141,7 +141,7 @@ PASS  M6 a wallet address is refused, not parsed as a mint
 ALL CHECKS PASSED</code></pre>
 <p>构建过程中发现了两个真实的陷阱，这正是“核验你自己的模型”这条规则的由来：npm 包 <code>@wen-community/wen-new-standard</code> 因恶意已被移除；而 <code>@solana/spl-memo</code> 的新版本指向的备注程序，并不是 Token-2022 所检查的规范程序。代码中已处理这两点。</p>
 <h2>亲自运行</h2>
-<pre class="lab-code"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
+<pre class="lab-code" tabindex="0"><code># get the files from lab/code/ (package.json, tsconfig.json, src/, test/)
 npm install
 npm run typecheck   # TypeScript, strict mode
 npm test            # local Solana VM, no network, no real funds</code></pre>
