@@ -3111,6 +3111,9 @@
     <loc>https://wen-watt.github.io/wen-media.html</loc>
     <lastmod>2026-11-24</lastmod>
     <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-montevideo.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-cover.jpg</image:loc>
     </image:image>
     <image:image>
@@ -10460,7 +10463,7 @@
   </url>
   <url>
     <loc>https://wen-watt.github.io/wandering-wen/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-cover.jpg</image:loc></image:image>
   </url>
@@ -10577,5 +10580,11 @@
     <lastmod>2026-11-27</lastmod>
     <priority>0.5</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-machu-picchu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wen-watt.github.io/wandering-wen/montevideo.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.5</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-montevideo.jpg</image:loc></image:image>
   </url>
 </urlset>

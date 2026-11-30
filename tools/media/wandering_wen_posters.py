@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import json
 U='/mnt/user-data/uploads/'
-SRC={'world':U+'f95bd323-image.webp','north':U+'59b5b0cd-image.webp','triple':U+'6651d759-image.webp','brazil':U+'4ef2713b-image.webp','ecuador':U+'55b15c42-image.webp','peru':U+'ad2df101-image.webp'}
+SRC={'world':U+'f95bd323-image.webp','north':U+'59b5b0cd-image.webp','triple':U+'6651d759-image.webp','brazil':U+'4ef2713b-image.webp','ecuador':U+'55b15c42-image.webp','peru':U+'ad2df101-image.webp','uruguay':U+'85958435-image.webp'}
 SER='/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf'; I='/usr/share/fonts/opentype/inter/'
 F=lambda p,s: ImageFont.truetype(p,s)
 TEAL=(79,209,197); GOLD=(240,190,90); BG=(11,14,24)
@@ -30,6 +30,7 @@ ITEMS=[
  ('ouro-preto','Ouro Preto','Brazil','Colonial town',('brazil',(0,0,784,1100))),
  ('galapagos','Galápagos','Ecuador','Galápagos Islands',('ecuador',(0,0,784,1100))),
  ('machu-picchu','Machu Picchu','Peru','Inca citadel',('peru',(0,125,832,1060))),
+ ('montevideo','Montevideo','Uruguay','Palacio Salvo',('uruguay',(66,72,720,968))),
 ]
 W,H=1000,1500
 def poster(slug,city,country,place,spec,out):
