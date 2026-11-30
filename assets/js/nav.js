@@ -163,6 +163,31 @@
       });
     });
 
+    // 2b. Desktop: the menu scrolls on its own; an arrow shows there is more below
+    var more = document.createElement('div');
+    more.className = 'side-more';
+    more.innerHTML = '<button type="button" aria-label="Scroll the menu down"></button>';
+    side.appendChild(more);
+    var moreBtn = more.firstChild;
+    function moreState() {
+      var fits = side.scrollHeight <= side.clientHeight + 2;
+      var atEnd = side.scrollTop + side.clientHeight >= side.scrollHeight - 4;
+      side.classList.toggle('fits', fits);
+      more.classList.toggle('at-end', !fits && atEnd);
+      moreBtn.setAttribute('aria-label', atEnd ? 'Scroll the menu back to the top' : 'Scroll the menu down');
+    }
+    moreBtn.addEventListener('click', function () {
+      var atEnd = side.scrollTop + side.clientHeight >= side.scrollHeight - 4;
+      var top = atEnd ? 0 : side.scrollTop + Math.round(side.clientHeight * 0.7);
+      if (side.scrollTo) side.scrollTo({ top: top, behavior: 'smooth' }); else side.scrollTop = top;
+    });
+    side.addEventListener('scroll', moreState, { passive: true });
+    window.addEventListener('resize', moreState);
+    side.addEventListener('click', function () { setTimeout(moreState, 50); });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(moreState); ro.observe(side); Array.prototype.forEach.call(side.children, function (c) { ro.observe(c); }); }
+    window.addEventListener('load', moreState);
+    setTimeout(moreState, 0);
+
     // 3. "You are here" trail: level > sub-level > page
     var trail = [['Home', p + 'index.html']];
     var h1 = document.querySelector('main h1');

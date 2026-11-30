@@ -603,3 +603,21 @@ a.src-ref::after{content:"\2197";font-size:.75em;margin-left:2px;opacity:.7;}
 .og-doc{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-weight:700;font-size:22px;color:var(--amber);background:#151a2c;}
 .og-label{display:block;padding:8px 10px 2px;font-size:13px;line-height:1.35;}
 .og-meta{display:block;padding:0 10px 10px;font-size:12px;opacity:.7;}
+
+/* ---------- Desktop: the sidebar scrolls on its own, with a "more" arrow ---------- */
+@media (min-width:901px){
+  .sidebar{max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;}
+  .sidebar::-webkit-scrollbar{width:6px;}
+  .sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px;}
+  .side-more{position:sticky;bottom:-20px;display:flex;justify-content:center;align-items:flex-end;height:46px;margin:6px -18px -20px;padding-bottom:8px;pointer-events:none;background:linear-gradient(to bottom,rgba(14,17,28,0),rgba(14,17,28,.92) 70%);border-radius:0 0 var(--radius) var(--radius);}
+  .side-more button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--panel-line);background:rgba(10,12,20,.9);color:var(--teal);cursor:pointer;position:relative;box-shadow:0 0 12px rgba(56,200,255,.2);animation:sideNudge 2.4s ease-in-out infinite;}
+  .side-more button::before{content:"";position:absolute;left:50%;top:42%;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translate(-50%,-50%) rotate(45deg);transition:transform .2s;}
+  .side-more.at-end button{animation:none;}
+  .side-more.at-end button::before{transform:translate(-50%,-20%) rotate(-135deg);}
+  .side-more button:hover,.side-more button:focus-visible{color:var(--amber);border-color:var(--amber);outline:none;}
+  .sidebar.fits .side-more{display:none;}
+  .side-more.at-end{background:none;}
+}
+@media (max-width:900px){.side-more{display:none;}}
+@keyframes sideNudge{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
+@media (prefers-reduced-motion:reduce){.side-more button{animation:none;}}
