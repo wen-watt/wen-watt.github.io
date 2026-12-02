@@ -69,7 +69,7 @@ A key that can act is not good or bad by itself: many stablecoins keep freeze fo
 
 ## Public RPC from a browser: plan for 403
 
-The first version called `api.mainnet-beta.solana.com` directly. In real browsers it often answers **403** to cross-origin requests. The fix is a list of free public nodes tried in order, remembering the first that answers:
+The first version called `api.mainnet-beta.solana.com` directly. In real browsers it often answers **403** to cross-origin requests. The fix is a list of free public nodes tried in order. The node that answers moves to the front for the next read, and the others stay behind it as fallback:
 
 ```js
 const RPCS = [['PublicNode', 'https://solana-rpc.publicnode.com'],
@@ -81,12 +81,18 @@ function rpc(list, addr) {
   const next = () => {
     if (i >= list.length) return Promise.reject(new Error('No RPC answered: ' + errors.join('; ')));
     const ep = list[i++];
-    return rpcOne(ep[1], addr).then(res => { list.splice(0, list.length, ep); return res; },
+    return rpcOne(ep[1], addr).then(res => {
+      const at = list.indexOf(ep);
+      if (at > 0) { list.splice(at, 1); list.unshift(ep); } // the node that answered goes first; the others stay as fallback
+      return res;
+    },
       e => { errors.push(ep[0] + ': ' + e.message); return next(); });
   };
   return next();
 }
 ```
+
+> **Update, December 2026.** A reader noticed that the first version kept only the node that answered, so if it rate-limited the second read, dRPC never got a turn. Now the answering node moves to the front and the others stay as fallback. The end-to-end test has a new check for exactly this case (PublicNode answers WEN, then returns 429). Thank you for the careful reading.
 
 Users can also paste their own RPC URL. The step log says which node answered.
 

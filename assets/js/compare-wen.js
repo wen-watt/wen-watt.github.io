@@ -28,7 +28,8 @@
       .then(function (j) { if (j.error) throw new Error('RPC error: ' + (j.error.message || 'unknown')); if (!j.result) throw new Error('empty answer'); return j.result; });
   }
 
-  /* Try the endpoints in order; remember the first one that answers for the next read. */
+  /* Try the endpoints in order. The node that answers moves to the front for the next read,
+     and the others stay behind it, so a later read can still fall back if that node rate-limits. */
   function rpc(list, addr) {
     var i = 0, errors = [];
     function next() {
@@ -36,7 +37,7 @@
       var ep = list[i++];
       return rpcOne(ep[1], addr).then(function (res) {
         if (list.indexOf(ep) > 0 || !list.used) log('Node: ' + ep[0] + ' answered.', 'ok');
-        list.splice(0, list.length, ep); list.used = true; return res;
+        var at = list.indexOf(ep); if (at > 0) { list.splice(at, 1); list.unshift(ep); } list.used = true; return res;
       }, function (e) { errors.push(ep[0] + ': ' + e.message); log('Node: ' + ep[0] + ' did not answer (' + e.message + '), trying the next one.'); return next(); });
     }
     return next();
