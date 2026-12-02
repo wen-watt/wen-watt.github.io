@@ -5,6 +5,7 @@ The working log of the Wen Almanac (wen-watt.github.io), the gateway wen-crypto.
 - `WEN_PROTOCOL.md` — the protocol. The current summary of open plans is §115 (25.11.2026), at the end of the file. Written in Russian.
 - `MARKET-ANALYSIS-241124.md` — gateway languages and crypto rules per market (overview of open sources, not legal advice).
 - `IQWIKI-EDITS-251126.md` — ready-to-paste IQ.wiki edits: Solana mint addresses for the WEN, WIF, MEW and USDC pages, with sources.
+- `X-POST-021226-reader-fix.md` — X post about the reader's Compare WEN fix (Lab reader findings, report 3).
 - `X-POSTS-301126-articles-and-videos.md`, `POSTS-301126-wen-shorts-music.md` — X posts for the Nov 30 articles and videos; texts for the three music shorts.
 - `META-VIDEO-301126-whats-new-and-wishes.md` — YouTube, TikTok and X texts for the 30-second "What's new" (horizontal and vertical) and "Wen says: wishes" videos.
 - `DEVTO-301126-whats-new.md`, `HASHNODE-301126-whats-new.md` — weekly recap articles (Compare WEN, Wandering Wen, Wen says, image stories, Wen Counter Pay 0.2.0) with 5 images each in `wen-media-f/`.
