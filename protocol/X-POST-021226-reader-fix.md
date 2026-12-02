@@ -1,11 +1,11 @@
 # X post, 02.12.2026: a reader's fix in Compare WEN
 
 A reader caught a real bug in Compare WEN 🙇
-After the first answer, only one RPC node stayed in the list, so a 429 on the second read had no fallback.
+After the first answer only one RPC node stayed in the list, so a 429 on the 2nd read had no fallback.
 Fixed: the answering node goes first, the others stay behind it. New test, 34/34 ✅
 Thank you! ❤️
 https://wen-watt.github.io/lab/findings.html#q3
-#Solana #opensource
+#Solana
 
 ---
 Shorter version (if the image takes space):
