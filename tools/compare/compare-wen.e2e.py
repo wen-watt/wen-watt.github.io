@@ -29,10 +29,12 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome') if __import__('os').path.exists('/usr/bin/google-chrome') else await p.chromium.launch(); n = 0; fail = 0; methods = []
         def ck(name, ok, extra=''):
             nonlocal n, fail; n += 1; fail += (not ok); print(('ok ' if ok else 'FAIL ') + name + (' · ' + extra if extra else ''))
-        hosts = []; down = set()
+        hosts = []; down = set(); limit = {}
         async def route(r):
             host = r.request.url.split('/')[2]; hosts.append(host)
             if host in down: await r.fulfill(status=403, body='forbidden'); return
+            if host in limit and limit[host] <= 0: await r.fulfill(status=429, body='too many requests'); return
+            if host in limit: limit[host] -= 1
             body = json.loads(r.request.post_data); methods.append(body['method'])
             await r.fulfill(json={'jsonrpc': '2.0', 'id': 1, 'result': DATA.get(body['params'][0], {'context': {'slot': 1}, 'value': None})})
         IQW = {'wen': {'id': 'wen', 'title': 'Wen', 'updated': '2026-10-20T09:35:29.963Z', 'metadata': [{'id': 'website', 'value': 'https://wenwencoin.com/'}]},
@@ -83,7 +85,7 @@ async def main():
         ck('IQ.wiki: JitoSOL → Jito shown as related, not as the token', 'Related page: Jito' in iqt and 'not JitoSOL' in iqt)
         await pg.click('button.cw-preset[data-mint="7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"]'); await pg.wait_for_timeout(1000)
         iqt = await pg.inner_text('table.cw-iq')
-        ck('IQ.wiki: same name without the address is said honestly', 'Related page: Popcat' in iqt and 'may describe a project or another token' in iqt)
+        ck('IQ.wiki: POPCAT from the hand-checked record (26.11), honest note', 'Page found: Popcat' in iqt and 'Matched by hand in the Wen Almanac record' in iqt)
         await pg.fill('#cw-mint', PY); await pg.click('#cw-run'); await pg.wait_for_timeout(1000)
         t = await pg.inner_text('#cw-result')
         ck('Token-2022 read', 'Token-2022' in t)
@@ -105,6 +107,11 @@ async def main():
         before = len(methods); await pg.fill('#cw-mint', 'hello'); await pg.click('#cw-run'); await pg.wait_for_timeout(300)
         ck('bad input refused with no request', 'not a Solana address' in await pg.inner_text('#cw-log') and len(methods) == before)
         ck('only getAccountInfo is used', set(methods) == {'getAccountInfo'}, str(set(methods)))
+        limit['solana-rpc.publicnode.com'] = 1; hosts.clear()
+        await pg.fill('#cw-mint', BONK); await pg.click('#cw-run'); await pg.wait_for_timeout(900)
+        lg = await pg.inner_text('#cw-log')
+        ck('node answers WEN, then rate-limits: the next node still reads the second mint', 'HTTP 429' in lg and 'dRPC answered' in lg and 'BONK' in await pg.inner_text('#cw-result'), str(hosts))
+        limit.clear()
         down.add('solana-rpc.publicnode.com'); hosts.clear()
         await pg.fill('#cw-mint', BONK); await pg.click('#cw-run'); await pg.wait_for_timeout(800)
         lg = await pg.inner_text('#cw-log')
