@@ -24,7 +24,7 @@ https://wen-cat.hashnode.dev/kind-words-real-data-a-week-in-the-wen-almanac
 Compare any Solana token in the browser 🔍
 One read-only getAccountInfo call, public RPC fallback, Token-2022 extensions, safe rendering and an end-to-end test. No SDK, no wallet.
 How it's built 👇
-https://dev.to/wen-cat/compare-any-solana-token-in-the-browser-authorities-token-2022-extensions-and-a-public-rpc-12cc
+https://dev.to/wen-cat/compare-any-solana-token-in-the-browser-authorities-token-2022-extensions-and-a-public-rpc-ico
 #Solana #webdev
 
 ### 4. Hashnode: Compare WEN in plain words
