@@ -82,7 +82,7 @@
       <blockquote lang="en" style="margin:0 0 12px;padding:10px 16px;border-left:3px solid var(--teal);color:var(--ink)">“noticed the WEN lookup drops the other RPCs from the list. If PublicNode then rate-limits the second mint, dRPC never gets a turn. Moving the node that answered to the front would keep the fallback for both reads.”</blockquote>
       <p>完全正确。<code>rpc()</code> 用回答的节点替换了整个列表（<code>list.splice(0, list.length, ep)</code>），所以第二个 mint 遇到 429 时就没有备用节点了。现在回答的节点移到最前面，其他节点留在后面，第二个 mint 和 WNS 程序检查仍然可以切换。证明：<code>tools/compare/compare-wen.e2e.py</code> 中的检查 <em>node answers WEN, then rate-limits: the next node still reads the second mint</em>。旧代码上失败，现在通过（34/34）。谢谢！</p>
       <img src="../../wen-media-f/thank-you-reader-rpc-fallback.jpg" alt="给读者的感谢卡：RPC 备用节点修复" width="1600" height="900" loading="lazy" style="width:100%;max-width:560px;height:auto;border-radius:8px;display:block;margin:6px 0 12px">
-      <p style="color:var(--ink-dim);font-size:.9em">状态：已修复 · 由读者发现（报告 3）· Compare WEN · <a href="../../compare-wen.html">打开工具</a> · dev.to 文章已加更新说明（<a href="../../sources.html#saf-21">来源</a>）· 代码：assets/js/compare-wen.js</p>
+      <p style="color:var(--ink-dim);font-size:.9em">状态：已修复 · 由读者发现（报告 3）· Compare WEN · <a href="../../compare-wen.html">打开工具</a> · dev.to 文章已加更新说明（<a href="../../sources.html#saf-21">来源</a>）· 代码：assets/js/compare-wen.js · <a href="../../compare-wen.html#history">完整历程</a></p>
     </section>
 <p>我们为什么这样工作，以及从这些发现中得出的七个安全检查点：<a href="../../posts/proof-before-trust-safety-checkpoints-wen-open-lab.html">先证明，再信任</a>。</p>
 <p>为开发者和所有人写的文章：dev.to 上的 <em>Two Token-2022 edges our tests missed</em> 和 Hashnode 上的 <em>Proof before trust: seven safety checkpoints</em>，链接都在<a href="../../sources.html#com-safety">来源页面</a>上。</p>
