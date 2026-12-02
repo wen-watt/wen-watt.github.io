@@ -81,6 +81,9 @@
       <p>读者的原话（英文）：</p>
       <blockquote lang="en" style="margin:0 0 12px;padding:10px 16px;border-left:3px solid var(--teal);color:var(--ink)">“noticed the WEN lookup drops the other RPCs from the list. If PublicNode then rate-limits the second mint, dRPC never gets a turn. Moving the node that answered to the front would keep the fallback for both reads.”</blockquote>
       <p>完全正确。<code>rpc()</code> 用回答的节点替换了整个列表（<code>list.splice(0, list.length, ep)</code>），所以第二个 mint 遇到 429 时就没有备用节点了。现在回答的节点移到最前面，其他节点留在后面，第二个 mint 和 WNS 程序检查仍然可以切换。证明：<code>tools/compare/compare-wen.e2e.py</code> 中的检查 <em>node answers WEN, then rate-limits: the next node still reads the second mint</em>。旧代码上失败，现在通过（34/34）。谢谢！</p>
+      <p>同一位读者的后续留言（英文原话）：</p>
+      <blockquote lang="en" style="margin:0 0 12px;padding:10px 16px;border-left:3px solid var(--amber);color:var(--ink)">“Thanks for the fix ❤️ I checked the WNS program lookup too. It shares the RPC list with the two mint reads, so it can still switch nodes if the one that answered last starts rate-limiting.”</blockquote>
+      <p>我们在代码中核实了：<code>checkAround(list)</code> 用同一个共享列表调用 <code>rpc()</code>，所以三次读取都保留备用节点。已确认，谢谢。</p>
       <img src="../../wen-media-f/thank-you-reader-rpc-fallback.jpg" alt="给读者的感谢卡：RPC 备用节点修复" width="1600" height="900" loading="lazy" style="width:100%;max-width:560px;height:auto;border-radius:8px;display:block;margin:6px 0 12px">
       <p style="color:var(--ink-dim);font-size:.9em">状态：已修复 · 由读者发现（报告 3）· Compare WEN · <a href="../../compare-wen.html">打开工具</a> · dev.to 文章已加更新说明（<a href="../../sources.html#saf-21">来源</a>）· 代码：assets/js/compare-wen.js · <a href="../../compare-wen.html#history">完整历程</a></p>
     </section>
