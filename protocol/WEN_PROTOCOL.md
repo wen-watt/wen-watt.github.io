@@ -2571,3 +2571,9 @@ PR #13 (9737b70), решения владельца:
 
 - По просьбе владельца из статьи убран триптих (три панели в одной картинке). Вместо него две отдельные панели: вверху «Prisma · Crystal Moon Valley» (`qws-09-rfc-drafts.jpg`), перед «Our gates» — «Skyreach · Floating Islands» (`qws-06-shield-v1.jpg`); подписи по смыслу статьи, alt по содержимому.
 - Новая карточка для X и превью: `wen-media-f/qws/march-2027-prisma-x.jpg` (1600×900, «March 2027, seen from today · March 31, 2027: recovery keys on Solana mainnet (target)») — og:image статьи и картинка на главной. sitemap обновлён. axe чистый, битых картинок нет.
+
+## §158 · 04.12.2026 · Первый настоящий прогон на Mac владельца: 33/33, clippy чистый, программа собрана, LiteSVM 7/7
+
+- macOS (Apple Silicon): rustc 1.100.1, solana-cli 4.4.2 (Agave), cargo-build-sbf 4.5.0, platform-tools v1.57, Node 26.13.1. Скрипт `run_litesvm_checks.sh` прошёл все 4 этапа: `cargo test` 33/33 (24 правила + 5 прогонов программы + 4 сверки со spl-token), `clippy -D warnings` чистый, `cargo build-sbf` → `qws_program.so` 92 856 байт, LiteSVM 7/7 (QWS-001: реестр, первое использование, повтор отклонён; QWS-002: состояние, предложение двумя реальными подписями, finalize отклонён внутри окна и принят после).
+- Предупреждения: устаревший `uuid@8` (зависимость web3.js 1.x), npm install-scripts не одобрены (не помешали), совет cargo-build-sbf обновиться, «cdylib and lib» отключает LTO — на результат не влияют; crate-type не меняем, пока host-тесты используют lib.
+- QWS: вкладка 4.4 — «LiteSVM: the first real run» с неотредактированным журналом и «Repeat it yourself»; вкладка 8 — этап 3 «Done, December 4, 2026: 7/7»; вкладка 0 — «today» и «ворота» обновлены; «How we got here» — пункт о прогоне. Статья «March 2027» — то же. axe чистый.
