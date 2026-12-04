@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "source": "Printed unedited by qws-rs/tests-svm/qws.cu.ts on the keeper's computer (macOS, Apple Silicon). Summary only; the full per-row file cu-report.json stays on that machine until published.",
+  "program_bytes": 92856,
+  "summary": [
+    {"instruction": "InitRegistry", "runs": 1, "min": 533, "median": 533, "max": 533},
+    {"instruction": "UseProof", "runs": 64, "min": 22059, "median": 22195, "max": 22221},
+    {"instruction": "InitThreshold", "runs": 1, "min": 1024, "median": 1024, "max": 1024},
+    {"instruction": "Propose", "runs": 2, "min": 2351, "median": 2861, "max": 2861},
+    {"instruction": "Veto", "runs": 1, "min": 1399, "median": 1399, "max": 1399},
+    {"instruction": "Finalize", "runs": 1, "min": 1136, "median": 1136, "max": 1136},
+    {"instruction": "CheckWen", "runs": 1, "min": 1062, "median": 1062, "max": 1062}
+  ],
+  "useproof_growth": {"fill_0": 22059, "fill_63": 22218, "capacity": 64},
+  "refused": [
+    {"instruction": "UseProof", "detail": "replay", "code": "0x1", "cu": 21431},
+    {"instruction": "UseProof", "detail": "registry full", "code": "0x2", "cu": 21448},
+    {"instruction": "Finalize", "detail": "inside window", "code": "0xe", "cu": 917}
+  ],
+  "fingerprint": "189a034355f8b67472ad8ca3e8c919f6648acb9896e4a3c59e81a5d20bd3daf5"
+}
