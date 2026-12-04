@@ -10,7 +10,7 @@ import { getTransactionDecoder, address, lamports } from '@solana/kit';
 import { readFileSync } from 'node:fs';
 
 // Custom error codes from qws-program/src/lib.rs (mod err).
-const ERR = { REPLAY: 1, NOT_ENOUGH: 12, NOTHING_PENDING: 13, WINDOW_OPEN: 14, NOT_WEN: 20 } as const;
+const ERR = { REPLAY: 1, FULL: 2, BAD_REGISTRY: 3, NOT_SIGNER: 10, NOT_ENOUGH: 12, NOTHING_PENDING: 13, WINDOW_OPEN: 14, WINDOW_CLOSED: 15, NOT_WEN: 20 } as const;
 const WEN_MINT = new PublicKey('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk');
 const TOKEN_PROGRAM = new PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA');
 
@@ -18,6 +18,7 @@ const svm = new LiteSVM();
 const PROGRAM = Keypair.generate().publicKey;
 svm.addProgram(address(PROGRAM.toBase58()), readFileSync(new URL('../target/deploy/qws_program.so', import.meta.url)));
 let failures = 0;
+let skipped = 0;
 let n = 0;
 const check = (name: string, ok: boolean, detail = '') => {
   n++;
@@ -27,19 +28,22 @@ const check = (name: string, ok: boolean, detail = '') => {
 const payer = Keypair.generate();
 svm.airdrop(address(payer.publicKey.toBase58()), lamports(10_000_000_000n));
 
-type Result = { ok: true } | { ok: false; code: number | null; text: string };
+type Result = { ok: true; logs: string } | { ok: false; code: number | null; name: string | null; text: string; logs: string };
 function send(ixs: TransactionInstruction[], signers: Keypair[]): Result {
   const tx = new Transaction().add(...ixs);
   tx.feePayer = signers[0].publicKey; tx.recentBlockhash = svm.latestBlockhash(); tx.sign(...signers);
   const res = svm.sendTransaction(getTransactionDecoder().decode(tx.serialize()));
   svm.expireBlockhash();
-  if (!(res instanceof FailedTransactionMetadata)) return { ok: true };
+  if (!(res instanceof FailedTransactionMetadata)) return { ok: true, logs: res.logs().join('\n') };
   const logs = res.meta().logs().join('\n');
   const m = logs.match(/custom program error: 0x([0-9a-f]+)/i);
-  return { ok: false, code: m ? parseInt(m[1], 16) : null, text: m ? `custom 0x${m[1]}` : res.toString().slice(0, 80) };
+  const nm = res.toString().match(/InstructionError\(\d+, (\w+)/);
+  const name = m ? null : nm ? nm[1] : null;
+  return { ok: false, code: m ? parseInt(m[1], 16) : null, name, text: m ? `custom 0x${m[1]}` : name ?? res.toString().slice(0, 120), logs };
 }
 const accepted = (r: Result) => r.ok;
 const refusedWith = (r: Result, code: number) => !r.ok && r.code === code;
+const refusedNamed = (r: Result, name: string) => !r.ok && r.name === name;
 const why = (r: Result) => (r.ok ? 'accepted' : r.text);
 
 function createOwned(space: number) {
@@ -68,7 +72,7 @@ svm.airdrop(address(other.publicKey.toBase58()), lamports(1_000_000_000n));
 r = send([useProof(other.publicKey, 5)], [other]);
 check('QWS-001 the same proof bytes from another signer are a different nullifier', accepted(r), why(r));
 r = send([useProof(other.publicKey, 7, false)], [payer]);
-check('QWS-001 a use without the sender\'s signature refused', !r.ok, why(r));
+check('QWS-001 a use without the sender\'s signature refused: MissingRequiredSignature', refusedNamed(r, 'MissingRequiredSignature'), why(r));
 
 // ---------- QWS-002: t-of-n with a challenge window and a veto (Tab 4.7) ----------
 const [a, b, c] = [Keypair.generate(), Keypair.generate(), Keypair.generate()];
@@ -90,7 +94,7 @@ check('QWS-002 two real signatures propose', accepted(r), why(r));
 r = send([ix(s1.st, 5, [])], [payer]);
 check('QWS-002 finalize inside the window refused with WINDOW_OPEN', refusedWith(r, ERR.WINDOW_OPEN), why(r));
 r = send([ix(s1.st, 5, [], Keypair.generate().publicKey)], [payer]);
-check('QWS-002 a fake clock account refused', !r.ok, why(r));
+check('QWS-002 a fake clock account refused: InvalidArgument', refusedNamed(r, 'InvalidArgument'), why(r));
 svm.warpToSlot(svm.getClock().slot + 20n);
 r = send([ix(s1.st, 5, [])], [payer]);
 check('QWS-002 finalize accepted after the window', accepted(r), why(r));
@@ -103,6 +107,47 @@ check('QWS-002 a signer vetoes inside the window', proposed2 && accepted(r), why
 svm.warpToSlot(svm.getClock().slot + 20n);
 r = send([ix(s2.st, 5, [])], [payer]);
 check('QWS-002 after a veto there is nothing to finalize: NOTHING_PENDING', refusedWith(r, ERR.NOTHING_PENDING), why(r));
+
+// ---------- v3: edges ----------
+// Re-initialising either account is refused.
+r = send([new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: registry, isSigner: false, isWritable: true }, { pubkey: mint, isSigner: false, isWritable: false }], data: init })], [payer]);
+check('QWS-001 initialising the registry again refused: BAD_REGISTRY', refusedWith(r, ERR.BAD_REGISTRY), why(r));
+{
+  const initT = Buffer.concat([Buffer.from([2, 2]), Buffer.from(new BigUint64Array([10n]).buffer), a.publicKey.toBuffer(), b.publicKey.toBuffer(), c.publicKey.toBuffer()]);
+  r = send([new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: s1.st, isSigner: false, isWritable: true }], data: initT })], [payer]);
+  check('QWS-002 initialising the state again refused: AccountAlreadyInitialized', refusedNamed(r, 'AccountAlreadyInitialized'), why(r));
+}
+// A full registry refuses and never evicts.
+{
+  const small = createOwned(44 + 32 * 2);
+  r = send([new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: small, isSigner: false, isWritable: true }, { pubkey: mint, isSigner: false, isWritable: false }], data: Buffer.concat([Buffer.from([0]), Buffer.from(new Uint32Array([2]).buffer)]) })], [payer]);
+  const use = (b: number) => new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: small, isSigner: false, isWritable: true }, { pubkey: payer.publicKey, isSigner: true, isWritable: false }], data: Buffer.concat([Buffer.from([1]), Buffer.alloc(32, b), Buffer.from(new BigUint64Array([805n]).buffer)]) });
+  const okInit = r.ok;
+  const u1 = send([use(21)], [payer]), u2 = send([use(22)], [payer]);
+  r = send([use(23)], [payer]);
+  check('QWS-001 a full registry (2 of 2) refuses a third proof: FULL', okInit && u1.ok && u2.ok && refusedWith(r, ERR.FULL), why(r));
+  r = send([use(21)], [payer]);
+  check('QWS-001 the full registry still remembers the first proof: REPLAY', refusedWith(r, ERR.REPLAY), why(r));
+}
+// The exact window boundary and an outsider's veto.
+{
+  const s3 = newState();
+  r = send([ix(s3.st, 3, [{ k: a.publicKey, s: true }, { k: b.publicKey, s: true }])], [payer, a, b]);
+  const at = BigInt((r.logs.match(/active after slot (\d+)/) ?? [])[1] ?? '0');
+  check('QWS-002 proposal records its activation slot', s3.r.ok && r.ok && at > 0n, `active after slot ${at}`);
+  const outsider = Keypair.generate();
+  svm.airdrop(address(outsider.publicKey.toBase58()), lamports(1_000_000_000n));
+  r = send([ix(s3.st, 4, [{ k: outsider.publicKey, s: true }])], [outsider]);
+  check('QWS-002 a veto by a key outside the list refused: NOT_SIGNER', refusedWith(r, ERR.NOT_SIGNER), why(r));
+  svm.warpToSlot(at - 1n);
+  r = send([ix(s3.st, 5, [])], [payer]);
+  check('QWS-002 one slot before the end the window is still open: WINDOW_OPEN', refusedWith(r, ERR.WINDOW_OPEN), why(r));
+  svm.warpToSlot(at);
+  r = send([ix(s3.st, 4, [{ k: c.publicKey, s: true }])], [payer, c]);
+  check('QWS-002 at the exact end of the window a veto is too late: WINDOW_CLOSED', refusedWith(r, ERR.WINDOW_CLOSED), why(r));
+  r = send([ix(s3.st, 5, [])], [payer]);
+  check('QWS-002 at the exact end of the window finalize is accepted', accepted(r), why(r));
+}
 
 // ---------- CheckWen: WEN's fixed facts, read from the 82-byte mint layout (Tab 3) ----------
 function mintBytes(mintAuthority: PublicKey | null, supply: bigint, freezeAuthority: PublicKey | null) {
@@ -130,5 +175,34 @@ putMint(WEN_MINT, mintBytes(null, 1n, null), new PublicKey('TokenzQdBNbLqP5VEhdk
 r = checkWen(WEN_MINT);
 check('CheckWen refuses the right address under another token program: NOT_WEN', refusedWith(r, ERR.NOT_WEN), why(r));
 
-console.log(`${n - failures}/${n} passed`);
+// ---------- v3: CheckWen on the live WEN mint from mainnet (read-only) ----------
+async function liveMint() {
+  const RPC = process.env.SOLANA_RPC ?? 'https://api.mainnet-beta.solana.com';
+  try {
+    const res = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [WEN_MINT.toBase58(), { encoding: 'base64', commitment: 'finalized' }] }) });
+    const j = await res.json() as { result?: { context: { slot: number }; value: { data: [string, string]; owner: string; lamports: number } | null } };
+    if (!j.result?.value) throw new Error('no account');
+    return { slot: j.result.context.slot, data: Buffer.from(j.result.value.data[0], 'base64'), owner: j.result.value.owner, lamports: BigInt(j.result.value.lamports) };
+  } catch (e) { return null; }
+}
+async function main() {
+const live = await liveMint();
+if (!live) {
+  n++; skipped++; console.log(`SKIP  ${String(n).padStart(2, '0')} CheckWen on the live WEN mint from mainnet  [no network: not counted as a pass]`);
+} else {
+  const d = live.data;
+  const mintAuth = d.readUInt32LE(0) === 0 ? 'none' : 'SET';
+  const freezeAuth = d.readUInt32LE(46) === 0 ? 'none' : 'SET';
+  const facts = `mainnet slot ${live.slot}, owner ${live.owner.slice(0, 8)}…, ${d.length} bytes, supply ${d.readBigUInt64LE(36)}, decimals ${d[44]}, mint authority ${mintAuth}, freeze authority ${freezeAuth}`;
+  svm.setAccount({ address: address(WEN_MINT.toBase58()), data: d, executable: false, lamports: lamports(live.lamports), programAddress: address(live.owner), space: BigInt(d.length) });
+  r = checkWen(WEN_MINT);
+  const logged = (r.logs.match(/WEN custody: [^\n]*/) ?? [''])[0];
+  check('CheckWen passes on the live WEN mint copied from mainnet', live.owner === TOKEN_PROGRAM.toBase58() && accepted(r), facts);
+  if (logged) console.log(`      program log: ${logged}`);
+}
+
+console.log(`${n - failures - skipped}/${n - skipped} passed${skipped ? `, ${skipped} skipped` : ''}`);
 process.exit(failures ? 1 : 0);
+}
+main();
