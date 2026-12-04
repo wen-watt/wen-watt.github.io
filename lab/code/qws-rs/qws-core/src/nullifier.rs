@@ -29,7 +29,9 @@ pub const fn space(capacity: u32) -> usize {
 }
 
 /// nullifier = SHA-256 of length-prefixed fields, domain-separated.
-/// Bound to the sender, the mint and the epoch, so it cannot be reused elsewhere.
+/// `proof` is the commitment of one transfer (destination, amount, and anything else it binds).
+/// Bound also to the sender, the mint and the epoch, so it cannot be reused elsewhere,
+/// while the same sender gets a fresh nullifier for every new transfer.
 pub fn nullifier(proof: &[u8], sender: &[u8; 32], mint: &[u8; 32], epoch: u64) -> [u8; 32] {
     let mut h = Sha256::new();
     let epoch_bytes = epoch.to_le_bytes();
@@ -164,6 +166,17 @@ mod tests {
         assert_ne!(n, nullifier(b"p", &ALICE, &[8u8; 32], 1));
         assert_ne!(n, nullifier(b"p", &ALICE, &MINT, 2));
         assert_ne!(nullifier(b"ab", &ALICE, &MINT, 1), nullifier(b"a", &ALICE, &MINT, 1));
+    }
+
+    #[test]
+    fn one_signer_can_make_many_transfers_each_with_its_own_passport() {
+        // `proof` is the commitment of one transfer (it carries destination and amount),
+        // so the same signer gets a new nullifier for every new transfer.
+        let mut d = fresh(8);
+        let mut r = Registry::load(&mut d).unwrap();
+        for t in 0..8u8 {
+            assert_eq!(r.consume(&nullifier(&[t; 32], &ALICE, &MINT, 805)), Ok(()));
+        }
     }
 
     #[test]
