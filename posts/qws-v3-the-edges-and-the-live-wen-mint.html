@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html">
+<meta name="description" content="LiteSVM version 3 passed 28 of 28: standard errors named, the exact end of the window, a full registry, re-initialisation, an outsider veto, and CheckWen on the real WEN mint read from mainnet. What each edge means for payments, records and rules, and the conclusion from the path built so far.">
+<!-- seo:start -->
+<meta name="keywords" content="LiteSVM, live WEN mint, mainnet getAccountInfo, CheckWen, window boundary, registry, Quantum Wen Save, WEN economy">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy">
+<meta property="og:description" content="LiteSVM version 3 passed 28 of 28: standard errors named, the exact end of the window, a full registry, re-initialisation, an outsider veto, and CheckWen on the real WEN mint read from mainnet. What each edge means for payments, records and rules, and the conclusion from the path built so far.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg">
+<meta property="og:image:alt" content="Wen with children before a starry sea of coral and whales; card: QWS v3, the edges and the live WEN mint">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg">
+<meta property="article:published_time" content="2026-12-05">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy", "description": "LiteSVM version 3 passed 28 of 28: standard errors named, the exact end of the window, a full registry, re-initialisation, an outsider veto, and CheckWen on the real WEN mint read from mainnet. What each edge means for payments, records and rules, and the conclusion from the path built so far.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg", "url": "https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy</h1>
+
+    <p class="meta">December 5, 2026</p>
+    <p class="post-kind post-kind-guide"><span class="post-kind-label">Lab report</span> Written by the almanac itself. The log is unedited; no prices and no forecasts; every number comes from the run or from the chain.</p>
+
+    <figure style="margin:20px auto"><img src="../wen-media-f/qws/x05-replay-is-the-quiet-attack.jpg" alt="Wen in an astronaut suit waves with children on a balcony before an imagined starry sea of coral, fish and glowing whales, labelled Coral Nebula, The Drifting Reef" width="1600" height="533" style="width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;object-position:80% 45%"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">The edges are where trust leaks. Art of Wen, made with AI tools.</figcaption></figure>
+
+    <p>A few hours after <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">18 of 18</a>, the third version of the test ran on the keeper&rsquo;s computer: <strong>28 of 28</strong>. It goes where honest tests often stop, to the edges: the exact end of a window, a full registry, an account set up twice, a stranger trying to veto. And for the first time CheckWen did not read a mint we wrote ourselves: it read <strong>the real WEN mint, copied from mainnet</strong>, read-only. This report says what ran, what each edge means for money and records, and what follows from the whole path.</p>
+
+    <h2 id="new">What is new in version 3</h2>
+    <ul>
+      <li><strong>Standard errors named in full.</strong> Checks 06 and 11 now demand <code>MissingRequiredSignature</code> and <code>InvalidArgument</code> by name, no longer cut short.</li>
+      <li><strong>Nine edges</strong> (checks 15&ndash;23): re-initialisation, a full registry, the exact end of the window, a veto from outside the list.</li>
+      <li><strong>The live mint</strong> (check 28): one read-only <code>getAccountInfo</code> to Solana mainnet at the <em>finalized</em> level; the account is copied into LiteSVM and CheckWen runs on it. Without a network the check prints SKIP and is never counted as a pass.</li>
+      <li>The program itself did not change. Only the test got stricter.</li>
+    </ul>
+
+    <h2 id="log">The log, unedited</h2>
+    <pre class="lab-code" tabindex="0"><code>PASS  01 QWS-001 registry initialised (capacity 8)  [accepted]
+PASS  02 QWS-001 first use of a proof accepted  [accepted]
+PASS  03 QWS-001 replay of the same proof refused with REPLAY  [custom 0x1]
+PASS  04 QWS-001 a new transfer by the same signer accepted (fresh nullifier)  [accepted]
+PASS  05 QWS-001 the same proof bytes from another signer are a different nullifier  [accepted]
+PASS  06 QWS-001 a use without the sender&#x27;s signature refused: MissingRequiredSignature  [MissingRequiredSignature]
+PASS  07 QWS-002 state initialised (2 of 3, window 10 slots)  [accepted]
+PASS  08 QWS-002 a listed key that did not sign does not count: refused with NOT_ENOUGH  [custom 0xc]
+PASS  09 QWS-002 two real signatures propose  [accepted]
+PASS  10 QWS-002 finalize inside the window refused with WINDOW_OPEN  [custom 0xe]
+PASS  11 QWS-002 a fake clock account refused: InvalidArgument  [InvalidArgument]
+PASS  12 QWS-002 finalize accepted after the window  [accepted]
+PASS  13 QWS-002 a signer vetoes inside the window  [accepted]
+PASS  14 QWS-002 after a veto there is nothing to finalize: NOTHING_PENDING  [custom 0xd]
+PASS  15 QWS-001 initialising the registry again refused: BAD_REGISTRY  [custom 0x3]
+PASS  16 QWS-002 initialising the state again refused: AccountAlreadyInitialized  [AccountAlreadyInitialized]
+PASS  17 QWS-001 a full registry (2 of 2) refuses a third proof: FULL  [custom 0x2]
+PASS  18 QWS-001 the full registry still remembers the first proof: REPLAY  [custom 0x1]
+PASS  19 QWS-002 proposal records its activation slot  [active after slot 447552050]
+PASS  20 QWS-002 a veto by a key outside the list refused: NOT_SIGNER  [custom 0xa]
+PASS  21 QWS-002 one slot before the end the window is still open: WINDOW_OPEN  [custom 0xe]
+PASS  22 QWS-002 at the exact end of the window a veto is too late: WINDOW_CLOSED  [custom 0xf]
+PASS  23 QWS-002 at the exact end of the window finalize is accepted  [accepted]
+PASS  24 CheckWen passes for the WEN address with no mint and no freeze authority  [accepted]
+PASS  25 CheckWen refuses a copy with the same data at another address: NOT_WEN  [custom 0x14]
+PASS  26 CheckWen refuses if a mint authority existed: NOT_WEN  [custom 0x14]
+PASS  27 CheckWen refuses the right address under another token program: NOT_WEN  [custom 0x14]
+PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot 477517132, owner Tokenkeg…, 82 bytes, supply 72755214485107483, decimals 5, mint authority none, freeze authority none]
+      program log: WEN custody: no mint authority, no freeze authority, SPL Token, supply 72755214485107483
+28/28 passed</code></pre>
+    <p style="font-size:.92em;color:var(--ink-dim)">Run on macOS, Apple Silicon, December 5, 2026, with the same program (92,856 bytes) as the 18/18 run. Checks 01&ndash;14 and 24&ndash;27 are the version 2 checks, explained in the <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html#each">18/18 report</a>.</p>
+
+    <h2 id="mint">The live mint, read from the chain</h2>
+    <ul>
+      <li><strong>Owner:</strong> the original SPL Token program (<code>Tokenkeg…</code>), not Token-2022 (<a href="../lab/qws.html#t21">Tab 2.1</a>).</li>
+      <li><strong>Size:</strong> 82 bytes, the standard mint layout, the same one our cross-check against the official <code>spl-token</code> crate verifies.</li>
+      <li><strong>Mint authority:</strong> none. <strong>Freeze authority:</strong> none (<a href="../lab/qws.html#t3">Tab 3</a>).</li>
+      <li><strong>Supply:</strong> 72,755,214,485,107,483 base units with 5 decimals, about 727.55 billion WEN, at mainnet slot 477,517,132. The program printed the same number in its own log. Supply can only go down, by burns, because nobody can mint.</li>
+    </ul>
+
+    <h2 id="edges">What each edge means, in code and in the economy</h2>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="The edges and the economy"><table class="lab-table">
+      <thead><tr><th>#</th><th>What was tried</th><th>Result</th><th>What it proves</th><th>Why it matters for the economy</th></tr></thead>
+      <tbody><tr><td>15</td><td>Registry initialised again</td><td><code>BAD_REGISTRY (0x3)</code></td><td>Nobody can reset a ledger of used proofs and start it over.</td><td>A receipt book cannot be wiped and reopened to let old receipts be paid twice.</td></tr><tr><td>16</td><td>Rule state initialised again</td><td><code>AccountAlreadyInitialized</code></td><td>The shared rule set cannot be replaced by re-creating it.</td><td>Terms agreed by t of n cannot be swapped by one party re-initialising them.</td></tr><tr><td>17</td><td>A full registry, a third proof</td><td><code>FULL (0x2)</code></td><td>A full registry refuses; it never pushes out old entries.</td><td>Capacity is paid for up front (rent for the account); when it is used up, the system says no instead of forgetting.</td></tr><tr><td>18</td><td>The first proof, after the registry is full</td><td><code>REPLAY (0x1)</code></td><td>Being full does not make it forget.</td><td>An old payment cannot slip through because the book is busy.</td></tr><tr><td>19</td><td>The proposal and its activation slot</td><td><code>slot written to the log</code></td><td>The program states, in public, the exact slot when a change takes effect.</td><td>Everyone affected knows the date to the slot, in advance.</td></tr><tr><td>20</td><td>A veto from a key outside the list</td><td><code>NOT_SIGNER (0xa)</code></td><td>Only listed signers can stop a change.</td><td>A stranger cannot freeze your agreed rules.</td></tr><tr><td>21</td><td>Finalize one slot before the end</td><td><code>WINDOW_OPEN (0xe)</code></td><td>The window is never cut short, not even by one slot.</td><td>No change arrives early.</td></tr><tr><td>22</td><td>A veto exactly at the end</td><td><code>WINDOW_CLOSED (0xf)</code></td><td>A veto that comes too late is refused.</td><td>No change is blocked late, after everyone relied on the date.</td></tr><tr><td>23</td><td>Finalize exactly at the end</td><td><code>accepted</code></td><td>The change takes effect at the stated slot.</td><td>Predictable to the slot: the basis of any contract with a deadline.</td></tr><tr><td>28</td><td>CheckWen on the live WEN mint</td><td><code>accepted</code></td><td>The real WEN account, copied from mainnet, has no mint and no freeze authority and lives on the original SPL Token program.</td><td>Supply is read from the chain, not from a website: 72,755,214,485,107,483 base units, about 727.55 billion WEN, at slot 477,517,132.</td></tr></tbody>
+    </table></div>
+
+    <h2 id="economy">The link to the economic block</h2>
+    <p>The economy part of this model (<a href="../lab/qws.html#t45">Tab 4.5</a>, <a href="../lab/qws.html#t7">Tab 7</a>) rests on one formula for the share lost to fees, <code>r(V) = p + f / V</code>, and on one Solana fact: a signature costs 5,000 lamports whatever the amount, half of it burned. Fees decide how small a payment can usefully be. These edges decide something different: <strong>whether a payment, a receipt or a rule can be trusted without paying a middleman to vouch for it</strong>.</p>
+    <ul>
+      <li><strong>Payments and receipts</strong> rely on &ldquo;used once&rdquo;: replay refused, a full book that says no rather than forgets, a book nobody can reset (checks 03, 15, 17, 18).</li>
+      <li><strong>Agreements</strong> rely on time you can plan around: a change that never comes early, never gets blocked late, and lands at the slot it announced (checks 19, 21&ndash;23).</li>
+      <li><strong>Shared rules</strong> rely on who may act: only listed signers, only real signatures, no stranger&rsquo;s veto (checks 08, 13, 20).</li>
+      <li><strong>Accounting</strong> relies on a supply anyone can read: the live mint, not a page that copies it (check 28).</li>
+    </ul>
+    <p>Each of these is a guarantee a business would otherwise buy from an intermediary. Here it is checked in public, by a test anyone can rerun.</p>
+
+    <h2 id="quantum">Why it matters more as everything speeds up</h2>
+    <p>Solana has set March 31, 2027 for post-quantum recovery keys, and consensus moves after that (<a href="../lab/qws.html#t0">Tab 0</a>). A switch like this is when edges get tested by real people: busy networks, rushed rule changes, fake &ldquo;migration&rdquo; messages. The edges in this run are the ones that matter on such days: a proof that cannot be replayed while the network is busy, a rule change that cannot be rushed or blocked at the last moment, and facts about WEN that need no key and therefore no migration at all.</p>
+
+    <h2 id="conclusion">Conclusion, from the path built so far</h2>
+    <ol>
+      <li><strong>Fixed facts first.</strong> WEN&rsquo;s strongest protection is what it no longer has: no mint, no freeze. Today that is not our claim but a reading of the live chain (check 28).</li>
+      <li><strong>Then checks anyone can run.</strong> 25 JavaScript, 33 Rust and 28 LiteSVM checks, each refusal by its exact code, one command to repeat.</li>
+      <li><strong>Then time instead of fear.</strong> Windows that are exact to the slot, exposure measured in slots (<a href="../lab/qws.html#t48">Tab 4.8</a>).</li>
+      <li><strong>Then use.</strong> Payments, receipts and records whose guarantees come from public rules rather than from a trusted party (<a href="../lab/qws.html#t7">Tab 7</a>).</li>
+    </ol>
+    <p>What remains open is said plainly: not audited, not deployed, devnet next (<a href="../lab/qws.html#t8">Tab 8</a>).</p>
+
+    <h2 id="review">Wen&rsquo;s self-check: an outside review of v3, audited</h2>
+    <p>Wen asked for one more check: an outside AI assistant reviewed version 3 and sent its own version of the test, a table and a sample log. We audited that review line by line against the program and the real run. What held, we keep; what did not, we say.</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Audit of the outside review"><table class="lab-table">
+      <thead><tr><th>What the review said</th><th>What the program and the run show</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Error codes: NOT_SIGNER = 21, ALREADY_INITIALIZED = 3</td><td>The program&rsquo;s codes are NOT_SIGNER = 10 (0xa) and BAD_REGISTRY = 3 (0x3, how the program reports a second initialisation of the registry). A threshold state set up twice returns the standard <code>AccountAlreadyInitialized</code>.</td><td>Corrected</td></tr>
+        <tr><td>The window logic is <code>current_slot &gt; proposed_at + window</code></td><td>The program finalizes when the slot is <em>at or after</em> the activation slot (&ge;), and accepts a veto only <em>before</em> it. Checks 21&ndash;23 prove exactly that: one slot early refused, a veto at the exact slot refused, finalize at the exact slot accepted.</td><td>Corrected</td></tr>
+        <tr><td>Outsider veto: list the key without its signature, expect MissingRequiredSignature</td><td>That tests the runtime, not the list. Our check 20 lets the outsider sign for real and is still refused by the program&rsquo;s own list: NOT_SIGNER (0xa). A stronger test.</td><td>Ours kept</td></tr>
+        <tr><td>Registry overflow (FULL) left as a commented-out idea</td><td>Run for real: a registry of 2 refuses the third proof with FULL (0x2) and still refuses the first one again with REPLAY (checks 17&ndash;18).</td><td>Done</td></tr>
+        <tr><td>Live mint: a base64 placeholder <code>'...'</code> and supply 72,900,000,000,000,000</td><td>No real data was in that code. The real read gave 72,755,214,485,107,483 at mainnet slot 477,517,132 (check 28), and the program logged the same number.</td><td>Not accepted</td></tr>
+        <tr><td>A sample log ending in &ldquo;24/24 passed&rdquo;</td><td>That log was never run. The only logs we publish are the ones produced on the keeper&rsquo;s computer: 7/7, 18/18 and 28/28.</td><td>Not accepted</td></tr>
+        <tr><td>Pin a dated snapshot of the mint in the test, so it also runs without a network</td><td>A good idea. Next version prints the exact base64 of the live read, and that snapshot, with its slot, becomes an offline fixture; the live read stays the main check.</td><td>Accepted, next</td></tr>
+        <tr><td>&ldquo;Production code ready for a strict audit&rdquo;</td><td>Not our words. It is an open draft, tested locally, not audited and not deployed.</td><td>Not accepted</td></tr>
+      </tbody>
+    </table></div>
+    <p>This is the point of doing it in the open: a review can be wrong in confident language, and a test can be right in a plain one. We check both.</p>
+
+    <h2 id="repeat">Repeat it yourself</h2>
+    <pre class="lab-code" tabindex="0"><code>cd lab/code &amp;&amp; npx tsx qws-rs/tests-svm/qws.litesvm.ts</code></pre>
+    <p>After building the program once with <code>lab/code/qws-rs/scripts/run_litesvm_checks.sh</code>. Set <code>SOLANA_RPC</code> to use your own node for the live mint.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#t44">&#9883; Quantum Wen Save, Tab 4.4: all three logs &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#t45">Tab 4.5, E2 lamports</a> · <a href="../lab/qws.html#t7">Tab 7, use in the economy</a> · <a href="../lab/qws.html#wen">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-v3-the-edges-and-the-live-wen-mint">sources</a></p>
+    </section>
+
+    <p><em>Spoken by Wen, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

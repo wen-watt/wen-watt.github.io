@@ -200,6 +200,7 @@ if (!live) {
   const logged = (r.logs.match(/WEN custody: [^\n]*/) ?? [''])[0];
   check('CheckWen passes on the live WEN mint copied from mainnet', live.owner === TOKEN_PROGRAM.toBase58() && accepted(r), facts);
   if (logged) console.log(`      program log: ${logged}`);
+  console.log(`      snapshot (slot ${live.slot}, base64): ${d.toString('base64')}`);
 }
 
 console.log(`${n - failures - skipped}/${n - skipped} passed${skipped ? `, ${skipped} skipped` : ''}`);
