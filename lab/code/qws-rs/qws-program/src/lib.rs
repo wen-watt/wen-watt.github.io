@@ -103,7 +103,8 @@ pub fn process_instruction(program_id: &Pubkey, accounts: &[AccountInfo], data: 
             let epoch = u64::from_le_bytes(take::<8>(rest, 32)?);
             let mut d = registry.try_borrow_mut_data()?;
             let mut r = nullifier::Registry::load(&mut d).map_err(map_n)?;
-            let n = nullifier::nullifier(&proof, &sender.key.to_bytes(), &r.mint(), epoch);
+            // SHA-256 through the runtime's system call: same bytes, same result, far fewer compute units.
+            let n = nullifier::nullifier_with(&proof, &sender.key.to_bytes(), &r.mint(), epoch, |parts| solana_program::hash::hashv(parts).to_bytes());
             r.consume(&n).map_err(map_n)?;
             msg!("QWS-001: proof used once, {} of {}", r.len(), r.capacity());
             Ok(())
