@@ -1,5 +1,7 @@
 # Articles No. 11 (dev.to + Hashnode): Quantum Wen Save as one solution, with every link
 
+> **Superseded on December 5, 2026 by No. 12:** `PUBLISH-12-DEVTO.md` and `PUBLISH-12-HASHNODE.md` (full versions with front matter, images and every report). Kept for the record.
+
 Two articles about the same work, written for two audiences. English only. No prices, no forecasts, no personal names. All numbers come from published logs.
 
 - **dev.to** — for developers: how the program was tested like a skeptic (LiteSVM, exact error codes, live mainnet read, fuzzing, compute units, real post-quantum libraries).
