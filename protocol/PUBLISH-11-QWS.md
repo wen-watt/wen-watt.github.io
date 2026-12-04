@@ -76,6 +76,10 @@ A seeded fuzzer (no extra tools, same inputs on any machine): 200,000 random min
 
 Solana named three schemes for recovery keys. We generated, signed, verified and measured them with `@noble/post-quantum`: Falcon-512 (897-byte key, 650–661-byte compressed signature, 666 padded), ML-DSA-44 (1,312 / 2,420), SLH-DSA-128s (32 / 7,856). ML-DSA-44 fits only Solana's 4,096-byte v1 transaction format; SLH-DSA-128s fits no single transaction.
 
+#### 6. Audit ourselves, and the page
+
+Eight of our own mistakes are published with dates, each with the guard that now stops it (a test that counted any failure as a refusal, bytes typed by hand, a stale table after a rebuild…). The last guard is for the page itself: `qws-claims.test.mjs` recomputes both fingerprints from the stored rows and checks every number on the QWS page against the file it comes from. It refuses the word for an audit unless "not" stands before it. Changing one number by hand makes it fail.
+
 #### Repeat it
 
 ```bash
@@ -84,7 +88,7 @@ cd wen-watt.github.io
 lab/code/qws-rs/scripts/run_litesvm_checks.sh
 ```
 
-Host tests, lint, build for the Solana VM, LiteSVM, compute units and fingerprint, in one script. If your fingerprint differs, tell us: that is the point.
+Host tests, lint, build for the Solana VM, LiteSVM, compute units and fingerprint, and the page self-audit, in one script. If your fingerprint differs, tell us: that is the point.
 
 ---
 
@@ -143,11 +147,13 @@ One command runs everything on your own computer. If your result differs from ou
   - Tab 4.5, compute units and fees: https://wen-watt.github.io/lab/qws.html#t45
   - Tab 4.8, the human moment (exposure in time): https://wen-watt.github.io/lab/qws.html#t48
   - Tab 4.9, P-256, Ed25519 and the NSA advisory: https://wen-watt.github.io/lab/qws.html#t49
+  - Tab 4.10, self-audit: https://wen-watt.github.io/lab/qws.html#t410
   - Wen's foreword to the future: https://wen-watt.github.io/lab/qws.html#wen
 - Solana sets a post-quantum date: three posts checked: https://wen-watt.github.io/posts/solana-sets-a-post-quantum-date-what-it-means-for-wen.html
 - March 2027, seen from today: https://wen-watt.github.io/posts/march-2027-seen-from-today-a-dated-timeline-for-wen.html
 - QWS in LiteSVM: 18 of 18, and what each check proves: https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html
 - QWS v3: the edges and the live WEN mint: https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html
+- QWS self-audit: eight of our own mistakes, and the checks that now catch them: https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html
 - QWS in pictures: https://wen-watt.github.io/wen-media.html#qws-series
 - All sources: https://wen-watt.github.io/sources.html
 - Code: https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code/qws-rs

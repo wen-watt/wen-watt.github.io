@@ -10,7 +10,9 @@
     "test": "tsx test/run-litesvm.ts",
     "devnet": "tsx scripts/devnet-demo.ts",
     "test:qws": "node --test qws/qws.test.mjs",
-    "test:pq-libs": "node --test qws/pqc-real-libs.test.mjs"
+    "test:pq-libs": "node --test qws/pqc-real-libs.test.mjs",
+    "test:claims": "node --test qws/qws-claims.test.mjs",
+    "snapshot:refresh": "tsx qws-rs/scripts/refresh-wen-snapshot.ts"
   },
   "dependencies": {
     "@solana/kit": "6.10.0",
