@@ -9,7 +9,7 @@ exposure window of a key, lamport fees.
 plus `CheckWen`, which fails on any breach of WEN's fixed facts.
 
 ```bash
-cargo test                 # 33 checks: 24 rules + 5 program runs + 4 cross-checks vs spl-token Mint
+cargo test                 # 34 checks: 24 rules + 5 program runs + 5 cross-checks vs spl-token Mint
 cargo clippy --all-targets -- -D warnings
 # with Solana platform tools installed:
 cargo build-sbf && (cd .. && npx tsx qws-rs/tests-svm/qws.litesvm.ts)
