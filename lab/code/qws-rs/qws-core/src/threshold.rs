@@ -143,8 +143,13 @@ impl State {
             *s = k(14 + 32 * i);
         }
         let b = 14 + 32 * MAX_SIGNERS;
-        let active = if d[b] == 1 { Some(k(b + 1)) } else { None };
         let p = b + 33;
+        // Flags are exactly 0 or 1; anything else is a corrupted state, refused rather than guessed
+        // (found by fuzzing: a 2..255 flag used to be read as "none").
+        if d[b] > 1 || d[p] > 1 {
+            return Err(ThresholdError::BadLayout);
+        }
+        let active = if d[b] == 1 { Some(k(b + 1)) } else { None };
         let pending = if d[p] == 1 { Some((k(p + 1), u(p + 33))) } else { None };
         if n == 0 || n as usize > MAX_SIGNERS || t == 0 || t > n || window == 0 {
             return Err(ThresholdError::BadLayout);

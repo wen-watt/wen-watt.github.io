@@ -9,7 +9,8 @@
     "typecheck": "tsc -p .",
     "test": "tsx test/run-litesvm.ts",
     "devnet": "tsx scripts/devnet-demo.ts",
-    "test:qws": "node --test qws/qws.test.mjs"
+    "test:qws": "node --test qws/qws.test.mjs",
+    "test:pq-libs": "node --test qws/pqc-real-libs.test.mjs"
   },
   "dependencies": {
     "@solana/kit": "6.10.0",
@@ -19,6 +20,7 @@
     "@solana/web3.js": "1.99.0"
   },
   "devDependencies": {
+    "@noble/post-quantum": "0.7.1",
     "@types/node": "26.6.5",
     "litesvm": "1.6.0",
     "tsx": "4.23.15",
