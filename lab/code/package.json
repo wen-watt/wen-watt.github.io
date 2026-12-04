@@ -8,7 +8,8 @@
   "scripts": {
     "typecheck": "tsc -p .",
     "test": "tsx test/run-litesvm.ts",
-    "devnet": "tsx scripts/devnet-demo.ts"
+    "devnet": "tsx scripts/devnet-demo.ts",
+    "test:qws": "node --test qws/qws.test.mjs"
   },
   "dependencies": {
     "@solana/kit": "6.10.0",

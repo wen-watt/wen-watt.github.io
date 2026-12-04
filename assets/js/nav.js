@@ -30,6 +30,7 @@
     ['walkthroughs.html', '&#9998; Ten walkthroughs'],
     ['videos.html', '&#9654; Videos'],
     ['findings.html', '? Reader findings'],
+    ['qws.html', 'Q · Quantum Wen Save'],
     ['shop-integration.html', '8 · Shops: plugin &amp; skill']
   ];
   // Translated copies of the Lab (/it-wen/, /cn-wen/, /ko-wen/) set data-lab="" so the Lab links stay in their language
