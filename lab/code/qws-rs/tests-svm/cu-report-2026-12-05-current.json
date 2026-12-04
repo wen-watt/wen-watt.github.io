@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-04",
+  "program_bytes": 37648,
+  "summary": [
+    {
+      "instruction": "InitRegistry",
+      "runs": 1,
+      "min": 533,
+      "median": 533,
+      "max": 533
+    },
+    {
+      "instruction": "UseProof",
+      "runs": 64,
+      "min": 1677,
+      "median": 1813,
+      "max": 1839
+    },
+    {
+      "instruction": "InitThreshold",
+      "runs": 1,
+      "min": 1024,
+      "median": 1024,
+      "max": 1024
+    },
+    {
+      "instruction": "Propose",
+      "runs": 2,
+      "min": 2357,
+      "median": 2867,
+      "max": 2867
+    },
+    {
+      "instruction": "Veto",
+      "runs": 1,
+      "min": 1412,
+      "median": 1412,
+      "max": 1412
+    },
+    {
+      "instruction": "Finalize",
+      "runs": 1,
+      "min": 1149,
+      "median": 1149,
+      "max": 1149
+    },
+    {
+      "instruction": "CheckWen",
+      "runs": 1,
+      "min": 1062,
+      "median": 1062,
+      "max": 1062
+    }
+  ],
+  "rows": [
+    {
+      "instruction": "InitRegistry",
+      "detail": "capacity 64",
+      "cu": 533,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 0 of 64",
+      "cu": 1677,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 1 of 64",
+      "cu": 1716,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 2 of 64",
+      "cu": 1739,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 3 of 64",
+      "cu": 1736,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 4 of 64",
+      "cu": 1759,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 5 of 64",
+      "cu": 1739,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 6 of 64",
+      "cu": 1756,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 7 of 64",
+      "cu": 1756,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 8 of 64",
+      "cu": 1762,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 9 of 64",
+      "cu": 1790,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 10 of 64",
+      "cu": 1787,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 11 of 64",
+      "cu": 1767,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 12 of 64",
+      "cu": 1773,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 13 of 64",
+      "cu": 1793,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 14 of 64",
+      "cu": 1790,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 15 of 64",
+      "cu": 1787,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 16 of 64",
+      "cu": 1793,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 17 of 64",
+      "cu": 1793,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 18 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 19 of 64",
+      "cu": 1790,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 20 of 64",
+      "cu": 1793,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 21 of 64",
+      "cu": 1807,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 22 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 23 of 64",
+      "cu": 1790,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 24 of 64",
+      "cu": 1793,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 25 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 26 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 27 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 28 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 29 of 64",
+      "cu": 1796,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 30 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 31 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 32 of 64",
+      "cu": 1816,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 33 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 34 of 64",
+      "cu": 1816,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 35 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 36 of 64",
+      "cu": 1810,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 37 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 38 of 64",
+      "cu": 1819,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 39 of 64",
+      "cu": 1819,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 40 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 41 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 42 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 43 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 44 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 45 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 46 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 47 of 64",
+      "cu": 1839,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 48 of 64",
+      "cu": 1836,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 49 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 50 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 51 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 52 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 53 of 64",
+      "cu": 1813,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 54 of 64",
+      "cu": 1816,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 55 of 64",
+      "cu": 1816,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 56 of 64",
+      "cu": 1836,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 57 of 64",
+      "cu": 1830,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 58 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 59 of 64",
+      "cu": 1833,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 60 of 64",
+      "cu": 1836,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 61 of 64",
+      "cu": 1836,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 62 of 64",
+      "cu": 1827,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "fill 63 of 64",
+      "cu": 1836,
+      "code": "ok"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "replay (refused)",
+      "cu": 1050,
+      "code": "0x1"
+    },
+    {
+      "instruction": "UseProof",
+      "detail": "registry full (refused)",
+      "cu": 1067,
+      "code": "0x2"
+    },
+    {
+      "instruction": "InitThreshold",
+      "detail": "3 of 9, window 10",
+      "cu": 1024,
+      "code": "ok"
+    },
+    {
+      "instruction": "Propose",
+      "detail": "3 real signatures",
+      "cu": 2357,
+      "code": "ok"
+    },
+    {
+      "instruction": "Veto",
+      "detail": "listed signer, in window",
+      "cu": 1412,
+      "code": "ok"
+    },
+    {
+      "instruction": "Propose",
+      "detail": "5 real signatures",
+      "cu": 2867,
+      "code": "ok"
+    },
+    {
+      "instruction": "Finalize",
+      "detail": "inside window (refused)",
+      "cu": 930,
+      "code": "0xe"
+    },
+    {
+      "instruction": "Finalize",
+      "detail": "after window",
+      "cu": 1149,
+      "code": "ok"
+    },
+    {
+      "instruction": "CheckWen",
+      "detail": "dated snapshot of the WEN mint",
+      "cu": 1062,
+      "code": "ok"
+    }
+  ],
+  "fingerprint": "e372782170789de299357c1bb57ba921912362a8710cd9d2aed11767d42f295d"
+}

@@ -64,11 +64,13 @@ A compute-unit run gave each instruction a number and a run fingerprint (SHA-256
 | Refused replay | 21,431 CU | 1,050 CU |
 | Program size | 92,856 bytes | 37,552 bytes |
 
+The same run, repeated three times on one machine, printed the same fingerprint (`179d0f2d…`).
+
 A Rust check confirms the nullifiers are byte-identical.
 
 #### 4. Fuzz the parts that read bytes
 
-A seeded fuzzer (no extra tools, same inputs on any machine): 200,000 random mints read by our parser and by `spl-token`, which agreed on every one; 100,000 corrupted copies of the live WEN mint; registry layouts; 50,000 registry operations against a simple model; 100,000 threshold states. **It found a real flaw:** a corrupted threshold flag of 2–255 was read as "none" instead of being refused. Fixed. It also caught a mistake in our own test data (a hand-typed hex string 4 bytes short), which is why we no longer type bytes by hand.
+A seeded fuzzer (no extra tools, same inputs on any machine): 200,000 random mints read by our parser and by `spl-token`, which agreed on every one; 100,000 corrupted copies of the live WEN mint; registry layouts; 50,000 registry operations against a simple model; 100,000 threshold states. **It found a real flaw:** a corrupted threshold flag of 2–255 was read as "none" instead of being refused. Fixed, rebuilt and measured again: Rust 43 of 43, LiteSVM 30 of 30, the program grew by 96 bytes to 37,648, and only the three instructions that read the threshold state got 6–13 CU dearer (Propose with 5 signatures: 2,867 CU, about 1.4% of the 200,000 default). New fingerprint: `e372782170789de299357c1bb57ba921912362a8710cd9d2aed11767d42f295d`. It also caught a mistake in our own test data (a hand-typed hex string 4 bytes short), which is why we no longer type bytes by hand.
 
 #### 5. Post-quantum sizes from a real library
 
