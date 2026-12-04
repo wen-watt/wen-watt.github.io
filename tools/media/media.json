@@ -1,5 +1,124 @@
 [
  {
+  "file": "wen-media-f/qws/qws-01-quantum-facts.jpg",
+  "alt": "Wen the cat in a white astronaut suit, helmet under one arm, surfs a glowing comet past galaxies, a ringed planet and drifting asteroids",
+  "note": "Quantum Wen Save, Tab 1 · Quantum facts: Aug 13, 2024: NIST FIPS 203 · 204 · 205.",
+  "link": "lab/qws.html#t1",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-02-solana-and-pqc.jpg",
+  "alt": "Wen in an astronaut suit rides a glowing ring of light through space, with spiral galaxies, ringed planets, a crystal and a black hole behind",
+  "note": "Quantum Wen Save, Tab 2 · Solana and post-quantum cryptography: Mainnet target: March 31, 2027.",
+  "link": "lab/qws.html#t2",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-03-wen-jup-sol.jpg",
+  "alt": "Wen in an astronaut suit surfs a comet in a bright abstract painting of galaxies, a ringed planet and geometric shapes",
+  "note": "Quantum Wen Save, Tab 2.1 · WEN, JUP, SOL: WEN: classic SPL Token · no mint · no freeze.",
+  "link": "lab/qws.html#t21",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-04-safe-and-fixed-points.jpg",
+  "alt": "Wen in an astronaut suit waves beside a smiling girl and two boys on rocks above the Ilulissat Icefjord in Greenland at dusk, labelled Greenland, Ilulissat Icefjord",
+  "note": "Quantum Wen Save, Tab 3 · Safe points and fixed points: 0 mint authority · 0 freeze authority.",
+  "link": "lab/qws.html#t3",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-05-four-models.jpg",
+  "alt": "Wen in an astronaut suit waves with children above an imagined ocean of floating crystal islands under an aurora, labelled Prism Ocean, Aurora Archipelago",
+  "note": "Quantum Wen Save, Tab 4 · Four models: Pools A · B · B2W · E2.",
+  "link": "lab/qws.html#t4",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-06-shield-v1.jpg",
+  "alt": "Wen in an astronaut suit waves with children on a cliff path above floating islands, waterfalls and glowing jellyfish in the sky, labelled Skyreach, Floating Islands",
+  "note": "Quantum Wen Save, Tab 4.1 · WEN-Shield v1, as proposed: Hide · gate · freeze: an exercise, not WEN.",
+  "link": "lab/qws.html#t41",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-07-critical-review.jpg",
+  "alt": "Wen in an astronaut suit waves with children in a forest of giant glowing mushrooms beside a shining river, labelled Lumina, Glowcap Forest",
+  "note": "Quantum Wen Save, Tab 4.2 · Critical review: 8 weak points, each with a verdict.",
+  "link": "lab/qws.html#t42",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-08-internal-report.jpg",
+  "alt": "Wen in an astronaut suit waves with children in an imagined glowing forest of mushrooms and jellyfish around a bright portal, labelled Lumina Wildwood, The Living Portal",
+  "note": "Quantum Wen Save, Tab 4.3 · Two reports reviewed: Read line by line · findings in a table.",
+  "link": "lab/qws.html#t43",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-09-rfc-drafts.jpg",
+  "alt": "Wen in an astronaut suit waves with children in a valley of tall rainbow crystals under a ringed planet and shooting stars, labelled Prisma, Crystal Moon Valley",
+  "note": "Quantum Wen Save, Tab 4.4 · Sandbox code and tests: JavaScript 25/25 · Rust 33/33.",
+  "link": "lab/qws.html#t44",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-10-e2-lamports.jpg",
+  "alt": "Wen in an astronaut suit waves with children above an imagined desert of glass pyramids and a glowing river under galaxies and a ringed planet, labelled Nova Dreamland, Edge of the New World",
+  "note": "Quantum Wen Save, Tab 4.5 · E2, the lamport economy: 5,000 lamports per signature · half burned.",
+  "link": "lab/qws.html#t45",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-11-boundaries-for-all.jpg",
+  "alt": "Wen in an astronaut suit waves with a girl and two boys on a wooden pier by red fishing cabins and snowy peaks under a faint aurora, labelled Norway, Lofoten Islands",
+  "note": "Quantum Wen Save, Tab 4.6 · Boundaries for everyone: Your keys are your boundary.",
+  "link": "lab/qws.html#t46",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-12-our-decision.jpg",
+  "alt": "Wen in an astronaut suit waves with a girl and two boys on a waterfront promenade with the Golden Gate Bridge lit at dusk, labelled California, Golden Gate Bridge",
+  "note": "Quantum Wen Save, Tab 4.7 · Our decision: Keep · reject · replace, with reasons.",
+  "link": "lab/qws.html#t47",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-13-the-human-moment.jpg",
+  "alt": "Wen in an astronaut suit waves while a girl hugs his arm and children gather on a harbour promenade with colourful houses, fishing boats and the northern lights, labelled Nuuk, Nuuk Fjord",
+  "note": "Quantum Wen Save, Tab 4.8 · The human moment: Address: exposed until spent · one-time key: until final.",
+  "link": "lab/qws.html#t48",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-14-p256-ed25519.jpg",
+  "alt": "Wen in an astronaut suit waves with children on a seaside promenade, the Golden Gate Bridge and a sailboat behind at sunset, labelled San Francisco, Golden Gate Bridge",
+  "note": "Quantum Wen Save, Tab 4.9 · P-256, Ed25519 and the NSA advisory (Dec 4, 2026): No public attack on any 256-bit curve.",
+  "link": "lab/qws.html#t49",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-15-use-in-the-economy.jpg",
+  "alt": "Three panels of Wen in an astronaut suit waving with children: Lofoten Islands in Norway, the Golden Gate Bridge in California and the Ilulissat Icefjord in Greenland",
+  "note": "Quantum Wen Save, Tab 7 · Use in the economy: r(V) = p + f / V.",
+  "link": "lab/qws.html#t7",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-16-road-map.jpg",
+  "alt": "Three panels of Wen in an astronaut suit waving with children in imagined worlds: floating islands, a glowing mushroom forest and a crystal valley",
+  "note": "Quantum Wen Save, Tab 8 · Road map, gates instead of dates: Each stage opens only after the last is checked.",
+  "link": "lab/qws.html#t8",
+  "series": "Quantum Wen Save"
+ },
+ {
+  "file": "wen-media-f/qws/qws-17-how-we-got-here.jpg",
+  "alt": "A mosaic of six Wen panels: Greenland, Norway, California and three imagined worlds",
+  "note": "Quantum Wen Save, How we got here: ~600 hidden characters removed · every claim sourced.",
+  "link": "lab/qws.html#log",
+  "series": "Quantum Wen Save"
+ },
+ {
   "file": "wen-media-f/wandering-wen-montevideo.jpg",
   "alt": "Wen the astronaut cat in Montevideo, Uruguay, by the Palacio Salvo",
   "note": "Wandering Wen in Montevideo: the city's story, Solana there and a kind word from Wen.",
