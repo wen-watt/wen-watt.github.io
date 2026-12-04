@@ -3111,6 +3111,42 @@
     <loc>https://wen-watt.github.io/wen-media.html</loc>
     <lastmod>2026-11-24</lastmod>
     <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-00-today-to-march-2027.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x01-we-fixed-our-own-test.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x02-the-address-is-the-identity.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x03-a-question-for-wen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x04-no-one-can-migrate-wen.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x05-replay-is-the-quiet-attack.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x06-no-master-key.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x07-read-past-the-headline.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x08-time-cannot-be-faked.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x09-one-honest-signer.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x10-nothing-changes-early.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/x11-today-to-march-2027.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-01-quantum-facts.jpg</image:loc>
     </image:image>
     <image:image>
@@ -10262,6 +10298,12 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-07-critical-review.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://wen-watt.github.io/posts/march-2027-seen-from-today-a-dated-timeline-for-wen.html</loc>

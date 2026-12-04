@@ -80,7 +80,8 @@ def build(db):
         title = d['alt'] + (f' — {d["note"]}' if d['note'] and not d['link'].startswith('image-story/') else '')
         wh = dims(f)
         size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ''
-        tiles.append(f'<a href="{E(href)}"{cls} title="{E(title)}"><img src="{E(src(f))}" alt="{E(d["alt"])}" loading="lazy" decoding="async"{size}></a>')
+        pos = f' style="object-position:{E(d["pos"])}"' if d.get('pos') else ''
+        tiles.append(f'<a href="{E(href)}"{cls} title="{E(title)}"><img src="{E(src(f))}" alt="{E(d["alt"])}" loading="lazy" decoding="async"{size}{pos}></a>')
     grid = '<div id="media-grid">\n' + '\n'.join(tiles) + '\n</div>'
     s = re.sub(r'<div id="media-grid">.*?</div>(?=\s*\n\s*<(p|section) )', grid, s, count=1, flags=re.S) if '<div id="media-grid">\n<a' in s \
         else s.replace('<div id="media-grid"></div>', grid, 1)
@@ -105,6 +106,16 @@ def build(db):
              'creditText': 'Wen community', 'acquireLicensePage': f'{BASE}originals.html'}
         if d['note']:
             o['description'] = d['note']
+        if d.get('caption'):
+            o['caption'] = d['caption']
+        if d.get('keywords'):
+            o['keywords'] = ', '.join(d['keywords'])
+        if d.get('credit'):
+            o['creditText'] = d['credit']
+        if d.get('link') and not d['link'].startswith('image-story/'):
+            o['url'] = BASE + d['link']
+        if d.get('card'):
+            o['thumbnailUrl'] = BASE + src(d['card'])
         imgs.append(o)
     ld = {'@context': 'https://schema.org', '@type': 'ImageGallery',
           'name': 'Wen Media: Wen Cat, Meme and Gold Coin Image Archive',
