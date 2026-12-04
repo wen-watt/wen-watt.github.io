@@ -146,6 +146,15 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
     <h2 id="snapshot">A second reading: the snapshot, and supply going down</h2>
     <p>A later run read the WEN mint again at slot 477,533,685. Supply was 72,755,214,305,841,326: 179,266,157 base units, about 1,792.66 WEN, lower than at slot 477,517,132. Nothing else changed. The account is now kept, as read, in <code>lab/code/qws-rs/tests-svm/wen-mint-snapshot.json</code>. It also confirmed a detail of the SPL Token program: bytes 4&ndash;35 still hold the old mint-authority key, while the tag in front of them says <em>none</em>. Readers must trust the tag, and both the official reader and ours do (Rust checks, 36 of 36). That is why a snapshot must be copied from the chain, never rebuilt from its fields.</p>
 
+    <p><strong>Fourth run: 30 of 30.</strong> With the snapshot in the repository, CheckWen ran on it without a network (check 29) and compared it with the live mint byte by byte (check 30): nothing but supply may change, and supply may not grow.</p>
+    <pre class="lab-code" tabindex="0"><code>PASS  01 … 27   (as in the 28/28 run above)
+PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot 477538512, owner Tokenkeg…, 82 bytes, supply 72755214305841326, decimals 5, mint authority none, freeze authority none]
+      program log: WEN custody: no mint authority, no freeze authority, SPL Token, supply 72755214305841326
+      snapshot to keep: {&quot;slot&quot;:477538512,&quot;owner&quot;:&quot;TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA&quot;,&quot;lamports&quot;:&quot;71276415733&quot;,&quot;base64&quot;:&quot;AAAAAPb7r6jjsaovQXp53Ex4Em56HwuNIgQ4FbxbhKLfqY8hrtBBYHt6AgEFAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==&quot;}
+PASS  29 CheckWen passes on the dated offline snapshot of the WEN mint  [snapshot slot 477533685, supply 72755214305841326, old mint-authority key bytes still present: yes]
+PASS  30 Since the snapshot: every byte except supply unchanged, and supply never went up  [slot 477533685 -&gt; 477538512: supply 72755214305841326 -&gt; 72755214305841326]
+30/30 passed</code></pre>
+
     <h2 id="live-bqp">Live story: &ldquo;what if P = BQP?&rdquo;</h2>
     <p>The same night a note in the public conversation asked a sharper question than &ldquo;when will a quantum computer come&rdquo;. We quote it without a name:</p>
     <blockquote style="margin:12px 0;padding:10px 16px;border-left:3px solid var(--ink-dim);color:var(--ink-dim)">&ldquo;Unlike P = NP, P = BQP violates no widely believed post-quantum assumption (LWE, BPR12, PH infinite, P &ne; NP, ETH all survive unscathed). Even if true, this would collapse Abelian Cryptomania only (RSA, ECC, DH). Leaves LWE, hashes, PH, 3-SAT, and all 5 post-quantum Impagliazzo worlds 100% intact.&rdquo;</blockquote>
