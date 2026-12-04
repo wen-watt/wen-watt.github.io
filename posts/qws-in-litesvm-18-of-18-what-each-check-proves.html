@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>QWS in LiteSVM: 18 of 18, and What Each Check Proves</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html">
+<meta name="description" content="The Quantum Wen Save program, built for the Solana virtual machine and run in LiteSVM on a real computer: the full test, both logs unedited, a weakness we found in our own first test, and what each of the 18 checks proves.">
+<!-- seo:start -->
+<meta name="keywords" content="LiteSVM, Solana program test, nullifier, replay protection, threshold veto, CheckWen, Quantum Wen Save, WEN">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QWS in LiteSVM: 18 of 18, and What Each Check Proves">
+<meta property="og:description" content="The Quantum Wen Save program, built for the Solana virtual machine and run in LiteSVM on a real computer: the full test, both logs unedited, a weakness we found in our own first test, and what each of the 18 checks proves.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/litesvm-18-x.jpg">
+<meta property="og:image:alt" content="Wen with children in a glowing mushroom forest; card: QWS in LiteSVM, 18 of 18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/litesvm-18-x.jpg">
+<meta property="article:published_time" content="2026-12-04">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS in LiteSVM: 18 of 18, and What Each Check Proves", "description": "The Quantum Wen Save program, built for the Solana virtual machine and run in LiteSVM on a real computer: the full test, both logs unedited, a weakness we found in our own first test, and what each of the 18 checks proves.", "datePublished": "2026-12-04", "image": "https://wen-watt.github.io/wen-media-f/qws/litesvm-18-x.jpg", "url": "https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>QWS in LiteSVM: 18 of 18, and What Each Check Proves</h1>
+
+    <p class="meta">December 4, 2026</p>
+    <p class="post-kind post-kind-guide"><span class="post-kind-label">Lab report</span> Written by the almanac itself. Both logs are shown unedited; the full test is below; you can run it yourself.</p>
+
+    <figure style="margin:20px auto"><img src="../wen-media-f/qws/qws-07-critical-review.jpg" alt="Wen in an astronaut suit waves with children in a forest of giant glowing mushrooms beside a shining river, labelled Lumina, Glowcap Forest" width="1600" height="528" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">Checked, then checked again. Art of Wen, made with AI tools.</figcaption></figure>
+
+    <p>Until today the <a href="../lab/qws.html">Quantum Wen Save</a> program had been tested only as ordinary code. Tonight it was built for the Solana virtual machine and run inside <strong>LiteSVM</strong>, a local Solana VM that executes the real compiled program with no network and no real money <a href="../sources.html#lsv-1" class="src-ref">LiteSVM</a>. Here is what ran, what we found wrong in our own first test, and what each of the 18 checks proves.</p>
+
+    <h2 id="setup">Where and how it ran</h2>
+    <ul>
+      <li>The keeper&rsquo;s computer: macOS on Apple Silicon. Rust 1.100.1, Solana CLI 4.4.2 (Agave), platform tools v1.57, Node 26.13.1.</li>
+      <li>One script, four steps: host tests <strong>33/33</strong>, lint (clippy, warnings as errors) <strong>clean</strong>, build for the Solana VM: <code>qws_program.so</code>, <strong>92,856 bytes</strong>, then LiteSVM.</li>
+      <li>No keys of anyone, no cluster, nothing sent anywhere. Every account in the test is generated on the spot.</li>
+    </ul>
+
+    <h2 id="fix">What we found wrong in our own first test</h2>
+    <p>The first run passed 7 of 7. Looking again, we saw a weakness: three of those checks were refusals, and the test counted a refusal as a pass if the transaction failed <em>for any reason at all</em>. A failure from a wrong account would have looked exactly like the protection working. The program was fine: its host tests check exact error codes. But a public log must prove exactly what its line says.</p>
+    <p>Version 2 fixes that. Each refusal must carry the program&rsquo;s own error code, printed next to the line. It also adds what the first test did not touch: signer binding, a call without a signature, a key named but not signing, a fake clock, the veto, and CheckWen on the WEN mint layout. It ran twice on the keeper&rsquo;s computer, with the same result: 18 of 18.</p>
+
+    <h2 id="log">The log, unedited</h2>
+    <pre class="lab-code" tabindex="0"><code>PASS  01 QWS-001 registry initialised (capacity 8)  [accepted]
+PASS  02 QWS-001 first use of a proof accepted  [accepted]
+PASS  03 QWS-001 replay of the same proof refused with REPLAY  [custom 0x1]
+PASS  04 QWS-001 a new transfer by the same signer accepted (fresh nullifier)  [accepted]
+PASS  05 QWS-001 the same proof bytes from another signer are a different nullifier  [accepted]
+PASS  06 QWS-001 a use without the sender&#x27;s signature refused  [FailedTransactionMetadata(FailedTransactionMetadata {{ err: InstructionError(0, M]
+PASS  07 QWS-002 state initialised (2 of 3, window 10 slots)  [accepted]
+PASS  08 QWS-002 a listed key that did not sign does not count: refused with NOT_ENOUGH  [custom 0xc]
+PASS  09 QWS-002 two real signatures propose  [accepted]
+PASS  10 QWS-002 finalize inside the window refused with WINDOW_OPEN  [custom 0xe]
+PASS  11 QWS-002 a fake clock account refused  [FailedTransactionMetadata(FailedTransactionMetadata {{ err: InstructionError(0, I]
+PASS  12 QWS-002 finalize accepted after the window  [accepted]
+PASS  13 QWS-002 a signer vetoes inside the window  [accepted]
+PASS  14 QWS-002 after a veto there is nothing to finalize: NOTHING_PENDING  [custom 0xd]
+PASS  15 CheckWen passes for the WEN address with no mint and no freeze authority  [accepted]
+PASS  16 CheckWen refuses a copy with the same data at another address: NOT_WEN  [custom 0x14]
+PASS  17 CheckWen refuses if a mint authority existed: NOT_WEN  [custom 0x14]
+PASS  18 CheckWen refuses the right address under another token program: NOT_WEN  [custom 0x14]
+18/18 passed</code></pre>
+    <p style="font-size:.92em;color:var(--ink-dim)">Lines 06 and 11 are Solana&rsquo;s standard errors, cut short by our own printout at 80 characters: MissingRequiredSignature and InvalidArgument. The program returns exactly these two in those places; a later version of the test will name them in full.</p>
+
+    <h2 id="each">What each check proves</h2>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="The 18 checks"><table class="lab-table">
+      <thead><tr><th>#</th><th>Part</th><th>What was tried</th><th>Result</th><th>What it proves</th></tr></thead>
+      <tbody><tr><td>01</td><td>QWS-001</td><td>Registry initialised, room for 8 proofs</td><td><code>accepted</code></td><td>The registry belongs to the program and declares its size up front. <a href="../lab/qws.html#t44">Tab 4.4</a></td></tr><tr><td>02</td><td>QWS-001</td><td>First use of a proof</td><td><code>accepted</code></td><td>A one-time proof is accepted once. <a href="../lab/qws.html#t44">Tab 4.4</a></td></tr><tr><td>03</td><td>QWS-001</td><td>The same proof again</td><td><code>REPLAY (0x1)</code></td><td>Replay is refused by name, not by accident. <a href="../lab/qws.html#t44">Tab 4.4</a></td></tr><tr><td>04</td><td>QWS-001</td><td>A new transfer by the same signer</td><td><code>accepted</code></td><td>Each transfer gets its own passport; one signer is not locked out after one use. <a href="../lab/qws.html#t48">Tab 4.8</a></td></tr><tr><td>05</td><td>QWS-001</td><td>The same proof bytes from another signer</td><td><code>accepted</code></td><td>The nullifier is bound to the signer: nobody can use up someone else&rsquo;s proof in advance. <a href="../lab/qws.html#t44">Tab 4.4</a></td></tr><tr><td>06</td><td>QWS-001</td><td>A use without the sender&rsquo;s signature</td><td><code>MissingRequiredSignature</code></td><td>Nobody can act for a sender who did not sign. <a href="../lab/qws.html#t46">Tab 4.6</a></td></tr><tr><td>07</td><td>QWS-002</td><td>State: 2 of 3 signers, window of 10 slots</td><td><code>accepted</code></td><td>The rule is fixed at the start and readable by anyone. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>08</td><td>QWS-002</td><td>A key listed but not signing</td><td><code>NOT_ENOUGH (0xc)</code></td><td>Only real signatures count; naming a key is not approval. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>09</td><td>QWS-002</td><td>Two real signatures propose a change</td><td><code>accepted</code></td><td>t of n works as written. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>10</td><td>QWS-002</td><td>Finalize inside the window</td><td><code>WINDOW_OPEN (0xe)</code></td><td>Nothing changes before the public window ends. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>11</td><td>QWS-002</td><td>A fake clock account</td><td><code>InvalidArgument</code></td><td>Time cannot be faked by passing another account. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>12</td><td>QWS-002</td><td>Finalize after the window</td><td><code>accepted</code></td><td>After the window the change takes effect. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>13</td><td>QWS-002</td><td>One signer vetoes inside the window</td><td><code>accepted</code></td><td>One honest signer can stop a change in time. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>14</td><td>QWS-002</td><td>Finalize after a veto</td><td><code>NOTHING_PENDING (0xd)</code></td><td>A vetoed change is gone, not postponed. <a href="../lab/qws.html#t47">Tab 4.7</a></td></tr><tr><td>15</td><td>CheckWen</td><td>The WEN address, no mint and no freeze authority</td><td><code>accepted</code></td><td>WEN&rsquo;s fixed facts pass when read from the 82-byte mint layout. <a href="../lab/qws.html#t3">Tab 3</a></td></tr><tr><td>16</td><td>CheckWen</td><td>The same data at another address</td><td><code>NOT_WEN (0x14)</code></td><td>The address is the identity: a perfect copy elsewhere is not WEN. <a href="../lab/qws.html#t3">Tab 3</a></td></tr><tr><td>17</td><td>CheckWen</td><td>The WEN address with a mint authority</td><td><code>NOT_WEN (0x14)</code></td><td>Any power over supply is a breach. <a href="../lab/qws.html#t3">Tab 3</a></td></tr><tr><td>18</td><td>CheckWen</td><td>The right address under another token program</td><td><code>NOT_WEN (0x14)</code></td><td>WEN lives on the original SPL Token program; anything else is refused. <a href="../lab/qws.html#t21">Tab 2.1</a></td></tr></tbody>
+    </table></div>
+
+    <h2 id="limits">What this does not prove</h2>
+    <ul>
+      <li><strong>It is not devnet.</strong> LiteSVM runs the real program locally. A devnet run, from a new empty wallet with public logs, is the next gate (<a href="../lab/qws.html#t8">Tab 8</a>).</li>
+      <li><strong>Time is moved, not waited for.</strong> The window test jumps the clock forward 20 slots; on a real network those slots take real seconds.</li>
+      <li><strong>CheckWen read a mint we wrote</strong> with the real WEN address and layout. Reading the live mint from the chain is a separate step, already done read-only elsewhere in the almanac.</li>
+      <li><strong>Post-quantum signatures are not part of this program.</strong> It tests replay protection, shared rules and WEN&rsquo;s fixed facts. Which post-quantum signatures fit a Solana transaction is a separate size test (<a href="../lab/qws.html#t44">QWS-003</a>).</li>
+      <li><strong>Not audited, not deployed.</strong> It is an open draft for review.</li>
+    </ul>
+
+    <h2 id="repeat">Repeat it yourself</h2>
+    <p>With Rust, the Solana CLI (Agave) and Node installed, from the repository root:</p>
+    <pre class="lab-code" tabindex="0"><code>lab/code/qws-rs/scripts/run_litesvm_checks.sh</code></pre>
+    <p>If something fails on your machine, that is a result too. Tell us, and it goes on the page.</p>
+
+    <h2 id="test">The full test</h2>
+    <details><summary>Show <code>lab/code/qws-rs/tests-svm/qws.litesvm.ts</code> (version 2)</summary>
+    <pre class="lab-code" tabindex="0"><code>// LiteSVM run of the compiled qws-program: a local Solana virtual machine, no network, no keys of anyone.
+//   cd lab/code/qws-rs &amp;&amp; cargo build-sbf
+//   cd ..           &amp;&amp; npx tsx qws-rs/tests-svm/qws.litesvm.ts
+// v1 (December 4, 2026): 7 checks, first run 7/7 on macOS (Apple Silicon).
+// v2 (same day): every refusal must fail with the expected error code, not just &quot;fail somehow&quot;;
+// plus signer binding, veto, a fake clock, unsigned calls and CheckWen on the real WEN mint layout.
+import {{ LiteSVM, FailedTransactionMetadata }} from &#x27;litesvm&#x27;;
+import {{ Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction, SYSVAR_CLOCK_PUBKEY }} from &#x27;@solana/web3.js&#x27;;
+import {{ getTransactionDecoder, address, lamports }} from &#x27;@solana/kit&#x27;;
+import {{ readFileSync }} from &#x27;node:fs&#x27;;
+
+// Custom error codes from qws-program/src/lib.rs (mod err).
+const ERR = {{ REPLAY: 1, NOT_ENOUGH: 12, NOTHING_PENDING: 13, WINDOW_OPEN: 14, NOT_WEN: 20 }} as const;
+const WEN_MINT = new PublicKey(&#x27;WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk&#x27;);
+const TOKEN_PROGRAM = new PublicKey(&#x27;TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA&#x27;);
+
+const svm = new LiteSVM();
+const PROGRAM = Keypair.generate().publicKey;
+svm.addProgram(address(PROGRAM.toBase58()), readFileSync(new URL(&#x27;../target/deploy/qws_program.so&#x27;, import.meta.url)));
+let failures = 0;
+let n = 0;
+const check = (name: string, ok: boolean, detail = &#x27;&#x27;) =&gt; {{
+  n++;
+  console.log(`${{ok ? &#x27;PASS&#x27; : &#x27;FAIL&#x27;}}  ${{String(n).padStart(2, &#x27;0&#x27;)}} ${{name}}${{detail ? `  [${{detail}}]` : &#x27;&#x27;}}`);
+  if (!ok) failures++;
+}};
+const payer = Keypair.generate();
+svm.airdrop(address(payer.publicKey.toBase58()), lamports(10_000_000_000n));
+
+type Result = {{ ok: true }} | {{ ok: false; code: number | null; text: string }};
+function send(ixs: TransactionInstruction[], signers: Keypair[]): Result {{
+  const tx = new Transaction().add(...ixs);
+  tx.feePayer = signers[0].publicKey; tx.recentBlockhash = svm.latestBlockhash(); tx.sign(...signers);
+  const res = svm.sendTransaction(getTransactionDecoder().decode(tx.serialize()));
+  svm.expireBlockhash();
+  if (!(res instanceof FailedTransactionMetadata)) return {{ ok: true }};
+  const logs = res.meta().logs().join(&#x27;\n&#x27;);
+  const m = logs.match(/custom program error: 0x([0-9a-f]+)/i);
+  return {{ ok: false, code: m ? parseInt(m[1], 16) : null, text: m ? `custom 0x${{m[1]}}` : res.toString().slice(0, 80) }};
+}}
+const accepted = (r: Result) =&gt; r.ok;
+const refusedWith = (r: Result, code: number) =&gt; !r.ok &amp;&amp; r.code === code;
+const why = (r: Result) =&gt; (r.ok ? &#x27;accepted&#x27; : r.text);
+
+function createOwned(space: number) {{
+  const acc = Keypair.generate();
+  const rent = Number(svm.minimumBalanceForRentExemption(BigInt(space)));
+  const r = send([SystemProgram.createAccount({{ fromPubkey: payer.publicKey, newAccountPubkey: acc.publicKey, lamports: rent, space, programId: PROGRAM }})], [payer, acc]);
+  if (!r.ok) throw new Error(&#x27;setup: account creation failed&#x27;);
+  return acc.publicKey;
+}}
+
+// ---------- QWS-001: a one-time proof, used once (Tab 4.4) ----------
+const registry = createOwned(44 + 32 * 8);
+const mint = Keypair.generate().publicKey;
+const init = Buffer.concat([Buffer.from([0]), Buffer.from(new Uint32Array([8]).buffer)]);
+let r = send([new TransactionInstruction({{ programId: PROGRAM, keys: [{{ pubkey: registry, isSigner: false, isWritable: true }}, {{ pubkey: mint, isSigner: false, isWritable: false }}], data: init }})], [payer]);
+check(&#x27;QWS-001 registry initialised (capacity 8)&#x27;, accepted(r), why(r));
+const useProof = (signer: PublicKey, proofByte: number, isSigner = true) =&gt; new TransactionInstruction({{ programId: PROGRAM, keys: [{{ pubkey: registry, isSigner: false, isWritable: true }}, {{ pubkey: signer, isSigner, isWritable: false }}], data: Buffer.concat([Buffer.from([1]), Buffer.alloc(32, proofByte), Buffer.from(new BigUint64Array([805n]).buffer)]) }});
+r = send([useProof(payer.publicKey, 5)], [payer]);
+check(&#x27;QWS-001 first use of a proof accepted&#x27;, accepted(r), why(r));
+r = send([useProof(payer.publicKey, 5)], [payer]);
+check(&#x27;QWS-001 replay of the same proof refused with REPLAY&#x27;, refusedWith(r, ERR.REPLAY), why(r));
+r = send([useProof(payer.publicKey, 6)], [payer]);
+check(&#x27;QWS-001 a new transfer by the same signer accepted (fresh nullifier)&#x27;, accepted(r), why(r));
+const other = Keypair.generate();
+svm.airdrop(address(other.publicKey.toBase58()), lamports(1_000_000_000n));
+r = send([useProof(other.publicKey, 5)], [other]);
+check(&#x27;QWS-001 the same proof bytes from another signer are a different nullifier&#x27;, accepted(r), why(r));
+r = send([useProof(other.publicKey, 7, false)], [payer]);
+check(&#x27;QWS-001 a use without the sender\&#x27;s signature refused&#x27;, !r.ok, why(r));
+
+// ---------- QWS-002: t-of-n with a challenge window and a veto (Tab 4.7) ----------
+const [a, b, c] = [Keypair.generate(), Keypair.generate(), Keypair.generate()];
+const STATE_SPACE = 4 + 1 + 1 + 8 + 32 * 9 + 1 + 32 + 1 + 32 + 8;
+const newState = () =&gt; {{
+  const st = createOwned(STATE_SPACE);
+  const initT = Buffer.concat([Buffer.from([2, 2]), Buffer.from(new BigUint64Array([10n]).buffer), a.publicKey.toBuffer(), b.publicKey.toBuffer(), c.publicKey.toBuffer()]);
+  return {{ st, r: send([new TransactionInstruction({{ programId: PROGRAM, keys: [{{ pubkey: st, isSigner: false, isWritable: true }}], data: initT }})], [payer]) }};
+}};
+const tkeys = (st: PublicKey, extra: {{ k: PublicKey; s: boolean }}[], clock = SYSVAR_CLOCK_PUBKEY) =&gt; [{{ pubkey: st, isSigner: false, isWritable: true }}, {{ pubkey: clock, isSigner: false, isWritable: false }}, ...extra.map((x) =&gt; ({{ pubkey: x.k, isSigner: x.s, isWritable: false }}))];
+const ix = (st: PublicKey, tag: number, extra: {{ k: PublicKey; s: boolean }}[], clock?: PublicKey) =&gt; new TransactionInstruction({{ programId: PROGRAM, keys: tkeys(st, extra, clock), data: tag === 3 ? Buffer.concat([Buffer.from([3]), Buffer.alloc(32, 9)]) : Buffer.from([tag]) }});
+
+const s1 = newState();
+check(&#x27;QWS-002 state initialised (2 of 3, window 10 slots)&#x27;, accepted(s1.r), why(s1.r));
+r = send([ix(s1.st, 3, [{{ k: a.publicKey, s: true }}, {{ k: b.publicKey, s: false }}])], [payer, a]);
+check(&#x27;QWS-002 a listed key that did not sign does not count: refused with NOT_ENOUGH&#x27;, refusedWith(r, ERR.NOT_ENOUGH), why(r));
+r = send([ix(s1.st, 3, [{{ k: a.publicKey, s: true }}, {{ k: b.publicKey, s: true }}])], [payer, a, b]);
+check(&#x27;QWS-002 two real signatures propose&#x27;, accepted(r), why(r));
+r = send([ix(s1.st, 5, [])], [payer]);
+check(&#x27;QWS-002 finalize inside the window refused with WINDOW_OPEN&#x27;, refusedWith(r, ERR.WINDOW_OPEN), why(r));
+r = send([ix(s1.st, 5, [], Keypair.generate().publicKey)], [payer]);
+check(&#x27;QWS-002 a fake clock account refused&#x27;, !r.ok, why(r));
+svm.warpToSlot(svm.getClock().slot + 20n);
+r = send([ix(s1.st, 5, [])], [payer]);
+check(&#x27;QWS-002 finalize accepted after the window&#x27;, accepted(r), why(r));
+
+const s2 = newState();
+r = send([ix(s2.st, 3, [{{ k: a.publicKey, s: true }}, {{ k: b.publicKey, s: true }}])], [payer, a, b]);
+const proposed2 = accepted(r);
+r = send([ix(s2.st, 4, [{{ k: c.publicKey, s: true }}])], [payer, c]);
+check(&#x27;QWS-002 a signer vetoes inside the window&#x27;, proposed2 &amp;&amp; accepted(r), why(r));
+svm.warpToSlot(svm.getClock().slot + 20n);
+r = send([ix(s2.st, 5, [])], [payer]);
+check(&#x27;QWS-002 after a veto there is nothing to finalize: NOTHING_PENDING&#x27;, refusedWith(r, ERR.NOTHING_PENDING), why(r));
+
+// ---------- CheckWen: WEN&#x27;s fixed facts, read from the 82-byte mint layout (Tab 3) ----------
+function mintBytes(mintAuthority: PublicKey | null, supply: bigint, freezeAuthority: PublicKey | null) {{
+  const d = Buffer.alloc(82);
+  if (mintAuthority) {{ d.writeUInt32LE(1, 0); mintAuthority.toBuffer().copy(d, 4); }}
+  d.writeBigUInt64LE(supply, 36); d[44] = 5; d[45] = 1;
+  if (freezeAuthority) {{ d.writeUInt32LE(1, 46); freezeAuthority.toBuffer().copy(d, 50); }}
+  return d;
+}}
+function putMint(at: PublicKey, data: Buffer, owner = TOKEN_PROGRAM) {{
+  svm.setAccount({{ address: address(at.toBase58()), data, executable: false, lamports: lamports(1_461_600n), programAddress: address(owner.toBase58()), space: 82n }});
+}}
+const checkWen = (at: PublicKey) =&gt; send([new TransactionInstruction({{ programId: PROGRAM, keys: [{{ pubkey: at, isSigner: false, isWritable: false }}], data: Buffer.from([6]) }})], [payer]);
+putMint(WEN_MINT, mintBytes(null, 72_900_000_000_000_000n, null));
+r = checkWen(WEN_MINT);
+check(&#x27;CheckWen passes for the WEN address with no mint and no freeze authority&#x27;, accepted(r), why(r));
+const impostor = Keypair.generate().publicKey;
+putMint(impostor, mintBytes(null, 72_900_000_000_000_000n, null));
+r = checkWen(impostor);
+check(&#x27;CheckWen refuses a copy with the same data at another address: NOT_WEN&#x27;, refusedWith(r, ERR.NOT_WEN), why(r));
+putMint(WEN_MINT, mintBytes(Keypair.generate().publicKey, 1n, null));
+r = checkWen(WEN_MINT);
+check(&#x27;CheckWen refuses if a mint authority existed: NOT_WEN&#x27;, refusedWith(r, ERR.NOT_WEN), why(r));
+putMint(WEN_MINT, mintBytes(null, 1n, null), new PublicKey(&#x27;TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb&#x27;));
+r = checkWen(WEN_MINT);
+check(&#x27;CheckWen refuses the right address under another token program: NOT_WEN&#x27;, refusedWith(r, ERR.NOT_WEN), why(r));
+
+console.log(`${{n - failures}}/${{n}} passed`);
+process.exit(failures ? 1 : 0);
+</code></pre>
+    </details>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#t44">&#9883; Quantum Wen Save, Tab 4.4: sandbox code and tests &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#t0">Tab 0, today &rarr; March 2027</a> · <a href="../lab/qws.html#t3">Tab 3, fixed facts</a> · <a href="../lab/qws.html#t47">Tab 4.7, our decision</a> · <a href="march-2027-seen-from-today-a-dated-timeline-for-wen.html">March 2027, seen from today</a> · <a href="../sources.html#qws-in-litesvm-18-of-18-what-each-check-proves">sources</a></p>
+    </section>
+
+    <p><em>Spoken by Wen, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
