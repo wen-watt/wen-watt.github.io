@@ -16,12 +16,26 @@ export function nullifier({ proofCommitment, senderCommitment, mint, epoch }) {
 }
 
 export class NullifierSet {
-  constructor() { this.used = new Set(); }
+  // capacity is required and checked: a registry created without one is refused,
+  // instead of silently refusing every proof later.
+  constructor({ capacity } = {}) {
+    if (!Number.isInteger(capacity) || capacity < 1) throw new Error('capacity must be a positive integer');
+    this.capacity = capacity; this.used = new Set();
+  }
   // Exact set: no false positives (a Bloom filter could reject an honest proof).
   consume(n) {
     if (this.used.has(n)) return { ok: false, reason: 'replay: this proof was already used' };
+    if (this.used.size >= this.capacity) return { ok: false, reason: 'registry full: open a new epoch' };
     this.used.add(n);
     return { ok: true };
   }
   get size() { return this.used.size; }
+}
+
+// The proof is verified and its nullifier consumed in ONE step, by the same program.
+// A separate, permissionless "register" step would let anyone who sees a proof in flight
+// register its nullifier first and block the honest payment (griefing).
+export function verifyAndConsume(set, { proof, verify }) {
+  if (!verify(proof)) return { ok: false, reason: 'invalid proof' };
+  return set.consume(nullifier(proof));
 }

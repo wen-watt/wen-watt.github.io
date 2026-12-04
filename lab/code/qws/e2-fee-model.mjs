@@ -18,3 +18,11 @@ export function percentFee(amount, bps) { return (amount * BigInt(bps)) / 10_000
 
 // Fee as parts per million of the amount (to compare without prices).
 export function ppm(fee, amount) { return Number((fee * 1_000_000n) / amount); }
+
+// Effective rate of a fee schedule with a percentage part (bps) and a fixed part, in ppm:
+//   r(V) = bps/10,000 + fixed / V          retention  eta(V) = 1 - r(V)
+// Same unit for fixed and V. A fixed part makes small payments pay a larger share.
+export function effectivePpm({ amount, bps = 0, fixed = 0n }) {
+  return bps * 100 + ppm(fixed, amount);
+}
+export function retentionPpm(args) { return 1_000_000 - effectivePpm(args); }
