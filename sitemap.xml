@@ -10216,6 +10216,9 @@
     <loc>https://wen-watt.github.io/posts/solana-sets-a-post-quantum-date-what-it-means-for-wen.html</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-14-p256-ed25519.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-02-solana-and-pqc.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-13-the-human-moment.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://wen-watt.github.io/posts/compare-wen-with-any-solana-token.html</loc>
@@ -10592,5 +10595,5 @@
     <priority>0.5</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/wandering-wen-montevideo.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://wen-watt.github.io/lab/qws.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://wen-watt.github.io/lab/qws.html</loc><lastmod>2026-12-04</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-01-quantum-facts.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-02-solana-and-pqc.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-03-wen-jup-sol.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-04-safe-and-fixed-points.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-05-four-models.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-06-shield-v1.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-07-critical-review.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-08-internal-report.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-09-rfc-drafts.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-10-e2-lamports.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-11-boundaries-for-all.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-12-our-decision.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-13-the-human-moment.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-14-p256-ed25519.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-15-use-in-the-economy.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-16-road-map.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/qws-17-how-we-got-here.jpg</image:loc></image:image></url>
 </urlset>
