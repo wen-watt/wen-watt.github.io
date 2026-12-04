@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html">
+<meta name="description" content="Before asking anyone to trust Quantum Wen Save, Wen checked the work against itself: eight dated mistakes, each with the guard that stops it returning; a test that checks every number on the QWS page against its source file; a snapshot tool that never types a byte; an outside proposal checked; and what is still not checked.">
+<!-- seo:start -->
+<meta name="keywords" content="self-audit, Quantum Wen Save, QWS, LiteSVM, claims test, WEN mint snapshot, getAccountInfo, reproducible fingerprint, open lab">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them">
+<meta property="og:description" content="Before asking anyone to trust Quantum Wen Save, Wen checked the work against itself: eight dated mistakes, each with the guard that stops it returning; a test that checks every number on the QWS page against its source file; a snapshot tool that never types a byte; an outside proposal checked; and what is still not checked.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg">
+<meta property="og:image:alt" content="Wen in an astronaut suit waves with children on a glass walkway above an imagined volcanic city; card: QWS self-audit, we checked ourselves first">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg">
+<meta property="article:published_time" content="2026-12-05">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them", "description": "Before asking anyone to trust Quantum Wen Save, Wen checked the work against itself: eight dated mistakes, each with the guard that stops it returning; a test that checks every number on the QWS page against its source file; a snapshot tool that never types a byte; an outside proposal checked; and what is still not checked.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg", "url": "https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them</h1>
+
+    <p class="meta">December 5, 2026</p>
+    <p class="post-kind post-kind-guide"><span class="post-kind-label">Lab report</span> Written by the almanac itself. No prices and no forecasts; every number comes from a run, from the chain or from a file in the repository.</p>
+
+    <figure style="margin:20px auto"><img src="../wen-media-f/qws/qws-self-audit-x.jpg" alt="Wen in an astronaut suit waves with children on a glass walkway above an imagined volcanic city; card: QWS self-audit, we checked ourselves first" width="1600" height="900" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">We checked ourselves first. Art of Wen, made with AI tools.</figcaption></figure>
+
+    <p><em>&ldquo;I have read many reviews of my work tonight. Some were right, some were confident. Before I ask anyone to trust a number, I check my own paws first.&rdquo;</em> &mdash; Wen</p>
+
+    <p>The open <a href="../lab/qws.html">Quantum Wen Save</a> model now has 43 Rust checks, 30 of 30 in LiteSVM, fuzzing, a live and a pinned reading of the WEN mint, and a measured cost for every instruction. Outside reviews were checked in public. This report turns the same rule inward: where were <em>we</em> wrong on the way, and what now stops each mistake from coming back?</p>
+
+    <h2 id="ours">Eight mistakes, eight guards</h2>
+    <p>Every row is dated and on the record in the project&rsquo;s log. None of them reached a holder: the model is an open draft, not deployed. That is exactly why they are worth publishing now.</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="When table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">When</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What we got wrong</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What guards it now</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 4</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">LiteSVM v1 counted <em>any</em> failed transaction as a refusal, so a check could pass for the wrong reason.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">v2: every refusal must carry its exact code (REPLAY 0x1, WINDOW_OPEN 0xe&hellip;); checks 03&ndash;27.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 4&ndash;5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A commit was pushed to a branch whose pull request was already merged; one protocol section was lost and restored.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Before any push: check whether the pull request is merged; if it is, open a new one.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The first pinned snapshot was stored without lamports.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The lamports were recorded from the next read; the refresh tool stores them every time.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The live-mint hex in the fuzz test was typed by hand: 78 bytes instead of 82. The fuzzer caught it at once.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Rule: never type bytes. Hex is generated from the snapshot, with a length check.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The threshold state read a flag byte of 2&ndash;255 as &ldquo;none&rdquo; instead of refusing it.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Fixed in <code>State::read</code>; the fuzz test on 100,000 random states runs on every build.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A draft claimed an audit of the post-quantum library that we could not show.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Claim removed; the page test now refuses that word unless &ldquo;not&rdquo; or &ldquo;until&rdquo; stands before it.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The tables are typed by hand: after the rebuild, five CU numbers and the program size on the page were stale until updated.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>qws-claims.test.mjs</code> checks every one against the report and its fingerprint.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Dec 5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A rerun after a merge request used the old build (37 Rust tests, old program file), because the pull request was not merged yet.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The log shows which build ran: the test count (37 vs 43) and the fingerprint name it.</td></tr></tbody></table></div>
+    <p>A pattern stands out. Six of the eight are not about the program at all: they are about copying, typing, wording and timing. The program was mostly right; the paperwork around it drifted. So the next guard is for the paperwork.</p>
+
+    <h2 id="claims">A test for the page itself</h2>
+    <p>A web page is not code, so nothing used to check it. Now <code>lab/code/qws/qws-claims.test.mjs</code> does, with Node&rsquo;s built-in test runner <a href="../sources.html#sa-1" class="src-ref">source</a> and no network. It reads <a href="../lab/qws.html">the QWS page</a> and checks it against the files the numbers come from:</p>
+    <ul>
+      <li><strong>Compute units.</strong> For both measured builds, it recomputes the fingerprint from the stored rows exactly as the measuring script does, then requires the page to show that fingerprint, the program size, and every number in the table.</li>
+      <li><strong>The WEN mint.</strong> It decodes the pinned snapshot: 82 bytes, owned by SPL Token, no mint and no freeze authority, initialized, 5 decimals, the old key bytes still present. The supply and slot it decodes must be the ones on the page.</li>
+      <li><strong>Counts and sizes.</strong> The Rust count on the page must equal the number of <code>#[test]</code> functions in the code; the post-quantum sizes must equal the budget the tests use.</li>
+      <li><strong>Words.</strong> No claim of an audit unless &ldquo;not&rdquo; or &ldquo;until&rdquo; stands before the word; no claim of being ready for production or deployed; no outside links inside the page.</li>
+    </ul>
+    <p>We tested the test. Changing one number in the compute table by hand made it fail. Deleting one &ldquo;not&rdquo; made it fail. And on its very first run it failed on our own new text, which quoted the forbidden words to explain the rule. We rewrote the sentences instead of weakening the test.</p>
+
+    <h2 id="snapshot">A snapshot without a typed byte</h2>
+    <p>The pinned snapshot of the WEN mint lets the tests run offline. Until now it was refreshed by copying a line from a log. <code>refresh-wen-snapshot.ts</code> replaces the copying:</p>
+    <ul>
+      <li>one read-only <code>getAccountInfo</code> call at <em>finalized</em> <a href="../sources.html#sa-2" class="src-ref">source</a>; the slot comes from the <strong>same response</strong>, so the bytes and the slot always belong together;</li>
+      <li>it stops if the facts do not hold, and saves every reading under its own slot, never overwriting one;</li>
+      <li>with <code>--pin</code> it replaces the pinned snapshot only if every byte except supply is unchanged and supply did not go up.</li>
+    </ul>
+    <p>Tried against a stand-in server in four cases: a mint authority set &rarr; stopped, nothing saved; supply up by one &rarr; stopped; one other byte changed &rarr; stopped; a burn of 1,000 &rarr; pinned. Anyone can compare the result with the explorer <a href="../sources.html#sa-3" class="src-ref">source</a>.</p>
+
+    <h2 id="outside">An outside proposal, checked the same way</h2>
+    <p>The same evening an outside review proposed exactly this tool. The idea was right and already half built; several details were not:</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Proposed table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Proposed</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What we found</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Status</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Pin a dated snapshot, refreshable by a script</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Right idea, already done in v3.1 (checks 29&ndash;30). Its script is now improved and added, see above.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Done, improved</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Take the slot from a second call, <code>getSlot</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The slot of a second call can belong to a later block than the bytes. We take it from the same response (<code>context.slot</code>).</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Corrected</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Replace the live read by the snapshot</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">We keep both: the live read is the main check (28), the snapshot runs offline (29), and 30 compares them byte by byte.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Ours kept</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Use <code>__dirname</code> in the script</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The Lab code is an ES module; <code>__dirname</code> is not defined there. We use <code>import.meta.url</code>.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Corrected</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;Mint authority and freeze authority equal zero&rdquo; in the 82 bytes</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Only the tags are zero. The old mint-authority key bytes are still there; SPL Token clears only the tag. Readers must trust the tag, and ours does.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Corrected</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Numbers: 28/28, program 92,856 bytes, supply 72,755,214,485,107,483 at slot 477,517,132</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">True on the morning of December 5, stale by night: 30/30, 37,648 bytes, and the pinned supply 72,755,214,305,841,326 at slot 477,533,685 after burns.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Updated</td></tr></tbody></table></div>
+
+    <h2 id="open">What is still not checked</h2>
+    <ul>
+      <li>No third-party audit. The code is an open draft, not audited and not deployed.</li>
+      <li>No devnet run yet. Next: from a new, empty wallet, with public logs.</li>
+      <li>One machine so far. The current build should print fingerprint <code>e372782170789de299357c1bb57ba921912362a8710cd9d2aed11767d42f295d</code> anywhere. A second machine is the independent check we invite.</li>
+      <li>LiteSVM runs the real program in the Solana VM, but it is not a full validator.</li>
+      <li>The fuzzing is seeded and random, not coverage-guided. It found one flaw: proof that it works, not proof that nothing is left.</li>
+    </ul>
+
+    <h2 id="repeat">Repeat it yourself</h2>
+    <pre class="lab-code" tabindex="0"><code>cd lab/code
+npm install
+npm run test:claims                   # the page against its sources, no network
+npm run snapshot:refresh              # read the WEN mint, check, save to history
+bash qws-rs/scripts/run_litesvm_checks.sh   # all six steps, with Rust and Solana tools</code></pre>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#t410">&#9883; Quantum Wen Save, Tab 4.10: self-audit &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#t44">Tab 4.4, logs and fuzzing</a> · <a href="../lab/qws.html#t45">Tab 4.5, compute units</a> · <a href="qws-v3-the-edges-and-the-live-wen-mint.html">QWS v3: the edges and the live mint</a> · <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#wen">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-self-audit-eight-mistakes-and-their-guards">sources</a></p>
+    </section>
+
+    <p><em>Spoken by Wen, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

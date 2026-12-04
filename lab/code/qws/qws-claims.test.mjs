@@ -1,0 +1,103 @@
+// QWS self-audit: every number the public page states is checked against the files it comes from.
+// No network, no keys. Run: npm run test:claims (from lab/code).
+// If a number on the page drifts from its source file, this test fails before anyone else notices.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SOLANA_BACKUP } from './pqc-size-budget.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const code = join(here, '..');                       // lab/code
+const root = join(code, '..', '..');                 // site root
+const svm = join(code, 'qws-rs', 'tests-svm');
+const page = readFileSync(join(root, 'lab', 'qws.html'), 'utf8');
+const article = readFileSync(join(root, 'protocol', 'PUBLISH-11-QWS.md'), 'utf8');
+const json = (f) => JSON.parse(readFileSync(join(svm, f), 'utf8'));
+const fmt = (n) => (typeof n === 'bigint' ? n : Number(n)).toLocaleString('en-US');
+
+// The fingerprint is recomputed exactly as qws.cu.ts computes it.
+const fingerprintOf = (r) => createHash('sha256').update(JSON.stringify({ program_bytes: r.program_bytes, rows: r.rows })).digest('hex');
+const summaryOf = (rows) => {
+  const by = new Map();
+  for (const r of rows) if (!/refused/.test(r.detail)) by.set(r.instruction, [...(by.get(r.instruction) ?? []), r.cu]);
+  const med = (a) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  return [...by.entries()].map(([k, a]) => ({ instruction: k, runs: a.length, min: Math.min(...a), median: med(a), max: Math.max(...a) }));
+};
+
+for (const [file, label] of [['cu-report-2026-12-05-syscall.json', 'build 2'], ['cu-report-2026-12-05-current.json', 'build 3 (current)']]) {
+  test(`${label}: the stored fingerprint is the hash of its own rows`, () => {
+    const r = json(file);
+    assert.equal(fingerprintOf(r), r.fingerprint);
+    assert.deepEqual(r.summary, summaryOf(r.rows));
+  });
+  test(`${label}: the page shows this fingerprint and program size`, () => {
+    const r = json(file);
+    assert.ok(page.includes(r.fingerprint), 'fingerprint missing on lab/qws.html');
+    assert.ok(page.includes(`${fmt(r.program_bytes)} bytes`), `program size ${fmt(r.program_bytes)} missing`);
+  });
+}
+
+test('current build: every CU number in the table on the page comes from the report', () => {
+  const r = json('cu-report-2026-12-05-current.json');
+  const s = Object.fromEntries(r.summary.map((x) => [x.instruction, x]));
+  const cell = (label) => {
+    const m = page.match(new RegExp(`<td[^>]*>${label.replace(/[()]/g, '\\$&')}</td>(?:<td[^>]*>([^<]*)</td>){3}`));
+    assert.ok(m, `row "${label}" not found`); return m[1];
+  };
+  assert.equal(cell('Propose (5 signatures)'), fmt(s.Propose.max));
+  assert.equal(cell('Veto'), fmt(s.Veto.median));
+  assert.equal(cell('Finalize'), fmt(s.Finalize.median));
+  assert.equal(cell('UseProof (64 inserts, median)'), fmt(s.UseProof.median));
+  assert.equal(cell('CheckWen (dated snapshot)'), fmt(s.CheckWen.median));
+  const refused = r.rows.find((x) => x.instruction === 'Finalize' && /refused/.test(x.detail));
+  assert.equal(cell('Finalize, refused inside the window'), fmt(refused.cu));
+  assert.ok(page.includes(`Propose with 5 signatures, ${fmt(s.Propose.max)} CU`), 'the "Limits" line is stale');
+});
+
+test('the dev.to and Hashnode article carries the current fingerprint', () => {
+  assert.ok(article.includes(json('cu-report-2026-12-05-current.json').fingerprint));
+});
+
+test('the pinned WEN snapshot decodes to the facts the page states', () => {
+  const s = json('wen-mint-snapshot.json');
+  const d = Buffer.from(s.base64, 'base64');
+  assert.equal(d.length, 82);
+  assert.equal(s.owner, 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA');
+  assert.equal(d.readUInt32LE(0), 0, 'mint authority tag must be 0 (none)');
+  assert.equal(d.readUInt32LE(46), 0, 'freeze authority tag must be 0 (none)');
+  assert.equal(d[45], 1, 'initialized');
+  assert.equal(d[44], 5, 'decimals');
+  assert.ok(d.subarray(4, 36).some((x) => x !== 0), 'the page says the old key bytes remain; the snapshot must show them');
+  assert.ok(page.includes(fmt(d.readBigUInt64LE(36))), 'supply from the snapshot missing on the page');
+  assert.ok(page.includes(fmt(s.slot)), 'snapshot slot missing on the page');
+});
+
+test('the Rust test count on the page equals the #[test] functions in the code', () => {
+  let n = 0;
+  const walk = (p) => { for (const f of readdirSync(p)) { const q = join(p, f); if (f === 'target') continue; if (statSync(q).isDirectory()) walk(q); else if (f.endsWith('.rs')) n += (readFileSync(q, 'utf8').match(/#\[test\]/g) ?? []).length; } };
+  walk(join(code, 'qws-rs'));
+  assert.ok(page.includes(`${n} of ${n}`), `page does not say "${n} of ${n}"`);
+});
+
+test('post-quantum sizes on the page match the size budget used by the tests', () => {
+  for (const [name, s] of Object.entries(SOLANA_BACKUP)) {
+    assert.ok(page.includes(name), name);
+    assert.ok(page.includes(fmt(s.publicKey)), `${name} key ${s.publicKey}`);
+    assert.ok(page.includes(fmt(s.signature)), `${name} signature ${s.signature}`);
+  }
+});
+
+test('words we do not use: no claim of an audit, no deploy claim', () => {
+  for (const m of page.matchAll(/audited/gi)) { const before = page.slice(Math.max(0, m.index - 8), m.index); assert.ok(/(not |until |un)$/i.test(before), `"...${before}audited"`); }
+  assert.ok(!/\bis deployed\b|\bdeployed on mainnet\b/i.test(page));
+  assert.ok(!/production[- ]ready/i.test(page));
+});
+
+test('no outside links inside the page body: they live on sources.html', () => {
+  const body = page.split('<body')[1];
+  const ext = [...body.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('https://wen-watt.github.io/'));
+  assert.deepEqual(ext, []);
+});
