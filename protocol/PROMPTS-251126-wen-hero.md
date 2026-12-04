@@ -1,10 +1,10 @@
-# Промты · Wen-герой: видео и вырезка на белом фоне
+# Prompts · Wen the hero: video and cut-out on a white background
 
-25.11.2026 · по двум кинематографическим триптихам владельца (полёт героя · костюм-бабочка с энергией · космонавт среди людей)
+25.11.2026 · based on the owner's two cinematic triptychs (hero in flight · butterfly suit with energy · astronaut among people)
 
-## 1. Видео (Gemini · Veo, image-to-video, 8 с)
+## 1. Video (Gemini · Veo, image-to-video, 8 s)
 
-Первый кадр: панель с полётом героя (лучше дневной триптих, левая панель, обрезанная до 16:9 или 9:16).
+First frame: the panel with the hero in flight (preferably the daytime triptych, left panel, cropped to 16:9 or 9:16).
 
 ```
 Photorealistic cinematic film shot, live-action blockbuster look, not cartoon. 50mm lens at f/1.2, very shallow depth of field, creamy bokeh, light film grain, soft volumetric sunlight, anamorphic flares. Keep the hero exactly on-model from the first frame: Wen, one grey-and-white cat with a dark V mark on the forehead, red-orange inner ears, big turquoise eyes and a warm ":3" smile, the "wen" chest panel unchanged. One character only.
@@ -18,22 +18,22 @@ Sound: wind rush during flight, a soft shimmering chime at the transformation, w
 Avoid: cartoon look, distorted faces, extra limbs, flicker, morphing faces, new text or logos, weapons, crowds in danger.
 ```
 
-Короткая версия:
+Short version:
 ```
 8-second photorealistic cinematic shot, f/1.2 shallow focus: Wen the grey-white cat hero flies over a sunny city in a blue suit with a cape, transforms mid-air into a glowing butterfly-wing suit holding blue energy above smiling people, then lands on a square in a white astronaut suit as laughing children run to hug him; he waves and smiles at the camera. Same face and "wen" chest panel throughout, no new text. Wind, a soft chime, cheering and laughter.
 ```
 
-## 2. Вырезка героев на белом фоне
+## 2. Cut-out of the heroes on a white background
 
-Загрузить один триптих как референс.
+Upload one triptych as the reference.
 
 ```
 Using the reference image, cut out the hero Wen from each of the three panels and place the three full-body figures side by side on a pure white background (#FFFFFF), evenly spaced, same scale, facing the viewer, in this order: blue hero suit with cape (flying pose), butterfly-wing suit with the glowing energy sphere, white astronaut suit. Keep every detail exactly as in the reference: face, turquoise eyes, red-orange inner ears, forehead mark, smile, suits, wings, the "wen" chest panel. Clean crisp edges around fur, cape and translucent wings, no halo or leftover background, no people, no buildings, no sky. Only a very soft contact shadow under each figure, or none. Photorealistic cinematic rendering, studio light, sharp focus. No text, no logos added, no watermark. Wide 16:9.
 ```
 
-Если нужен один герой на отдельном кадре:
+If you need a single hero in a separate frame:
 ```
 From the reference image, isolate only the hero Wen in the [blue hero suit with cape | butterfly-wing suit | white astronaut suit], full body, centered on a pure white background (#FFFFFF), exact same appearance, clean edges, no other people or objects, no text. Square 1:1.
 ```
 
-После вырезки можно прислать файлы — соберу из них карточки и стикеры в стиле альманаха.
+After the cut-out, send the files and they will be assembled into cards and stickers in the almanac style.

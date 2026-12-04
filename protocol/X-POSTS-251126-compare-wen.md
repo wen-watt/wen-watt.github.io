@@ -23,4 +23,4 @@ Read it, check it, decide for yourself.
 wen-watt.github.io/posts/compare-wen-with-any-solana-token.html
 
 
-Обе ссылки показывают обложку wen-media-f/compare-wen-arrives-og.jpg (og:image / twitter:image).
+Both links show the cover wen-media-f/compare-wen-arrives-og.jpg (og:image / twitter:image).

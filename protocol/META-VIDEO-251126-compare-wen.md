@@ -1,22 +1,22 @@
-# Метаданные ролика «Compare WEN — Open your mind» · YouTube · X · TikTok
+# Metadata for the video "Compare WEN — Open your mind" · YouTube · X · TikTok
 
-25.11.2026 · Wen Almanac · ролик о странице https://wen-watt.github.io/compare-wen.html
+25.11.2026 · Wen Almanac · a video about the page https://wen-watt.github.io/compare-wen.html
 
-Тексты для площадок на английском, как и сайт. Цен, прогнозов и призывов купить нет. Везде одна мысль: прочитай сеть, сравни, реши сам.
+Platform texts are in English, like the site. No prices, forecasts or calls to buy. One idea everywhere: read the chain, compare, decide yourself.
 
-Файлы: горизонтальный 16:9 (1920×1080) — для YouTube и X; вертикальный 9:16 (1080×1920) — для YouTube Shorts, TikTok и X с телефона.
+Files: horizontal 16:9 (1920×1080) for YouTube and X; vertical 9:16 (1080×1920) for YouTube Shorts, TikTok and X from a phone.
 
 ---
 
-## YouTube · горизонтальный ролик
+## YouTube · horizontal video
 
-**Название** (до 100 символов):
+**Title** (up to 100 characters):
 > Compare WEN with Any Solana Token · Read the Chain, Open Your Mind
 
-Запасное:
+Alternative:
 > Names Can Be Copied. Token Powers Cannot Hide. · Compare WEN
 
-**Описание:**
+**Description:**
 ```
 Names, tickers and logos can be copied. The powers written into a token cannot hide.
 
@@ -42,21 +42,21 @@ Educational content, not financial advice. Graphics made with AI image tools fro
 #Solana #WEN #Web3
 ```
 
-**Теги** (через запятую, до 500 символов):
+**Tags** (comma-separated, up to 500 characters):
 > compare tokens, Solana, Solana token, token checker, mint authority, freeze authority, Token-2022, transfer hook, permanent delegate, WEN, WEN coin, Wen New Standard, WNS, Wen Almanac, crypto education, on-chain, read the chain, IQ.wiki
 
-**Категория:** Образование (или Наука и техника). **Язык:** английский.
-**Обложка:** постер `compare-wen-poster-1.jpg` (или кадр финальной карточки). Если нужна обложка ровно 1280×720 — скажите, сделаю.
-**Главы:** не ставить — у YouTube каждая глава должна быть не короче 10 секунд, а сцены ролика короче.
-**«Изменённый или синтетический контент»:** не обязателен для явно мультяшной графики; по желанию можно отметить «да» ради прозрачности. В описании это уже сказано.
-**Аудитория:** «не для детей» (тема — криптотокены).
+**Category:** Education (or Science & Technology). **Language:** English.
+**Thumbnail:** the poster `compare-wen-poster-1.jpg` (or the final card frame). An exact 1280×720 thumbnail can be made on request.
+**Chapters:** none — YouTube needs each chapter to be at least 10 seconds, and the scenes are shorter.
+**"Altered or synthetic content":** not required for clearly cartoon graphics; optionally tick "yes" for transparency. The description already says so.
+**Audience:** "not made for kids" (the topic is crypto tokens).
 
-## YouTube Shorts · вертикальный ролик
+## YouTube Shorts · vertical video
 
-**Название:**
+**Title:**
 > Names can be copied. Token powers cannot hide. #Shorts
 
-**Описание:**
+**Description:**
 ```
 Compare WEN with any Solana token, read live from the chain. 14 properties in plain words, programs around WEN checked live, 20 almanac facts, IQ.wiki pages. No prices, no wallet. Free and open.
 
@@ -65,15 +65,15 @@ https://wen-watt.github.io/compare-wen.html
 Educational content, not financial advice.
 #Shorts #Solana #WEN
 ```
-Ссылку в Shorts можно добавить ещё как «связанное видео» на горизонтальный ролик.
+In Shorts the horizontal video can also be added as the "related video".
 
 ---
 
 ## X
 
-Видео загрузить в пост (горизонтальное или вертикальное), ссылку на сайт — в тексте. Превью страницы при видео не показывается, поэтому ссылка просто текстом.
+Upload the video into the post (horizontal or vertical), with the site link in the text. With a video the page preview is not shown, so the link is plain text.
 
-**Пост с видео** (до 280 символов):
+**Post with video** (up to 280 characters):
 ```
 Names can be copied. The powers inside a token cannot hide. 🐱🛰️
 
@@ -84,32 +84,32 @@ Compare. Open your mind.
 wen-watt.github.io/compare-wen.html
 ```
 
-**Ответ под постом** (по желанию):
+**Reply under the post** (optional):
 ```
 What it reads: mint & freeze authority, transfer fee, permanent delegate, transfer hook, extensions, metadata. Plus the programs built around WEN, 20 almanac facts and IQ.wiki pages.
 
 The one real WEN: WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk
 ```
-Описание видео для незрячих в X («Add description») для видео недоступно; если появится — текст: «Animated Wen cat arrives on Earth through a field of stars and code; text cards: Names can be copied. The powers inside a token cannot hide. Compare. Open your mind.»
+Alt text on X ("Add description") is not available for video; if it appears, the text: «Animated Wen cat arrives on Earth through a field of stars and code; text cards: Names can be copied. The powers inside a token cannot hide. Compare. Open your mind.»
 
 ---
 
-## TikTok · вертикальный ролик
+## TikTok · vertical video
 
-**Подпись** (короткая, ссылки в TikTok не кликабельны):
+**Caption** (short; links in TikTok are not clickable):
 ```
 Names can be copied. Token powers cannot hide. 🐱🛰️ Compare WEN with any Solana token, read live from the chain. Every row in plain words. No prices, no wallet. Link in bio: wen-watt.github.io/compare-wen.html · Educational, not financial advice.
 #solana #crypto #web3 #learnontiktok #cat
 ```
-**Обложка:** кадр «OPEN YOUR MIND.» или финальная карточка.
-**Ярлык «Создано ИИ»:** включить (графика сделана ИИ-инструментами) — это требование TikTok к ИИ-контенту и наша прозрачность.
-**Ссылка:** поставить wen-watt.github.io/compare-wen.html в профиль (link in bio).
-**Звук:** оригинальный звук ролика; чужую музыку из библиотеки поверх не добавлять, чтобы не перекрыть удары на словах.
+**Cover:** the "OPEN YOUR MIND." frame or the final card.
+**"AI-generated" label:** on (the graphics were made with AI tools) — TikTok requires it for AI content, and it is our transparency.
+**Link:** put wen-watt.github.io/compare-wen.html in the profile (link in bio).
+**Sound:** the video's original sound; do not add library music on top, so the beats on the words are not covered.
 
 ---
 
-## Общие правила публикации
+## General publishing rules
 
-- Не обещать доходов, не сравнивать цены, не называть другие токены плохими. Фраза «No record in the Wen Almanac» значит только «у нас нет записи».
-- Ответы на комментарии — со ссылкой на страницу сравнения: «прочитай сам».
-- После публикации прислать ссылки на ролики — добавлю их в sources.html и в пост.
+- Do not promise returns, compare prices or call other tokens bad. "No record in the Wen Almanac" only means "we have no record".
+- Replies to comments link to the comparison page: "read it yourself".
+- After publishing, send the video links — they go into sources.html and the post.

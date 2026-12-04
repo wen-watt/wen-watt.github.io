@@ -1,41 +1,41 @@
-# Статья №10 (dev.to + Hashnode, рерайт-модель, 4 языка): Стадия 8, касса для магазинов
+# Article No. 10 (dev.to + Hashnode, rewrite model, 4 languages): Stage 8, a checkout for shops
 
-Это одна статья на четырёх языках. Основной язык английский, ниже идут итальянский, китайский и корейский; вверху ссылки-якоря на разделы.
-- **dev.to** — для разработчиков: как устроен плагин, с кодом.
-- **Hashnode** — рерайт для владельцев магазинов, без кода, с таблицей «что получает владелец».
+One article in four languages. The main language is English, followed by Italian, Chinese and Korean; anchor links to the sections are at the top.
+- **dev.to** — for developers: how the plugin works, with code.
+- **Hashnode** — a rewrite for shop owners, no code, with a "what the owner gets" table.
 
-В обеих статьях одна ссылка на сайт: lab/shop-integration.html.
+Both articles carry one link to the site: lab/shop-integration.html.
 
-## №10 · dev.to
-- **Заголовок:** A receive-only Solana Pay gateway for WooCommerce, and a skill that installs it
-- **Теги (4):** solana, woocommerce, php, ai
-- **Обложка:** 10-devto-cover-1000x420.png
-- **Текст:** 10-devto-receive-only-woocommerce-gateway-BODY.md. Вставить целиком; заголовок и теги ввести в отдельные поля.
+## No. 10 · dev.to
+- **Title:** A receive-only Solana Pay gateway for WooCommerce, and a skill that installs it
+- **Tags (4):** solana, woocommerce, php, ai
+- **Cover:** 10-devto-cover-1000x420.png
+- **Body:** 10-devto-receive-only-woocommerce-gateway-BODY.md. Paste it whole; enter the title and tags in their own fields.
 
-## №10 · Hashnode
-- **Заголовок:** A free crypto checkout for your shop: Solana Pay for WooCommerce, no fee, no middleman
-- **Подзаголовок:** Buyers pay straight into your wallet, the shop checks the chain itself, and an AI skill sets it up safely (EN · IT · 中文 · 한국어)
-- **Теги:** solana, ecommerce, woocommerce, web3, ai
-- **Обложка:** 10-hashnode-cover-1600x840.png
-- **Текст:** 10-hashnode-free-crypto-checkout-for-your-shop-BODY.md
+## No. 10 · Hashnode
+- **Title:** A free crypto checkout for your shop: Solana Pay for WooCommerce, no fee, no middleman
+- **Subtitle:** Buyers pay straight into your wallet, the shop checks the chain itself, and an AI skill sets it up safely (EN · IT · 中文 · 한국어)
+- **Tags:** solana, ecommerce, woocommerce, web3, ai
+- **Cover:** 10-hashnode-cover-1600x840.png
+- **Body:** 10-hashnode-free-crypto-checkout-for-your-shop-BODY.md
 
-## Картинки (`10-images.zip`)
-В тексте уже стоят строки `![alt](10-img-...jpg)`. Загрузи картинку в редактор и замени этой ссылкой путь в скобках. Подписи не нужны.
+## Images (`10-images.zip`)
+The text already contains `![alt](10-img-...jpg)` lines. Upload the image in the editor and replace the path in brackets with its link. No captions needed.
 
-| Файл | Где | alt (EN) |
+| File | Where | alt (EN) |
 |---|---|---|
-| 10-img-01-order-page.jpg | dev.to: «The order page»; Hashnode: «What the buyer sees» | Order page of Wen Counter Pay on devnet, QR blurred, marked SAMPLE |
-| 10-img-02-skill-install.jpg | раздел про скилл (в обеих статьях) | Installing the wen-counter-shop skill with npx skills add |
-| 10-img-03-stage8-page.jpg | Hashnode, в конце; на dev.to по желанию | The Stage 8 page of the Wen Open Lab |
+| 10-img-01-order-page.jpg | dev.to: "The order page"; Hashnode: "What the buyer sees" | Order page of Wen Counter Pay on devnet, QR blurred, marked SAMPLE |
+| 10-img-02-skill-install.jpg | the skill section (both articles) | Installing the wen-counter-shop skill with npx skills add |
+| 10-img-03-stage8-page.jpg | Hashnode, at the end; dev.to optional | The Stage 8 page of the Wen Open Lab |
 
-QR на картинке размыт и помечен SAMPLE (наше правило). Скрин терминала собран заново, без имени пользователя и компьютера.
+The QR in the image is blurred and marked SAMPLE (our rule). The terminal screenshot was rebuilt without the user or computer name.
 
-Обложки собраны из Wen Cosmic Art: на dev.to — «Shelter» и «Magazine» (эти кадры ещё не были на обложках), на Hashnode — они же в обратном порядке.
+Covers are made from Wen Cosmic Art: dev.to uses "Shelter" and "Magazine" (frames not yet used on covers), Hashnode uses the same two in reverse order.
 
-## После выхода
-Пришли обе ссылки. Я сделаю:
-- карточки в sources.html;
-- ссылку со страницы Стадии 8 (на 4 языках);
-- малый пакет с IndexNow.
+## After publishing
+Send both links. Then:
+- cards in sources.html;
+- a link from the Stage 8 page (in 4 languages);
+- a small package with IndexNow.
 
-Правила те же: без цен, прогнозов, бирж и личных имён; одна ссылка на сайт. Чужие решения не называем.
+Same rules: no prices, forecasts, exchanges or personal names; one link to the site. We do not name other people's solutions.

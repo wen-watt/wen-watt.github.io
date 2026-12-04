@@ -1,15 +1,15 @@
-# GitHub Release · Wen Counter Pay 0.2.0 (для владельца)
+# GitHub Release · Wen Counter Pay 0.2.0 (for the owner)
 
-Из сессии Claude создавать релизы GitHub не разрешено (403), поэтому релиз публикует владелец, ~1 минута.
+A Claude session is not allowed to create GitHub releases (403), so the owner publishes the release; about 1 minute.
 
 1. https://github.com/wen-watt/wen-watt.github.io/releases/new
-2. Choose a tag → ввести **wen-counter-pay-v0.2.0** → Create new tag (target: main).
+2. Choose a tag → type **wen-counter-pay-v0.2.0** → Create new tag (target: main).
 3. Release title: **Wen Counter Pay 0.2.0 (pre-release, devnet test pending)**
-4. Описание — текст ниже целиком.
-5. Attach binaries: файл **integrations/woocommerce/wen-counter-pay.zip** из репозитория (скачать: https://github.com/wen-watt/wen-watt.github.io/raw/main/integrations/woocommerce/wen-counter-pay.zip).
-6. Отметить **Set as a pre-release** → Publish release.
+4. Description: the whole text below.
+5. Attach binaries: the file **integrations/woocommerce/wen-counter-pay.zip** from the repository (download: https://github.com/wen-watt/wen-watt.github.io/raw/main/integrations/woocommerce/wen-counter-pay.zip).
+6. Tick **Set as a pre-release** → Publish release.
 
-SHA-256 архива: `034db423a08dba59713470d29f35c05386f4eef8851a01eae7af7e47ca8e1130`
+Archive SHA-256: `034db423a08dba59713470d29f35c05386f4eef8851a01eae7af7e47ca8e1130`
 
 ---
 

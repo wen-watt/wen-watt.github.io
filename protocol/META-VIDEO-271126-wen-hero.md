@@ -1,16 +1,16 @@
-# Ролик «Bring the truth · Believe in yourself · Be kind» · TikTok · YouTube · X
+# Video "Bring the truth · Believe in yourself · Be kind" · TikTok · YouTube · X
 
-27.11.2026 · файл: wen-hero-truth-belief-kindness-vertical.mp4 (1080×1920, 30 с)
-Тексты на английском. Без цен и призывов покупать: добрые слова героя Wen.
+27.11.2026 · file: wen-hero-truth-belief-kindness-vertical.mp4 (1080×1920, 30 s)
+Texts in English. No prices or calls to buy: kind words from Wen the hero.
 
 ---
 
 ## YouTube Shorts
 
-**Название** (до 100):
+**Title** (up to 100):
 > Wen the Cat Hero Came to Earth: Bring the Truth, Believe in Yourself, Be Kind #Shorts
 
-**Описание:**
+**Description:**
 ```
 A hero fell from the sky, became light, and walked among us: New York, London, Paris, Istanbul, Dubai.
 
@@ -26,30 +26,30 @@ Cinematic Wen hero art and video made with AI tools from the Wen character; edit
 #Shorts #WenSays #BeKind
 ```
 
-**Теги:**
+**Tags:**
 > wen cat, cat hero, superhero cat, astronaut cat, be kind, believe in yourself, tell the truth, motivation, positive vibes, cinematic, ai animation, world cities, wen says, wen almanac
 
-**Категория:** Фильмы и анимация (или Люди и блоги). **Аудитория:** «не для детей».
-**«Изменённый или синтетический контент»:** отметить «да» (кинематографическая ИИ-графика).
-**Связанное видео:** горизонтальный ролик Compare WEN (youtu.be/BbK2GjT5J6g).
+**Category:** Film & Animation (or People & Blogs). **Audience:** "not made for kids".
+**"Altered or synthetic content":** tick "yes" (cinematic AI graphics).
+**Related video:** the horizontal Compare WEN video (youtu.be/BbK2GjT5J6g).
 
 ---
 
 ## TikTok
 
-**Подпись:**
+**Caption:**
 ```
 A hero fell from the sky and walked through 5 cities 🦸🐱🚀 New York · London · Paris · Istanbul · Dubai. Wen says: bring the truth, believe in yourself, be kind 💙✨ Which one do you need today? 👇
 #wensays #bekind #believeinyourself #cathero #motivation
 ```
-**Обложка:** кадр с полётом или «Be kind.»
-**Ярлык «Создано ИИ»:** включить.
-**Звук:** оригинальный звук ролика, без музыки из библиотеки поверх.
-**Ссылка:** wen-watt.github.io/wen-says/ — в профиль.
+**Cover:** the flight frame or "Be kind."
+**"AI-generated" label:** on.
+**Sound:** the video's original sound, no library music on top.
+**Link:** wen-watt.github.io/wen-says/ — in the profile.
 
 ---
 
-## X · пост 1 (со ссылкой на YouTube)
+## X · post 1 (with the YouTube link)
 ```
 🦸🐱 A hero fell from the sky…
 ✨ became light…
@@ -63,7 +63,7 @@ Wen says:
 ▶️ [YOUTUBE_LINK]
 ```
 
-## X · пост 2 (со ссылкой на TikTok)
+## X · post 2 (with the TikTok link)
 ```
 🌍 New York → London → Paris → Istanbul → Dubai 🐾
 
@@ -75,5 +75,5 @@ Which one do you need today? 👇
 🎬 [TIKTOK_LINK]
 ```
 
-Вместо [YOUTUBE_LINK] и [TIKTOK_LINK] подставить ссылки после публикации. Если загружать видео прямо в X, ссылку можно оставить как дополнительную.
-После публикации прислать ссылки → добавлю ролик в раздел видео Лаборатории (4 языка), на страницу wen-says и в sources.html.
+Replace [YOUTUBE_LINK] and [TIKTOK_LINK] with the links after publishing. If the video is uploaded straight to X, the link can stay as an extra.
+After publishing, send the links → the video goes into the Lab video section (4 languages), the wen-says page and sources.html.

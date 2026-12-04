@@ -1,58 +1,58 @@
-# Языки wen-crypto.com и рынки: где технология уместна, где конфликт
+# wen-crypto.com languages and markets: where the technology fits and where it conflicts
 
-Дата: 24.11.2026. Сначала анализ, удаления пока не было. Это обзор открытых источников, а не юридическое заключение.
+Date: 24.11.2026. Analysis first; nothing has been removed yet. This is a review of open sources, not a legal opinion.
 
-## Главный вывод
+## Main conclusion
 
-Конфликт определяется не языком, а слоем деятельности.
+Conflict depends not on the language but on the layer of activity.
 
-1. **Информация и образование.** Сайт объясняет историю, технологию и проверку адреса, без цен и без продаж. Почти нигде такой контент не запрещён.
-2. **Владение и торговля.** Разрешены в большинстве наших рынков, часто с лицензированием бирж.
-3. **Платежи криптой за товары.** Это главный слой конфликта, и он касается наших инструментов: Wen Counter, плагина для WooCommerce и скилла. В ряде стран платить криптой за товары прямо запрещено, даже где владеть ею можно.
+1. **Information and education.** The site explains history, technology and address checks, with no prices and no sales. Such content is banned almost nowhere.
+2. **Holding and trading.** Allowed in most of our markets, often with exchange licensing.
+3. **Paying for goods with crypto.** This is the main layer of conflict, and it concerns our tools: Wen Counter, the WooCommerce plugin and the skill. Several countries directly ban paying for goods with crypto, even where holding it is legal.
 
-Поэтому удалять язык имеет смысл там, где проблема в самом рынке (санкции). Там, где ограничены только платежи, лучше оставить язык и добавить региональную оговорку у блока «Бесплатные инструменты».
+So removing a language makes sense where the problem is the market itself (sanctions). Where only payments are restricted, it is better to keep the language and add a regional note next to the "Free tools" block.
 
-## Шкала
+## Scale
 
-- 🟢 открыто или регулируется: информация, владение и торговля в рамках закона
-- 🟡 владеть и торговать можно, но платежи криптой за товары запрещены или ограничены
-- 🔴 запрет на операции либо санкционный риск
+- 🟢 open or regulated: information, holding and trading within the law
+- 🟡 holding and trading allowed, but paying for goods with crypto is banned or restricted
+- 🔴 transactions banned or sanctions risk
 
-## Языки и их основные рынки
+## Languages and their main markets
 
-| Язык | Основные рынки | Статус | Коротко |
+| Language | Main markets | Status | In short |
 |---|---|---|---|
-| ar (оставляем) | ОАЭ; также Египет, Кувейт, Бахрейн, Саудовская Аравия | 🟢/🟡 | ОАЭ: регулируемый хаб (VARA, ЦБ ОАЭ). С сентября 2026 розничные платежи только лицензированными дирхамовыми токенами. Кувейт запрещает виртуальные активы, Бахрейн лицензирует. |
-| fa | Иран; также Афганистан, Таджикистан, диаспора | 🔴 | Санкции США против криптосектора Ирана в 2026: кошельки ЦБ Ирана, крупнейшие биржи Nobitex, Wallex, Bitpin, Ramzinex. Казначейство расширило полномочия санкционировать любых участников иранского криптосектора. |
-| ur | Пакистан; также Индия | 🟢 | Virtual Assets Act 2026: PVARA стал постоянным регулятором и лицензирует. Сервисы для пакистанских пользователей требуют авторизации PVARA. Летом 2026 богослов высказался против криптоплатежей. |
-| zh (упрощённый) | Китай (материк); также Сингапур, Малайзия | 🔴 материк / 🟢 остальные | Материк: запрет криптобизнеса с 2021. В феврале 2026 запрет расширен на юаневые стейблкоины и токенизацию реальных активов. |
-| hi, mr, te, ta, gu, pa | Индия; ta — также Шри-Ланка и Сингапур | 🟡 | Владеть законно, законным платёжным средством крипта не является. Налог 30% и 1% TDS, обязательная регистрация в FIU-IND. Отдельного закона нет. |
-| bn | Бангладеш; также Западная Бенгалия (Индия) | 🔴 Бангладеш / 🟡 Индия | Bangladesh Bank: операции с виртуальными активами не разрешены, регулятор против. |
-| id, jv | Индонезия | 🟡 | Торговля законна под надзором OJK (закон 2026 усилил контроль). Платить криптой запрещено, это контролирует Bank Indonesia. |
-| vi | Вьетнам | 🟡 | С 01.01.2026 крипта признана законом. Идёт строгая пятилетняя пилотная программа (Resolution 05/2025), платёжным средством крипта не является. |
-| tr | Турция | 🟡 | Торговля законна и лицензируется. Запрет ЦБ 2021 года на платежи криптой действует по состоянию на ноябрь 2026. |
-| th | Таиланд | 🟡 | Платежи криптой за товары запрещены с апреля 2022. |
-| ha | Нигерия | 🟢 | Закон ISA 2025 сделал SEC регулятором цифровых активов. |
-| sw | Кения, Танзания | 🟢 | VASP Act вступил в силу в ноябре 2025, регламент принят в июле 2026, лицензии обязательны с 04.11.2026. |
-| tl | Филиппины | 🟢 | Лицензирование криптопровайдеров (BSP, SEC). Это данные из прошлых знаний, в этот раз не перепроверял. |
-| ja | Япония | 🟢 | Лицензирование FSA. |
-| ko | Корея | 🟢 | Лицензирование и закон о защите пользователей. |
-| es, pt, fr, de, it, pl | ЕС (MiCA), Латинская Америка, Бразилия, Африка | 🟢 | MiCA в ЕС. Бразилия регулирует через ЦБ. В отдельных странах Африки свои правила. |
+| ar (kept) | UAE; also Egypt, Kuwait, Bahrain, Saudi Arabia | 🟢/🟡 | UAE: a regulated hub (VARA, UAE central bank). From September 2026, retail payments only in licensed dirham tokens. Kuwait bans virtual assets, Bahrain licenses them. |
+| fa | Iran; also Afghanistan, Tajikistan, diaspora | 🔴 | 2026 US sanctions on Iran's crypto sector: central bank wallets, the largest exchanges Nobitex, Wallex, Bitpin, Ramzinex. The Treasury widened its power to sanction any participant in Iran's crypto sector. |
+| ur | Pakistan; also India | 🟢 | Virtual Assets Act 2026: PVARA became a permanent regulator and licenses. Services for Pakistani users need PVARA authorisation. In summer 2026 a religious scholar spoke against crypto payments. |
+| zh (simplified) | China (mainland); also Singapore, Malaysia | 🔴 mainland / 🟢 others | Mainland: crypto business banned since 2021. In February 2026 the ban was extended to yuan stablecoins and tokenisation of real-world assets. |
+| hi, mr, te, ta, gu, pa | India; ta also Sri Lanka and Singapore | 🟡 | Holding is legal; crypto is not legal tender. 30% tax and 1% TDS, mandatory FIU-IND registration. No dedicated law. |
+| bn | Bangladesh; also West Bengal (India) | 🔴 Bangladesh / 🟡 India | Bangladesh Bank: virtual-asset transactions are not permitted; the regulator is against them. |
+| id, jv | Indonesia | 🟡 | Trading is legal under OJK supervision (a 2026 law tightened control). Paying with crypto is banned; Bank Indonesia enforces this. |
+| vi | Vietnam | 🟡 | Crypto recognised by law from 01.01.2026. A strict five-year pilot is under way (Resolution 05/2025); crypto is not a means of payment. |
+| tr | Turkey | 🟡 | Trading is legal and licensed. The 2021 central bank ban on crypto payments still applies as of November 2026. |
+| th | Thailand | 🟡 | Paying for goods with crypto banned since April 2022. |
+| ha | Nigeria | 🟢 | The ISA 2025 law made the SEC the digital-asset regulator. |
+| sw | Kenya, Tanzania | 🟢 | The VASP Act took effect in November 2025, regulations adopted July 2026, licences mandatory from 04.11.2026. |
+| tl | Philippines | 🟢 | Licensing of crypto providers (BSP, SEC). From earlier knowledge; not rechecked this time. |
+| ja | Japan | 🟢 | FSA licensing. |
+| ko | Korea | 🟢 | Licensing and a user-protection law. |
+| es, pt, fr, de, it, pl | EU (MiCA), Latin America, Brazil, Africa | 🟢 | MiCA in the EU. Brazil regulates through its central bank. Some African countries have their own rules. |
 
-## Рекомендации
+## Recommendations
 
-1. **fa (персидский) удалить.** Это единственный язык, чей главный рынок под жёсткими и расширяющимися санкциями именно в криптосекторе. Наши платёжные инструменты рядом с ним создают репутационный и санкционный риск.
-2. **ur (урду) решение за владельцем.** По данным 2026 года Пакистан не запрещает, а легализовал и регулирует крипту, поэтому конфликта по рынку нет. Удаление по признаку арабской письменности допустимо, но данными не требуется.
-3. **ar (арабский) оставить**, как решено: ОАЭ — главный регулируемый рынок региона.
-4. **Языки не удалять ради платёжных ограничений** (tr, th, id, jv, vi, hindi-группа, bn). Вместо этого:
-   - добавить на всех языках короткую региональную оговорку у блока «Бесплатные инструменты»: «В ряде стран оплата товаров криптоактивами запрещена или требует лицензии (например, Турция, Таиланд, Индонезия, материковый Китай, Бангладеш). Перед использованием Wen Counter проверьте местные правила.»;
-   - в скилле wen-counter-shop добавить шаг: перед настройкой спросить страну магазина и предупредить, если там действует запрет на криптоплатежи.
-5. **Свободное место (30-й слот).** zh-Hant (традиционный китайский) подходит лучше всего: Гонконг лицензирует стейблкоины (первые лицензии с 10.04.2026), Тайвань открыт. Это даёт китайскоязычной аудитории версию для регулируемых рынков.
+1. **Remove fa (Persian).** It is the only language whose main market is under strict and widening sanctions specifically in the crypto sector. Our payment tools next to it create reputational and sanctions risk.
+2. **ur (Urdu): the owner decides.** According to 2026 data, Pakistan does not ban but has legalised and regulates crypto, so there is no market conflict. Removing it because of the Arabic script is acceptable but not required by the data.
+3. **Keep ar (Arabic)**, as decided: the UAE is the region's main regulated market.
+4. **Do not remove languages because of payment restrictions** (tr, th, id, jv, vi, the Hindi group, bn). Instead:
+   - add a short regional note in every language next to the "Free tools" block: "In some countries paying for goods with crypto assets is banned or requires a licence (for example Turkey, Thailand, Indonesia, mainland China, Bangladesh). Check local rules before using Wen Counter.";
+   - add a step to the wen-counter-shop skill: before setup, ask the shop's country and warn if crypto payments are banned there.
+5. **Free slot (the 30th).** zh-Hant (Traditional Chinese) fits best: Hong Kong licenses stablecoins (first licences from 10.04.2026), Taiwan is open. This gives the Chinese-speaking audience a version for regulated markets.
 
-## Итог счёта при рекомендации 1 + 2 (fa и ur удалить)
+## Count with recommendations 1 + 2 (remove fa and ur)
 
-en + 25 языков + Wen Loop = 27. С zh-Hant будет 28.
+en + 25 languages + Wen Loop = 27. With zh-Hant: 28.
 
-## Источники
+## Sources
 
-The Block, Dawn, CryptoSlate (Пакистан); Dhaka Tribune, The Business Standard (Бангладеш); Baker McKenzie, Watson Farley & Williams, Conventus Law (Вьетнам); Chambers 2026, CryptoSlate (Турция); US Treasury, TRM Labs, Decrypt (Иран); The Block, Decrypt, East Asia Forum (Китай и Гонконг); DLA Piper, Chambers, Amina (ОАЭ и Персидский залив); DFDL (Индонезия); PYMNTS, The Thaiger (Таиланд); Standard Media, Afriwise, Bowmans (Кения); TechCabal (Нигерия); CryptoSlate, Cyril Amarchand, Analytics Insight (Индия).
+The Block, Dawn, CryptoSlate (Pakistan); Dhaka Tribune, The Business Standard (Bangladesh); Baker McKenzie, Watson Farley & Williams, Conventus Law (Vietnam); Chambers 2026, CryptoSlate (Turkey); US Treasury, TRM Labs, Decrypt (Iran); The Block, Decrypt, East Asia Forum (China and Hong Kong); DLA Piper, Chambers, Amina (UAE and the Gulf); DFDL (Indonesia); PYMNTS, The Thaiger (Thailand); Standard Media, Afriwise, Bowmans (Kenya); TechCabal (Nigeria); CryptoSlate, Cyril Amarchand, Analytics Insight (India).

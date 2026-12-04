@@ -1,6 +1,6 @@
-# Промт для видео (Gemini · Veo) · «Wen arrives on Earth»
+# Video prompt (Gemini · Veo) · "Wen arrives on Earth"
 
-Исходник: картинка с котом-космонавтом и котом в вязаном костюме (b_Create_one_cinematic). Загрузить её как первый кадр (image-to-video). 8 секунд, 16:9 или 9:16.
+Source: the picture with the astronaut cat and the cat in a knitted suit (b_Create_one_cinematic). Upload it as the first frame (image-to-video). 8 seconds, 16:9 or 9:16.
 
 ```
 Animate this image as an 8-second cinematic shot. Keep both cats exactly on-model: same faces, turquoise eyes, red-orange inner ears, forehead mark, ":3" smile, suits and colours. Keep the small "wen" chest panel readable and unchanged. No new text or logos.
@@ -15,7 +15,7 @@ Sound: soft ambient space pad, gentle shimmering whoosh of the energy streams, a
 Avoid: distortion of faces, extra limbs, flicker, morphing suits, explosions, weapons, any text other than the original "wen".
 ```
 
-Короткая версия (если лимит символов):
+Short version (if there is a character limit):
 
 ```
 8-second shot from this image: the astronaut cat waves while floating down to Earth on soft blue-turquoise energy streams; spaceships glide behind; the knitted-suit cat on the glowing pad looks up and lights the way; the astronaut lands softly, both smile at the camera at sunrise. Slow push-in, smooth, 3D animated film look. Keep characters and the "wen" panel unchanged, no new text. Ambient space sound, soft whoosh, landing chime, a tiny "mew".
