@@ -5,7 +5,7 @@ Node 22, no dependencies, no network, no keys. Not deployed anywhere. Not audite
 
 ```bash
 cd lab/code
-npm run test:qws      # 24 checks
+npm run test:qws      # 25 checks
 ```
 
 | File | What it models |
