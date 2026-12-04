@@ -211,11 +211,11 @@ const SNAP = new URL('./wen-mint-snapshot.json', import.meta.url);
 if (!existsSync(SNAP)) {
   n++; skipped++; console.log(`SKIP  ${String(n).padStart(2, '0')} CheckWen on the dated offline snapshot  [no snapshot file yet: not counted as a pass]`);
 } else {
-  const snap = JSON.parse(readFileSync(SNAP, 'utf8')) as { slot: number; owner: string; lamports: string; base64: string };
+  const snap = JSON.parse(readFileSync(SNAP, 'utf8')) as { slot: number; owner: string; lamports: string | null; base64: string };
   const sd = Buffer.from(snap.base64, 'base64');
-  svm.setAccount({ address: address(WEN_MINT.toBase58()), data: sd, executable: false, lamports: lamports(BigInt(snap.lamports)), programAddress: address(snap.owner), space: BigInt(sd.length) });
+  svm.setAccount({ address: address(WEN_MINT.toBase58()), data: sd, executable: false, lamports: lamports(snap.lamports ? BigInt(snap.lamports) : svm.minimumBalanceForRentExemption(BigInt(sd.length))), programAddress: address(snap.owner), space: BigInt(sd.length) });
   r = checkWen(WEN_MINT);
-  check('CheckWen passes on the dated offline snapshot of the WEN mint', snap.owner === TOKEN_PROGRAM.toBase58() && accepted(r), `snapshot slot ${snap.slot}, supply ${sd.readBigUInt64LE(36)}`);
+  check('CheckWen passes on the dated offline snapshot of the WEN mint', snap.owner === TOKEN_PROGRAM.toBase58() && accepted(r), `snapshot slot ${snap.slot}, supply ${sd.readBigUInt64LE(36)}, old mint-authority key bytes still present: ${sd.subarray(4, 36).some((x) => x !== 0) ? 'yes' : 'no'}`);
   if (live) {
     const ld = live.data;
     const sameFacts = ld.length === sd.length && ld.subarray(0, 36).equals(sd.subarray(0, 36)) && ld.subarray(44).equals(sd.subarray(44));

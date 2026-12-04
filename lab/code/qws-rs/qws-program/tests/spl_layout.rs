@@ -60,3 +60,34 @@ fn a_removed_authority_may_leave_old_bytes_and_still_means_none() {
     assert_eq!((f.mint_authority, f.freeze_authority), (None, None));
     assert_eq!(wen_custody::check_is_wen(&f), Ok(()));
 }
+
+/// The live WEN mint, copied from Solana mainnet at slot 477,533,685 (2026-12-05), see
+/// tests-svm/wen-mint-snapshot.json. Copied from the chain, never rebuilt from fields.
+const LIVE_WEN_MINT_HEX: &str = "00000000f6fbafa8e3b1aa2f417a79dc4c78126e7a1f0b8d22043815bc5b84a2dfa98f21aed041607b7a02010501000000000000000000000000000000000000000000000000000000000000000000000000";
+
+fn hex(s: &str) -> Vec<u8> {
+    (0..s.len()).step_by(2).map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap()).collect()
+}
+
+#[test]
+fn the_live_wen_mint_snapshot_reads_the_same_in_both_readers() {
+    let d = hex(LIVE_WEN_MINT_HEX);
+    assert_eq!(d.len(), Mint::LEN);
+    assert!(d[4..36].iter().any(|&b| b != 0), "old mint-authority key bytes are still there");
+    let m = Mint::unpack(&d).unwrap();
+    assert_eq!((m.mint_authority, m.freeze_authority, m.decimals, m.supply), (COption::None, COption::None, 5, 72_755_214_305_841_326));
+    let f = wen_custody::parse(WEN_MINT, TOKEN_PROGRAM, &d).unwrap();
+    assert_eq!((f.mint_authority, f.freeze_authority, f.supply), (None, None, 72_755_214_305_841_326));
+    assert_eq!(wen_custody::check_is_wen(&f), Ok(()));
+}
+
+#[test]
+fn two_live_readings_show_supply_only_went_down() {
+    // Reading 1: v3 run, mainnet slot 477,517,132, supply 72,755,214,485,107,483 (from the unedited log).
+    // Reading 2: the snapshot above, slot 477,533,685.
+    let later = wen_custody::parse(WEN_MINT, TOKEN_PROGRAM, &hex(LIVE_WEN_MINT_HEX)).unwrap();
+    let mut earlier = later;
+    earlier.supply = 72_755_214_485_107_483;
+    let burned = wen_custody::check_history((477_517_132, &earlier), (477_533_685, &later)).unwrap();
+    assert_eq!(burned, 179_266_157); // about 1,792.66 WEN burned between the two readings
+}

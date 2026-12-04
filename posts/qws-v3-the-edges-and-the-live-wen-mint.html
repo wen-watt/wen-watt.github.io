@@ -143,6 +143,26 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
     </ol>
     <p>What remains open is said plainly: not audited, not deployed, devnet next (<a href="../lab/qws.html#t8">Tab 8</a>).</p>
 
+    <h2 id="snapshot">A second reading: the snapshot, and supply going down</h2>
+    <p>A later run read the WEN mint again at slot 477,533,685. Supply was 72,755,214,305,841,326: 179,266,157 base units, about 1,792.66 WEN, lower than at slot 477,517,132. Nothing else changed. The account is now kept, as read, in <code>lab/code/qws-rs/tests-svm/wen-mint-snapshot.json</code>. It also confirmed a detail of the SPL Token program: bytes 4&ndash;35 still hold the old mint-authority key, while the tag in front of them says <em>none</em>. Readers must trust the tag, and both the official reader and ours do (Rust checks, 36 of 36). That is why a snapshot must be copied from the chain, never rebuilt from its fields.</p>
+
+    <h2 id="live-bqp">Live story: &ldquo;what if P = BQP?&rdquo;</h2>
+    <p>The same night a note in the public conversation asked a sharper question than &ldquo;when will a quantum computer come&rdquo;. We quote it without a name:</p>
+    <blockquote style="margin:12px 0;padding:10px 16px;border-left:3px solid var(--ink-dim);color:var(--ink-dim)">&ldquo;Unlike P = NP, P = BQP violates no widely believed post-quantum assumption (LWE, BPR12, PH infinite, P &ne; NP, ETH all survive unscathed). Even if true, this would collapse Abelian Cryptomania only (RSA, ECC, DH). Leaves LWE, hashes, PH, 3-SAT, and all 5 post-quantum Impagliazzo worlds 100% intact.&rdquo;</blockquote>
+    <p><strong>What the chain of reasoning says, in plain words:</strong> if every problem a quantum computer can decide could also be decided by an ordinary computer, the first casualties would be the schemes built on abelian groups &mdash; factoring and discrete logarithms &mdash; without any quantum machine being built. Lattices and hash functions would still stand.</p>
+    <p><strong>How it lands on us:</strong></p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="What would fall and what would stand"><table class="lab-table">
+      <thead><tr><th>Part</th><th>Built on</th><th>In that world</th></tr></thead>
+      <tbody>
+        <tr><td>Solana transaction signatures (Ed25519), passkeys (P-256), Bitcoin keys (secp256k1)</td><td>Elliptic curves</td><td>Would fall</td></tr>
+        <tr><td>QWS-002 approvals today</td><td>Ed25519 signatures</td><td>Would weaken (<a href="../lab/qws.html#t49">Tab 4.9</a>)</td></tr>
+        <tr><td>QWS-001 nullifier, Winternitz one-time keys, SLH-DSA</td><td>SHA-256 and hash functions</td><td>Would stand</td></tr>
+        <tr><td>ML-DSA-44, Falcon-512 (two of Solana&rsquo;s three recovery-key schemes)</td><td>Lattices</td><td>Would stand</td></tr>
+        <tr><td>WEN&rsquo;s fixed facts: no mint, no freeze</td><td>No key at all</td><td>Untouched in any world (check 28)</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Our conclusion:</strong> this is exactly why the model never treated the attack as a quantum date. Attack time is a parameter; a classical shortcut and a quantum computer lead to the same steps (<a href="../lab/qws.html#t49">Tab 4.9</a>). All three recovery-key schemes Solana chose sit on the side that stands. We do not judge whether P = BQP is likely; that is for complexity theorists, and we make no forecast.</p>
+
     <h2 id="review">Wen&rsquo;s self-check: an outside review of v3, audited</h2>
     <p>Wen asked for one more check: an outside AI assistant reviewed version 3 and sent its own version of the test, a table and a sample log. We audited that review line by line against the program and the real run. What held, we keep; what did not, we say.</p>
     <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Audit of the outside review"><table class="lab-table">

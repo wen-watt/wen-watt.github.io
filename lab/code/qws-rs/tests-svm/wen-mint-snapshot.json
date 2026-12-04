@@ -1,0 +1,9 @@
+{
+  "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+  "slot": 477533685,
+  "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "lamports": null,
+  "base64": "AAAAAPb7r6jjsaovQXp53Ex4Em56HwuNIgQ4FbxbhKLfqY8hrtBBYHt6AgEFAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "source": "Live read-only getAccountInfo (finalized) from Solana mainnet, printed unedited by the LiteSVM v3 run on the keeper's computer on 2026-12-05. Copied from the chain, never typed from fields. Lamports were not printed in that run; CheckWen does not use them, so the rent-exempt minimum is used.",
+  "notes": "Bytes 0-3 (mint authority tag) are 0: no mint authority. Bytes 4-35 still hold the old key: SPL Token clears only the tag when an authority is removed. Freeze authority tag and key bytes are 0. Supply 72755214305841326, decimals 5, initialized."
+}
