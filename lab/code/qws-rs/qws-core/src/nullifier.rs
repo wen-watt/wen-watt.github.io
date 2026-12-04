@@ -33,13 +33,24 @@ pub const fn space(capacity: u32) -> usize {
 /// Bound also to the sender, the mint and the epoch, so it cannot be reused elsewhere,
 /// while the same sender gets a fresh nullifier for every new transfer.
 pub fn nullifier(proof: &[u8], sender: &[u8; 32], mint: &[u8; 32], epoch: u64) -> [u8; 32] {
-    let mut h = Sha256::new();
+    nullifier_with(proof, sender, mint, epoch, |parts| {
+        let mut h = Sha256::new();
+        for p in parts {
+            h.update(p);
+        }
+        h.finalize().into()
+    })
+}
+
+/// The same nullifier, with the SHA-256 supplied by the caller. On Solana the program passes the
+/// runtime's SHA-256 system call (`solana_program::hash::hashv`), which costs far fewer compute units
+/// than hashing in software; the bytes hashed, and so the result, are identical.
+pub fn nullifier_with(proof: &[u8], sender: &[u8; 32], mint: &[u8; 32], epoch: u64, sha256: impl FnOnce(&[&[u8]]) -> [u8; 32]) -> [u8; 32] {
     let epoch_bytes = epoch.to_le_bytes();
-    for part in [DOMAIN, proof, sender.as_slice(), mint.as_slice(), epoch_bytes.as_slice()] {
-        h.update((part.len() as u32).to_be_bytes());
-        h.update(part);
-    }
-    h.finalize().into()
+    let fields: [&[u8]; 5] = [DOMAIN, proof, sender.as_slice(), mint.as_slice(), epoch_bytes.as_slice()];
+    let lens = fields.map(|f| (f.len() as u32).to_be_bytes());
+    let parts: [&[u8]; 10] = [&lens[0], fields[0], &lens[1], fields[1], &lens[2], fields[2], &lens[3], fields[3], &lens[4], fields[4]];
+    sha256(&parts)
 }
 
 fn rd_u32(d: &[u8], at: usize) -> u32 {

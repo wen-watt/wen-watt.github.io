@@ -169,3 +169,16 @@ fn check_wen_passes_for_the_real_facts_and_fails_for_an_impostor_or_a_power() {
     assert_eq!(wen.to_string(), "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk");
     assert_eq!(token.to_string(), "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
 }
+
+#[test]
+fn the_runtime_sha256_gives_the_same_nullifier_as_the_software_one() {
+    use qws_core::nullifier::{nullifier, nullifier_with};
+    for i in 0..32u8 {
+        let proof = [i; 32];
+        let sender = [i.wrapping_mul(7); 32];
+        let mint = [i.wrapping_add(3); 32];
+        let a = nullifier(&proof, &sender, &mint, 805 + i as u64);
+        let b = nullifier_with(&proof, &sender, &mint, 805 + i as u64, |p| solana_program::hash::hashv(p).to_bytes());
+        assert_eq!(a, b);
+    }
+}
