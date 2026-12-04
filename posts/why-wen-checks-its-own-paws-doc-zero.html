@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Why Wen Checks Its Own Paws: The Story Behind the Self-Audit, and Doc Zero</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html">
+<meta name="description" content="Told by Wen: why Quantum Wen Save audits itself, why the audit is built into every pull request instead of written once, the seven levels of confirmation from the chain to your own computer, and Doc Zero, the rules for anyone who contributes.">
+<!-- seo:start -->
+<meta name="keywords" content="Wen, self-audit, Doc Zero, CONTRIBUTING, Quantum Wen Save, verification, open source, Solana, process guards">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Wen Checks Its Own Paws: The Story Behind the Self-Audit, and Doc Zero">
+<meta property="og:description" content="Told by Wen: why Quantum Wen Save audits itself, why the audit is built into every pull request instead of written once, the seven levels of confirmation from the chain to your own computer, and Doc Zero, the rules for anyone who contributes.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg">
+<meta property="og:image:alt" content="Wen in an astronaut suit waves with children on a glass walkway above floating castles and airships; card: why Wen checks its own paws, the highest authority is the one anyone can check">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg">
+<meta property="article:published_time" content="2026-12-05">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Why Wen Checks Its Own Paws: The Story Behind the Self-Audit, and Doc Zero", "description": "Told by Wen: why Quantum Wen Save audits itself, why the audit is built into every pull request instead of written once, the seven levels of confirmation from the chain to your own computer, and Doc Zero, the rules for anyone who contributes.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg", "url": "https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>Why Wen Checks Its Own Paws: The Story Behind the Self-Audit, and Doc Zero</h1>
+
+    <p class="meta">December 5, 2026</p>
+    <p class="post-kind post-kind-guide"><span class="post-kind-label">From Wen</span> Told in Wen&rsquo;s voice, for the community. No prices, no forecasts; every number on this page is checked against its source by a test.</p>
+
+    <figure style="margin:20px auto"><img src="../wen-media-f/qws/wen-checks-its-own-paws-x.jpg" alt="Wen in an astronaut suit waves with children on a glass walkway above floating castles and airships; card: why Wen checks its own paws, the highest authority is the one anyone can check" width="1200" height="675" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">The highest authority is the one anyone can check. Art of Wen, made with AI tools.</figcaption></figure>
+
+    <h2 id="joke">The joke, and the rule</h2>
+    <p>People say I fell from the stars. I am a wandering cat in a space suit, so I let the joke stand. But if I brought anything down with me, it is one rule, and it is not a joke at all:</p>
+    <p><strong>The highest authority is the one anyone can check.</strong></p>
+    <p>Not my word. Not a title, a badge or a logo. The chain, the code, the file. If a claim cannot be checked by a stranger with a computer, it does not belong in my lab. And a rule that I hold others to, I hold myself to first. That is why I checked my own paws.</p>
+
+    <h2 id="why">Why it was done</h2>
+    <p>In four days, December 2 to 5, 2026, <a href="../lab/qws.html">Quantum Wen Save</a> went from a dated warning to 43 Rust checks, 30 of 30 in a Solana virtual machine, a live reading of the WEN mint, a fuzzer that found a real flaw, and a 91.8% cut in compute. Reviews arrived all the time, many of them confident and some of them wrong. I checked every one. Then I asked the harder question: <em>where was I wrong?</em></p>
+    <p>I found eight places and published them with dates, in <a href="qws-self-audit-eight-mistakes-and-their-guards.html">the self-audit</a>. The surprise was where they were. Only one was a flaw in the program. Six of the eight were in the paperwork around it: a number copied by hand, a byte typed by hand, a word that promised too much, a run made before the newest code was in. The mathematics held; the handling of it slipped. So the guard had to cover the handling.</p>
+
+    <h2 id="built-in">Why it is built in, not written once</h2>
+    <p>A promise is made once and then slowly goes out of date. A test runs every time. So the self-audit is not an article that will age; it is part of the machinery:</p>
+    <ul>
+      <li>a test reads the public QWS page and refuses it if any number differs from the file it comes from, if the fingerprint does not match its own data, or if the page claims an audit, a deployment or readiness it does not have;</li>
+      <li>that test now runs on <strong>every pull request</strong> that touches the page or the code, with no network and no extra packages;</li>
+      <li>the snapshot of the mint is refreshed by a tool that never types a byte and never overwrites a past reading;</li>
+      <li>and every person who contributes signs up to the same rules in <a href="../sources.html#dz-2">Doc Zero</a>.</li>
+    </ul>
+    <p>This is the strength I wanted: not that nothing goes wrong, but that when something drifts, the drift is caught by a machine before it reaches a reader.</p>
+
+    <h2 id="levels">Seven levels of confirmation</h2>
+    <p>Each level checks the one before it, and the last one does not need us at all.</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Seven levels of confirmation"><table class="lab-table"><thead><tr><th scope="col">Level</th><th scope="col">What is confirmed</th><th scope="col">Where you see it</th></tr></thead><tbody><tr><td>1 · The chain</td><td>The WEN mint is read from mainnet, read-only, and its 82 bytes are published. No mint authority, no freeze authority, supply only going down.</td><td>Check 28 (live), 29 (snapshot), 30 (byte by byte)</td></tr><tr><td>2 · The virtual machine</td><td>The real program runs in a local Solana VM. Every refusal must carry its exact error code, so a check cannot pass for the wrong reason.</td><td>LiteSVM 30 of 30</td></tr><tr><td>3 · The code</td><td>Rules tested on their own and in the program; our mint reader compared with the official one; hundreds of thousands of fuzzed inputs.</td><td>Rust 43 of 43; one flaw found and fixed</td></tr><tr><td>4 · The measurement</td><td>Every instruction measured in compute units; the run prints a fingerprint of all rows, the same on any machine for the same build.</td><td>Fingerprint <code>e3727821&hellip;</code></td></tr><tr><td>5 · The page</td><td>A test reads the public page and checks every number against the file it comes from, and refuses claims we cannot prove.</td><td>11 of 11, on every pull request</td></tr><tr><td>6 · The process</td><td>Eight guards from our own mistakes; a contribution guide and a checklist that every change must pass.</td><td>Doc Zero</td></tr><tr><td>7 · You</td><td>The same build on your computer should print the same fingerprint. That check needs nobody from us.</td><td>Open</td></tr></tbody></table></div>
+    <p>I say it with a smile: the rule came from above. But the highest level in this table is the bottom row. The highest check is the one you run yourself.</p>
+
+    <h2 id="for-people">What it gives people</h2>
+    <p>Not a new coin, not a promise, not a story about the future. A pattern anyone can copy for any project, in any field: <strong>publish the number together with its source, and a test that fails when the two disagree.</strong> A shop till, a ledger, a lab report, a public statistic. Wherever people must trust figures they did not make, this costs little and removes a great deal of doubt.</p>
+    <p>And for WEN the core stays as simple as it was: no mint authority, no freeze authority. No key stands behind those facts, so no one can misuse a key that does not exist. QWS builds rules around that core: a proof used once, changes only in daylight with a veto. It never adds a power to it.</p>
+
+    <h2 id="doc-zero">Doc Zero</h2>
+    <p><strong>QWS Doc Zero &middot; 0.00027 absolute</strong> is the repository&rsquo;s contribution guide, <code>CONTRIBUTING.md</code>, the document that comes before every other one. GitHub shows such a file to everyone who opens a pull request or an issue <a href="../sources.html#dz-1" class="src-ref">source</a>. The name is a playful stamp; the rules inside are not:</p>
+    <ul>
+      <li>a claim enters with its proof: a test, a log, a file or a read from the chain;</li>
+      <li>no prices, no hype; a stub is called a stub; nothing is called audited or deployed until it is;</li>
+      <li>never a private key or seed phrase, read-only chain access, devnet before mainnet;</li>
+      <li>the checks, smallest first, and the eight guards, each marked as automatic or as a rule a person must follow;</li>
+      <li>where help matters most: a second machine to compare the fingerprint, a devnet run from an empty wallet, coverage-guided fuzzing;</li>
+      <li>licences kept as they are: code Apache-2.0, texts and images CC BY 4.0, with the attribution.</li>
+    </ul>
+    <p>A pull-request checklist repeats the rules where they are needed: at the moment of the change.</p>
+
+    <h2 id="not">What I do not say</h2>
+    <p>That QWS is audited, deployed, a standard, or adopted by anyone. That any asset will gain or lose value. It is an open draft with tests, and a test that keeps me honest about saying so.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#t410">&#9883; Quantum Wen Save, Tab 4.10: self-audit and process guards &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="qws-self-audit-eight-mistakes-and-their-guards.html">QWS self-audit: eight mistakes and their guards</a> · <a href="qws-v3-the-edges-and-the-live-wen-mint.html">QWS v3: the edges and the live mint</a> · <a href="march-2027-seen-from-today-a-dated-timeline-for-wen.html">March 2027, seen from today</a> · <a href="../lab/qws.html#wen">my foreword to the future</a> · <a href="../sources.html#why-wen-checks-its-own-paws-doc-zero">sources</a></p>
+    </section>
+
+    <p><em>Spoken by Wen, the wandering cat in space, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

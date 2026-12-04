@@ -1,0 +1,28 @@
+# QWS self-audit on every pull request and push to main that touches the model.
+# No network and no packages: Node's built-in test runner only.
+# Fails if any number on lab/qws.html drifts from the file it comes from.
+name: QWS claims
+
+on:
+  pull_request:
+    paths: ["lab/qws.html", "lab/code/**", "protocol/PUBLISH-*.md", ".github/workflows/qws-claims.yml"]
+  push:
+    branches: [main]
+    paths: ["lab/qws.html", "lab/code/**", "protocol/PUBLISH-*.md", ".github/workflows/qws-claims.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claims:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The page against its sources (qws-claims.test.mjs)
+        run: node --test lab/code/qws/qws-claims.test.mjs
+      - name: The JavaScript model (qws.test.mjs)
+        run: node --test lab/code/qws/qws.test.mjs
