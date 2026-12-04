@@ -18,6 +18,8 @@ npm run test:qws      # 24 checks
 | `e2-fee-model.mjs` | E2: fees in lamports per signature; effective rate r(V) = p + f/V |
 | `qws.test.mjs` | All checks, including regressions for the issues found in the draft code |
 
+Rust version (Solana program, 28 checks): [`../qws-rs/`](../qws-rs/) — `cargo test`.
+
 Specs: [`specs/`](specs/). Corrections and questions: Lab reader findings.
 
 Code Apache-2.0, texts CC BY 4.0. Educational content, not financial advice. Never use with real funds.
