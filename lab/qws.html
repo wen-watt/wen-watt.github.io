@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Quantum Wen Save (QWS): What Is Fact, What Is Fixed, What We Build</title>
+<link rel="canonical" href="https://wen-watt.github.io/lab/qws.html">
+<link rel="alternate" hreflang="en" href="https://wen-watt.github.io/lab/qws.html">
+<link rel="alternate" hreflang="x-default" href="https://wen-watt.github.io/lab/qws.html">
+<meta name="description" content="An open, checked review of quantum risk for Solana, JUP and WEN: what is fact, which WEN properties are fixed forever, sandbox models with tests, and what we reject. Draft v0.1.">
+<!-- seo:start -->
+<meta name="keywords" content="Quantum Wen Save, QWS, post-quantum Solana, Ed25519 quantum, ML-DSA, Winternitz Vault, WEN token facts, Token-2022 risks">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum Wen Save (QWS): What Is Fact, What Is Fixed, What We Build">
+<meta property="og:description" content="An open, checked review of quantum risk for Solana, JUP and WEN: what is fact, which WEN properties are fixed forever, sandbox models with tests, and what we reject. Draft v0.1.">
+<meta property="og:url" content="https://wen-watt.github.io/lab/qws.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media/roadmap-wen-cat-wiki.jpeg">
+<meta property="og:image:alt" content="Wen cat wiki of checked facts">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media/roadmap-wen-cat-wiki.jpeg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://wen-watt.github.io/lab/qws.html#page", "headline": "Quantum Wen Save (QWS): What Is Fact, What Is Fixed, What We Build", "description": "An open, checked review of quantum risk for Solana, JUP and WEN: what is fact, which WEN properties are fixed forever, sandbox models with tests, and what we reject. Draft v0.1.", "url": "https://wen-watt.github.io/lab/qws.html", "inLanguage": "en", "isAccessibleForFree": true, "datePublished": "2026-12-04", "dateModified": "2026-12-04", "version": "0.1", "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/lab/"}, {"@type": "ListItem", "position": 3, "name": "Quantum Wen Save", "item": "https://wen-watt.github.io/lab/qws.html"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+    <main class="wrap">
+
+    <article>
+    <h1>Quantum Wen Save<span class="lab-badge">Q</span></h1>
+    <ul class="lab-strip" aria-label="Wen Open Lab stages"><li><a href="index.html">0 · Roadmap</a></li><li><a href="receipt-warranty-wns.html">1 · Receipts &amp; warranty</a></li><li><a href="creator-royalties-wns.html">2 · Creator royalties</a></li><li><a href="b2b-invoices-token-2022.html">3 · B2B invoices</a></li><li><a href="payments-acquiring-bridge.html">4 · Payments bridge</a></li><li><a href="payment-simulator.html">5 · Simulator</a></li><li><a href="devnet.html">6 · Devnet: repeat it</a></li><li><a href="counter.html">7 · Counter</a></li><li><a href="counter-safety.html">7.1 · Safety</a></li><li><a href="trust.html">✓ · Trust chain</a></li><li><a href="benefits.html">★ · Benefits &amp; use</a></li><li><a href="walkthroughs.html">&#9998; · Ten walkthroughs</a></li><li><a href="videos.html">▶ · Videos</a></li><li><a href="findings.html">? · Reader findings</a></li><li><a aria-current="page" href="qws.html">Q · Quantum Wen Save</a></li><li><a href="qws.html">Q · Quantum Wen Save</a></li><li><a href="shop-integration.html">8 · Shops: plugin &amp; skill</a></li></ul>
+    <p class="intro">What would a quantum computer change for Solana, for JUP and for WEN? We took a long set of notes and AI conversations, checked every claim against the chain, our own record and primary sources, kept what holds, corrected what does not, and built small sandbox models with tests. Everything here is open, dated and reversible: if a reader finds a mistake, it lands in <a href="findings.html">reader findings</a>.</p>
+    <aside class="dyk" aria-label="Status of this page"><p class="dyk-kicker">Status · draft v0.1 · December 4, 2026</p><p><strong>English first.</strong> Italian, Chinese and Korean follow after reader review. The models are <strong>sandbox code</strong>: they run on your computer with <code>npm run test:qws</code>, never touch a network or a key, and are not deployed anywhere. No prices, no forecasts.</p></aside>
+    <nav aria-label="QWS sections" style="position:sticky;top:0;z-index:5;margin:18px 0;padding:10px 12px;border:1px solid var(--panel-line);border-radius:var(--radius);background:rgba(11,14,24,.94)"><ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9em"><li><a href="#t1">1 · Quantum facts</a></li><li><a href="#t2">2 · Solana &amp; PQC</a></li><li><a href="#t21">2.1 · WEN, JUP, SOL</a></li><li><a href="#t3">3 · Safe &amp; fixed points</a></li><li><a href="#t4">4 · Four models</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · Critical review</a></li><li><a href="#t43">4.3 · Internal report</a></li><li><a href="#t44">4.4 · RFC drafts</a></li><li><a href="#t45">4.5 · E2 lamports</a></li><li><a href="#t46">4.6 · Boundaries for all</a></li><li><a href="#t47">4.7 · Our decision</a></li><li><a href="#t8">8 · Finalization</a></li><li><a href="#log">How we got here</a></li></ul></nav>
+
+    <section id="t1" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 1</p><h2 style="margin-top:0">1 · Quantum cryptography: what is fact</h2>
+
+      <p>A large, error-corrected quantum computer running Shor&rsquo;s algorithm could derive a private key from a public key for elliptic-curve signatures, the kind Solana (Ed25519) and Bitcoin (ECDSA, Schnorr) use today. Hash functions are much less affected: Grover&rsquo;s algorithm gives only a square-root speed-up, so SHA-256 stays strong (<a href="../sources.html#qws-10">BIP-360 explainer</a>). No such machine exists today, and we make no forecast of when one might.</p>
+      <p>On August 13, 2024 NIST published the first three post-quantum standards: <strong>FIPS 203 ML-KEM</strong> (key exchange, from Kyber), <strong>FIPS 204 ML-DSA</strong> (signatures, from Dilithium) and <strong>FIPS 205 SLH-DSA</strong> (hash-based signatures, from SPHINCS+). A fourth, <strong>FN-DSA</strong> (FIPS 206, from Falcon), is in development, and HQC was later selected as a backup key-exchange algorithm (<a href="../sources.html#qws-1">NIST</a>, <a href="../sources.html#qws-2">overview</a>).</p>
+      <p>We sorted the claims from the source notes:</p>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Claim table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Claim</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Status</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Why</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Quantum risk is about signatures, not transaction speed</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--teal);font-weight:600">Fact</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Shor targets the public-key layer.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Addresses with a visible public key are the first target</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--teal);font-weight:600">Fact</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">In Bitcoin that means P2PK and reused addresses. On Solana a wallet address <em>is</em> its Ed25519 public key, so it is always visible.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">VPN becomes useless</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:#e57373;font-weight:600">Not supported</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A VPN hides a network path; post-quantum signatures protect data. Different layers.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A &ldquo;quantum fingerprint&rdquo; will split people into districts</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--ink-dim);font-weight:600">Hypothesis</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not a property of cryptography. Access to quantum networks may be local; that is policy, not math.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Human trading will disappear; new scams will appear</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--ink-dim);font-weight:600">Out of scope</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Forecasts about markets. We do not publish forecasts.</td></tr></tbody></table></div>
+
+    </section>
+
+    <section id="t2" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 2</p><h2 style="margin-top:0">2 · Solana and post-quantum cryptography</h2>
+
+      <p><strong>January 2025, Winternitz Vault.</strong> Solana developers published an optional vault that uses one-time hash-based signatures and a new key for every spend. It is opt-in, not a network upgrade: funds are protected only if their owner moves them into such a vault (<a href="../sources.html#qws-3">Decrypt</a>).</p>
+      <p><strong>December 16, 2025, a post-quantum testnet.</strong> The Solana Foundation worked with Project Eleven on a threat assessment and a Solana testnet using post-quantum signatures, reported as practical with today&rsquo;s technology (<a href="../sources.html#qws-4">announcement</a>). Analysts have noted that a full move would mean replacing Ed25519 across the protocol, with ML-DSA among the candidates (<a href="../sources.html#qws-5">report</a>).</p>
+      <p><strong>A dated vulnerability record.</strong> Token-2022 confidential transfers rely on the ZK ElGamal proof program. After a bug report on June 10, 2025 that allowed forged proofs, confidential transfers were disabled in Token-2022 on June 11 and the proof program itself on June 19, 2025, epoch 805. No exploit was known (<a href="../sources.html#qws-6">Solana post-mortem</a>). We record this because several models in our source notes assumed confidential transfers as a ready building block. At the time of writing we treat them as <em>disabled until re-enabled by Solana</em>.</p>
+      <p><strong>Elsewhere.</strong> Bitcoin&rsquo;s BIP-360 adds an output type without the elliptic-curve key path, as a first step (<a href="../sources.html#qws-8">Bitcoin Magazine</a>). Every network is at the stage of preparation, not of a finished switch.</p>
+
+    </section>
+
+    <section id="t21" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 2.1</p><h2 style="margin-top:0">2.1 · How WEN, JUP and SOL really connect</h2>
+
+      <p>The source notes described WEN as a Token-2022 token with transfer hooks and a permanent delegate. <strong>That is not what the chain says.</strong></p>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Link table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Link</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What is true</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Check it</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WEN mint program</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Classic SPL Token (<code>Tokenkeg…</code>), not Token-2022</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"> <a href="../compare-wen.html">Compare WEN</a>, read live</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Mint authority</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">None: supply can never grow</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../compare-wen.html">Compare WEN</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Freeze authority</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">None: no one can freeze a holder</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../compare-wen.html">Compare WEN</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Hooks, fees, delegates</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Impossible in the classic program</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="walkthroughs.html#w8">Reading any token</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Burn</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">271 billion unclaimed WEN, over 27% of supply, burned on January 29, 2024 (not &ldquo;40.7%&rdquo;)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../compare-wen.html#only-wen">Almanac record</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WNS</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A separate NFT standard on Token-2022 from the Wen team, with a royalty transfer hook. WEN itself does not use it</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="creator-royalties-wns.html">Stage 2 · WNS royalties</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">JUP</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Jupiter&rsquo;s Global Passport (Nov 16, 2026) is an identity layer for permissioned products, kept separate from your anonymous on-chain identity. It is not a quantum shield</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../sources.html#qws-9">Decrypt</a></td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">SOL</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Owns the signature layer every account shares; post-quantum work is at testnet stage</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Tab 2</td></tr></tbody></table></div>
+      <p>So the real chain is simple: <strong>SOL</strong> provides the signature layer, WEN launched on January 26, 2024 as the first project on Jupiter&rsquo;s LFG Launchpad (<strong>JUP</strong>) (<a href="../compare-wen.html#only-wen">record</a>), and <strong>WEN</strong> is a fixed-supply token with no powers left. The protection WEN offers is not armour added to it. It is the <em>absence</em> of anything that could be turned against a holder.</p>
+
+    </section>
+
+    <section id="t3" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 3</p><h2 style="margin-top:0">3 · Safe points and fixed points</h2>
+
+      <p>We list what is safe and what can never change. We name classes of risk, never step-by-step attack paths.</p>
+      <h3>Safe points, said out loud</h3>
+      <ul>
+        <li><strong>No new WEN, ever.</strong> There is no mint authority.</li>
+        <li><strong>No one can freeze your WEN.</strong> There is no freeze authority.</li>
+        <li><strong>No hidden rules on transfers.</strong> The classic program has no hooks, no transfer fee, no permanent delegate.</li>
+        <li><strong>Our tools never ask for a key.</strong> Compare WEN and the Lab checks only read public accounts.</li>
+      </ul>
+      <h3>Fixed points (they cannot change, for better and for worse)</h3>
+      <ul>
+        <li><strong>The token cannot be upgraded.</strong> The same immutability that protects holders means no one can switch WEN to new cryptography. When Solana offers post-quantum accounts, protection will come from holders moving their own WEN, not from the token.</li>
+        <li><strong>The signature layer is shared.</strong> Every Solana wallet signs with Ed25519, and its address is its public key. This is a network-level matter for all tokens alike; we follow Solana&rsquo;s own work (Tab 2).</li>
+      </ul>
+      <h3>The priority risk class, without details</h3>
+      <p>For any token, the most dangerous single thing is <strong>a key that can move or freeze everyone&rsquo;s balance</strong>. In a quantum future such a key becomes the most valuable target of all. WEN has none. That is why our models below reject adding one.</p>
+
+    </section>
+
+    <section id="t4" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4</p><h2 style="margin-top:0">4 · Four models</h2>
+
+      <p>The source notes proposed four pools. We kept the names and checked each one.</p>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Pool table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Pool</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Idea</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What we did</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A · QWS-A</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">History chain WEN → JUP → SOL</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Kept as a dated, sourced chain (Tab 2.1). Nothing hidden: every link points to its source.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B · Quantum Wen</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A base model of safety</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Rewritten as the <strong>rule of light</strong>: value moves safest when nothing stands between sender and receiver: no hidden powers, no percentage fee, no gate. A metaphor for design, not a claim about physics.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B2W</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Custody of a fact</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A fact no key can change is kept by the chain itself. Our sandbox reads a mint and lists what is fixed and who still holds a power (<code>b2w-fact-custody.mjs</code>).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The lamport economy</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Fees counted per signature in lamports, not as a share of the amount (Tab 4.5).</td></tr></tbody></table></div>
+
+    </section>
+
+    <section id="t41" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.1</p><h2 style="margin-top:0">4.1 · WEN-Shield v1: the model as proposed</h2>
+
+      <p>The notes designed an institutional &ldquo;shield&rdquo; for a WEN-like token: confidential transfers to hide amounts, a transfer hook that checks a zero-knowledge proof of identity (a whitelist or a passport), and a permanent delegate as an emergency switch that can freeze accounts if a key is broken. It is clever, and it is a useful exercise. It is also <strong>not WEN</strong> and, as Tab 4.2 shows, not safe as written.</p>
+      <p>We keep its pseudocode out of this page on purpose: it was written as if for production. Our own versions are sandbox code with tests (Tab 4.4).</p>
+
+    </section>
+
+    <section id="t42" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.2</p><h2 style="margin-top:0">4.2 · Critical review, dated December 4, 2026</h2>
+
+      <p>We read the model from the end, under strict critique. First the eight weak points the notes found themselves, then what we add.</p>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="# table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">#</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Weak point</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Our verdict</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Replay of a valid proof</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real. Fixed in sandbox by a nullifier set (Tab 4.4, QWS-001).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">2</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">One delegate key is a single point of failure</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real, and worse than written: it is a power over every holder. We reject the delegate for WEN-like tokens (Tab 4.7).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">3</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Timing patterns reveal who pays whom</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real. The proposed &ldquo;noise transfers&rdquo; add fees and complexity; we do not adopt them.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">4</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Elliptic-curve proofs are not quantum-safe</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Partly corrected: Pedersen commitments stay hiding, so past amounts are not revealed by that part alone; but proofs could be forged, and ElGamal-encrypted balances could be decrypted.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The list oracle can be wrong or late</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real. Sandbox: t-of-n approvals plus a public challenge window (QWS-002).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">6</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Freeze and transfer can race</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real for any freeze design. Escrow instead of freeze is better, but only for systems that already have a freeze.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">7</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Groth16 needs a trusted setup</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real. Correction: PLONK and Marlin also use a (universal) setup; transparent options are hash-based, such as STARKs.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">8</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A wrong freeze is a loss for the user</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Real. Another reason not to give anyone that power.</td></tr></tbody></table></div>
+      <h3>What we add to the review</h3>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Claim in the notes table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Claim in the notes</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Status</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Why</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;WEN uses WNS, hooks and a permanent delegate&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WEN is a classic SPL Token with no authorities (Tab 2.1).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;Confidential transfers are ready&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Disabled since June 2025 after a forged-proof bug (Tab 2).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;40.7% burned&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">271 billion, over 27% of supply, per our record.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;348,000 wallets, 59.3% claimed, $100M first day&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:#e57373;font-weight:600">Not supported</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not in our verified record; left out.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;Hundreds of thousands of hook transactions per second during the WEN launch&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:#e57373;font-weight:600">Not supported</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WEN has no hook; no source for the number.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;0% commission on the protocol level&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Solana fees are small but never zero (Tab 4.5).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;Threshold signatures on Module-LWE in one program&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Research stage; the notes themselves call it a stub. Our sandbox models only the state machine.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Hidden characters in the source text</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><span style="color:var(--amber);font-weight:600">Corrected</span></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">About 600 invisible characters and look-alike letters were removed before any text was used.</td></tr></tbody></table></div>
+
+    </section>
+
+    <section id="t43" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.3</p><h2 style="margin-top:0">4.3 · The internal report</h2>
+
+      <p>The notes ended with a long HTML &ldquo;final audit&rdquo; in another visual style. We do not republish it as is: it repeats claims that Tab 4.2 corrects. Its useful core is now this page, in our style, with every claim checked and every external source behind <a href="../sources.html#qws">one list</a>. After the next round of reader review this tab will hold the full changelog of the report.</p>
+
+    </section>
+
+    <section id="t44" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.4</p><h2 style="margin-top:0">4.4 · RFC drafts, as sandbox code with tests</h2>
+
+      <p><strong>QWS-001 · Nullifier set.</strong> A one-time proof gets a fingerprint (a hash of the proof, the sender commitment, the mint and the epoch, each field length-prefixed). The first use is accepted; any replay is refused. We use an exact set, not a Bloom filter, because a false positive would refuse an honest payment. File: <code>lab/code/qws/nullifier.mjs</code>.</p>
+      <p><strong>QWS-002 · Threshold update with a challenge window.</strong> A shared list may change only with <em>t</em> of <em>n</em> approvals, and the change waits through a public window in which any approver can veto it. File: <code>lab/code/qws/threshold-update.mjs</code>. The post-quantum signatures of the approvers are out of scope until audited libraries exist for Solana programs.</p>
+      <p><strong>B2W and E2</strong> are the other two sandbox files. Run them yourself:</p>
+      <pre class="lab-code" tabindex="0"><code>cd lab/code
+npm run test:qws</code></pre>
+      <p>Verification log, December 4, 2026 (Node 22, no network, no keys):</p>
+      <pre class="lab-code" tabindex="0"><code>PASS  B2W: WEN has no powers left; its key properties are fixed facts
+PASS  B2W: a mint with a permanent delegate and a hook is reported as powers, with holders
+PASS  B2W: a wallet or token account is refused, not misread
+PASS  QWS-001: a proof can be used once; a replay is refused
+PASS  QWS-001: the nullifier is bound to sender, mint and epoch (no cross-use, no field-shift collision)
+PASS  QWS-002: fewer than t approvals cannot propose; duplicates and outsiders do not count
+PASS  QWS-002: the change waits for the window; a veto inside the window stops it
+PASS  QWS-002: with no veto the new root becomes active after the window, not before
+PASS  E2: one signature costs 5,000 lamports; half is burned
+PASS  E2: the network fee does not depend on the amount; a percentage fee does
+PASS  E2: priority fee = CU price x CU limit / 1,000,000, rounded up, all to the validator</code></pre>
+
+    </section>
+
+    <section id="t45" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.5</p><h2 style="margin-top:0">4.5 · E2: the lamport economy</h2>
+
+      <p>On Solana the base fee is <strong>5,000 lamports per signature</strong>, whatever the amount. Half of it is burned and half goes to the validator; an optional priority fee goes fully to the validator (<a href="../sources.html#qws-7">Solana docs</a>). A percentage fee grows with the amount; a lamport fee does not:</p>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Amount sent, in lamports table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Amount sent, in lamports</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Network fee, one signature</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">A 2.5% percentage fee</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000 (0.001 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 lamports = 0.5% of the amount</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000 lamports = 2.5%</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000,000 (1 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 lamports = 0.0005% of the amount</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000,000 lamports = 2.5%</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000,000,000 (1,000 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 lamports = 0.0000005% of the amount</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000,000,000 lamports = 2.5%</td></tr></tbody></table></div>
+      <p>This is the lean-production idea in the notes: the cost of one action is measured, small and the same for everyone, and nothing is skimmed as a share of value. Two honest limits: the fee is <strong>not zero</strong>, and burning half the base fee does not by itself make SOL deflationary, because new SOL is still issued as staking rewards. Token-level fees can be added by a mint (the Token-2022 transfer fee); WEN has none. Our <a href="counter.html">Wen Counter</a> applies the same idea to a shop till. File: <code>lab/code/qws/e2-fee-model.mjs</code>.</p>
+
+    </section>
+
+    <section id="t46" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.6</p><h2 style="margin-top:0">4.6 · Global safety: boundaries for everyone</h2>
+
+      <p>The notes asked for safety <em>for all, not for someone</em>, through boundaries that hold for each person. In design terms that means:</p>
+      <ul>
+        <li><strong>Your keys are your boundary.</strong> No one else holds a key over your balance: no delegate, no freeze, no gate.</li>
+        <li><strong>Tools read, they never take.</strong> Every check here is read-only and runs in your own browser or computer.</li>
+        <li><strong>Rules are public and the same for all.</strong> Open code, open sources, dated changes.</li>
+        <li><strong>No embedded tolls.</strong> No percentage fees built into the value itself.</li>
+      </ul>
+      <p>Sincerity in a community grows where no one can quietly change the rules for others. A token with no powers left is the simplest form of that boundary.</p>
+
+    </section>
+
+    <section id="t47" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.7</p><h2 style="margin-top:0">4.7 · Our decision</h2>
+
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Element table"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Element</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Decision</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Why</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Nullifier pattern for any one-time proof</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Keep</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Cheap, exact, testable.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">t-of-n approvals with a challenge window for any shared list</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Keep</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">No single key decides; the public can see a change coming.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Escrow instead of freeze</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Keep, only for systems that already have a freeze</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Better than a bare freeze; not a reason to add one.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Permanent delegate as a &ldquo;quantum switch&rdquo;</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Reject for WEN-like tokens</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">It is a power over every holder and the most valuable target in a quantum future.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Transfer hook that gates transfers by identity</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Reject for open tokens</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Turns a public token into a permissioned one.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Noise transfers against timing analysis</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Reject</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">More fees and complexity for uncertain privacy.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">&ldquo;0% commission&rdquo; as a slogan</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Reject</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not true on Solana; we say &ldquo;a small fixed fee in lamports&rdquo;.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Follow Solana&rsquo;s own post-quantum path</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Keep</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">When post-quantum accounts are offered, explain how holders can move, step by step, devnet first.</td></tr></tbody></table></div>
+
+    </section>
+
+    <section id="t8" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 8</p><h2 style="margin-top:0">8 · Finalization: usefulness and a safe road map</h2>
+
+      <h3>What a holder can do today</h3>
+      <ul>
+        <li>Keep your keys offline and never share a seed phrase. A quantum computer is not needed to steal a key that someone typed into a website.</li>
+        <li>Check any token before you trust it: <a href="../compare-wen.html">Compare WEN</a> shows who still holds powers.</li>
+        <li>Treat &ldquo;quantum emergency, move your funds now&rdquo; messages as a scam pattern. A real migration will be announced by Solana itself and can be tried on devnet first.</li>
+      </ul>
+      <h3>Road map for this section</h3>
+      <ol>
+        <li><strong>v0.1, today:</strong> English draft, sandbox models with 11 tests.</li>
+        <li><strong>Reader review:</strong> corrections land in <a href="findings.html">reader findings</a> with credit.</li>
+        <li><strong>Translations:</strong> Italian, Chinese and Korean after the review.</li>
+        <li><strong>LiteSVM:</strong> move QWS-001 and QWS-002 into the Lab test runner, still with no network.</li>
+        <li><strong>Devnet only</strong> after that, with a new empty wallet; never mainnet without a public review.</li>
+      </ol>
+
+    </section>
+
+    <section id="log" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <h2 style="margin-top:0">How we got here</h2>
+
+      <ol>
+        <li>The source: a long set of notes and conversations with several AI assistants, shared by the almanac keeper on December 4, 2026, together with the task (tabs 1&ndash;4, 4.1&ndash;4.7, 8).</li>
+        <li>Clean-up: about 600 invisible characters and look-alike letters removed, so that nothing hidden reaches this page.</li>
+        <li>Every claim checked against three things: the chain (read-only), the almanac&rsquo;s own verified record, and primary sources (<a href="../sources.html#qws">listed here</a>).</li>
+        <li>What failed the check was corrected or left out, and the reason is written down (Tab 4.2).</li>
+        <li>What held became sandbox code with tests, run before publishing (Tab 4.4).</li>
+        <li>The result is a draft: open, dated, and waiting for your corrections.</li>
+      </ol>
+      <p style="color:var(--ink-dim);font-size:.9em">Example code, not audited. Never use it with real funds. Educational content, not financial, legal or investment advice. Texts CC BY 4.0, code Apache-2.0.</p>
+
+    </section>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261124" data-prefix="../"></script>
+</body>
+</html>
