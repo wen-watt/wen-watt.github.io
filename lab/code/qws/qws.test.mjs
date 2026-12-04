@@ -187,3 +187,18 @@ test('Test review: the draft "challenge window" test passes even when the window
   // Our pattern: assert that the call rejects with the right error; a success fails the test.
   await assert.rejects(assert.rejects(finalizeEarly(), /ChallengeWindowNotExpired/));
 });
+
+test('QWS-003: Solana backup-key schemes (Dec 3, 2026) against one transaction', async () => {
+  const { fits, SOLANA_BACKUP } = await import('./pqc-size-budget.mjs');
+  assert.deepEqual(Object.keys(SOLANA_BACKUP), ['Falcon-512', 'ML-DSA-44', 'SLH-DSA-128s']);
+  // Falcon-512: the signature alone fits a legacy transaction; with its key only the v1 format.
+  assert.equal(fits('Falcon-512', 'legacy', { withPublicKey: false }).fits, true);
+  assert.equal(fits('Falcon-512', 'legacy', { withPublicKey: true }).fits, false);
+  assert.equal(fits('Falcon-512', 'v1', { withPublicKey: true }).fits, true);
+  // ML-DSA-44: only the v1 format, key included (3,902 of 4,096 bytes).
+  assert.equal(fits('ML-DSA-44', 'legacy', { withPublicKey: false }).fits, false);
+  assert.deepEqual(fits('ML-DSA-44', 'v1', { withPublicKey: true }), { param: 'ML-DSA-44', format: 'v1', used: 3902, limit: 4096, fits: true });
+  // SLH-DSA-128s: tiny key, but a 7,856-byte signature fits no single transaction.
+  assert.equal(fits('SLH-DSA-128s', 'v1', { withPublicKey: false }).fits, false);
+  assert.equal(fits('SLH-DSA-128s', 'v1', { withPublicKey: false }).used, 8026);
+});

@@ -1,20 +1,20 @@
-# Заметка: правки для IQ.wiki — адреса mint на страницах WEN, WIF, MEW, USDC
+# Note: IQ.wiki edits — mint addresses on the WEN, WIF, MEW and USDC pages
 
-25.11.2026 · Wen Almanac · основание: сверка в «Сравни WEN» (протокол §121)
+25.11.2026 · Wen Almanac · basis: the check in Compare WEN (protocol §121)
 
-## Зачем
+## Why
 
-На четырёх страницах IQ.wiki о токенах Solana нет адреса mint. Название, тикер и логотип скопировать может кто угодно; адрес mint подделать нельзя. Если он есть в поле **Contract** (как на страницах BONK и Jupiter), читатель сразу видит, о каком токене речь, а «Сравни WEN» показывает «Page found» без ручной пометки.
+Four IQ.wiki pages about Solana tokens have no mint address. Anyone can copy a name, ticker and logo; a mint address cannot be faked. If it is in the **Contract** field (as on the BONK and Jupiter pages), the reader sees at once which token is meant, and Compare WEN shows "Page found" without a manual mark.
 
-## Как вносить (владелец)
+## How to submit (owner)
 
-1. Войти на iq.wiki своим кошельком (подпись делает только владелец: ключи и seed-фразы не вводятся никуда, кроме собственного кошелька).
-2. Открыть страницу → **Edit** → блок Profile / Links → поле **Contract**.
-3. Вставить ссылку из блока ниже, в поле «Edit summary» — текст из блока ниже.
-4. Опубликовать. Правка проходит через их подтверждение (IPFS + Polygon).
-5. После публикации сообщить — уберём ручную пометку из `tools/compare/iqwiki-record.json` (станет «address»).
+1. Sign in to iq.wiki with your own wallet (only the owner signs: keys and seed phrases are entered nowhere except your own wallet).
+2. Open the page → **Edit** → Profile / Links block → **Contract** field.
+3. Paste the link from the block below; put the text from the block below into "Edit summary".
+4. Publish. The edit goes through their confirmation (IPFS + Polygon).
+5. Report back after publishing, and the manual mark is removed from `tools/compare/iqwiki-record.json` (it becomes "address").
 
-Только адрес и источник. Без цен, оценок, рекламы и ссылок на альманах внутри текста статьи.
+Only the address and the source. No prices, ratings, promotion or links to the almanac inside the article text.
 
 ---
 
@@ -25,7 +25,7 @@
 **Edit summary (EN):**
 > Added the Solana mint address of WEN (WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk) to the Contract field. Readable on-chain: SPL Token program, 5 decimals, mint and freeze authorities revoked.
 
-Источник: сам mint в сети Solana (getAccountInfo; живое чтение 25.11.2026, слот 473638297), еженедельная проверка mint в альманахе, страница «verified chain» альманаха.
+Source: the mint itself on Solana (getAccountInfo; live read 25.11.2026, slot 473638297), the almanac's weekly mint check, the almanac's "verified chain" page.
 
 ## 2. dogwifhat (WIF) — https://iq.wiki/wiki/dogwifhat-wif
 
@@ -34,7 +34,7 @@
 **Edit summary (EN):**
 > Added the Solana mint address of WIF (EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm) to the Contract field, as posted by the official @dogwifcoin account at launch on November 20, 2023.
 
-Источники: пост @dogwifcoin при запуске (CA), листинг Coinbase (сеть Solana, этот адрес).
+Sources: the @dogwifcoin launch post (CA), the Coinbase listing (Solana network, this address).
 
 ## 3. cat in a dogs world (MEW) — https://iq.wiki/wiki/cat-in-a-dogs-world-mew
 
@@ -43,7 +43,7 @@
 **Edit summary (EN):**
 > Added the Solana mint address of MEW (MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5) to the Contract field. The same address is listed for MEW on Solana by Coinbase and in the Chainlink CCIP token directory.
 
-Источники: листинг Coinbase, каталог токенов Chainlink CCIP (Solana · MEW1g…PP5).
+Sources: the Coinbase listing, the Chainlink CCIP token directory (Solana · MEW1g…PP5).
 
 ## 4. USDC — https://iq.wiki/wiki/usdc
 
@@ -52,19 +52,19 @@
 **Edit summary (EN):**
 > Added the native Solana USDC mint address (EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) to the Contract field, as published in Circle's official USDC contract addresses list.
 
-Источник: Circle, developers.circle.com → USDC Contract Addresses (Solana).
+Source: Circle, developers.circle.com → USDC Contract Addresses (Solana).
 
 ---
 
-## Не править (это не ошибки страниц)
+## Do not edit (these are not page errors)
 
-- **pyusd0** — страница о PYUSD0, омничейн-версии PYUSD (LayerZero OFT), а не о Solana PYUSD. Адрес Solana PYUSD туда добавлять нельзя.
-- **jito** — страница протокола Jito; в Contract указан JTO, и это верно для неё. JitoSOL — отдельный токен.
+- **pyusd0** — the page is about PYUSD0, the omnichain version of PYUSD (LayerZero OFT), not Solana PYUSD. The Solana PYUSD address must not be added there.
+- **jito** — the Jito protocol page; Contract shows JTO, which is correct for it. JitoSOL is a separate token.
 
-## Источники
+## Sources
 
 - https://iq.wiki/wiki/wen · https://iq.wiki/wiki/dogwifhat-wif · https://iq.wiki/wiki/cat-in-a-dogs-world-mew · https://iq.wiki/wiki/usdc
 - https://developers.circle.com/stablecoins/usdc-contract-addresses
 - https://www.coinbase.com/price/dogwifhat · https://www.coinbase.com/price/mew
 - https://docs.chain.link/ccip/directory/mainnet/token/MEW
-- https://knowyourmeme.com/memes/dogwifhat-meme-coin (цитата launch-поста @dogwifcoin)
+- https://knowyourmeme.com/memes/dogwifhat-meme-coin (quote of the @dogwifcoin launch post)

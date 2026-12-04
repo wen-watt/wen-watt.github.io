@@ -1,6 +1,6 @@
 # 6 X posts · «Wen wishes you» · 25.11.2026
 
-Картинка подтягивается сама по ссылке (страница wen-says/<пожелание>.html, превью = карточка 1080×1080). Публиковать по одному в день.
+The picture loads from the link by itself (page wen-says/<wish>.html, preview = the 1080×1080 card). Post one a day.
 
 ## 1 · Be strong
 ```

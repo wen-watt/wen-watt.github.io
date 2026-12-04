@@ -9,9 +9,9 @@ const shop = addr(), ref = addr(), payer = addr(), USDC = '4zMMC9srt5Ri5X14GAgXh
 const urls = [
   { recipient: shop, amount: '12.5', splToken: USDC, reference: ref, label: 'Rose & Co', message: '2 roses · table 5', memo: 'order:42' },
   { recipient: shop, amount: '0.000001', splToken: null, reference: ref, label: "O'Brien (shop)!", message: '', memo: 'order:7 · SKU-42*' },
-  { recipient: shop, amount: '100', splToken: WEN, reference: ref, label: 'Магазин 中文 한국어', message: 'a+b=c / ?&#', memo: '' },
+  { recipient: shop, amount: '100', splToken: WEN, reference: ref, label: 'Negozio 中文 한국어', message: 'a+b=c / ?&#', memo: '' },
 ].map((u) => ({ in: u, out: C.buildPayURL(u) }));
-const memos = [['42', ''], ['k1', 'SKU-42 red roses'], ['9', 'line\nbreak\ttab   spaces'], ['77', 'x'.repeat(200)], ['5', 'Роза · 玫瑰 · 장미 '.repeat(8)]].map(([o, c]) => ({ order: o, comment: c, out: C.buildMemo(o, c) }));
+const memos = [['42', ''], ['k1', 'SKU-42 red roses'], ['9', 'line\nbreak\ttab   spaces'], ['77', 'x'.repeat(200)], ['5', 'Rosa · 玫瑰 · 장미 '.repeat(8)]].map(([o, c]) => ({ order: o, comment: c, out: C.buildMemo(o, c) }));
 const units = [['24.99', 6], ['1', 9], ['0.000001', 6], ['100', 5], ['123456789.123456', 6]].map(([a, d]) => ({ amount: a, decimals: d, out: String(C.toBaseUnits(a, d)) }));
 const solTx = (delta, withRef = true, err = null) => ({ meta: { err, fee: 5000, preBalances: [2e9, 1e9, 1], postBalances: [2e9 - delta - 5000, 1e9 + delta, 1], preTokenBalances: [], postTokenBalances: [] }, transaction: { message: { accountKeys: [{ pubkey: payer }, { pubkey: shop }, { pubkey: withRef ? ref : payer }] } } });
 const splTx = (pre, post, mint = USDC) => ({ meta: { err: null, fee: 5000, preBalances: [], postBalances: [], preTokenBalances: [{ owner: shop, mint, uiTokenAmount: { amount: String(pre) } }], postTokenBalances: [{ owner: shop, mint, uiTokenAmount: { amount: String(post) } }] }, transaction: { message: { accountKeys: [payer, shop, ref] } } });
