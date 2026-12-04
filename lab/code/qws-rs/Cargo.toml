@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["qws-core", "qws-program"]
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+publish = false

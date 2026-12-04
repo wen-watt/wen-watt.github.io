@@ -1,0 +1,10 @@
+[package]
+name = "qws-core"
+version = "0.2.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Quantum Wen Save core rules: nullifier set, threshold update, WEN custody of facts, exposure window, lamport fees. no_std, no unsafe."
+
+[dependencies]
+sha2 = { version = "0.10", default-features = false }
