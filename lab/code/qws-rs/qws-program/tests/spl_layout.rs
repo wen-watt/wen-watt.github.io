@@ -44,3 +44,19 @@ fn spl_token_reads_what_we_write_and_we_refuse_what_it_refuses() {
     assert!(Mint::unpack_from_slice(&bad).is_err());
     assert!(wen_custody::parse(WEN_MINT, TOKEN_PROGRAM, &bad).is_err());
 }
+
+#[test]
+fn a_removed_authority_may_leave_old_bytes_and_still_means_none() {
+    // SPL Token clears only the 4-byte tag when an authority is removed; the old 32 key bytes stay.
+    // Both the official reader and ours must still read "no authority".
+    let old = Pubkey::new_unique();
+    let mut d = pack(Mint { mint_authority: COption::Some(old), supply: 7, decimals: 5, is_initialized: true, freeze_authority: COption::Some(old) });
+    d[0..4].copy_from_slice(&[0, 0, 0, 0]);
+    d[46..50].copy_from_slice(&[0, 0, 0, 0]);
+    assert_eq!(&d[4..36], old.as_ref());
+    let m = Mint::unpack(&d).unwrap();
+    assert_eq!((m.mint_authority, m.freeze_authority), (COption::None, COption::None));
+    let f = wen_custody::parse(WEN_MINT, TOKEN_PROGRAM, &d).unwrap();
+    assert_eq!((f.mint_authority, f.freeze_authority), (None, None));
+    assert_eq!(wen_custody::check_is_wen(&f), Ok(()));
+}

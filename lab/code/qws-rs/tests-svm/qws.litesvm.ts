@@ -7,7 +7,7 @@
 import { LiteSVM, FailedTransactionMetadata } from 'litesvm';
 import { Keypair, PublicKey, SystemProgram, Transaction, TransactionInstruction, SYSVAR_CLOCK_PUBKEY } from '@solana/web3.js';
 import { getTransactionDecoder, address, lamports } from '@solana/kit';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 // Custom error codes from qws-program/src/lib.rs (mod err).
 const ERR = { REPLAY: 1, FULL: 2, BAD_REGISTRY: 3, NOT_SIGNER: 10, NOT_ENOUGH: 12, NOTHING_PENDING: 13, WINDOW_OPEN: 14, WINDOW_CLOSED: 15, NOT_WEN: 20 } as const;
@@ -200,7 +200,29 @@ if (!live) {
   const logged = (r.logs.match(/WEN custody: [^\n]*/) ?? [''])[0];
   check('CheckWen passes on the live WEN mint copied from mainnet', live.owner === TOKEN_PROGRAM.toBase58() && accepted(r), facts);
   if (logged) console.log(`      program log: ${logged}`);
-  console.log(`      snapshot (slot ${live.slot}, base64): ${d.toString('base64')}`);
+  console.log(`      snapshot to keep: {"slot":${live.slot},"owner":"${live.owner}","lamports":"${live.lamports}","base64":"${d.toString('base64')}"}`);
+}
+
+// ---------- v3.1: the dated offline snapshot of the WEN mint ----------
+// A snapshot captured from a live read (never typed by hand). The SPL Token program keeps the old key
+// bytes after an authority is removed (only the 4-byte tag is cleared), so a snapshot cannot be rebuilt
+// from the fields: it must be copied from the chain once, then kept with its slot.
+const SNAP = new URL('./wen-mint-snapshot.json', import.meta.url);
+if (!existsSync(SNAP)) {
+  n++; skipped++; console.log(`SKIP  ${String(n).padStart(2, '0')} CheckWen on the dated offline snapshot  [no snapshot file yet: not counted as a pass]`);
+} else {
+  const snap = JSON.parse(readFileSync(SNAP, 'utf8')) as { slot: number; owner: string; lamports: string; base64: string };
+  const sd = Buffer.from(snap.base64, 'base64');
+  svm.setAccount({ address: address(WEN_MINT.toBase58()), data: sd, executable: false, lamports: lamports(BigInt(snap.lamports)), programAddress: address(snap.owner), space: BigInt(sd.length) });
+  r = checkWen(WEN_MINT);
+  check('CheckWen passes on the dated offline snapshot of the WEN mint', snap.owner === TOKEN_PROGRAM.toBase58() && accepted(r), `snapshot slot ${snap.slot}, supply ${sd.readBigUInt64LE(36)}`);
+  if (live) {
+    const ld = live.data;
+    const sameFacts = ld.length === sd.length && ld.subarray(0, 36).equals(sd.subarray(0, 36)) && ld.subarray(44).equals(sd.subarray(44));
+    const supplyNow = ld.readBigUInt64LE(36), supplyThen = sd.readBigUInt64LE(36);
+    check('Since the snapshot: every byte except supply unchanged, and supply never went up', sameFacts && supplyNow <= supplyThen,
+      `slot ${snap.slot} -> ${live.slot}: supply ${supplyThen} -> ${supplyNow}${supplyNow < supplyThen ? ` (burned ${supplyThen - supplyNow})` : ''}`);
+  }
 }
 
 console.log(`${n - failures - skipped}/${n - skipped} passed${skipped ? `, ${skipped} skipped` : ''}`);
