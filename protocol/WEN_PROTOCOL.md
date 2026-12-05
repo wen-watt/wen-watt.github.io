@@ -2800,3 +2800,11 @@ PR #13 (9737b70), решения владельца:
 - Пост `posts/why-wen-checks-its-own-paws-doc-zero.html` от имени Вен: шутка и правило; почему сделано (6 из 8 ошибок — в обращении с кодом, а не в математике); почему встроено, а не написано один раз; семь уровней подтверждения (цепь → ВМ → код → замер → страница → процесс → вы); что это даёт людям (шаблон «число + источник + тест»); Doc Zero; чего не утверждаем. Карточка `wen-media-f/qws/wen-checks-its-own-paws-x.jpg` (из x07). Внешние ссылки только через sources (dz-1 GitHub Docs, dz-2 CONTRIBUTING). Зарегистрирован в index, sitemap, navigation, sources. axe: 0 нарушений.
 - `protocol/X-POSTS-051226-doc-zero.md`: 3 поста.
 - Ветка `doc-zero` создана поверх `publish-12` (PR #82 ещё не смёржен), чтобы не было конфликта в протоколе.
+
+## §182 · 05.12.2026 · Статьи №12 опубликованы: dev.to и Hashnode; ссылки на сайте; сверка опубликованного
+
+- dev.to: https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-54kl (помечено «originally published at wen-watt.github.io»).
+- Hashnode: https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027 (опубликовано 2026-12-05T00:03:26Z).
+- На сайте: sources.html — раздел `qws-articles-no-12` (pub12-1, pub12-2); журнал QWS — строка о публикации и о проверке на каждый PR; посты «QWS Self-Audit» и «Why Wen Checks Its Own Paws» — ссылка «on dev.to and Hashnode» через sources. В `PUBLISH-12-*.md` и `X-POSTS-051226-publish-12.md` заглушки заменены ссылками. Тест страницы 11/11.
+- Сверка опубликованного (чтение страниц): в dev.to осталась заглушка [HASHNODE], в Hashnode — [DEVTO] (вписаны до публикации второй статьи); на Hashnode подзаголовок не заполнен; в заголовке таблицы краёв на dev.to виден «\#» — в исходнике заменено на «Check». Владельцу переданы точные строки для правки в редакторах.
+- Сборщик поста самоаудита (`build5.py`) исправлен: во вкладке 4.10 теперь три таблицы (своя ошибка, стражи, внешнее предложение), берутся 1-я и 3-я.
