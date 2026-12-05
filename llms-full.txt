@@ -1258,3 +1258,39 @@ Wen Counter Pay is an alternative way to take payments, next to cards and proces
   A: No. WEN is an early public example of the same pieces (WNS on Token-2022, a mass airdrop, an open burn); the almanac does not claim causation.
 - Mirror for skill catalogs: https://github.com/wen-watt/skills (install `npx skills add wen-watt/skills`), synced daily from skills/ of this repository; IndexNow pings now run automatically after each update (.github/workflows/indexnow.yml).
 - Listed: skills.sh (https://www.skills.sh/wen-watt/wen-watt.github.io/wen-counter-shop) SkillHub (https://www.skillhub.club/app/skills/e0faf4f7-ec94-464f-bbcf-86695f01a511) and agentskill.sh (https://agentskill.sh/@wen-watt, security audit 100/100); submitted to mcp.directory, claudemarketplaces.com and LobeHub.
+
+## Quantum Wen Save (QWS): the quantum cliff, questions answered with checks
+
+Source page: https://wen-watt.github.io/lab/qws.html (also in Italian https://wen-watt.github.io/it-wen/lab/qws.html, Chinese https://wen-watt.github.io/cn-wen/lab/qws.html, Korean https://wen-watt.github.io/ko-wen/lab/qws.html). Every number on the English page is checked against its source file by lab/code/qws/qws-claims.test.mjs on every pull request.
+
+Q: Will quantum computers break Solana?
+A: A large, error-corrected quantum computer running Shor's algorithm could derive a private key from a public key for elliptic-curve signatures, including the Ed25519 signatures Solana uses. No such machine exists today, and we make no forecast of when one might. Solana has set March 31, 2027 as the target for post-quantum asset security on mainnet, through recovery keys, and the end of 2027 for post-quantum consensus.
+Page: https://wen-watt.github.io/lab/qws.html#faq-1
+
+Q: Is there a date for the quantum cliff (Q-Day)?
+A: No. There is no public date for the day a quantum computer could break today's signatures, and no public machine that can do it. The dates that exist are dates for defence: NIST's post-quantum standards (August 13, 2024), Solana's March 31, 2027 target for recovery keys, and the end of 2027 for post-quantum consensus.
+Page: https://wen-watt.github.io/lab/qws.html#faq-2
+
+Q: Is WEN quantum-safe?
+A: The token's own facts are: WEN has no mint authority and no freeze authority, on the original SPL Token program. No key stands behind those facts, so no computer, classical or quantum, can mint more WEN or freeze a holder. This was read from the live chain on December 5, 2026. What can be exposed is each holder's own wallet key.
+Page: https://wen-watt.github.io/lab/qws.html#faq-3
+
+Q: How do I protect my crypto from quantum computers?
+A: Nothing in a hurry: Solana says no action is needed today. When your own wallet offers a post-quantum recovery key, set it up there, yourself. Never share a seed phrase and never approve a migration for anyone. Check addresses, not names. Security here is measured in time: a key shown for a few slots is safer than a key shown for years.
+Page: https://wen-watt.github.io/lab/qws.html#faq-4
+
+Q: Do I need to migrate my tokens or switch to a quantum-resistant coin?
+A: No migration of WEN is possible or needed: with no mint or freeze authority, nobody can reissue or move it for you. A different coin does not protect a key that is already exposed, and a quantum-resistant label is a claim to check, not a fact. Messages that urge an urgent move match a known scam pattern; a real change will be announced by Solana itself and can be tried on devnet first.
+Page: https://wen-watt.github.io/lab/qws.html#faq-5
+
+Q: What are Falcon-512, ML-DSA-44 and SLH-DSA-128s?
+A: They are the three post-quantum signature schemes Solana named for recovery keys. ML-DSA is NIST FIPS 204 and SLH-DSA is FIPS 205; Falcon is being standardised as FN-DSA (FIPS 206). Measured with a real library: Falcon-512 has an 897-byte key and a 666-byte padded signature, ML-DSA-44 1,312 and 2,420 bytes, SLH-DSA-128s 32 and 7,856 bytes. Only Falcon's signature fits a classic 1,232-byte transaction; SLH-DSA-128s fits no single transaction.
+Page: https://wen-watt.github.io/lab/qws.html#faq-6
+
+Q: What is Quantum Wen Save, and is it a product?
+A: Quantum Wen Save is an open model: what is fact, what is fixed and what can be built around WEN before post-quantum keys arrive, with a small Solana program tested in a local virtual machine (43 Rust checks, 30 of 30 in LiteSVM, fuzzing and measured compute units). It is an open draft, not audited and not deployed, not a product and not a standard.
+Page: https://wen-watt.github.io/lab/qws.html#faq-7
+
+Q: How can I check all this myself?
+A: Clone the repository and run lab/code/qws-rs/scripts/run_litesvm_checks.sh: Rust checks, a build for the Solana VM, LiteSVM, compute units with a run fingerprint, and a test that checks every number on this page against its source file. No keys, no network after the downloads. The same build should print the same fingerprint on any computer.
+Page: https://wen-watt.github.io/lab/qws.html#faq-8
