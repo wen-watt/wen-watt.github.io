@@ -114,7 +114,7 @@ Every check and what it proves, in plain words, with a FAQ: [QWS in LiteSVM: 18 
 
 Version 3 went to the boundaries an honest test often skips:
 
-| # | Tried | Result | What it proves |
+| Check | Tried | Result | What it proves |
 |---|---|---|---|
 | 15 | Registry set up again | BAD_REGISTRY (0x3) | a ledger of used proofs cannot be wiped and restarted |
 | 17 | Third proof into a registry of 2 | FULL (0x2) | full means no, never "forget the oldest" |
@@ -271,7 +271,7 @@ Without Rust: `cd lab/code && npm install && npm run test:claims && npm run test
   3. QWS in LiteSVM, 18 of 18: https://wen-watt.github.io/posts/qws-in-litesvm-18-of-18-what-each-check-proves.html
   4. QWS v3, the edges and the live WEN mint: https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html
   5. QWS self-audit: https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html
-- **The same path for everyone, in plain words (Hashnode):** [HASHNODE]
+- **The same path for everyone, in plain words (Hashnode):** https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027
 - QWS in pictures: https://wen-watt.github.io/wen-media.html#qws-series
 - Every source we cite: https://wen-watt.github.io/sources.html
 - Code: https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code/qws-rs
