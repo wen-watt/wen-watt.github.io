@@ -3,6 +3,7 @@
 One opening post, then 10 replies in one thread. Light, English, no prices, no forecasts, nobody named.
 Replies 6–9 carry the criteria for gate 3 of the road map (devnet from an empty wallet; on the QWS page it is stage 4).
 Every number is checkable on the QWS page and in the repository.
+Updated December 7: the opening post links the public post "No Key Is the Key" (the key of the open solution first); reply 9 links the pass criteria on the QWS page (#gate-devnet).
 
 ## 0 · Opening post
 
@@ -13,8 +14,9 @@ No mint key. No freeze key.
 Nobody to bribe, nothing to break.
 You sleep. The facts don't move.
 
+The key is that there is no key.
 A thread in 10 parts 🧵👇
-https://wen-watt.github.io/lab/qws.html
+https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html
 
 ## 1/10 · reply
 
@@ -84,6 +86,7 @@ Gate 3, part C · the proof
 • logs and the run script in the repo
 • one failed check keeps the gate closed, and the reason is published
 Mainnet is not part of this gate.
+https://wen-watt.github.io/lab/qws.html#gate-devnet
 
 ## 10/10 · reply
 

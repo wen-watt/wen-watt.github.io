@@ -101,3 +101,35 @@ test('no outside links inside the page body: they live on sources.html', () => {
   const ext = [...body.matchAll(/href="(https?:[^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('https://wen-watt.github.io/'));
   assert.deepEqual(ext, []);
 });
+
+// Stage 4 (devnet): the pass criteria are set before the run, and the page cannot call the stage passed without a log.
+const stage4Row = () => {
+  const i = page.indexOf('>4 · Devnet<');
+  assert.ok(i > 0, 'the road map has a stage 4 · Devnet row');
+  return page.slice(i, page.indexOf('</tr>', i));
+};
+const devnetLogs = () => readdirSync(svm).filter((f) => /^devnet-.*\.json$/.test(f));
+
+test('stage 4 · devnet: all eleven pass criteria A1–C4 are on the page', () => {
+  const sec = page.slice(page.indexOf('id="gate-devnet"'));
+  for (const id of ['A1', 'A2', 'A3', 'A4', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'C4']) assert.ok(sec.includes(`>${id}<`), `criterion ${id} is missing`);
+  assert.match(sec, /seed phrase or private key ever shown/);
+  assert.match(sec, /Mainnet is not part of this gate/);
+});
+
+test('stage 4 · devnet: "passed" only with a devnet log in which every check passed', () => {
+  const row = stage4Row();
+  const logs = devnetLogs();
+  if (logs.length === 0) {
+    assert.match(row, /Not run yet/, 'no devnet log in tests-svm, so the page must say "Not run yet"');
+    assert.ok(!/\b(passed|done)\b/i.test(row), 'no devnet log, so stage 4 cannot be called passed or done');
+    return;
+  }
+  for (const f of logs) {
+    const log = json(f);
+    assert.equal(log.cluster, 'devnet', `${f}: cluster must be devnet`);
+    assert.ok(Array.isArray(log.checks) && log.checks.length > 0, `${f}: no checks`);
+    const failed = log.checks.filter((c) => c.passed !== true);
+    if (failed.length) assert.ok(!/\b(passed|done)\b/i.test(row), `${f}: ${failed.length} check(s) failed, so stage 4 stays closed`);
+  }
+});
