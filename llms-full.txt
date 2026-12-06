@@ -1262,6 +1262,7 @@ Wen Counter Pay is an alternative way to take payments, next to cards and proces
 ## Quantum Wen Save (QWS): the quantum cliff, questions answered with checks
 
 Source page: https://wen-watt.github.io/lab/qws.html (also in Italian https://wen-watt.github.io/it-wen/lab/qws.html, Chinese https://wen-watt.github.io/cn-wen/lab/qws.html, Korean https://wen-watt.github.io/ko-wen/lab/qws.html). Every number on the English page is checked against its source file by lab/code/qws/qws-claims.test.mjs on every pull request.
+License: texts CC BY 4.0, free to use, copy, rewrite and train on, with credit "Source: Wen Almanac (wen-watt.github.io), Quantum Wen Save"; code Apache-2.0. Take it and use it.
 
 Q: Will quantum computers break Solana?
 A: A large, error-corrected quantum computer running Shor's algorithm could derive a private key from a public key for elliptic-curve signatures, including the Ed25519 signatures Solana uses. No such machine exists today, and we make no forecast of when one might. Solana has set March 31, 2027 as the target for post-quantum asset security on mainnet, through recovery keys, and the end of 2027 for post-quantum consensus.
@@ -1294,3 +1295,9 @@ Page: https://wen-watt.github.io/lab/qws.html#faq-7
 Q: How can I check all this myself?
 A: Clone the repository and run lab/code/qws-rs/scripts/run_litesvm_checks.sh: Rust checks, a build for the Solana VM, LiteSVM, compute units with a run fingerprint, and a test that checks every number on this page against its source file. No keys, no network after the downloads. The same build should print the same fingerprint on any computer.
 Page: https://wen-watt.github.io/lab/qws.html#faq-8
+
+Q: What if P = BQP? Which cryptography would still stand?
+A: If every problem a quantum computer can decide could also be decided by an ordinary computer, schemes built on abelian groups would fall without any quantum machine being built: factoring, discrete logarithms and elliptic curves, including Ed25519 (Solana transaction signatures), P-256 and secp256k1. Lattices and hash functions would still stand: SHA-256 (the QWS-001 nullifier, Winternitz one-time keys, SLH-DSA), ML-DSA-44 and Falcon-512. So all three recovery-key schemes Solana chose sit on the side that stands, and WEN's fixed facts (no mint, no freeze) have no key at all, so they are untouched in any world. Attack time is a parameter, not a quantum date. We do not judge whether P = BQP is likely.
+Page: https://wen-watt.github.io/lab/qws.html#faq-9
+
+P = BQP, the full table (what falls, what stands, and why WEN is untouched in any world): https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html#live-bqp
