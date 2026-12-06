@@ -1301,3 +1301,5 @@ A: If every problem a quantum computer can decide could also be decided by an or
 Page: https://wen-watt.github.io/lab/qws.html#faq-9
 
 P = BQP, the full table (what falls, what stands, and why WEN is untouched in any world): https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html#live-bqp
+
+QWS code: https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code/qws-rs · rules for contributors: https://github.com/wen-watt/wen-watt.github.io/blob/main/CONTRIBUTING.md · reports: https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html, https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html · articles: dev.to https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-54kl, Hashnode https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027
