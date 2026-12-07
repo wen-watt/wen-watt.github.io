@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Not a Theory, a Theorem: Probability and Time in Quantum Wen Save</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">
+<meta name="description" content="What is proved, what is modelled and what nobody knows: why Ed25519, P-256 and secp256k1 are one family of elliptic curves, why a shorter exposure can only lower risk whatever the odds, the touch model in micro-time, and the whole Quantum Wen Save section retold as questions and answers, with an animated elliptic curve.">
+<!-- seo:start -->
+<meta name="keywords" content="elliptic curve, Ed25519, P-256, secp256k1, discrete logarithm, Shor algorithm, P = BQP, post-quantum, probability, exposure window, Solana, WEN, Quantum Wen Save, FAQ">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Not a Theory, a Theorem: Probability and Time in Quantum Wen Save">
+<meta property="og:description" content="What is proved, what is modelled and what nobody knows: why Ed25519, P-256 and secp256k1 are one family of elliptic curves, why a shorter exposure can only lower risk whatever the odds, the touch model in micro-time, and the whole Quantum Wen Save section retold as questions and answers, with an animated elliptic curve.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg">
+<meta property="og:image:alt" content="An elliptic curve drawn over the real numbers with two points, the line through them and their sum, beside the same curve over a finite field as scattered points; title: not a theory, a theorem">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg">
+<meta property="article:published_time" content="2026-12-07">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Not a Theory, a Theorem: Probability and Time in Quantum Wen Save", "description": "What is proved, what is modelled and what nobody knows: why Ed25519, P-256 and secp256k1 are one family of elliptic curves, why a shorter exposure can only lower risk whatever the odds, the touch model in micro-time, and the whole Quantum Wen Save section retold as questions and answers, with an animated elliptic curve.", "datePublished": "2026-12-07", "image": "https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg", "url": "https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do we stand, and what happens before March 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Dated, with a source for each step: NIST published the first post-quantum standards on August 13, 2024; Solana developers published the opt-in Winternitz Vault in January 2025; Solana set March 31, 2027 as its target for post-quantum asset security. Dates are announced targets, not our forecasts."}}, {"@type": "Question", "name": "What should a holder actually do?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing in a hurry. When your own wallet offers a post-quantum recovery key, set it up there, yourself. Never share a seed phrase, never approve a “migration” for anyone, and check addresses, not names."}}, {"@type": "Question", "name": "What is fact about quantum computers and cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "A large, error-corrected quantum computer running Shor’s algorithm could derive a private key from a public key for elliptic-curve signatures. Hash functions are much less affected. No such machine exists today, and we make no forecast of when one might."}}, {"@type": "Question", "name": "What is Solana doing?", "acceptedAnswer": {"@type": "Answer", "text": "An opt-in hash-based vault since January 2025, a post-quantum test cluster, and a target of March 31, 2027 for asset security on mainnet: holders will be able to pre-register a recovery key under Falcon-512, ML-DSA-44 or SLH-DSA-128s."}}, {"@type": "Question", "name": "How do WEN, JUP and SOL really connect?", "acceptedAnswer": {"@type": "Answer", "text": "The chain says WEN is a classic SPL Token mint, not Token-2022: no mint authority, no freeze authority, and no hooks, fees or delegates possible. The poem NFT it was split from lives on WNS, the Wen team’s NFT standard on Token-2022."}}, {"@type": "Question", "name": "What is safe, and what can never change?", "acceptedAnswer": {"@type": "Answer", "text": "No new WEN, ever; nobody can freeze a holder; no hidden rules on transfers. The same immutability means nobody can switch WEN to new cryptography: protection will come from holders moving their own WEN when Solana offers post-quantum accounts."}}, {"@type": "Question", "name": "What were the four models?", "acceptedAnswer": {"@type": "Answer", "text": "A dated history chain, a “rule of light” for design (nothing stands between sender and receiver), custody of a fact that no key can change, and fees counted per signature in lamports instead of a share of the amount."}}, {"@type": "Question", "name": "What was WEN-Shield v1?", "acceptedAnswer": {"@type": "Answer", "text": "A proposed “shield” for a WEN-like token: hidden amounts, an identity gate on transfers and an emergency freeze. A useful exercise, but not WEN, and not safe as written."}}, {"@type": "Question", "name": "What did the critical review find?", "acceptedAnswer": {"@type": "Answer", "text": "Eight weak points, each with a verdict: replay was real and is now closed by a nullifier; one delegate key would be a power over every holder, so we reject it; timing leaks are better handled by measuring the exposure window than by noise."}}, {"@type": "Question", "name": "What happened to the reports and the draft code?", "acceptedAnswer": {"@type": "Answer", "text": "Read line by line. Kept: numbered specs, code next to tests, a nullifier set, threshold approvals with a window, the fee formula. Fixed or dropped: everything that did not survive the review."}}, {"@type": "Question", "name": "What is actually built and tested?", "acceptedAnswer": {"@type": "Answer", "text": "A small Solana program in Rust with 43 checks, run 30 of 30 in LiteSVM, the Solana virtual machine on a local computer, including the live WEN mint; plus dependency-free JavaScript models and fuzzing."}}, {"@type": "Question", "name": "What does a transaction cost?", "acceptedAnswer": {"@type": "Answer", "text": "On Solana the base fee is 5,000 lamports per signature, whatever the amount; half is burned. A fixed fee weighs most on small payments, a percentage fee takes the same share from everyone. No prices here."}}, {"@type": "Question", "name": "What does “safety for everyone” mean in design?", "acceptedAnswer": {"@type": "Answer", "text": "Your keys are your boundary: nobody holds a key over your balance, tools only read, rules are public and the same for all, and nothing is skimmed from the value."}}, {"@type": "Question", "name": "What did we keep and what did we reject?", "acceptedAnswer": {"@type": "Answer", "text": "Kept: one-time proofs, threshold approvals with a window, escrow instead of freeze where a freeze already exists. Rejected for WEN-like tokens: a permanent delegate as a “quantum switch” and identity gates on transfers."}}, {"@type": "Question", "name": "Why is security measured in time?", "acceptedAnswer": {"@type": "Answer", "text": "An attacker needs a public key and time. A wallet address is visible for as long as it holds funds; a one-time key behind a hash is visible only until the transfer is final. Shrink the window; trust only fixed rules inside it."}}, {"@type": "Question", "name": "What about the P-256 rumour and the NSA advisory?", "acceptedAnswer": {"@type": "Answer", "text": "No public attack on any 256-bit curve exists, and no technical evidence was published. The advisory asks to speed up the move to post-quantum cryptography. The model never depended on how a key gets weaker."}}, {"@type": "Question", "name": "Where were we wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Eight of our own mistakes are listed with dates, each with the guard that now stops it, and a test compares every number on the page with its source file on every pull request."}}, {"@type": "Question", "name": "How does the whole model connect?", "acceptedAnswer": {"@type": "Answer", "text": "One parameter, attack time, instead of a date; a layer map of what falls (elliptic curves, exposed wallet keys) and what stands (hashes, lattices, WEN’s keyless facts); the size budget, the checks, the invariants and the honest limit."}}, {"@type": "Question", "name": "Why does it matter for the economy?", "acceptedAnswer": {"@type": "Answer", "text": "Every business keeps records of value moving and pays for each move. One formula, r(V) = p + f / V, shows why small payments lose the most to fixed and percentage fees."}}, {"@type": "Question", "name": "What comes next?", "acceptedAnswer": {"@type": "Answer", "text": "Stages that open only when the previous one is checked. Next is devnet from an empty wallet, with pass criteria A1–C4 fixed before the run; mainnet only after that and with the owner’s explicit yes."}}, {"@type": "Question", "name": "Who speaks for the model?", "acceptedAnswer": {"@type": "Answer", "text": "Wen, the cat on the coin, speaking for the record, not a person or a team: what was tested, what was refused, and why a promise that no key can break is the strongest one."}}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>Not a Theory, a Theorem: Probability and Time in Quantum Wen Save</h1>
+
+    <p class="meta">December 7, 2026</p>
+    <p class="post-kind post-kind-guide"><span class="post-kind-label">Almanac guide</span> What is proved, what is modelled, and what nobody knows. No prices, no forecasts, nobody named; every outside fact links to its source.</p>
+
+    <p><strong>A theory can be argued with. A theorem can only be checked.</strong> Quantum Wen Save rests on three statements of the second kind: one is a published proof, one is a property of a program that anyone can read on the chain, and one is plain arithmetic about time. What stays unknown, we leave as a parameter and do not guess. This post separates the three, draws the curve they are about, and then retells the whole QWS section as questions and answers.</p>
+
+
+    <aside class="lab-box" aria-label="Our position" style="border-left:4px solid #5eeae0">
+      <h2 style="margin-top:0">Our position</h2>
+      <p><strong>We make no assessment of any market, at any time.</strong> We do not estimate the probability that P = BQP, or that any attack becomes practical, and we publish no forecasts. We speak only about usefulness and alternatives: what holds, what does not, and what a person can do instead.</p>
+      <p style="margin-bottom:0">This has been the position from the first day: it is written on <a href="../lab/qws.html#pbqp">the QWS page</a>, in the engineering note (<code>protocol/IQWIKI-NOTE-051226-qws.md</code> in the repository) and on card 1 of 9 (&ldquo;a stress test, not a forecast&rdquo;).</p>
+    </aside>
+
+    <h2 id="theorems">Three statements that are theorems, not opinions</h2>
+    <p><strong>1 · The quantum statement.</strong> In 1994 it was proved that factoring and discrete logarithms can be solved in polynomial time on a quantum computer <a href="../sources.html#th-1" class="src-ref">source</a>. In 2003 the same algorithm was worked out in detail for elliptic-curve groups <a href="../sources.html#th-2" class="src-ref">source</a>, and later papers counted the resources for the NIST curves, P-256 among them <a href="../sources.html#th-3" class="src-ref">source</a>. <em>Consequence, by the definition of the classes:</em> if P = BQP, the elliptic-curve discrete logarithm can be solved in polynomial time on an ordinary computer. That is the whole content of &ldquo;the curves fall&rdquo;. It is a conditional, true whether or not P = BQP is ever shown, and it says nothing about how likely that is.</p>
+    <div class="lab-box" aria-label="The basis of our attention" style="margin:14px 0 18px">
+      <p style="margin:0 0 8px"><strong>This is a condition, not a forecast. We do not estimate the probability of P = BQP.</strong> The basis of our attention is three published works, read at the source:</p>
+      <ol style="margin:0">
+        <li><em>Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer</em> (1994; journal version 1997) &mdash; the proof itself <a href="../sources.html#th-1" class="src-ref">source</a>.</li>
+        <li><em>Shor&rsquo;s discrete logarithm quantum algorithm for elliptic curves</em> (2003) &mdash; the same algorithm for elliptic-curve groups <a href="../sources.html#th-2" class="src-ref">source</a>.</li>
+        <li><em>Quantum Resource Estimates for Computing Elliptic Curve Discrete Logarithms</em> (ASIACRYPT 2017) &mdash; the cost for the NIST curves P-192 to P-521 <a href="../sources.html#th-3" class="src-ref">source</a>.</li>
+      </ol>
+    </div>
+    <p><strong>2 · The WEN statement.</strong> A mint whose mint authority and freeze authority are both None cannot be minted to or frozen by anyone, because the SPL Token program refuses those instructions without the authority&rsquo;s signature, and no such signer exists. This is a property of the program, read from the live mint and checked in the Solana virtual machine (<a href="../lab/qws.html#t3">Tab 3</a>, LiteSVM check 28). No curve is involved, so no attack on curves can touch it.</p>
+    <p><strong>3 · The time statement.</strong> Let F(t) be the chance that an attack on a visible key finishes within time t. Nobody knows F. But every such F only grows with t. So for <em>any</em> F, a shorter exposure can never carry more risk than a longer one: F(short) &le; F(long). We do not need the odds to know which way to move: shrink the window.</p>
+
+    <h2 id="family">Ed25519, P-256 and secp256k1: one family</h2>
+    <p>Three names, one kind of object: an elliptic curve over a finite field, where a private key is a number k and the public key is the point k&middot;G. Their safety is one hard problem, going back from k&middot;G to k.</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Elliptic curve family table"><table class="lab-table"><thead><tr><th scope="col">Name</th><th scope="col">Where it is used</th><th scope="col">The curve</th><th scope="col">Rests on</th></tr></thead><tbody><tr><td>Ed25519</td><td>Every Solana signature; a wallet address is its public key</td><td>A twisted Edwards curve, the Edwards form of Curve25519 <a href="../sources.html#th-4" class="src-ref">source</a></td><td>Elliptic-curve discrete log</td></tr><tr><td>P-256</td><td>Passkeys; verified natively on Solana since June 2025</td><td>A NIST prime curve, y&sup2; = x&sup3; &minus; 3x + b <a href="../sources.html#th-4" class="src-ref">source</a></td><td>Elliptic-curve discrete log</td></tr><tr><td>secp256k1</td><td>Bitcoin and Ethereum keys</td><td>A Koblitz curve, y&sup2; = x&sup3; + 7 <a href="../sources.html#th-5" class="src-ref">source</a></td><td>Elliptic-curve discrete log</td></tr></tbody></table></div>
+    <p>That is why our layer map puts all three on the same side (<a href="../lab/qws.html#pbqp-layers">Tab 4.11</a>). It is not a judgement about any one curve; it is the same problem three times. The lattice and hash schemes Solana chose for recovery keys rest on different problems that Shor&rsquo;s algorithm does not solve.</p>
+    
+    <figure id="curve" style="margin:22px 0">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px" role="group" aria-label="Curve view">
+        <button type="button" class="ec-btn" data-mode="real" aria-pressed="true">Over real numbers: adding points</button>
+        <button type="button" class="ec-btn" data-mode="field" aria-pressed="false">Over a finite field: k · G</button>
+        <button type="button" class="ec-btn" data-act="pause" aria-pressed="false">Pause</button>
+      </div>
+      <canvas id="ec" width="960" height="560" role="img" aria-label="Animated elliptic curve y squared equals x cubed plus 7: two points, the line through them and their sum; then the same curve over a small finite field, where repeated addition of a point jumps between scattered points" style="width:100%;height:auto;border-radius:12px;background:#0b0f1c;display:block"></canvas>
+      <figcaption id="ec-cap" style="font-size:13px;color:var(--ink-dim);margin-top:6px">The curve of secp256k1, y&sup2; = x&sup3; + 7, drawn over the real numbers to show the rule. Real keys live on the same kind of curve over a field of about 2<sup>256</sup> numbers, where it looks like scattered points.</figcaption>
+    </figure>
+    <style>.ec-btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--panel-line,#2a3350);background:transparent;color:inherit;cursor:pointer}.ec-btn[aria-pressed="true"]{border-color:#5eeae0;color:#5eeae0}</style>
+    <script>
+(function(){
+  var cv=document.getElementById('ec'); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext('2d'), W=cv.width, H=cv.height, cap=document.getElementById('ec-cap');
+  var TEAL='#5eeae0', AMBER='#ffcd6e', ROSE='#ff8a8a', INK='#e8ecf5', DIM='rgba(232,236,245,.28)', GRID='rgba(232,236,245,.08)';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mode='real', paused=false, t0=null, raf=null;
+  var CAP={real:'Adding two points: draw the line through P and Q, find the third point where it meets the curve, reflect it. That is P + Q. Every elliptic-curve signature (Ed25519, P-256, secp256k1) is built from this one rule, repeated. The curve here is secp256k1’s, y² = x³ + 7, over the real numbers.',
+           field:'The same rule over a finite field (here only 97 numbers, so you can see it). Start at G and keep adding G: 2G, 3G, … The jumps look random. Going forward from k to k·G is fast; going back from a point to its k is the discrete logarithm, the problem Shor’s algorithm solves.'};
+  // ---- real view
+  var X0=-3.2, X1=4.2, Y0=-9, Y1=9;
+  function px(x){return (x-X0)/(X1-X0)*W} function py(y){return H-(y-Y0)/(Y1-Y0)*H}
+  function f(x){return x*x*x+7}
+  var xmin=-Math.cbrt(7);
+  var P={x:-1.85,y:Math.sqrt(f(-1.85))}, Qp={x:0,y:Math.sqrt(f(0))};
+  var sl=(Qp.y-P.y)/(Qp.x-P.x), x3=sl*sl-P.x-Qp.x, y3=sl*(P.x-x3)-P.y; var R3={x:x3,y:-y3}, S={x:x3,y:y3};
+  function axes(){cx.strokeStyle=GRID;cx.lineWidth=1;for(var gx=Math.ceil(X0);gx<=X1;gx++){cx.beginPath();cx.moveTo(px(gx),0);cx.lineTo(px(gx),H);cx.stroke()}for(var gy=Math.ceil(Y0/3)*3;gy<=Y1;gy+=3){cx.beginPath();cx.moveTo(0,py(gy));cx.lineTo(W,py(gy));cx.stroke()}
+    cx.strokeStyle=DIM;cx.beginPath();cx.moveTo(0,py(0));cx.lineTo(W,py(0));cx.moveTo(px(0),0);cx.lineTo(px(0),H);cx.stroke()}
+  function curve(frac){cx.strokeStyle=TEAL;cx.lineWidth=3;cx.lineCap='round';var n=600,end=Math.max(2,Math.floor(n*frac));
+    [1,-1].forEach(function(sg){cx.beginPath();for(var i=0;i<=end;i++){var x=xmin+(X1-xmin)*Math.pow(i/n,1.6);var y=sg*Math.sqrt(Math.max(0,f(x)));if(i===0)cx.moveTo(px(x),py(y));else cx.lineTo(px(x),py(y))}cx.stroke()})}
+  function dot(p,c,l,r){cx.fillStyle=c;cx.beginPath();cx.arc(px(p.x),py(p.y),r||7,0,7);cx.fill();if(l){cx.font='600 20px Inter,system-ui,sans-serif';cx.fillStyle=c;cx.fillText(l,px(p.x)+11,py(p.y)-11)}}
+  function seg(a,b,c,k,dash){cx.strokeStyle=c;cx.lineWidth=2;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(px(a.x),py(a.y));cx.lineTo(px(a.x+(b.x-a.x)*k),py(a.y+(b.y-a.y)*k));cx.stroke();cx.setLineDash([])}
+  function title(txt){cx.font='600 22px Inter,system-ui,sans-serif';cx.fillStyle=INK;cx.fillText(txt,22,36)}
+  function drawReal(t){cx.clearRect(0,0,W,H);axes();var T=t%9;
+    curve(Math.min(1,T/1.4)); title('y² = x³ + 7');
+    if(T>1.4){dot(P,AMBER,'P');} if(T>1.9){dot(Qp,AMBER,'Q');}
+    var A={x:P.x-0.5,y:P.y-0.5*sl};
+    if(T>2.4){var k=Math.min(1,(T-2.4)/1.4);seg(A,{x:R3.x+0.4,y:R3.y+0.4*sl},'rgba(232,236,245,.55)',k)}
+    if(T>3.9){dot(R3,ROSE,'−(P+Q)',6)}
+    if(T>4.5){var k2=Math.min(1,(T-4.5)/1);seg(R3,S,ROSE,k2,[6,6])}
+    if(T>5.6){dot(S,'#ffffff','P + Q',8)}
+    if(T>6.2){cx.font='500 18px Inter,system-ui,sans-serif';cx.fillStyle=DIM;cx.fillText('line through P and Q → third point → reflect',22,H-22)}}
+  // ---- field view
+  var p=97, pts=[], G=null, mult=[];
+  for(var x=0;x<p;x++)for(var y=0;y<p;y++)if((y*y-(x*x*x+7))%p===0)pts.push([x,y]);
+  function inv(a){a=((a%p)+p)%p;var r=1,e=p-2,b=a;while(e){if(e&1)r=r*b%p;b=b*b%p;e>>=1}return r}
+  function add(A,B){if(!A)return B;if(!B)return A;if(A[0]===B[0]&&(A[1]+B[1])%p===0)return null;var m=A[0]===B[0]?(3*A[0]*A[0])*inv(2*A[1])%p:((B[1]-A[1])%p+p)*inv(((B[0]-A[0])%p+p))%p;var x3=((m*m-A[0]-B[0])%p+2*p)%p;var y3=((m*(A[0]-x3)-A[1])%p+p*p)%p;return [x3,y3]}
+  G=pts.filter(function(q){return q[1]!==0})[3]; var cur=G; while(cur&&mult.length<60){mult.push(cur);cur=add(cur,G)}
+  var M=34; function fx(x){return M+x*(W-2*M)/(p-1)} function fy(y){return H-M-y*(H-2*M-20)/(p-1)}
+  function drawField(t){cx.clearRect(0,0,W,H);title('y² = x³ + 7  (mod 97)');cx.fillStyle=DIM;pts.forEach(function(q){cx.beginPath();cx.arc(fx(q[0]),fy(q[1]),3,0,7);cx.fill()});
+    var n=Math.min(mult.length,Math.floor(t*1.6)%(mult.length+6));
+    cx.lineWidth=1.5;for(var i=1;i<n&&i<mult.length;i++){cx.strokeStyle='rgba(94,234,224,'+(0.15+0.6*i/n)+')';cx.beginPath();cx.moveTo(fx(mult[i-1][0]),fy(mult[i-1][1]));cx.lineTo(fx(mult[i][0]),fy(mult[i][1]));cx.stroke()}
+    for(var j=0;j<n&&j<mult.length;j++){var q=mult[j];cx.fillStyle=j===n-1?AMBER:TEAL;cx.beginPath();cx.arc(fx(q[0]),fy(q[1]),j===n-1?8:5,0,7);cx.fill()}
+    cx.font='600 20px Inter,system-ui,sans-serif';cx.fillStyle=AMBER;var k=Math.max(1,Math.min(n,mult.length));cx.fillText(k===1?'G':k+' · G',W-170,36);
+    cx.font='500 18px Inter,system-ui,sans-serif';cx.fillStyle=DIM;cx.fillText('k → k·G: fast.   k·G → k: the discrete logarithm.',22,H-12)}
+  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;(mode==='real'?drawReal:drawField)(t);if(!paused&&!reduce)raf=requestAnimationFrame(frame)}
+  function start(){cancelAnimationFrame(raf);t0=null;if(reduce){(mode==='real'?drawReal:drawField)(mode==='real'?8.5:200)}else raf=requestAnimationFrame(frame);cap.textContent=CAP[mode]}
+  [].forEach.call(document.querySelectorAll('.ec-btn[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('.ec-btn[data-mode]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});paused=false;var pb=document.querySelector('.ec-btn[data-act]');pb.textContent='Pause';pb.setAttribute('aria-pressed','false');start()})});
+  document.querySelector('.ec-btn[data-act]').addEventListener('click',function(e){paused=!paused;e.target.textContent=paused?'Play':'Pause';e.target.setAttribute('aria-pressed',paused?'true':'false');if(!paused&&!reduce){t0=null;raf=requestAnimationFrame(frame)}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!paused){start()}else{cancelAnimationFrame(raf)}})}).observe(cv)}else start();
+  start();
+})();
+    </script>
+
+    <h2 id="probability">Probability, not statistics</h2>
+    <p>Statistics needs counts: how many attacks, how often. There are none to count for a machine that does not exist, so any number would be invented. We use probability the other way: as a model with one unknown parameter, attack time, and we only draw conclusions that hold for every value of it (statement 3).</p>
+    <p><strong>The touch model, in micro-time.</strong> Think of an attack as a touch that must land on a key while it is visible. Measured against a human life, the windows are of very different sizes. The slot length (400 ms) and reaction time (1 second) are the model inputs used in our tests, not measurements <a href="../lab/qws.html#t48">(Tab 4.8)</a>:</p>
+    <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Exposure windows table"><table class="lab-table"><thead><tr><th scope="col">Key</th><th scope="col">Window, in slots</th><th scope="col">In human time</th><th scope="col">What it means</th></tr></thead><tbody><tr><td>A wallet address, funded for a year</td><td>78,840,000 slots</td><td>about 365 days</td><td>Visible the whole time</td></tr><tr><td>A one-time key behind a hash, from broadcast to finality</td><td>32 slots</td><td>about 12.8 seconds</td><td>Visible only inside this window</td></tr><tr><td>A person noticing and reacting</td><td>about 3 slots</td><td>about 1 second</td><td>Longer than nothing, shorter than the window</td></tr></tbody></table></div>
+    <p>A year-long address gives an attacker about 2,463,750 times more room than a one-time key does. If touches arrived at random with some unknown steady rate, the chance of a touch would grow almost in proportion to the window, so that ratio would carry straight into the risk. We do not know the rate, and we do not need it: whatever it is, the short window is the safer one. And because the short window is shorter than a person can react, protection inside it cannot come from people watching; it has to come from rules fixed before it opens: a proof used once, changes only through a public window with a veto, and no powers to seize.</p>
+
+    <h2 id="notes">The notes this rests on</h2>
+    <ul>
+      <li><a href="../lab/qws.html#pbqp">Tab 4.11 &middot; P = BQP and QWS</a>: the layer map, the size budget, the invariants.</li>
+      <li><a href="../lab/qws.html#t48">Tab 4.8 &middot; security measured in time</a>: the exposure window and its four checks in code.</li>
+      <li><a href="../lab/qws.html#t49">Tab 4.9 &middot; the December 4 note</a>: the P-256 rumour, the NSA advisory, no public attack on any 256-bit curve.</li>
+      <li><a href="qws-v3-the-edges-and-the-live-wen-mint.html#live-bqp">The live story of &ldquo;what if P = BQP?&rdquo;</a> and the first table.</li>
+      <li><a href="no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html">No key is the key</a>: the news of December 3&ndash;6 laid over what is built.</li>
+      <li><a href="qws-self-audit-eight-mistakes-and-their-guards.html">The self-audit</a> and <a href="why-wen-checks-its-own-paws-doc-zero.html">why Wen checks its own paws</a>.</li>
+      <li><a href="../lab/qws.html#gate-devnet">The devnet pass criteria A1&ndash;C4</a>, fixed before the run.</li>
+    </ul>
+
+    <h2 id="faq">The whole QWS section, as questions and answers</h2>
+    <p>One question per tab, answered in plain words. Each answer links to the tab, where every number is checked by a test.</p>
+    <h3 id="q-t0">Where do we stand, and what happens before March 2027?</h3>
+    <p>Dated, with a source for each step: NIST published the first post-quantum standards on August 13, 2024; Solana developers published the opt-in Winternitz Vault in January 2025; Solana set March 31, 2027 as its target for post-quantum asset security. Dates are announced targets, not our forecasts. <a href="../lab/qws.html#t0">Open the tab &rarr;</a></p>
+    <h3 id="q-faq">What should a holder actually do?</h3>
+    <p>Nothing in a hurry. When your own wallet offers a post-quantum recovery key, set it up there, yourself. Never share a seed phrase, never approve a “migration” for anyone, and check addresses, not names. <a href="../lab/qws.html#faq">Open the tab &rarr;</a></p>
+    <h3 id="q-t1">What is fact about quantum computers and cryptography?</h3>
+    <p>A large, error-corrected quantum computer running Shor’s algorithm could derive a private key from a public key for elliptic-curve signatures. Hash functions are much less affected. No such machine exists today, and we make no forecast of when one might. <a href="../lab/qws.html#t1">Open the tab &rarr;</a></p>
+    <h3 id="q-t2">What is Solana doing?</h3>
+    <p>An opt-in hash-based vault since January 2025, a post-quantum test cluster, and a target of March 31, 2027 for asset security on mainnet: holders will be able to pre-register a recovery key under Falcon-512, ML-DSA-44 or SLH-DSA-128s. <a href="../lab/qws.html#t2">Open the tab &rarr;</a></p>
+    <h3 id="q-t21">How do WEN, JUP and SOL really connect?</h3>
+    <p>The chain says WEN is a classic SPL Token mint, not Token-2022: no mint authority, no freeze authority, and no hooks, fees or delegates possible. The poem NFT it was split from lives on WNS, the Wen team’s NFT standard on Token-2022. <a href="../lab/qws.html#t21">Open the tab &rarr;</a></p>
+    <h3 id="q-t3">What is safe, and what can never change?</h3>
+    <p>No new WEN, ever; nobody can freeze a holder; no hidden rules on transfers. The same immutability means nobody can switch WEN to new cryptography: protection will come from holders moving their own WEN when Solana offers post-quantum accounts. <a href="../lab/qws.html#t3">Open the tab &rarr;</a></p>
+    <h3 id="q-t4">What were the four models?</h3>
+    <p>A dated history chain, a “rule of light” for design (nothing stands between sender and receiver), custody of a fact that no key can change, and fees counted per signature in lamports instead of a share of the amount. <a href="../lab/qws.html#t4">Open the tab &rarr;</a></p>
+    <h3 id="q-t41">What was WEN-Shield v1?</h3>
+    <p>A proposed “shield” for a WEN-like token: hidden amounts, an identity gate on transfers and an emergency freeze. A useful exercise, but not WEN, and not safe as written. <a href="../lab/qws.html#t41">Open the tab &rarr;</a></p>
+    <h3 id="q-t42">What did the critical review find?</h3>
+    <p>Eight weak points, each with a verdict: replay was real and is now closed by a nullifier; one delegate key would be a power over every holder, so we reject it; timing leaks are better handled by measuring the exposure window than by noise. <a href="../lab/qws.html#t42">Open the tab &rarr;</a></p>
+    <h3 id="q-t43">What happened to the reports and the draft code?</h3>
+    <p>Read line by line. Kept: numbered specs, code next to tests, a nullifier set, threshold approvals with a window, the fee formula. Fixed or dropped: everything that did not survive the review. <a href="../lab/qws.html#t43">Open the tab &rarr;</a></p>
+    <h3 id="q-t44">What is actually built and tested?</h3>
+    <p>A small Solana program in Rust with 43 checks, run 30 of 30 in LiteSVM, the Solana virtual machine on a local computer, including the live WEN mint; plus dependency-free JavaScript models and fuzzing. <a href="../lab/qws.html#t44">Open the tab &rarr;</a></p>
+    <h3 id="q-t45">What does a transaction cost?</h3>
+    <p>On Solana the base fee is 5,000 lamports per signature, whatever the amount; half is burned. A fixed fee weighs most on small payments, a percentage fee takes the same share from everyone. No prices here. <a href="../lab/qws.html#t45">Open the tab &rarr;</a></p>
+    <h3 id="q-t46">What does “safety for everyone” mean in design?</h3>
+    <p>Your keys are your boundary: nobody holds a key over your balance, tools only read, rules are public and the same for all, and nothing is skimmed from the value. <a href="../lab/qws.html#t46">Open the tab &rarr;</a></p>
+    <h3 id="q-t47">What did we keep and what did we reject?</h3>
+    <p>Kept: one-time proofs, threshold approvals with a window, escrow instead of freeze where a freeze already exists. Rejected for WEN-like tokens: a permanent delegate as a “quantum switch” and identity gates on transfers. <a href="../lab/qws.html#t47">Open the tab &rarr;</a></p>
+    <h3 id="q-t48">Why is security measured in time?</h3>
+    <p>An attacker needs a public key and time. A wallet address is visible for as long as it holds funds; a one-time key behind a hash is visible only until the transfer is final. Shrink the window; trust only fixed rules inside it. <a href="../lab/qws.html#t48">Open the tab &rarr;</a></p>
+    <h3 id="q-t49">What about the P-256 rumour and the NSA advisory?</h3>
+    <p>No public attack on any 256-bit curve exists, and no technical evidence was published. The advisory asks to speed up the move to post-quantum cryptography. The model never depended on how a key gets weaker. <a href="../lab/qws.html#t49">Open the tab &rarr;</a></p>
+    <h3 id="q-t410">Where were we wrong?</h3>
+    <p>Eight of our own mistakes are listed with dates, each with the guard that now stops it, and a test compares every number on the page with its source file on every pull request. <a href="../lab/qws.html#t410">Open the tab &rarr;</a></p>
+    <h3 id="q-pbqp">How does the whole model connect?</h3>
+    <p>One parameter, attack time, instead of a date; a layer map of what falls (elliptic curves, exposed wallet keys) and what stands (hashes, lattices, WEN’s keyless facts); the size budget, the checks, the invariants and the honest limit. <a href="../lab/qws.html#pbqp">Open the tab &rarr;</a></p>
+    <h3 id="q-t7">Why does it matter for the economy?</h3>
+    <p>Every business keeps records of value moving and pays for each move. One formula, r(V) = p + f / V, shows why small payments lose the most to fixed and percentage fees. <a href="../lab/qws.html#t7">Open the tab &rarr;</a></p>
+    <h3 id="q-t8">What comes next?</h3>
+    <p>Stages that open only when the previous one is checked. Next is devnet from an empty wallet, with pass criteria A1–C4 fixed before the run; mainnet only after that and with the owner’s explicit yes. <a href="../lab/qws.html#t8">Open the tab &rarr;</a></p>
+    <h3 id="q-wen">Who speaks for the model?</h3>
+    <p>Wen, the cat on the coin, speaking for the record, not a person or a team: what was tested, what was refused, and why a promise that no key can break is the strongest one. <a href="../lab/qws.html#wen">Open the tab &rarr;</a></p>
+    
+    <h2 id="afterword">Afterword: dated knowledge, an open record and two kinds of reasoning</h2>
+    <p><strong>Epistemic status.</strong> Every statement here is indexed to its date, December 7, 2026. The three statements above are invariant under the passage of time: a proof, a property of a deployed program, and an inequality that holds for every distribution of attack time. Statements about the state of the world &mdash; published standards, announced targets, advisories &mdash; are not invariant; they are recorded as dated observations and remain open to revision by later evidence. The distinction is deliberate: the first class may be relied upon, the second only consulted.</p>
+    <p><strong>The open record as a commons.</strong> The page, the code, the tests, the logs and our own documented errors are public, and so is the surrounding public discussion, including the conversation on X. Anyone may collect and re-analyse that corpus independently; no conclusion here depends on privileged access, and none is offered as final. We present it as an impetus rather than a verdict: a shared object against which claims about encryption, the risks of decryption and the integrity of what is preserved can be tested instead of asserted.</p>
+    <p><strong>Integrity as a property of persons.</strong> The integrity of a signature scheme is not an abstraction; it is the condition under which a person retains control over what is theirs. It propagates outward: from one holder&rsquo;s key, to the systems that hold many keys, to the computational environments &mdash; AI systems among them &mdash; that increasingly act on people&rsquo;s behalf and must themselves rely on state that can be verified rather than merely asserted. Seen this way, the safety of the individual user and the soundness of the wider digital environment are one problem at two scales.</p>
+    <p><strong>Two kinds of reasoning.</strong> This work was produced jointly by human judgement and machine reasoning, and neither acted as an authority: in every disputed case the arbiter was an executable check. We read that as a modest instance of the co-existence of biological and computational cognition under one shared discipline, verification. Each open action invites others to lay their own results over it, and the consequences compose: an independent confirmation multiplies confidence, a contradiction divides it, and every overlay is itself open to the next one. That compounding of open, checkable actions &mdash; not any single step &mdash; is what we mean by co-development. We hold the further view, as a working premise and not as a forecast, that it is a direction in which human capability continues to grow; we neither date it nor quantify it.</p>
+
+    <h2 id="limit">The honest limit</h2>
+    <p>Statement 1 is a published proof plus a definition; statement 2 is a property of a program anyone can read; statement 3 is arithmetic. Everything else here is a model with stated inputs. We make no assessment of any market, do not estimate the probability that P = BQP or that any attack becomes practical, and make no forecast. Quantum Wen Save is an open draft: not audited, not deployed, devnet not run yet.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#pbqp">&#9883; Quantum Wen Save, Tab 4.11: P = BQP and QWS &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#faq">the quantum cliff in 9 questions</a> · <a href="../lab/qws.html#t48">security measured in time</a> · <a href="../sources.html#not-a-theory-a-theorem-probability-and-time-in-qws">sources</a></p>
+    </section>
+
+    <p><em>No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
