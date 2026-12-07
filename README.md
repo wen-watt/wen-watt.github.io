@@ -18,7 +18,7 @@ The provenance in one line: poem → one NFT on WNS (Token-2022) → 1T WEN on t
 
 | Part | What it gives you |
 |---|---|
-| [77 posts](https://wen-watt.github.io/navigation.html) | dated, rewritten and fact-checked; each marked *Historical post*, *Reworked market post* or *Almanac guide* |
+| [78 posts](https://wen-watt.github.io/navigation.html) | dated, rewritten and fact-checked; each marked *Historical post*, *Reworked market post* or *Almanac guide* |
 | [Sources and verification](https://wen-watt.github.io/sources.html) | every external link of the almanac on one page, grouped by post, plus official and community tabs |
 | [Trust chain](https://wen-watt.github.io/lab/trust.html) | each claim marked verified, reported or unverified |
 | [Quantum Wen Save (QWS)](https://wen-watt.github.io/lab/qws.html) | an open, tested model for WEN before Solana's March 31, 2027 post-quantum date: WEN's fixed facts read from the chain, a Rust program for the Solana VM (43 Rust checks, LiteSVM 30/30, fuzzing, measured compute units and a run fingerprint), and a test that checks every number on its page on each pull request. In English, [Italian](https://wen-watt.github.io/it-wen/lab/qws.html), [Chinese](https://wen-watt.github.io/cn-wen/lab/qws.html) and [Korean](https://wen-watt.github.io/ko-wen/lab/qws.html); the whole path on [dev.to](https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-54kl) and [Hashnode](https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027); code in [lab/code/qws-rs](lab/code/qws-rs/); how to contribute: [CONTRIBUTING.md](CONTRIBUTING.md). Not audited, not deployed. |

@@ -80,7 +80,7 @@
 @keyframes qwsPulse{0%,100%{box-shadow:0 0 0 0 rgba(63,208,201,.55)}50%{box-shadow:0 0 0 7px rgba(63,208,201,0)}}
 @media (prefers-reduced-motion:reduce){#qws-nav-toggle .arr{animation:none}}
 </style>
-<nav id="qws-nav" aria-label="QWS sections"><button id="qws-nav-toggle" type="button" aria-expanded="false" aria-controls="qws-nav-list"><span>&#9883; QWS sections</span><span class="arr" aria-hidden="true">&#9662;</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · Today → March 2027</a></li><li><a href="#faq">? · The quantum cliff: Q&amp;A</a></li><li><a href="#t1">1 · Quantum facts</a></li><li><a href="#t2">2 · Solana &amp; PQC</a></li><li><a href="#t21">2.1 · WEN, JUP, SOL</a></li><li><a href="#t3">3 · Safe &amp; fixed points</a></li><li><a href="#t4">4 · Four models</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · Critical review</a></li><li><a href="#t43">4.3 · Internal report</a></li><li><a href="#t44">4.4 · RFC drafts</a></li><li><a href="#t45">4.5 · E2 lamports</a></li><li><a href="#t46">4.6 · Boundaries for all</a></li><li><a href="#t47">4.7 · Our decision</a></li><li><a href="#t48">4.8 · The human moment</a></li><li><a href="#t49">4.9 · Dec 4: P-256 &amp; Ed25519</a></li><li><a href="#t410">4.10 · Self-audit</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#t7">7 · Use in the economy</a></li><li><a href="#t8">8 · Road map</a></li><li><a href="#log">How we got here</a></li><li><a href="#wen">Foreword: Wen</a></li></ul></nav>
+<nav id="qws-nav" aria-label="QWS sections"><button id="qws-nav-toggle" type="button" aria-expanded="false" aria-controls="qws-nav-list"><span>&#9883; QWS sections</span><span class="arr" aria-hidden="true">&#9662;</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · Today → March 2027</a></li><li><a href="#faq">? · The quantum cliff: Q&amp;A</a></li><li><a href="#t1">1 · Quantum facts</a></li><li><a href="#t2">2 · Solana &amp; PQC</a></li><li><a href="#t21">2.1 · WEN, JUP, SOL</a></li><li><a href="#t3">3 · Safe &amp; fixed points</a></li><li><a href="#t4">4 · Four models</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · Critical review</a></li><li><a href="#t43">4.3 · Internal report</a></li><li><a href="#t44">4.4 · RFC drafts</a></li><li><a href="#t45">4.5 · E2 lamports</a></li><li><a href="#t46">4.6 · Boundaries for all</a></li><li><a href="#t47">4.7 · Our decision</a></li><li><a href="#t48">4.8 · The human moment</a></li><li><a href="#t49">4.9 · Dec 4: P-256 &amp; Ed25519</a></li><li><a href="#t410">4.10 · Self-audit</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#pbqp2">4.12 · P = BQP → QWS</a></li><li><a href="#t7">7 · Use in the economy</a></li><li><a href="#t8">8 · Road map</a></li><li><a href="#log">How we got here</a></li><li><a href="#wen">Foreword: Wen</a></li></ul></nav>
 <script>(function(){var n=document.getElementById('qws-nav'),b=document.getElementById('qws-nav-toggle');if(!n||!b)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){set(!n.classList.contains('open'));});n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();</script>
 
     <section id="t0" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
@@ -635,6 +635,131 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
 
     </section>
 
+    <section id="pbqp2" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">Tab 4.12 · P = BQP → QWS</p><h2 style="margin-top:0">4.12 · P = BQP → QWS: the curve, the waves, and the bridge</h2>
+
+      <p><strong>This tab gathers two almanac posts into one picture.</strong> The established part is Shor&rsquo;s: if P = BQP, the elliptic-curve discrete logarithm is solvable on an ordinary computer, so the curves fall &mdash; a conditional, not a forecast, and we do not estimate its probability (<a href="#pbqp">Tab 4.11</a>). The reading is ours: WEN&rsquo;s fixed facts carry no key, so they are untouched in any world, and the only lever anyone holds is the exposure window of their own key. Switch the graph between the three views.</p>
+      <figure id="pbqp2-graph" style="margin:14px 0">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px" role="group" aria-label="Graph view">
+          <button type="button" class="qg-btn" data-mode="curve" aria-pressed="false">The curve &middot; Shor</button>
+          <button type="button" class="qg-btn" data-mode="wave" aria-pressed="false">The waves &middot; QWS (TP&ndash;TT&ndash;TF)</button>
+          <button type="button" class="qg-btn" data-mode="bridge" aria-pressed="true">P = BQP &rarr; QWS</button>
+          <button type="button" class="qg-btn" data-act="pause" aria-pressed="false">Pause</button>
+        </div>
+        <canvas id="qg" width="960" height="620" role="img" aria-label="Three views of one idea: the elliptic curve of Shor with point addition; the QWS wave projection with past, present and future epochs and WEN points; and a bridge that builds Shor first, then dissolves it into the WEN waves." style="width:100%;height:auto;border-radius:12px;background:#0b0f1c;display:block"></canvas>
+        <figcaption id="qg-cap" style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"></figcaption>
+      </figure>
+      <style>.qg-btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--panel-line,#2a3350);background:transparent;color:inherit;cursor:pointer}.qg-btn[aria-pressed="true"]{border-color:var(--teal,#5eeae0);color:var(--teal,#5eeae0)}</style>
+      <script>
+(function(){
+  var cvEl=document.getElementById('qg'); if(!cvEl||!cvEl.getContext) return;
+// Shared graph core: modes 'curve' (Shor), 'wave' (QWS TP-TT-TF), 'bridge' (P=BQP -> QWS)
+var cv=document.getElementById('qg'),cx=cv.getContext('2d'),W,H,SC;
+function qgsetup(lw,lh,sc){W=lw;H=lh;SC=sc||1;cv.width=lw*SC;cv.height=lh*SC;cx.setTransform(SC,0,0,SC,0,0);}
+var TEAL='#5eeae0',AMBER='#ffcd6e',ROSE='#ff8a8a',INK='#e8ecf5',DIM='rgba(232,236,245,.30)',FAINT='rgba(232,236,245,.14)';
+function bg(){cx.fillStyle='#0b0f1c';cx.fillRect(0,0,W,H);}
+function tt(t,x,y,c,s,wgt){cx.font=(wgt||'700')+' '+(s||22)+'px Inter,system-ui,sans-serif';cx.fillStyle=c;cx.fillText(t,x,y);}
+// ---------- CURVE (real addition) ----------
+function fR(x){return x*x*x+7;} var XMIN=-Math.cbrt(7);
+var cX0=-3.2,cX1=4.2,cY0=-9,cY1=9;
+function cpx(x){return (x-cX0)/(cX1-cX0)*W;} function cpy(y){return H-(y-cY0)/(cY1-cY0)*H;}
+var Pp={x:-1.85},Qq={x:0};
+function curveDraw(t){
+  bg();
+  Pp.y=Math.sqrt(fR(Pp.x));Qq.y=Math.sqrt(fR(Qq.x));
+  var sl=(Qq.y-Pp.y)/(Qq.x-Pp.x),x3=sl*sl-Pp.x-Qq.x,y3=sl*(Pp.x-x3)-Pp.y,R3={x:x3,y:-y3},S={x:x3,y:y3};
+  cx.strokeStyle=FAINT;cx.lineWidth=1;for(var gx=Math.ceil(cX0);gx<=cX1;gx++){cx.beginPath();cx.moveTo(cpx(gx),0);cx.lineTo(cpx(gx),H);cx.stroke();}
+  for(var gy=-9;gy<=9;gy+=3){cx.beginPath();cx.moveTo(0,cpy(gy));cx.lineTo(W,cpy(gy));cx.stroke();}
+  var T=t%9,fr=Math.min(1,T/1.4);
+  cx.strokeStyle=TEAL;cx.lineWidth=3.5;cx.shadowColor=TEAL;cx.shadowBlur=12;var n=600,end=Math.max(2,Math.floor(n*fr));
+  [1,-1].forEach(function(sg){cx.beginPath();for(var i=0;i<=end;i++){var x=XMIN+(cX1-XMIN)*Math.pow(i/n,1.6);var y=sg*Math.sqrt(Math.max(0,fR(x)));if(i===0)cx.moveTo(cpx(x),cpy(y));else cx.lineTo(cpx(x),cpy(y));}cx.stroke();});cx.shadowBlur=0;
+  function dot(p,c,l,r){cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=14;cx.beginPath();cx.arc(cpx(p.x),cpy(p.y),r||8,0,7);cx.fill();cx.shadowBlur=0;if(l){tt(l,cpx(p.x)+12,cpy(p.y)-12,c,22);}}
+  if(T>1.4)dot(Pp,AMBER,'P');if(T>1.9)dot(Qq,AMBER,'Q');
+  var A={x:Pp.x-0.5,y:Pp.y-0.5*sl};
+  if(T>2.4){var k=Math.min(1,(T-2.4)/1.4);cx.strokeStyle='rgba(232,236,245,.6)';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(cpx(A.x),cpy(A.y));cx.lineTo(cpx(A.x+(R3.x+0.4-A.x)*k),cpy(A.y+(R3.y+0.4*sl-A.y)*k));cx.stroke();}
+  if(T>3.9)dot(R3,ROSE,'−(P+Q)',7);
+  if(T>4.5){cx.strokeStyle=ROSE;cx.lineWidth=2.5;cx.setLineDash([7,7]);cx.beginPath();cx.moveTo(cpx(R3.x),cpy(R3.y));var k2=Math.min(1,(T-4.5)/1);cx.lineTo(cpx(R3.x),cpy(R3.y+(S.y-R3.y)*k2));cx.stroke();cx.setLineDash([]);}
+  if(T>5.6)dot(S,'#fff','P + Q',10);
+  tt('y² = x³ + 7',24,40,INK,26);
+  tt('Shor · one rule, repeated = k·G (fast) · reversing it = the discrete log (hard)',24,H-22,'rgba(232,236,245,.65)',16,'500');
+}
+// ---------- FIELD (for bridge phase 1) ----------
+var P97=97,PTS=[],MULT=[];
+for(var x=0;x<P97;x++)for(var y=0;y<P97;y++)if((y*y-(x*x*x+7))%P97===0)PTS.push([x,y]);
+function inv(a){a=((a%P97)+P97)%P97;var r=1,e=P97-2,b=a;while(e){if(e&1)r=r*b%P97;b=b*b%P97;e>>=1;}return r;}
+function padd(A,B){if(!A)return B;if(!B)return A;if(A[0]===B[0]&&(A[1]+B[1])%P97===0)return null;var m=A[0]===B[0]?(3*A[0]*A[0])*inv(2*A[1])%P97:((B[1]-A[1])%P97+P97)*inv(((B[0]-A[0])%P97+P97))%P97;var x3=((m*m-A[0]-B[0])%P97+2*P97)%P97;var y3=((m*(A[0]-x3)-A[1])%P97+P97*P97)%P97;return [x3,y3];}
+var Gp=PTS.filter(function(q){return q[1]!==0;})[3],cur=Gp;while(cur&&MULT.length<60){MULT.push(cur);cur=padd(cur,Gp);}
+var FM=44;function fpx(x){return FM+x*(W-2*FM)/(P97-1);} function fpy(y){return H-FM-y*(H-2*FM-30)/(P97-1);}
+// ---------- WAVE (QWS) ----------
+function waveDraw(t,alpha,collapse){
+  var CXv=W*0.40,CYv=H*0.54,RMAX=Math.min(W,H)*0.74;
+  var WP=[{a:-2.5,r:0.30},{a:-1.75,r:0.52},{a:-1.05,r:0.42},{a:-0.35,r:0.62},{a:0.5,r:0.36},{a:1.15,r:0.66},{a:2.0,r:0.5},{a:2.7,r:0.6}];
+  function ring(r,st,w,dash){cx.globalAlpha=alpha;cx.strokeStyle=st;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();cx.arc(CXv,CYv,r,0,7);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;}
+  var EP=2.4,phase=(t/EP),settled=Math.floor(phase);
+  for(var k=settled+1;k<=settled+4;k++){var r=(k-phase+1)*(RMAX/5);if(r>0&&r<RMAX*1.1)ring(r,FAINT,1,[5,7]);}
+  for(var k=1;k<=settled+1;k++){var isNow=(k===settled+1);var rr=isNow?((phase-settled))*(RMAX/5)+settled*(RMAX/5):k*(RMAX/5);ring(Math.min(rr,RMAX),isNow?'rgba(94,234,224,.9)':DIM,isNow?2.5:1.3);}
+  cx.globalAlpha=alpha;
+  WP.forEach(function(p){var pr=p.r*RMAX,x=CXv+Math.cos(p.a)*pr,y=CYv+Math.sin(p.a)*pr,born=p.r*5;
+    if(collapse){x=CXv+(x-CXv)*collapse;y=CYv+(y-CYv)*collapse;}
+    if(phase>born||collapse){cx.strokeStyle='rgba(232,236,245,.18)';cx.lineWidth=1;cx.beginPath();cx.moveTo(CXv,CYv);cx.lineTo(x,y);cx.stroke();
+      for(var i=0;i<3;i++){var a=p.a+Math.PI*0.5+(i-1)*0.26;cx.strokeStyle='rgba(94,234,224,.55)';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*14,y+Math.sin(a)*14);cx.stroke();}
+      cx.fillStyle=TEAL;cx.shadowColor=TEAL;cx.shadowBlur=10;cx.beginPath();cx.arc(x,y,6,0,7);cx.fill();cx.shadowBlur=0;}});
+  // lemniscate
+  cx.strokeStyle='rgba(94,234,224,.8)';cx.lineWidth=2.5;cx.beginPath();var Al=RMAX*0.26;
+  for(var i=0;i<=120;i++){var th=i/120*2*Math.PI,d=1+Math.sin(th)*Math.sin(th),x=CXv+Al*Math.cos(th)/d,y=CYv+Al*Math.sin(th)*Math.cos(th)/d;if(i===0)cx.moveTo(x,y);else cx.lineTo(x,y);}cx.stroke();
+  var th=(t*0.9)%(2*Math.PI),d=1+Math.sin(th)*Math.sin(th);cx.fillStyle=AMBER;cx.beginPath();cx.arc(CXv+Al*Math.cos(th)/d,CYv+Al*Math.sin(th)*Math.cos(th)/d,5,0,7);cx.fill();
+  cx.fillStyle=INK;cx.beginPath();cx.arc(CXv,CYv,8,0,7);cx.fill();cx.globalAlpha=1;
+  if(alpha>0.6){tt('TP · settled',20,H-54,'rgba(232,236,245,.75)',15,'600');tt('TT · the wave now',20,H-32,'rgba(94,234,224,.95)',15,'600');tt('TF · not yet reached',20,H-10,'rgba(232,236,245,.45)',15,'600');}
+}
+function waveMode(t){bg();waveDraw(t,1,0);tt('QWS · TP–TT–TF',W-230,34,AMBER,18,'700');}
+// ---------- BRIDGE: field (Shor) -> collapse -> waves (QWS) ----------
+function bridgeDraw(t){
+  var T=t%13;
+  bg();
+  if(T<5){ // field jumps
+    var n=Math.min(MULT.length,1+Math.floor(T*4.5));
+    cx.fillStyle='rgba(232,236,245,.35)';PTS.forEach(function(q){cx.beginPath();cx.arc(fpx(q[0]),fpy(q[1]),3.5,0,7);cx.fill();});
+    cx.lineWidth=2;for(var i=1;i<n;i++){cx.strokeStyle='rgba(94,234,224,'+(0.15+0.65*i/n)+')';cx.beginPath();cx.moveTo(fpx(MULT[i-1][0]),fpy(MULT[i-1][1]));cx.lineTo(fpx(MULT[i][0]),fpy(MULT[i][1]));cx.stroke();}
+    for(var j=0;j<n;j++){var q=MULT[j];cx.fillStyle=j===n-1?AMBER:TEAL;cx.shadowColor=cx.fillStyle;cx.shadowBlur=j===n-1?16:6;cx.beginPath();cx.arc(fpx(q[0]),fpy(q[1]),j===n-1?9:5,0,7);cx.fill();}cx.shadowBlur=0;
+    tt('Shor · k·G on the curve',24,40,INK,24);
+    tt('if P = BQP, this one-way step is no longer one-way',24,H-20,'rgba(255,138,138,.9)',17,'600');
+  } else if(T<6.6){ // collapse toward centre
+    var c=1-(T-5)/1.6; // 1 -> 0
+    var CXv=W*0.40,CYv=H*0.54;
+    cx.fillStyle='rgba(232,236,245,.2)';PTS.forEach(function(q){var x=fpx(q[0]),y=fpy(q[1]);x=CXv+(x-CXv)*c;y=CYv+(y-CYv)*c;cx.beginPath();cx.arc(x,y,3,0,7);cx.fill();});
+    cx.fillStyle=AMBER;cx.beginPath();cx.arc(CXv,CYv,8,0,7);cx.fill();
+    tt('the curve falls — but what has no key cannot fall',24,H-20,'rgba(232,236,245,.75)',17,'600');
+  } else { // waves grow (QWS)
+    var tw=T-6.6, a=Math.min(1,tw/1.2);
+    waveDraw(tw,a,0);
+    tt('WEN · QWS — facts with no key, untouched in any world',24,44,'rgba(94,234,224,.95)',18,'700');
+    tt('QWS · TP–TT–TF',W-230,34,AMBER,18,'700');
+  }
+}
+function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')waveMode(t); else bridgeDraw(t); }
+
+  var mode='bridge', paused=false, t0=null, raf=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CAP={curve:'Over the real numbers: the one rule every elliptic-curve signature is built from — a line through two points, a third point, a reflection. Forward (k·G) is cheap; reversing it is the discrete logarithm Shor solves.',
+           wave:'The QWS reading: epochs of reachable knowledge spread outward and only ever widen. TP settled, TT the present edge, TF not yet reached; a WEN point rests on a settled epoch and divides into roots — a fixed fact, distributed.',
+           bridge:'P = BQP → QWS. First Shor is built on the curve; if P = BQP the one-way step is no longer one-way and the curve falls. Then it dissolves into the WEN waves: facts with no key, untouched in any world. A reading, not a measurement.'};
+  function dpr(){var r=Math.min(2,window.devicePixelRatio||1);qgsetup(960,620,r);}
+  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;qgDraw(mode,t);if(!paused&&!reduce)raf=requestAnimationFrame(frame);}
+  function start(){cancelAnimationFrame(raf);dpr();t0=null;if(reduce){qgDraw(mode,mode==='bridge'?9.5:(mode==='wave'?9:4));}else raf=requestAnimationFrame(frame);document.getElementById('qg-cap').innerHTML=CAP[mode];}
+  [].forEach.call(document.querySelectorAll('.qg-btn[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('.qg-btn[data-mode]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});paused=false;var pb=document.querySelector('.qg-btn[data-act]');pb.textContent='Pause';pb.setAttribute('aria-pressed','false');start();});});
+  document.querySelector('.qg-btn[data-act]').addEventListener('click',function(e){paused=!paused;e.target.textContent=paused?'Play':'Pause';e.target.setAttribute('aria-pressed',paused?'true':'false');if(!paused&&!reduce){t0=null;raf=requestAnimationFrame(frame);}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!paused)start();else cancelAnimationFrame(raf);});}).observe(cvEl);}
+  start();
+})();
+      </script>
+      <h3>Not a theory, a theorem &mdash; in short</h3>
+      <p>Three checkable statements. <strong>One:</strong> Shor&rsquo;s result (1994), written out for elliptic curves (2003) and costed for the NIST curves (2017) &mdash; by the definition of the classes, if P = BQP the curves fall. <strong>Two:</strong> a mint with no mint authority and no freeze authority cannot be minted to or frozen, read from the live WEN mint and checked in the Solana virtual machine. <strong>Three:</strong> for any distribution of attack time, a shorter exposure never carries more risk. <a href="../posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">The full post &rarr;</a></p>
+      <h3>A lens, not a law &mdash; in short</h3>
+      <p>Over that one theorem we lay a reading, labelled as a reading: three tenses &mdash; the past as settled constants (TP), the present as a single slice we can act in (TT), the future as bundles not yet reached (TF). It proves nothing and corrects nothing; it only shows why the present is the only tense we can act in, which is exactly where the exposure window sits. <a href="../posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html">The full post &rarr;</a></p>
+      <p style="font-size:13px;color:var(--ink-dim)">Our position: no assessment of any market, no probability of P = BQP or of any attack, no forecasts &mdash; usefulness and alternatives only. Open draft, not audited, devnet not run yet. Text CC BY 4.0.</p>
+
+    </section>
+
     <section id="t7" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
       <p class="dyk-kicker" style="margin:0 0 4px">Tab 7</p><h2 style="margin-top:0">7 · Use in the economy and in record-keeping</h2>
       <figure style="margin:6px auto 16px;"><img src="../wen-media-f/qws/qws-15-use-in-the-economy.jpg" alt="Wen in an astronaut suit waves with children in an imagined city of tree houses, rope bridges and lanterns among giant trees and waterfalls, labelled Verdant Canopy, City in the Giant Trees" width="1600" height="529" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">r(V) = p + f / V · Art of Wen, made with AI tools.</figcaption></figure>
@@ -710,6 +835,8 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
         <li>December 7: the pass criteria for the devnet stage (A1&ndash;C4) fixed before the run, and the page test now refuses to call that stage passed without a devnet log in which every check passed (<a href="#gate-devnet">Tab 8</a>).</li>
         <li>December 7, morning: Tab 4.11, P = BQP and QWS: how the whole model connects &mdash; one parameter instead of a date, a layer map of what falls and what stands, the size budget, the checks, the invariants, the same in plain words, and nine square cards (<a href="#pbqp">Tab 4.11</a>).</li>
         <li>December 7: &ldquo;Not a theory, a theorem&rdquo;: what is proved, what is modelled and what nobody knows, Ed25519, P-256 and secp256k1 as one family, an animated elliptic curve and this whole page as questions and answers (<a href="../posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">the post</a>).</li>
+        <li>December 7: &ldquo;A lens, not a law&rdquo;: our own reading kept separate from the proof &mdash; three tenses (past constants, the present as a divider, future bundles), the exposure window as the only lever, an expanding-sandbox animation and a plain sticks-and-birds explainer (<a href="../posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html">the post</a>).</li>
+        <li>December 7: Tab 4.12 gathers both posts into one picture, with a three-view graph &mdash; the curve (Shor), the waves (QWS, TP&ndash;TT&ndash;TF) and the bridge P = BQP &rarr; QWS.</li>
         <li>December 5, night: the live WEN mint pinned as a dated snapshot (slot 477,533,685); Rust 36 of 36; LiteSVM 30 of 30, offline on the snapshot and byte by byte against the live mint (Tab 4.4).</li>
         <li>December 5, after midnight: LiteSVM version 3 passed 28 of 28: every edge named, and CheckWen run on the live WEN mint copied from mainnet (Tab 4.4).</li>
         <li>December 4, night: a weakness found in our own LiteSVM test (any failure counted as a refusal) and fixed; version 2 passed 18 of 18 with exact error codes, twice (Tab 4.4).</li>
