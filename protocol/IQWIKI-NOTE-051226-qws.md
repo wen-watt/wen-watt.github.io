@@ -25,6 +25,14 @@ P is the class of problems an ordinary computer can decide in polynomial time. B
 
 What follows from it, in the form the source put it: P = BQP breaks no widely believed post-quantum assumption (learning with errors, the polynomial hierarchy, P ≠ NP, the exponential time hypothesis all survive). It collapses only "abelian cryptomania": the schemes whose hardness rests on structure in abelian groups — factoring (RSA), discrete logarithms (Diffie–Hellman) and elliptic curves (ECC) — the same family Shor's algorithm attacks. Lattices and hash functions are untouched.
 
+**Basis of our attention** (a condition, not a forecast; we do not estimate the probability of P = BQP):
+
+1. P. W. Shor, *Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer* (1994; SIAM journal version 1997) — https://arxiv.org/abs/quant-ph/9508027
+2. J. Proos, C. Zalka, *Shor's discrete logarithm quantum algorithm for elliptic curves* (2003) — https://arxiv.org/abs/quant-ph/0301141
+3. M. Roetteler, M. Naehrig, K. Svore, K. Lauter, *Quantum Resource Estimates for Computing Elliptic Curve Discrete Logarithms* (ASIACRYPT 2017) — https://eprint.iacr.org/2017/598
+
+Together: discrete logarithms on elliptic curves are in BQP; so if P = BQP, they are in P. The post "Not a Theory, a Theorem" sets this out with an animated curve.
+
 QWS does not judge whether P = BQP is likely. That is a question for complexity theorists. QWS uses it as a **stress test**: the strongest version of "the curves fall", arriving with no quantum machine and no warning.
 
 ## A2. The threat model: one parameter, not a date
