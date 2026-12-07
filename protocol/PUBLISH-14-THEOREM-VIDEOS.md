@@ -78,3 +78,27 @@ If P = BQP, they fall. A condition, not a forecast. No market talk here.
 Full post with the curve you can pause: link in bio.
 #cryptography #math #ellipticcurve #postquantum #solana #learnontiktok #science
 ```
+
+---
+
+## Posting checklist (both platforms, both videos)
+
+- [ ] AI disclosure on — YouTube: "Altered or synthetic content → Yes"; TikTok: "AI-generated content" toggle.
+- [ ] "Made for kids" → No.
+- [ ] Language: English. YouTube category: Science & Technology.
+- [ ] Link in description / bio points to today's published post: `https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html` (the lens post is not published yet — do not link it).
+- [ ] No prices, no forecasts, no market claims in any caption or reply.
+- [ ] Thumbnail (horizontal): `wen-media-f/qws/theorem-curve-x.jpg`.
+
+## Pinned first comment (YouTube, both videos)
+
+```
+The curve you can pause, the three statements, and every source are in the post:
+https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html
+Our position: no market assessment, no probability of P = BQP, no forecasts — usefulness and alternatives only. Open draft, not audited. Text CC BY 4.0.
+```
+
+## Cross-posting
+
+- The 60 s horizontal → YouTube (regular) and X (Post 1). The 30 s vertical → YouTube Shorts, TikTok, and X (Post 2).
+- The horizontal can also go to TikTok, but the vertical reads better there; keep the horizontal for YouTube and X.
