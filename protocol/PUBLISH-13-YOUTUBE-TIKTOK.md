@@ -81,7 +81,7 @@ How an open Solana model was tested in four days, the way a skeptic would: 7/7 â
 Quantum Wen Save is an open draft: not audited, not deployed. Every number on the page is checked by a test on every pull request.
 
 The whole path for developers (dev.to):
-https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-54kl
+https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-545p
 The model:
 https://wen-watt.github.io/lab/qws.html
 
@@ -116,7 +116,7 @@ Protect your own key: when your wallet offers a post-quantum recovery key, set i
 Never share a seed phrase. Never approve a "migration" for anyone. Check addresses, not names.
 
 The plain-words story (Hashnode):
-https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027
+https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027-mxd915ro
 9 questions and answers:
 https://wen-watt.github.io/lab/qws.html#faq
 
@@ -181,8 +181,8 @@ First half: tested like a skeptic (7/7 â†’ 43/43 checks, LiteSVM 30/30, the live
 What if P = BQP? If ordinary computers could do what quantum ones do, elliptic curves fall with no machine at all; hashes and lattices stand, and WEN's keyless facts are untouched in any world:
 https://wen-watt.github.io/lab/qws.html#pbqp
 
-For developers (dev.to): https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-54kl
-In plain words (Hashnode): https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027
+For developers (dev.to): https://dev.to/wen-cat/quantum-wen-save-testing-a-solana-program-like-a-skeptic-from-77-to-43-checks-in-four-days-545p
+In plain words (Hashnode): https://wen-cat.hashnode.dev/security-with-no-key-behind-it-the-open-path-of-quantum-wen-save-before-march-2027-mxd915ro
 Code and tests: https://github.com/wen-watt/wen-watt.github.io
 
 Open draft: not audited, not deployed. Every number on the page is checked by a test on every pull request.
