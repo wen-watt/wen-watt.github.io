@@ -3114,6 +3114,9 @@
       <image:loc>https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://wen-watt.github.io/wen-media-f/qws/pbqp-01-what-if.jpg</image:loc>
     </image:image>
     <image:image>
@@ -10346,6 +10349,12 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html</loc>

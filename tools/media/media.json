@@ -21,6 +21,27 @@
   "card": "wen-media-f/qws/wen-checks-its-own-paws-x.jpg"
  },
  {
+  "file": "wen-media-f/qws/theorem-curve-x.jpg",
+  "link": "posts/not-a-theory-a-theorem-probability-and-time-in-qws.html",
+  "series": "Quantum Wen Save",
+  "alt": "An elliptic curve drawn over the real numbers with two points, the line through them and their sum, beside the same curve over a finite field as scattered points; title: not a theory, a theorem",
+  "note": "Not a theory, a theorem: Ed25519, P-256 and secp256k1 are one family of elliptic curves; probability and time, not forecasts.",
+  "caption": "Not a theory, a theorem",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "elliptic curve",
+   "Ed25519",
+   "P-256",
+   "secp256k1",
+   "P = BQP",
+   "post-quantum",
+   "Wen Almanac"
+  ],
+  "credit": "Wen Almanac · drawn in code",
+  "card": "wen-media-f/qws/theorem-curve-x.jpg"
+ },
+ {
   "file": "wen-media-f/qws/pbqp-01-what-if.jpg",
   "link": "lab/qws.html#pbqp",
   "series": "Quantum Wen Save",
