@@ -1,16 +1,10 @@
-# QWS Doc Zero · 0.00027 absolute
+# Contributing to Quantum Wen Save — the process
 
-*How to contribute to Quantum Wen Save and the Wen Open Lab. "Doc Zero" because it comes before every other document; "absolute" because the only authority here is the one anyone can check.*
+*How to work on Quantum Wen Save and the Wen Open Lab. The **law** — the five principles, the one real mint, what we do not say — lives in [`DOC_ZERO.md`](DOC_ZERO.md), the document that comes before every other. This file is only the process that serves it; where the two ever seem to disagree, the law wins.*
 
 > "The highest authority in this lab is not a person, a title or a logo. It is the source: the chain, the code, the file. Bring proof, and you outrank everyone." — Wen
 
-## Principles
-
-1. **Trust what can be checked.** A claim enters the lab with its proof: a test, a log, a file or a read from the chain. A number on a page must come from a file in this repository; `lab/code/qws/qws-claims.test.mjs` enforces that for the QWS page.
-2. **No hype.** No prices, forecasts, pumps or trading advice. Architecture, security and use only.
-3. **Say what is missing.** A stub is called a stub. Nothing here is audited by a third party or deployed; write "not audited" and "not deployed" until that changes, and say who audited what if it ever does.
-4. **Open by default.** Code Apache-2.0, texts CC BY 4.0 (see "Licence" below).
-5. **Safety first, always.** Never ask for, accept, store or type a private key or seed phrase. Only public addresses. Chain access is read-only. Devnet first; mainnet only with the owner's explicit yes after a devnet test.
+In short, from the law: trust only what can be checked, no hype, say what is missing, open by default, and safety first (never a private key or seed phrase; read-only chain; devnet before mainnet, and mainnet only with the owner's explicit yes). Read `DOC_ZERO.md` once before you start.
 
 ## What you need
 
@@ -22,14 +16,14 @@
 
 ```bash
 # no packages, no network (this is what runs on every pull request)
-node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 11 checks
+node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 14 checks
 node --test lab/code/qws/qws.test.mjs            # the JavaScript model: 25 checks
 
 # Rust
 cd lab/code/qws-rs && cargo test && cargo clippy --all-targets -- -D warnings   # 43 checks
 
 # everything, with the Solana VM and logs
-bash lab/code/qws-rs/scripts/run_litesvm_checks.sh   # 6 steps; expect 43 passed, 30/30, a fingerprint, # pass 11
+bash lab/code/qws-rs/scripts/run_litesvm_checks.sh   # 6 steps; expect 43 passed, 30/30, a fingerprint, # pass 14
 ```
 
 If any step fails, the pull request is not merged. If the program changed, state the new run fingerprint; if your fingerprint for an unchanged build differs from the published one, open an issue: that is a finding, not a nuisance.

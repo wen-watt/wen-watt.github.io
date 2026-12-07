@@ -6,7 +6,7 @@ For AI coding agents and assistants working with this repository or helping some
 - `lab/` — the Wen Open Lab: six Token-2022 models (`lab/code/`, 41 tests), the Wen Counter browser till (`lab/counter/`, WCP-1, 57 checks), and Stage 8 for shops.
 - `integrations/woocommerce/wen-counter-pay/` — free, receive-only Solana Pay checkout for WooCommerce (59 checks; usability audit in `USABILITY-AUDIT.md`). Installable zip: `integrations/woocommerce/wen-counter-pay.zip`.
 - `skills/wen-counter-shop/` — agent skill (`SKILL.md`) that audits a shop and installs the checkout. Install: `npx skills add wen-watt/wen-watt.github.io` (or the small mirror `npx skills add wen-watt/skills`, synced daily). Hub: `skills/index.html`.
-- `lab/qws.html` — Quantum Wen Save, an open post-quantum model for WEN; code in `lab/code/qws/` (JavaScript) and `lab/code/qws-rs/` (Rust program, LiteSVM, fuzzing, compute units). Translations: `it-wen/lab/qws.html`, `cn-wen/lab/qws.html`, `ko-wen/lab/qws.html`. Contribution rules: `CONTRIBUTING.md`.
+- `lab/qws.html` — Quantum Wen Save, an open post-quantum model for WEN; code in `lab/code/qws/` (JavaScript) and `lab/code/qws-rs/` (Rust program, LiteSVM, fuzzing, compute units). Translations: `it-wen/lab/qws.html`, `cn-wen/lab/qws.html`, `ko-wen/lab/qws.html`. The law is `DOC_ZERO.md`; the contribution process is `CONTRIBUTING.md`.
 - `it-wen/`, `cn-wen/`, `ko-wen/` — the Lab in Italian, Chinese and Korean. QWS is translated too; the English page is the reference.
 - `llms.txt`, `llms-full.txt`, `ai-access-map.html`, `sources.html` — maps and sources.
 

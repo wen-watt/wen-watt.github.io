@@ -133,3 +133,15 @@ test('stage 4 · devnet: "passed" only with a devnet log in which every check pa
     if (failed.length) assert.ok(!/\b(passed|done)\b/i.test(row), `${f}: ${failed.length} check(s) failed, so stage 4 stays closed`);
   }
 });
+
+test('Doc Zero: the law names the one mint, states the keyless facts, and carries no number that drifts', () => {
+  const law = readFileSync(join(root, 'DOC_ZERO.md'), 'utf8');
+  assert.ok(law.includes('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'), 'the law must name the one real mint');
+  assert.match(law, /no mint authority and no freeze authority/i, 'the law must state the keyless facts');
+  assert.ok(!/quantum-wen-save/i.test(law), 'the law must not name a repository that does not exist');
+  assert.ok(!/[0-9a-f]{64}/i.test(law), 'the law carries no 64-hex fingerprint: living numbers belong to the page and the test');
+  // same words-we-do-not-use rule the page is held to
+  for (const m of law.matchAll(/audited/gi)) { const before = law.slice(Math.max(0, m.index - 8), m.index); assert.ok(/(not |until |un)$/i.test(before), `"...${before}audited"`); }
+  assert.ok(!/\bis deployed\b|\bdeployed on mainnet\b/i.test(law), 'the law claims no deployment');
+  assert.ok(!/production[- ]ready/i.test(law), 'the law claims no production readiness');
+});
