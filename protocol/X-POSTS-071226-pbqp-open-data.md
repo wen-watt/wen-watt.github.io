@@ -109,3 +109,37 @@ Not audited. Not deployed. Devnet gate A1–C4: not run yet.
 Run it yourself: same build, same fingerprint.
 https://github.com/wen-watt/wen-watt.github.io
 ```
+
+---
+
+## Add-on · under post 1, after reply 3: why we see these four on the "falls" side
+
+Our position, unchanged: we do not estimate the probability of P = BQP or of any attack, and we make no forecast. What we see is two separate things: the math says which family falls *if* the stress test comes true, and the industry is already moving off that family. Three replies, each ≤ 280 characters.
+
+### Add-on 1 · the math
+
+```
+Why these four? One family.
+Ed25519, P-256 and secp256k1 are all elliptic curves: their safety is one hard problem, the discrete log in an abelian group.
+That is exactly what Shor's algorithm solves, and what P = BQP would hand to an ordinary computer.
+```
+
+### Add-on 2 · why holders' keys come first
+
+```
+Why holders' keys?
+On Solana an address is its public key, visible from the first deposit for as long as funds stay there.
+An attacker needs a public key and time. A visible key gives both.
+WEN itself has no key, so nothing to take there.
+```
+
+### Add-on 3 · what the world is doing (facts, not a forecast)
+
+```
+What we see, not what we predict:
+an NSA advisory asks to speed the move off curves, EdDSA named
+Solana: post-quantum target March 31, 2027
+Coinbase: "Code Red"
+No public attack on any 256-bit curve exists.
+https://wen-watt.github.io/lab/qws.html#t49
+```
