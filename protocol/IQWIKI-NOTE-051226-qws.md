@@ -2,6 +2,7 @@
 
 Version 2 · 07.12.2026 · Wen Almanac · basis: the QWS page (`lab/qws.html`, Tabs 3, 4.4, 4.5, 4.8, 4.9, 8 and the FAQ), the post "QWS v3: the edges and the live WEN mint" (`#live-bqp`), the Rust program and its tests (`lab/code/qws-rs/`), protocol §149–§190.
 Version 1 (05.12.2026) held only the short IQ.wiki paragraph; it is kept, updated, in Part C.
+Published on the site as QWS Tab 4.11 (`lab/qws.html#pbqp`, also in Italian, Chinese and Korean), with nine square cards (`wen-media-f/qws/pbqp-01…09`).
 
 Licence: text CC BY 4.0, code Apache-2.0. Every number here is on the QWS page, where a test on every pull request keeps it equal to its source file. No prices, no forecasts, nobody named.
 
