@@ -95,12 +95,13 @@
     <p>With that line drawn, the picture below is safe to enjoy: it is a reading, and it says so.</p>
 
     <h2 id="graph">The expanding sandbox</h2>
-    <p>Two views of one picture, drawn in code from the keeper&rsquo;s sketch. In the wave projection, epochs of reachable knowledge spread outward and only ever widen; a WEN point rests on a settled epoch and divides into roots &mdash; a fixed fact, distributed; an elliptic cycle loops near the centre, carrying the transition from one wave to the next. The linear descent shows the same thing edge-on: stacked epoch lines, and one line falling through all of them &mdash; the present &mdash; ending in roots.</p>
+    <p>Three views of one picture, drawn in code from the keeper&rsquo;s sketch. In the wave projection, epochs of reachable knowledge spread outward and only ever widen; a WEN point rests on a settled epoch and divides into roots &mdash; a fixed fact, distributed; an elliptic cycle loops near the centre, carrying the transition from one wave to the next. The linear descent shows the same thing edge-on: stacked epoch lines, and one line falling through all of them &mdash; the present &mdash; ending in roots. The <strong>dynamics</strong> view lifts the same picture onto a sphere: seven great circles that meet in 42 real intersection points, each point firing seven vectors with one always along its circle, and all circles pulsing a conditional expansion into other planes. It is geometry used as a lens &mdash; it shows time, movement and growth and changes nothing in the model.</p>
     
     <figure id="sandbox" style="margin:22px 0">
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px" role="group" aria-label="View">
         <button type="button" class="sb-btn" data-mode="wave" aria-pressed="true">Wave projection</button>
         <button type="button" class="sb-btn" data-mode="line" aria-pressed="false">Linear descent</button>
+        <button type="button" class="sb-btn" data-mode="dyn" aria-pressed="false">Dynamics &middot; the sphere</button>
         <button type="button" class="sb-btn" data-act="pause" aria-pressed="false">Pause</button>
       </div>
       <canvas id="sb" width="960" height="620" role="img" aria-label="An expanding set of circular wavefronts around a centre; settled rings carry WEN points that each split into roots, an elliptic cycle loops near the centre, and the outer rings are faint and dashed. A second view shows the same as stacked horizontal epoch lines with a line descending through them to roots." style="width:100%;height:auto;border-radius:12px;background:#0b0f1c;display:block"></canvas>
@@ -189,9 +190,41 @@
     cx.fillText('and divides into roots: WEN, distributed', W*0.5-110, H-20);
   }
   var CAP={wave:'Wave projection. Each ring is an epoch of reachable knowledge; it only ever widens. A settled ring (TP) is a constant that already happened; the bright ring (TT) is the present edge; the faint dashed rings (TF) are bundles not yet reached. A WEN point sits on a settled ring and divides into roots: a fixed fact, distributed. The elliptic cycle loops near the centre, carrying the transition between waves. This is our reading, not a measurement.',
-           line:'Linear descent. The same waves seen edge-on, as stacked epoch lines. One line descends through all of them — the present moment, cutting across every settled layer — and ends in roots: WEN, distributed. The technical, one-dimensional read of the same picture.'};
-  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;(mode==='wave'?drawWave:drawLine)(t);if(!paused&&!reduce)raf=requestAnimationFrame(frame)}
-  function start(){cancelAnimationFrame(raf);t0=null;if(reduce){(mode==='wave'?drawWave:drawLine)(6)}else raf=requestAnimationFrame(frame);cap.textContent=CAP[mode]}
+           line:'Linear descent. The same waves seen edge-on, as stacked epoch lines. One line descends through all of them — the present moment, cutting across every settled layer — and ends in roots: WEN, distributed. The technical, one-dimensional read of the same picture.',
+           dyn:'Dynamics · the sphere. The same picture lifted onto a sphere: seven great circles, each carrying a point that fires seven vectors (one always along its own circle); the circles meet in 42 real intersections (the stars) and cut the sphere into 44 cells, and all of them pulse a conditional expansion into other planes. Geometry used as a lens — it shows time, movement and growth and changes nothing in the model.'};
+  function cr3(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+  function nz3(a){var m=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/m,a[1]/m,a[2]/m];}
+  function dt3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+  function ad3(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+  function sc3(a,s){return[a[0]*s,a[1]*s,a[2]*s];}
+  function rot3(v,ax,d){return ad3(ad3(sc3(v,Math.cos(d)),sc3(cr3(ax,v),Math.sin(d))),sc3(ax,dt3(ax,v)*(1-Math.cos(d))));}
+  var NK3=[],BAS3=[],OM3=[0.17,0.2404,0.2252,0.19,0.3354,0.3175,0.1817],XS3=[],OCTV=[[0,1,0],[0,-1,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1]],CYAN='127,212,255';
+  (function(){var k,th,ph,n,a,i,j,d;for(k=0;k<7;k++){th=k*2*Math.PI/7;ph=0.9+0.5*Math.sin(k*1.3);NK3.push(nz3([Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)]));}for(k=0;k<7;k++){n=NK3[k];a=Math.abs(n[1])<0.9?cr3(n,[0,1,0]):cr3(n,[1,0,0]);a=nz3(a);BAS3.push([a,nz3(cr3(n,a))]);}for(i=0;i<7;i++)for(j=i+1;j<7;j++){d=nz3(cr3(NK3[i],NK3[j]));XS3.push(d);XS3.push(sc3(d,-1));}})();
+  function drawDyn(t){
+    cx.fillStyle='#0b0f1c';cx.fillRect(0,0,W,H);
+    var CXd=W/2,CYd=H*0.52,Rs=Math.min(W,H)*0.37,EE=0.52,k,m,i,PU=0.5+0.5*Math.sin(t*2.0);
+    function P3(v){var y1=v[1]*Math.cos(EE)-v[2]*Math.sin(EE),z1=v[1]*Math.sin(EE)+v[2]*Math.cos(EE);return[CXd+v[0]*Rs,CYd-y1*Rs,z1];}
+    function circ(a,b,baseA,col,wd,scl){var f=1,s,u,pp,al;cx.lineWidth=wd;cx.beginPath();for(s=0;s<=56;s++){var tt2=s/56*2*Math.PI;u=ad3(sc3(a,Math.cos(tt2)),sc3(b,Math.sin(tt2)));if(scl)u=sc3(u,scl);pp=P3(u);al=baseA*(0.45+0.5*(pp[2]*0.5+0.5));cx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';if(f){cx.moveTo(pp[0],pp[1]);f=0;}else cx.lineTo(pp[0],pp[1]);}cx.stroke();}
+    for(m=0;m<3;m++){var thm=m*Math.PI/3;circ([Math.cos(thm),0,Math.sin(thm)],[0,1,0],0.5,CYAN,0.6,1);}
+    for(var li=0;li<2;li++){var lat=li?-0.5:0.5,rr=Math.sqrt(1-lat*lat),f2=1,s2;cx.lineWidth=0.6;cx.beginPath();for(s2=0;s2<=56;s2++){var a2=s2/56*2*Math.PI,pp2=P3([rr*Math.cos(a2),lat,rr*Math.sin(a2)]);if(f2){cx.moveTo(pp2[0],pp2[1]);f2=0;}else cx.lineTo(pp2[0],pp2[1]);}cx.strokeStyle='rgba(232,236,245,0.05)';cx.stroke();}
+    for(k=0;k<7;k++){var aa=BAS3[k][0],bb=BAS3[k][1];for(m=0;m<3;m++){var ph=((t/3.2)+m/3+k*0.09)%1,scl=1+ph*0.72,al=0.34*(1-ph);circ(nz3(rot3(aa,aa,ph*0.6)),nz3(rot3(bb,aa,ph*0.6)),al,CYAN,1.0,scl);}}
+    var E4=[2,3,4,5];cx.strokeStyle='rgba(94,234,224,0.45)';cx.lineWidth=1.6;for(i=0;i<4;i++){var A=P3(OCTV[E4[i]]),B=P3(OCTV[E4[(i+1)%4]]);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();}
+    for(var pl=0;pl<2;pl++)for(i=0;i<4;i++){var A2=P3(OCTV[pl]),B2=P3(OCTV[E4[i]]);cx.beginPath();cx.moveTo(A2[0],A2[1]);cx.lineTo(B2[0],B2[1]);cx.stroke();}
+    for(k=0;k<7;k++)circ(BAS3[k][0],BAS3[k][1],0.85,CYAN,1.0,1);
+    for(i=0;i<XS3.length;i++){var sp=P3(XS3[i]),fr=sp[2]>0,tw=0.4+0.6*Math.abs(Math.sin(t*1.3+i));cx.globalAlpha=(fr?0.95:0.3)*tw;cx.fillStyle='#fff';cx.beginPath();cx.arc(sp[0],sp[1],fr?1.7:1.0,0,7);cx.fill();}cx.globalAlpha=1;
+    for(k=0;k<7;k++){var s=OM3[k]*t*6,a3=BAS3[k][0],b3=BAS3[k][1],Pk=nz3(ad3(sc3(a3,Math.cos(s)),sc3(b3,Math.sin(s)))),Tg=nz3(ad3(sc3(a3,-Math.sin(s)),sc3(b3,Math.cos(s)))),pk=P3(Pk),front=pk[2]>0,cap2=((t*0.25)%1)*Math.PI,polar=Math.acos(Pk[1]),hit=Math.max(0,1-Math.abs(polar-cap2)/0.22);
+      cx.strokeStyle='rgba(255,205,110,'+(0.6+0.3*hit).toFixed(2)+')';cx.lineWidth=2.0;cx.beginPath();var f3=1,q;for(q=0;q<=14;q++){var ss=s+q/14*0.8,u3=nz3(ad3(sc3(a3,Math.cos(ss)),sc3(b3,Math.sin(ss)))),p3=P3(u3);if(f3){cx.moveTo(p3[0],p3[1]);f3=0;}else cx.lineTo(p3[0],p3[1]);}cx.stroke();
+      var u1=Tg,u2=nz3(cr3(Pk,Tg)),jj;for(jj=0;jj<6;jj++){var ang=-1.25+jj*0.5,len=(0.14+0.06*Math.sin(t*(1.7+0.37*jj)+k))*(1+2.4*hit),dir=nz3(ad3(sc3(u1,Math.cos(ang)),sc3(u2,Math.sin(ang)))),ev=nz3(ad3(Pk,sc3(dir,Math.max(0.05,len)))),pe=P3(ev);cx.strokeStyle=hit>0.05?('rgba(255,205,110,'+(0.4+0.5*hit).toFixed(2)+')'):'rgba(127,212,255,0.4)';cx.lineWidth=hit>0.05?1.3:0.9;cx.beginPath();cx.moveTo(pk[0],pk[1]);cx.lineTo(pe[0],pe[1]);cx.stroke();}
+      cx.fillStyle='#ffcd6e';cx.shadowColor='#ffcd6e';cx.shadowBlur=(front?9:4)+9*hit;cx.globalAlpha=front?1:0.5;cx.beginPath();cx.arc(pk[0],pk[1],3.6+2*hit,0,7);cx.fill();cx.shadowBlur=0;cx.globalAlpha=1;}
+    var NP=P3([0,1,0]),SP=P3([0,-1,0]),dxs=[-5,5],di,mm;for(di=0;di<2;di++){var dx=dxs[di];cx.strokeStyle='rgba(255,178,74,0.22)';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(NP[0]+dx,NP[1]);cx.lineTo(SP[0]+dx,SP[1]);cx.stroke();for(mm=0;mm<4;mm++){var php=((t*0.33)+mm/4)%1,yy=NP[1]+php*(SP[1]-NP[1]),xx=NP[0]+php*(SP[0]-NP[0]),av=Math.sin(php*Math.PI);cx.fillStyle='rgba(255,178,74,'+(0.9*av).toFixed(2)+')';cx.shadowColor='#ffb24a';cx.shadowBlur=9;cx.beginPath();cx.arc(xx+dx,yy,2.8,0,7);cx.fill();cx.shadowBlur=0;}}
+    cx.strokeStyle='rgba(94,234,224,'+(0.55+0.35*PU).toFixed(2)+')';cx.lineWidth=2;cx.beginPath();cx.ellipse(CXd,CYd,20+7*PU,(20+7*PU)*0.5,0,0,7);cx.stroke();
+    cx.fillStyle='#fff';cx.shadowColor='#fff';cx.shadowBlur=16+10*PU;cx.beginPath();cx.arc(CXd,CYd,5+1.3*PU,0,7);cx.fill();cx.shadowBlur=0;
+    cx.font='700 20px Inter,system-ui,sans-serif';cx.fillStyle='#e8ecf5';cx.fillText('Dynamics · the sphere · a lens',24,36);
+    cx.font='500 14px Inter,system-ui,sans-serif';cx.fillStyle='rgba(232,236,245,.6)';cx.fillText('7 great circles · 42 real intersections · one vector always along the circle · conditional expansion',24,H-20);
+  }
+  function dsp(t){if(mode==='wave')drawWave(t);else if(mode==='line')drawLine(t);else drawDyn(t);}
+  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;dsp(t);if(!paused&&!reduce)raf=requestAnimationFrame(frame)}
+  function start(){cancelAnimationFrame(raf);t0=null;if(reduce){dsp(mode==='dyn'?2:6)}else raf=requestAnimationFrame(frame);cap.textContent=CAP[mode]}
   [].forEach.call(document.querySelectorAll('.sb-btn[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('.sb-btn[data-mode]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});paused=false;var pb=document.querySelector('.sb-btn[data-act]');pb.textContent='Pause';pb.setAttribute('aria-pressed','false');start()})});
   document.querySelector('.sb-btn[data-act]').addEventListener('click',function(e){paused=!paused;e.target.textContent=paused?'Play':'Pause';e.target.setAttribute('aria-pressed',paused?'true':'false');if(!paused&&!reduce){t0=null;raf=requestAnimationFrame(frame)}});
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!paused)start();else cancelAnimationFrame(raf)})}).observe(cv)} 
