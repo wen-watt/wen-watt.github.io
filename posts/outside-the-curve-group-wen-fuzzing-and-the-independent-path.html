@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Outside the Curve Group: WEN, Fuzzing, and the Independent Path to the Next Standards</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html">
+<meta name="description" content="Ed25519, P-256 and secp256k1 are one elliptic-curve family that shares the problem Shor attacks. WEN’s fixed facts carry no key, so they sit outside that group’s reach; the parser and registry are fuzzed and refuse by name; and the design meets the next NIST post-quantum standards on its own, with no migration — shown with a short video.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, elliptic curve, Ed25519, P-256, secp256k1, Shor, fuzzing, ML-DSA, Falcon, SLH-DSA, NIST, post-quantum, Solana">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Outside the Curve Group: WEN, Fuzzing, and the Independent Path to the Next Standards">
+<meta property="og:description" content="Ed25519, P-256 and secp256k1 are one elliptic-curve family that shares the problem Shor attacks. WEN’s fixed facts carry no key, so they sit outside that group’s reach; the parser and registry are fuzzed and refuse by name; and the design meets the next NIST post-quantum standards on its own, with no migration — shown with a short video.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg">
+<meta property="og:image:alt" content="Outside the curve group — WEN, the curve family, fuzzing, and the independent path">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg">
+<meta property="article:published_time" content="2026-12-08">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Outside the Curve Group: WEN, Fuzzing, and the Independent Path to the Next Standards", "description": "Ed25519, P-256 and secp256k1 are one elliptic-curve family that shares the problem Shor attacks. WEN’s fixed facts carry no key, so they sit outside that group’s reach; the parser and registry are fuzzed and refuse by name; and the design meets the next NIST post-quantum standards on its own, with no migration — shown with a short video.", "datePublished": "2026-12-08", "image": "https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg", "url": "https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "isAccessibleForFree": true}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">QUANTUM WEN SAVE &middot; December 8, 2026</p>
+    <h1>Outside the Curve Group: WEN, Fuzzing, and the Independent Path to the Next Standards</h1>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">One question runs under all the quantum talk: when people say &ldquo;the encryption could break&rdquo;, what exactly is at risk &mdash; and does it reach WEN? Here is the honest shape of it: the curve group, WEN&rsquo;s place outside it, the fuzzing that checks the edges, and why WEN meets the next standards on its own.</p>
+
+    <figure style="margin:18px 0"><img src="../wen-media-f/qws/wen-curve-group-x.jpg" alt="Outside the curve group — WEN, the curve family, fuzzing, and the independent path" width="1280" height="720" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">Outside the curve group &middot; Art of Wen, made with AI tools.</figcaption></figure>
+
+    <h2 id="group">One curve family, one problem</h2>
+    <p>The signatures that guard most of today&rsquo;s chains are built on <strong>elliptic curves</strong>, and the common ones are a single family: Ed25519 (Solana&rsquo;s transaction signatures), P-256 (the NIST curve in passkeys and TLS) and secp256k1 (Bitcoin and Ethereum). They differ in detail but rest on the same hard problem &mdash; the discrete logarithm in an abelian group &mdash; which is exactly what Shor&rsquo;s algorithm solves on a quantum computer (<a href="../sources.html#th-1">1994 proof</a>, <a href="../sources.html#th-2">worked out for elliptic curves in 2003</a>, <a href="../sources.html#th-4">the NIST curve parameters</a>). So they are not separate locks; they are one lock in three sizes. If the group problem falls &mdash; by a quantum machine, or in the strongest case by P = BQP with no machine at all &mdash; the whole family falls together (<a href="../lab/qws.html#pbqp">Tab 4.11</a>).</p>
+
+    <h2 id="wen-outside">Where WEN sits: outside the group</h2>
+    <p>Now the useful part. WEN&rsquo;s own, fixed facts do not live in that group. The WEN mint is a classic SPL Token with <strong>no mint authority and no freeze authority</strong> &mdash; empty authority sets, read live from the chain (<a href="../lab/qws.html#t3">Tab 3</a>). No key stands behind those facts, so there is nothing for a broken curve to sign with: supply cannot be raised, a holder cannot be frozen, the mint address cannot be changed. This is the keyless invariant &mdash; the facts hold under any signature scheme, because they depend on none.</p>
+    <p>What <em>is</em> inside the group is a holder&rsquo;s own wallet key: a Solana address is an Ed25519 public key, visible from the first deposit, and the real exposure is the length of time that key is open (<a href="../lab/qws.html#t48">Tab 4.8</a>). So the risk sorts cleanly into two piles: the token&rsquo;s facts (outside the group, untouched) and each person&rsquo;s key (inside the group, protected by time and, when the wallet offers it, a post-quantum recovery key).</p>
+
+    <h2 id="fuzzing">Fuzzing: checking the edges, not just the happy path</h2>
+    <p>A fact being keyless is only as good as the code that reads it. So the parser for the 82-byte mint account and the proof registry are <strong>fuzzed</strong>: thousands of random and deliberately corrupted inputs are thrown at them (<code>qws-program/tests/fuzz.rs</code>). The bar is strict and binary &mdash; the program must <strong>never panic</strong>, and it must <strong>refuse by name</strong>, with an exact code: a replay is REPLAY (0x1), a full registry is FULL (0x2), a wrong mint is NOT_WEN (0x14), a window out of time is WINDOW_OPEN (0xe) or WINDOW_CLOSED (0xf). Fuzzing is how you find the one malformed input that a hand-written test never imagines; passing it is independent evidence that the refusals hold at the edges, not only in the middle. Anyone can re-run it (<a href="../lab/qws.html#t410">Tab 4.10</a>).</p>
+
+    <h2 id="independent-path">The independent path to the next standards</h2>
+    <p>The next top standards are already named: the NIST post-quantum set &mdash; <strong>ML-DSA</strong> (FIPS 204), <strong>SLH-DSA</strong> (FIPS 205) and <strong>Falcon</strong>, standardising as FN-DSA (FIPS 206) &mdash; and Solana has set <strong>March 31, 2027</strong> as the target for post-quantum asset security through recovery keys (<a href="../lab/qws.html#t2">Tab 2</a>). WEN reaches that side on its own, without waiting and without migration:</p>
+    <ul>
+      <li><strong>The facts need no migration.</strong> With no key behind them, there is nothing to re-sign or move to a new scheme &mdash; they are already independent of the curve.</li>
+      <li><strong>The rules rest on hashes, not curves.</strong> QWS-001, the nullifier, is built on SHA-256; a one-time proof is shown behind a hash, not a curve. Hash functions are on the standing side in every quantum scenario.</li>
+      <li><strong>The sizes are measured, not quoted.</strong> With a real library, not a standards table: Falcon-512 is 897 / 666 bytes (key / signature), ML-DSA-44 is 1,312 / 2,420, SLH-DSA-128s is 32 / 7,856. Only Falcon&rsquo;s signature fits a classic 1,232-byte transaction (<a href="../lab/qws.html#t44">Tab 4.4</a>).</li>
+    </ul>
+    <p>So WEN is not racing the deadline; it is already on the far side of it for everything the token itself controls, and the only open item is each holder&rsquo;s own key &mdash; the one piece that is, rightly, theirs to protect.</p>
+
+    <figure style="margin:22px auto;max-width:360px">
+      <video controls preload="metadata" width="1080" height="1920" poster="../wen-media-f/qws/wen-curve-group-x.jpg" style="width:100%;height:auto;border-radius:12px;display:block;background:#0b0f1c">
+        <source src="../wen-media-f/qws/wen-curve-group.mp4" type="video/mp4">
+        Your browser cannot play this video.
+      </video>
+      <figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px;text-align:center">One curve family; WEN&rsquo;s facts carry no key; open tests and fuzzing; its own path to the post-quantum standards &middot; Art of Wen, made with AI tools.</figcaption>
+    </figure>
+
+    <h2 id="limit">The honest limit</h2>
+    <p>The science here is Shor&rsquo;s, unchanged and sourced; the curve family and the standards are matters of record. What is ours is the engineering and the reading, and we keep it labelled: the keyless invariant and the fuzzing are checkable and re-runnable; the &ldquo;independent path&rdquo; is a property of the design, not a promise about the world. We estimate no probability that the curves fall, we assess no market, and we make no forecast. Quantum Wen Save is an open draft &mdash; not audited, not deployed, and devnet is not run yet.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#pbqp">&#9883; Quantum Wen Save, Tab 4.11: P = BQP and QWS &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#t44">signature sizes, measured</a> &middot; <a href="../lab/qws.html#t410">run the checks</a> &middot; <a href="not-a-theory-a-theorem-probability-and-time-in-qws.html">Not a Theory, a Theorem</a> &middot; <a href="../sources.html#outside-the-curve-group-wen-fuzzing-and-the-independent-path">sources</a></p>
+    </section>
+
+    <p><em>No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261027" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
