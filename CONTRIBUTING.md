@@ -16,7 +16,7 @@ In short, from the law: trust only what can be checked, no hype, say what is mis
 
 ```bash
 # no packages, no network (this is what runs on every pull request)
-node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 16 checks
+node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 18 checks
 node --test lab/code/qws/qws.test.mjs            # the JavaScript model: 25 checks
 
 # Rust

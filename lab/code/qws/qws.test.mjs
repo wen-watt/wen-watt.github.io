@@ -145,23 +145,23 @@ test('Ledger: an invoice is matched by exact memo, once, and not below its amoun
   assert.equal(matchInvoice(pays, { id: 'INV-1', amount: 1n }).reason, 'no payment with this invoice memo');
 });
 
-// ---------- E2: lamport economy ----------
-test('E2: one signature costs 5,000 lamports; half is burned', () => {
+// ---------- E2Ec (E2, economy): lamport economy ----------
+test('E2Ec: one signature costs 5,000 lamports; half is burned', () => {
   assert.deepEqual(networkFee(), { base: 5000n, priority: 0n, total: 5000n, burned: 2500n, toValidator: 2500n });
 });
-test('E2: the network fee does not depend on the amount; a percentage fee does', () => {
+test('E2Ec: the network fee does not depend on the amount; a percentage fee does', () => {
   const fee = networkFee().total;
   const small = 1_000_000n, large = 1_000_000_000_000n; // in lamports
   assert.equal(ppm(fee, small), 5000);
   assert.equal(ppm(fee, large), 0);
   assert.equal(ppm(percentFee(small, 250), small), ppm(percentFee(large, 250), large));
 });
-test('E2: priority fee = CU price x CU limit / 1,000,000, rounded up, all to the validator', () => {
+test('E2Ec: priority fee = CU price x CU limit / 1,000,000, rounded up, all to the validator', () => {
   const f = networkFee({ microLamportsPerCU: 1001n, computeUnits: 200_000n });
   assert.equal(f.priority, 201n);
   assert.equal(f.toValidator, 2500n + 201n);
 });
-test('E2 formula: r(V) = p + f/V; a fixed part weighs most on small payments, a percentage part on everyone', () => {
+test('E2Ec formula: r(V) = p + f/V; a fixed part weighs most on small payments, a percentage part on everyone', () => {
   // the same fee schedule (1% + fixed 30 units) on 100 and on 10,000 units
   assert.equal(effectivePpm({ amount: 100n, bps: 100, fixed: 30n }), 310_000);   // 31%
   assert.equal(effectivePpm({ amount: 10_000n, bps: 100, fixed: 30n }), 13_000); // 1.3%
