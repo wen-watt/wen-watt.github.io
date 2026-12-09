@@ -3,9 +3,9 @@
 // If a number on the page drifts from its source file, this test fails before anyone else notices.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, dirname } from 'node:path';
+import { join, dirname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOLANA_BACKUP } from './pqc-size-budget.mjs';
 
@@ -206,4 +206,41 @@ test('translations carry both Tab 0 diagrams in the English order, and Tab 4.12 
     for (const [, id] of html.matchAll(/<a href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: link #${id} has no target`);
     assert.ok(!html.includes('class="qf"'), `${lang}: the old grid is gone`);
   }
+});
+
+test('every Lab stage bar, in all four languages, carries the QWS chip in the English order', () => {
+  const strip = (f) => (readFileSync(f, 'utf8').match(/<ul[^>]*class="lab-strip"[^>]*>[\s\S]*?<\/ul>/) ?? [''])[0];
+  const hrefs = (f) => [...strip(f).matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
+  const ref = hrefs(join(root, 'lab', 'qws.html'));
+  assert.ok(ref.includes('qws.html'));
+  for (const d of ['lab', 'it-wen/lab', 'cn-wen/lab', 'ko-wen/lab'])
+    for (const f of readdirSync(join(root, d)).filter((x) => x.endsWith('.html')))
+      assert.deepEqual(hrefs(join(root, d, f)), ref, `${d}/${f}: stage bar differs from the English one`);
+});
+
+test('build warning (LTO): while the program is both cdylib and lib, the reason stays written down', () => {
+  const manifest = readFileSync(join(code, 'qws-rs', 'qws-program', 'Cargo.toml'), 'utf8');
+  const readme = readFileSync(join(code, 'qws-rs', 'README.md'), 'utf8');
+  const hostUsesLib = readdirSync(join(code, 'qws-rs', 'qws-program', 'tests')).some((f) => /\bqws_program\b/.test(readFileSync(join(code, 'qws-rs', 'qws-program', 'tests', f), 'utf8')));
+  if (/crate-type\s*=\s*\[\s*"cdylib"\s*,\s*"lib"\s*\]/.test(manifest)) {
+    assert.ok(hostUsesLib, 'the lib crate type is kept only because the host checks import qws_program');
+    assert.match(readme, /## Build warning: link-time optimisation \(LTO\), explained/);
+    assert.match(readme, /fresh `cargo build-sbf`/, 'the README says a change needs a fresh measured build');
+  }
+});
+
+test('no broken internal link on any Lab page, in all four languages: files, in-page anchors and anchors on other pages', () => {
+  const bad = [];
+  for (const d of ['', 'it-wen/', 'cn-wen/', 'ko-wen/'])
+    for (const name of readdirSync(join(root, d, 'lab')).filter((x) => x.endsWith('.html'))) {
+      const page = join(root, d, 'lab', name); const html = readFileSync(page, 'utf8');
+      for (const [, h] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+        if (/^(https?:|mailto:|data:|javascript:)/.test(h)) continue;
+        const [p, frag] = h.split('?')[0].split('#');
+        const f = p ? normalize(join(dirname(page), p)) : page;
+        if (!existsSync(f)) { bad.push(`${d}lab/${name}: no file for ${h}`); continue; }
+        if (frag && f.endsWith('.html') && !readFileSync(f, 'utf8').includes(`id="${frag}"`)) bad.push(`${d}lab/${name}: no anchor for ${h}`);
+      }
+    }
+  assert.deepEqual(bad, []);
 });
