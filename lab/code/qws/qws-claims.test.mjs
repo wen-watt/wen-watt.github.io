@@ -145,3 +145,36 @@ test('Doc Zero: the law names the one mint, states the keyless facts, and carrie
   assert.ok(!/\bis deployed\b|\bdeployed on mainnet\b/i.test(law), 'the law claims no deployment');
   assert.ok(!/production[- ]ready/i.test(law), 'the law claims no production readiness');
 });
+
+// Section 0 diagrams: plain HTML5 ordered lists, no libraries. The order is the claim, so the test reads it from the markup.
+const diagram = (name) => {
+  const m = page.match(new RegExp(`<ol[^>]*data-qws-diagram="${name}"[^>]*>([\\s\\S]*?)</ol>`));
+  assert.ok(m, `diagram "${name}" is missing`);
+  return [...m[1].matchAll(/<li[^>]*data-step="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)].map((x) => ({ step: x[1], html: x[2] }));
+};
+const anchorsResolve = (steps) => {
+  for (const { step, html } of steps) for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes(`id="${id}"`), `${step}: link #${id} has no target on the page`);
+};
+
+test('section 0 · flow of usefulness: WEN facts → QWS-001 → QWS-002 → E2 → holder → economy, and E2 carries no cost', () => {
+  const steps = diagram('utility-flow');
+  assert.deepEqual(steps.map((x) => x.step), ['wen-facts', 'qws-001', 'qws-002', 'e2', 'holder', 'economy']);
+  anchorsResolve(steps);
+  // Decision of December 10, 2026 (keeps the December 7 energy model): E2 is the model's path term only.
+  // Compute units and lamports live in the engineering tabs 4.4 and 4.5, never in the E2 step.
+  const e2 = steps.find((x) => x.step === 'e2').html;
+  assert.ok(!/lamport|compute unit|\bCU\b|\bcost|\bfee|price/i.test(e2), 'the E2 step must not carry lamports, compute units or a cost');
+  assert.match(e2, /href="#pbqp2-terms"/, 'the E2 step points to the glossary in Tab 4.12');
+  assert.ok(!/<svg|<canvas|<script/i.test(steps.map((x) => x.html).join('')), 'the flow is plain HTML');
+});
+
+test('section 0 · road map: NIST → Solana → QWS → March 31, 2027, with the dates the page states', () => {
+  const steps = diagram('road-map');
+  assert.deepEqual(steps.map((x) => x.step), ['nist', 'solana', 'qws', 'march-2027']);
+  anchorsResolve(steps);
+  const date = (step) => steps.find((x) => x.step === step).html.match(/datetime="([^"]+)"/)[1];
+  assert.equal(date('nist'), '2024-08-13'); assert.ok(page.includes('August 13, 2024'));
+  assert.equal(date('solana'), '2025-12-16'); assert.ok(page.includes('December 16, 2025'));
+  assert.equal(date('march-2027'), '2027-03-31'); assert.ok(page.includes('March 31, 2027'));
+  assert.match(steps.find((x) => x.step === 'march-2027').html, /not our forecast/, 'a target, not a forecast');
+});
