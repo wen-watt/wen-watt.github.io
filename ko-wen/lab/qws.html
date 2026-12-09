@@ -30,7 +30,7 @@
 <meta content="그린란드 일루리사트 아이스피오르 위에서 아이들과 함께 있는 우주복 차림의 Wen; 카드: QWS 탭 3, 안전한 지점과 고정된 지점" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="https://wen-watt.github.io/wen-media-f/qws/qws-04-safe-and-fixed-points-x.jpg" name="twitter:image"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://wen-watt.github.io/ko-wen/lab/qws.html#page", "headline": "Quantum Wen Save(QWS): 무엇이 사실이고, 무엇이 고정되어 있으며, 무엇을 만드는가", "description": "Solana, JUP, WEN의 양자 위험에 대한 공개적이고 검증된 검토: 무엇이 사실인지, WEN의 어떤 속성이 영원히 고정되어 있는지, 테스트가 있는 샌드박스 모델, 그리고 우리가 거부하는 것.", "url": "https://wen-watt.github.io/ko-wen/lab/qws.html", "inLanguage": "ko", "isAccessibleForFree": true, "datePublished": "2026-12-04", "dateModified": "2026-12-05", "version": "0.1", "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/lab/"}, {"@type": "ListItem", "position": 3, "name": "Quantum Wen Save", "item": "https://wen-watt.github.io/ko-wen/lab/qws.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://wen-watt.github.io/ko-wen/lab/qws.html#page", "headline": "Quantum Wen Save(QWS): 무엇이 사실이고, 무엇이 고정되어 있으며, 무엇을 만드는가", "description": "Solana, JUP, WEN의 양자 위험에 대한 공개적이고 검증된 검토: 무엇이 사실인지, WEN의 어떤 속성이 영원히 고정되어 있는지, 테스트가 있는 샌드박스 모델, 그리고 우리가 거부하는 것.", "url": "https://wen-watt.github.io/ko-wen/lab/qws.html", "inLanguage": "ko", "isAccessibleForFree": true, "datePublished": "2026-12-04", "dateModified": "2026-12-10", "version": "0.1", "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/lab/"}, {"@type": "ListItem", "position": 3, "name": "Quantum Wen Save", "item": "https://wen-watt.github.io/ko-wen/lab/qws.html"}]}]}</script>
 <!-- seo:end -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -76,28 +76,48 @@
 @keyframes qwsPulse{0%,100%{box-shadow:0 0 0 0 rgba(63,208,201,.55)}50%{box-shadow:0 0 0 7px rgba(63,208,201,0)}}
 @media (prefers-reduced-motion:reduce){#qws-nav-toggle .arr{animation:none}}
 </style>
-<nav aria-label="QWS 섹션" id="qws-nav"><button aria-controls="qws-nav-list" aria-expanded="false" id="qws-nav-toggle" type="button"><span>⚛ QWS 섹션</span><span aria-hidden="true" class="arr">▾</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · 오늘부터 2027년 3월까지</a></li><li><a href="#faq">? · 양자 절벽: 질문과 답</a></li><li><a href="#t1">1 · 양자에 관한 사실</a></li><li><a href="#t2">2 · Solana와 PQC</a></li><li><a href="#t21">2.1 · WEN, JUP, SOL</a></li><li><a href="#t3">3 · 안전한 지점과 고정된 지점</a></li><li><a href="#t4">4 · 네 가지 모델</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · 비판적 검토</a></li><li><a href="#t43">4.3 · 내부 보고서</a></li><li><a href="#t44">4.4 · RFC 초안</a></li><li><a href="#t45">4.5 · E2 램포트</a></li><li><a href="#t46">4.6 · 모두를 위한 경계</a></li><li><a href="#t47">4.7 · 우리의 결정</a></li><li><a href="#t48">4.8 · 인간의 순간</a></li><li><a href="#t49">4.9 · 12월 4일: P-256과 Ed25519</a></li><li><a href="#t410">4.10 · 자체 감사</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#t7">7 · 경제에서의 활용</a></li><li><a href="#t8">8 · 로드맵</a></li><li><a href="#log">여기까지 온 과정</a></li><li><a href="#wen">서문: Wen</a></li></ul></nav>
+<nav aria-label="QWS 섹션" id="qws-nav"><button aria-controls="qws-nav-list" aria-expanded="false" id="qws-nav-toggle" type="button"><span>⚛ QWS 섹션</span><span aria-hidden="true" class="arr">▾</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · 오늘부터 2027년 3월까지</a></li><li><a href="#faq">? · 양자 절벽: 질문과 답</a></li><li><a href="#t1">1 · 양자에 관한 사실</a></li><li><a href="#t2">2 · Solana와 PQC</a></li><li><a href="#t21">2.1 · WEN, JUP, SOL</a></li><li><a href="#t3">3 · 안전한 지점과 고정된 지점</a></li><li><a href="#t4">4 · 네 가지 모델</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · 비판적 검토</a></li><li><a href="#t43">4.3 · 내부 보고서</a></li><li><a href="#t44">4.4 · RFC 초안</a></li><li><a href="#t45">4.5 · E2Ec 램포트</a></li><li><a href="#t46">4.6 · 모두를 위한 경계</a></li><li><a href="#t47">4.7 · 우리의 결정</a></li><li><a href="#t48">4.8 · 인간의 순간</a></li><li><a href="#t49">4.9 · 12월 4일: P-256과 Ed25519</a></li><li><a href="#t410">4.10 · 자체 감사</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#pbqp2">4.12 · P = BQP → QWS</a></li><li><a href="#t7">7 · 경제에서의 활용</a></li><li><a href="#t8">8 · 로드맵</a></li><li><a href="#log">여기까지 온 과정</a></li><li><a href="#wen">서문: Wen</a></li></ul></nav>
 <script>(function(){var n=document.getElementById('qws-nav'),b=document.getElementById('qws-nav-toggle');if(!n||!b)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){set(!n.classList.contains('open'));});n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();</script>
 <section id="t0" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
 <p class="dyk-kicker" style="margin:0 0 4px">탭 0 · 타임라인</p><h2 style="margin-top:0">0 · 타임라인: 오늘부터 2027년 3월까지</h2>
 <figure style="margin:6px auto 16px;"><img alt="고리가 있는 행성 아래, 큰 모래시계가 있는 상상의 태엽 꽃 정원에서 아이들과 함께 손을 흔드는 우주복 차림의 Wen, 표기 Chronos Garden, Beyond the Last Hour" decoding="async" height="336" loading="lazy" src="../../wen-media-f/qws/qws-00-today-to-march-2027.jpg" style="width:100%;height:auto;border-radius:12px;display:block" width="1024"/><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">완료 · 오늘 · 목표일, 모두 출처 포함 · Wen의 그림, AI 도구로 제작.</figcaption></figure>
+    <style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+    <figure style="margin:22px 0" aria-labelledby="qd-road-cap">
+      <ol class="qd qd-road" data-qws-diagram="road-map" aria-label="로드맵: NIST, Solana, Quantum Wen Save, 2027년 3월">
+        <li class="s-fact" data-step="nist"><span class="k fact">발표됨</span><time datetime="2024-08-13">2024년 8월 13일</time><b>NIST</b><span class="t">FIPS 203, 204, 205: 첫 포스트 양자 표준이 발표됩니다.</span><a href="#t1">탭 1 &rarr;</a></li>
+        <li class="s-rule" data-step="solana"><span class="k rule">Solana 발표</span><time datetime="2025-12-16">2025년 12월 16일 &rarr; 2026년 12월 3일</time><b>Solana</b><span class="t">Project Eleven과 함께한 포스트 양자 테스트넷, 이어서 메인넷 날짜가 정해집니다.</span><a href="#t2">탭 2 &rarr;</a></li>
+        <li class="s-tested hot" data-step="qws"><span class="k tested">여기서 테스트됨</span><time datetime="2026-12">2026년 12월</time><b>Quantum Wen Save</b><span class="t">실행 지문과 함께 LiteSVM에서 테스트한 공개 초안입니다. 감사를 받지 않았고 배포되지 않았습니다.</span><a href="#t44">탭 4.4 &rarr;</a></li>
+        <li class="s-target" data-step="march-2027"><span class="k rule">목표</span><time datetime="2027-03-31">2027년 3월 31일</time><b>메인넷의 복구 키</b><span class="t">Solana가 발표한 포스트 양자 복구 키 목표입니다. 발표된 그대로의 목표이며, 우리의 예측이 아닙니다.</span><a href="#faq-2">날짜 &rarr;</a></li>
+      </ol>
+      <figcaption id="qd-road-cap" style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">기술의 흐름: NIST &rarr; Solana &rarr; QWS &rarr; 2027년 3월 목표. 날짜는 발표된 그대로이며, QWS는 공개 초안입니다. 라이브러리 없이 HTML로 그렸고, 순서는 페이지 테스트가 확인합니다.</figcaption>
+    </figure>
 <p><strong>지금 우리가 있는 곳, 날짜와 함께.</strong> 무엇이 일어났고, 2027년 3월에 무엇이 정해져 있으며, 이 공개 모델의 어느 부분이 각 단계에 답하는지. 날짜는 발표된 목표이지 우리의 예측이 아닙니다.</p>
 <ol style="list-style:none;margin:10px 0 6px;padding:0 0 0 6px;border-left:2px solid var(--panel-line)"><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink-dim);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--ink-dim)">2024년 8월 13일</strong> <span style="font-size:12px;border:1px solid var(--ink-dim);color:var(--ink-dim);border-radius:999px;padding:0 7px;margin-left:4px">완료</span><br/>NIST가 첫 포스트 양자 표준 FIPS 203, 204, 205를 발표합니다(탭 1).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink-dim);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--ink-dim)">2025년 1월</strong> <span style="font-size:12px;border:1px solid var(--ink-dim);color:var(--ink-dim);border-radius:999px;padding:0 7px;margin-left:4px">완료</span><br/>Solana 개발자들이 Winternitz Vault를 공개합니다. 해시 기반 일회용 서명이며 선택해서 쓰는 방식입니다(탭 2).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink-dim);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--ink-dim)">2025년 6월</strong> <span style="font-size:12px;border:1px solid var(--ink-dim);color:var(--ink-dim);border-radius:999px;padding:0 7px;margin-left:4px">완료</span><br/>Solana가 패스키 지갑에 쓰이는 P-256 서명을 네이티브로 검증합니다(SIMD-0075)(탭 4.9).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink-dim);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--ink-dim)">2026년 10월 11일</strong> <span style="font-size:12px;border:1px solid var(--ink-dim);color:var(--ink-dim);border-radius:999px;padding:0 7px;margin-left:4px">완료</span><br/>Solana 프로토타입 클러스터가 포스트 양자 서명으로 18.5k TPS를 기록합니다(<a href="../../sources.html#pqd-14">Solana Foundation</a>).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink-dim);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--ink-dim)">2026년 12월 2–3일</strong> <span style="font-size:12px;border:1px solid var(--ink-dim);color:var(--ink-dim);border-radius:999px;padding:0 7px;margin-left:4px">완료</span><br/>NSA가 국가 안보 시스템에 포스트 양자 암호로의 전환을 서두르라고 요청합니다. 공동 성명은 즉각적이고 광범위한 위협은 없다고 봅니다(<a href="../../sources.html#pqd-15">기사</a>). Solana가 일정을 정하고, Solana Foundation이 생태계 참여자로 홍콩 토큰화 증권 프레임워크에 합류합니다(<a href="../../sources.html#pqd-11">보도자료</a>).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:var(--teal)">오늘, 2026년 12월 4일</strong> <span style="font-size:12px;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:0 7px;margin-left:4px">오늘</span><br/>이 모델이 초안으로 공개됩니다. JavaScript 25/25, Rust 33/33 검사, P-256과 Ed25519에 관한 날짜 붙은 메모(탭 4.9), Solana VM용으로 빌드한 프로그램(92,856바이트)이 관리자의 컴퓨터에서 LiteSVM을 통과했습니다. 7/7, 정확한 오류 코드로 18/18, 이어서 메인넷에서 읽은 실제 WEN 민트를 포함해 28/28.</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#f0be5a;box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:#f0be5a">2027년 3월 31일</strong> <span style="font-size:12px;border:1px solid #f0be5a;color:#f0be5a;border-radius:999px;padding:0 7px;margin-left:4px">목표일</span><br/>Solana 메인넷 포스트 양자 자산 보안의 목표일: 보유자는 Falcon-512, ML-DSA-44 또는 SLH-DSA-128s로 복구 키를 미리 등록할 수 있습니다(<a href="../../sources.html#pqd-14">Solana Foundation</a>).</li><li style="position:relative;margin:0 0 14px;padding-left:22px"><span aria-hidden="true" style="position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#f0be5a;box-shadow:0 0 0 3px var(--panel)"></span><strong style="color:#f0be5a">2027년 말</strong> <span style="font-size:12px;border:1px solid #f0be5a;color:#f0be5a;border-radius:999px;padding:0 7px;margin-left:4px">목표일</span><br/>포스트 양자 합의(Quantumglow)의 목표일(<a href="../../sources.html#pqd-14">Solana Foundation</a>).</li></ol>
 <h3>기술의 흐름, 하나의 로드맵으로</h3>
 <figure aria-label="로드맵으로 본 기술의 흐름" style="margin:16px 0"><div aria-label="로드맵 표, 작은 화면에서는 옆으로 스크롤" class="qr" role="region" tabindex="0"><table><thead><tr><th scope="col">레인</th><th scope="col">2020</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026년 10월</th><th scope="col">2026년 12월</th><th scope="col">오늘, 12월 4일</th><th scope="col">2027년 3월 31일</th><th scope="col">2027년 말</th><th scope="col">다음</th></tr></thead><tbody><tr><th scope="row">표준</th><td><span class="p done">NIST SP 800-208: LMS, XMSS</span></td><td><span class="p done">NIST FIPS 203 · 204 · 205</span></td><td></td><td></td><td><span class="p done">NSA: 전환을 서두르라</span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Solana</th><td></td><td></td><td><span class="p done">Winternitz Vault(1월)</span><span class="p done">패스키용 P-256, SIMD-0075(6월)</span></td><td><span class="p done">PQ 테스트 클러스터, 18.5k TPS</span></td><td><span class="p done">일정 확정(12월 3일)</span></td><td></td><td><span class="p target">메인넷 복구 키</span></td><td><span class="p target">PQ 합의, Quantumglow</span></td><td></td></tr><tr><th scope="row">WEN</th><td></td><td><span class="p done">민트 없음, 동결 없음; 미청구 2,710억 개 소각(1월 29일)</span></td><td></td><td></td><td></td><td><span class="p today">사실 변함없음; LiteSVM에서 CheckWen 4/4</span></td><td></td><td></td><td></td></tr><tr><th scope="row">QWS(이 모델)</th><td></td><td></td><td></td><td></td><td></td><td><span class="p today">초안 공개; JS 25/25, Rust 33/33</span><span class="p today">Solana VM용 빌드; LiteSVM 18/18</span></td><td></td><td></td><td><span class="p next">빈 지갑으로 devnet 실행</span><span class="p next">Anza 가이드 이후 보유자 가이드</span><span class="p next">이탈리아어, 중국어, 한국어</span></td></tr></tbody></table></div><div class="qlegend"><span><i style="background:#7fb8ff"></i>완료</span><span><i style="background:var(--teal)"></i>오늘</span><span><i style="background:#f0be5a"></i>발표된 목표</span><span><i style="background:var(--ink-dim)"></i>우리의 다음 관문</span></div><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">기술의 흐름을 하나의 로드맵으로: 표준, Solana, WEN, 그리고 이 모델을 한 시간선 위에. 날짜는 공개되었거나 발표된 것이며, 여기에는 어떤 예측도 없습니다.</figcaption></figure>
 <h3>유용함이 흐르는 방식</h3>
 <style>
-.qf{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px;margin:14px 0 8px;position:relative}
-.qf .n{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
-.qf .n b{display:block;font-size:.95em;margin-bottom:4px}
-.qf .n span{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
-.qf .n a{font-size:.8em}
-.qf .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
-.qf .fact{border-color:#7fb8ff;color:#7fb8ff}.qf .tested{border-color:var(--teal);color:var(--teal)}.qf .rule{border-color:#f0be5a;color:#f0be5a}.qf .open{border-color:var(--ink-dim);color:var(--ink-dim)}
-.qf .n:not(.last)::after{content:"\2192";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
-.qf .n.row-end::after{content:none}
-.qf .n.hot{box-shadow:0 0 0 1px var(--teal) inset}
-@media (max-width:820px){.qf{grid-template-columns:1fr}.qf .n:not(.last)::after,.qf .n.row-end::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
 .qr{overflow-x:auto;margin:14px 0 6px;border:1px solid var(--panel-line);border-radius:14px}
 .qr table{border-collapse:collapse;min-width:1180px;width:100%;font-size:.82em}
 .qr td{min-width:118px}
@@ -110,9 +130,16 @@
 .qr .p.next{background:rgba(255,255,255,.04);border-left:3px dashed var(--ink-dim)}
 .qlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
 .qlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-</style><figure aria-label="유용함의 흐름" style="margin:16px 0"><div class="qf"><div class="n"><span class="k fact">체인 위</span><b>WEN의 고정된 사실</b><span>민트 없음, 동결 없음, 원래의 SPL Token. 이 사실들 뒤에는 어떤 키도 없습니다.</span><a href="#t3">탭 3 →</a></div><div class="n"><span class="k tested">검사됨</span><b>CheckWen</b><span>82바이트 민트를 읽습니다. 다른 주소에 있는 복사본은 NOT_WEN입니다.</span><a href="#t44">탭 4.4 →</a></div><div class="n"><span class="k fact">여러분 쪽</span><b>여러분의 키</b><span>Solana 주소는 곧 공개 키입니다. 자금이 남아 있는 동안 노출됩니다(창).</span><a href="#t48">탭 4.8 →</a></div><div class="n row-end"><span class="k rule">2027년 3월 31일부터(목표)</span><b>복구 키</b><span>여러분이 직접 지갑에서 등록합니다. 주소가 유일한 관문이던 상태를 끝냅니다.</span><a href="#t0">탭 0 →</a></div><div class="n"><span class="k tested">샌드박스 + LiteSVM</span><b>QWS-001 · 일회용 증명</b><span>증명은 한 번만 쓰입니다. 재사용은 이름을 밝혀 거부됩니다.</span><a href="#t44">탭 4.4 →</a></div><div class="n"><span class="k tested">샌드박스 + LiteSVM</span><b>QWS-002 · 공유 규칙</b><span>n 중 t, 공개 창, 거부권. 아무것도 일찍 바뀌지 않습니다.</span><a href="#t47">탭 4.7 →</a></div><div class="n"><span class="k tested">샌드박스</span><b>E2 · 수수료</b><span>서명당 5,000 램포트; r(V) = p + f / V.</span><a href="#t45">탭 4.5 →</a></div><div class="n last hot"><span class="k open">다음</span><b>활용: 보유자, 상점, 기록</b><span>누구나 확인할 수 있는 결제, 영수증, 기록.</span><a href="#t7">탭 7 →</a></div></div><div class="qlegend"><span><i style="background:#7fb8ff"></i>체인 위의 사실</span><span><i style="background:var(--teal)"></i>여기서 테스트함</span><span><i style="background:#f0be5a"></i>Solana가 발표함</span><span><i style="background:var(--ink-dim)"></i>다음, 아직 만들지 않음</span></div><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">유용함이 흐르는 방식: 아무도 바꿀 수 없는 사실에서, 누구나 돌려 볼 수 있는 검사를 거쳐, 일상의 활용까지. 윗줄: 무엇이 고정되어 있고 무엇이 여러분의 것인지. 아랫줄: 이 모델이 무엇을 더하고 어디로 이어지는지.</figcaption></figure>
+</style><figure style="margin:16px 0" aria-labelledby="qd-flow-cap"><ol class="qd qd-flow" data-qws-diagram="utility-flow" aria-label="유용함의 흐름: WEN의 고정된 사실, QWS-001, QWS-002, E2, 보유자, 경제">
+        <li data-step="wen-facts"><span class="k fact">체인 위</span><b>WEN의 고정된 사실</b><span class="t">민트 권한도, 동결 권한도 없는 원래의 SPL Token입니다. 그 뒤에는 어떤 키도 없으므로, 키를 깨뜨려도 이 사실을 바꿀 수 없습니다.</span><a href="#t3">탭 3 &rarr;</a></li>
+        <li data-step="qws-001"><span class="k tested">샌드박스 + LiteSVM</span><b>QWS-001 &middot; 일회성 증명</b><span class="t">증명은 한 번만 쓰입니다. 그 nullifier가 기록되고, 재전송은 이름으로 거부됩니다.</span><a href="#t44">탭 4.4 &rarr;</a></li>
+        <li data-step="qws-002"><span class="k tested">샌드박스 + LiteSVM</span><b>QWS-002 &middot; 공동 규칙</b><span class="t">n 중 t의 승인, 공개 창, 거부권: 아무것도 미리 바뀌지 않고, 서둘러 처리되지도 않습니다.</span><a href="#t47">탭 4.7 &rarr;</a></li>
+        <li data-step="e2"><span class="k lens">모델 용어 &middot; 하나의 렌즈</span><b>E2 &middot; 경로</b><span class="t">모델의 에너지 관점에서 중심을 지날 때마다 경로(E2)가 길어지고, E1은 계속 보존되는 부분입니다. 모델의 용어일 뿐 물리량도, 수익도 아닙니다.</span><a href="#pbqp2-terms">탭 4.12 용어 &rarr;</a></li>
+        <li data-step="holder"><span class="k rule">당신의 몫 &middot; 목표 2027년 3월 31일</span><b>보유자</b><span class="t">당신의 주소는 곧 공개 키입니다. 목표 날짜부터는 자신의 지갑에서 직접 복구 키를 등록합니다. 시드 문구는 누구에게도 주지 않습니다.</span><a href="#t48">탭 4.8 &rarr;</a></li>
+        <li data-step="economy" class="hot"><span class="k open">다음</span><b>경제</b><span class="t">누구나 확인할 수 있는 결제, 영수증, 기록이 같은 고정된 사실 위에 섭니다.</span><a href="#t7">탭 7 &rarr;</a></li>
+      </ol><div class="qd-legend"><span><i style="background:#7fb8ff"></i>체인 위의 사실</span><span><i style="background:var(--teal)"></i>여기서 테스트됨</span><span><i style="background:#f0be5a"></i>Solana 발표</span><span><i style="background:#c9a2ff"></i>모델 용어(렌즈일 뿐, 법칙이 아님)</span><span><i style="background:var(--ink-dim)"></i>다음, 아직 만들지 않음</span></div><figcaption id="qd-flow-cap" style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">유용함이 흐르는 방식: 뒤에 어떤 키도 없는 사실에서 출발해, 테스트된 두 규칙과 모델의 경로를 거쳐 보유자와 일상적인 쓰임에 이릅니다. 측정된 컴퓨트 유닛은 공학 탭 4.4와 4.5에 남아 있으며, 여기의 E2는 비용이 붙지 않은 모델 용어일 뿐입니다.</figcaption></figure>
 <h3>이 모델이 각 단계에 답하는 방식</h3>
-<div aria-label="단계 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">단계</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">여기서 답하는 것</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">상태</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">보유자들이 2027년 3월 31일 전에 복구 키를 등록한다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">노출 창(탭 4.8): 미리 등록한 키가 주소를 유일한 관문에서 벗어나게 합니다. 지정된 세 방식에 대한 크기 테스트 QWS-003.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">전환 때마다 “지금 마이그레이션하세요” 메시지가 늘어난다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WEN의 고정된 사실(탭 3): 민트 없음, 동결 없음, 누구도 보유자 대신 마이그레이션할 수 없습니다. 어떤 위반이든 CheckWen이 실패합니다. 규칙: 시드 문구를 절대 공유하지 말고 “마이그레이션”을 절대 승인하지 마세요.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">테스트함; 안내 공개</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">네트워크가 혼잡할 때 일회용 증명이 재사용될 수 있다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-001 널리파이어: 검증과 소비를 한 번에; 같은 서명자도 송금마다 새 널리파이어를 받습니다.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함; 배포 안 됨</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">공유 목록(서명자, 규칙)이 키 하나로 바뀐다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-002: n 중 t 승인, 공개 이의 제기 창, 거부권. 서명자 자신의 키가 약하면 보호도 약해집니다(탭 4.9).</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함; 배포 안 됨</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기존 규칙 아래의 토큰화 증권(홍콩 프레임워크)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">우리는 그 프레임워크의 기술 요건을 알지 못합니다. QWS-001과 QWS-002는 그런 시스템이 검토해 볼 수 있는 일반적인 패턴일 뿐, 제품이 아니며 누구도 채택하지 않았습니다.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">아이디어일 뿐</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">전환 중과 이후의 수수료</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2(탭 4.5, 7): 금액과 상관없이 서명당 5,000 램포트; r(V) = p + f / V.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함</td></tr></tbody></table></div>
+<div aria-label="단계 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">단계</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">여기서 답하는 것</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">상태</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">보유자들이 2027년 3월 31일 전에 복구 키를 등록한다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">노출 창(탭 4.8): 미리 등록한 키가 주소를 유일한 관문에서 벗어나게 합니다. 지정된 세 방식에 대한 크기 테스트 QWS-003.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">전환 때마다 “지금 마이그레이션하세요” 메시지가 늘어난다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">WEN의 고정된 사실(탭 3): 민트 없음, 동결 없음, 누구도 보유자 대신 마이그레이션할 수 없습니다. 어떤 위반이든 CheckWen이 실패합니다. 규칙: 시드 문구를 절대 공유하지 말고 “마이그레이션”을 절대 승인하지 마세요.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">테스트함; 안내 공개</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">네트워크가 혼잡할 때 일회용 증명이 재사용될 수 있다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-001 널리파이어: 검증과 소비를 한 번에; 같은 서명자도 송금마다 새 널리파이어를 받습니다.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함; 배포 안 됨</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">공유 목록(서명자, 규칙)이 키 하나로 바뀐다</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-002: n 중 t 승인, 공개 이의 제기 창, 거부권. 서명자 자신의 키가 약하면 보호도 약해집니다(탭 4.9).</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함; 배포 안 됨</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기존 규칙 아래의 토큰화 증권(홍콩 프레임워크)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">우리는 그 프레임워크의 기술 요건을 알지 못합니다. QWS-001과 QWS-002는 그런 시스템이 검토해 볼 수 있는 일반적인 패턴일 뿐, 제품이 아니며 누구도 채택하지 않았습니다.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">아이디어일 뿐</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">전환 중과 이후의 수수료</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2Ec(탭 4.5, 7): 금액과 상관없이 서명당 5,000 램포트; r(V) = p + f / V.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">샌드박스에서 테스트함</td></tr></tbody></table></div>
 <h3>2027년 3월 31일 전 우리의 관문</h3>
 <ol>
 <li><s>공개 로그와 함께 LiteSVM 실행(3단계, 탭 8).</s> 2026년 12월 4–5일 완료: 실제 WEN 민트와 그 스냅샷으로 30/30(탭 4.4).</li>
@@ -203,9 +230,9 @@
 </section>
 <section id="t4" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
 <p class="dyk-kicker" style="margin:0 0 4px">탭 4</p><h2 style="margin-top:0">4 · 네 가지 모델</h2>
-<figure style="margin:6px auto 16px;"><img alt="오로라 아래 떠 있는 수정 섬들의 상상 속 바다 위에서 아이들과 함께 손을 흔드는 우주복 차림의 Wen, 표기 Prism Ocean, Aurora Archipelago" decoding="async" height="340" loading="lazy" src="../../wen-media-f/qws/qws-05-four-models.jpg" style="width:100%;height:auto;border-radius:12px;display:block" width="1024"/><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">풀 A · B · B2W · E2 · Wen의 그림, AI 도구로 제작.</figcaption></figure>
+<figure style="margin:6px auto 16px;"><img alt="오로라 아래 떠 있는 수정 섬들의 상상 속 바다 위에서 아이들과 함께 손을 흔드는 우주복 차림의 Wen, 표기 Prism Ocean, Aurora Archipelago" decoding="async" height="340" loading="lazy" src="../../wen-media-f/qws/qws-05-four-models.jpg" style="width:100%;height:auto;border-radius:12px;display:block" width="1024"/><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">풀 A · B · B2W · E2Ec · Wen의 그림, AI 도구로 제작.</figcaption></figure>
 <p>원본 메모는 네 개의 풀을 제안했습니다. 이름은 그대로 두고 하나씩 확인했습니다.</p>
-<div aria-label="풀 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">풀</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">아이디어</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">우리가 한 일</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A · QWS-A</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">역사의 사슬 WEN → JUP → SOL</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">날짜와 출처가 붙은 사슬로 유지했습니다(탭 2.1). 숨긴 것은 없습니다. 모든 연결이 출처를 가리킵니다.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B · Quantum Wen</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기본 안전 모델</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>빛의 규칙</strong>으로 다시 썼습니다. 보내는 사람과 받는 사람 사이에 아무것도 없을 때 가치는 가장 안전하게 움직입니다. 숨은 권한도, 비율 수수료도, 관문도 없이. 물리학에 대한 주장이 아니라 설계의 은유입니다.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B2W</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">사실의 보관</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">어떤 키로도 바꿀 수 없는 사실은 체인 자체가 보관합니다. 우리 샌드박스는 민트를 읽고 무엇이 고정되어 있는지, 누가 아직 권한을 쥐고 있는지 나열합니다(<code>b2w-fact-custody.mjs</code>).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">램포트 경제</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">수수료를 금액의 비율이 아니라 서명당 램포트로 셉니다(탭 4.5).</td></tr></tbody></table></div>
+<div aria-label="풀 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">풀</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">아이디어</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">우리가 한 일</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">A · QWS-A</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">역사의 사슬 WEN → JUP → SOL</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">날짜와 출처가 붙은 사슬로 유지했습니다(탭 2.1). 숨긴 것은 없습니다. 모든 연결이 출처를 가리킵니다.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B · Quantum Wen</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기본 안전 모델</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>빛의 규칙</strong>으로 다시 썼습니다. 보내는 사람과 받는 사람 사이에 아무것도 없을 때 가치는 가장 안전하게 움직입니다. 숨은 권한도, 비율 수수료도, 관문도 없이. 물리학에 대한 주장이 아니라 설계의 은유입니다.</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B2W</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">사실의 보관</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">어떤 키로도 바꿀 수 없는 사실은 체인 자체가 보관합니다. 우리 샌드박스는 민트를 읽고 무엇이 고정되어 있는지, 누가 아직 권한을 쥐고 있는지 나열합니다(<code>b2w-fact-custody.mjs</code>).</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2Ec</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">램포트 경제</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">수수료를 금액의 비율이 아니라 서명당 램포트로 셉니다(탭 4.5).</td></tr></tbody></table></div>
 </section>
 <section id="t41" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
 <p class="dyk-kicker" style="margin:0 0 4px">탭 4.1</p><h2 style="margin-top:0">4.1 · WEN-Shield v1: 제안된 그대로의 모델</h2>
@@ -240,7 +267,7 @@
 <p class="dyk-kicker" style="margin:0 0 4px">탭 4.4</p><h2 style="margin-top:0">4.4 · 샌드박스 코드와 테스트</h2>
 <figure style="margin:6px auto 16px;"><img alt="고리가 있는 행성과 별똥별 아래 키 큰 무지개 수정 골짜기에서 아이들과 함께 손을 흔드는 우주복 차림의 Wen, 표기 Prisma, Crystal Moon Valley" decoding="async" height="529" loading="lazy" src="../../wen-media-f/qws/qws-09-rfc-drafts.jpg" style="width:100%;height:auto;border-radius:12px;display:block" width="1600"/><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">JavaScript 25/25 · Rust 33/33 · Wen의 그림, AI 도구로 제작.</figcaption></figure>
 <p>모델은 두 번 존재합니다. 의존성 없는 작은 JavaScript 파일(빨리 읽고 고치기 위해)과 Rust(Solana 프로그램으로 실행하기 위해). JavaScript 파일은 모두 의존성이 없습니다. 폴더: <code>lab/code/qws/</code>, README와 짧은 명세 세 개 포함.</p>
-<div aria-label="파일 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">파일</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">모델링하는 것</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>b2w-fact-custody.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">민트를 읽음: 무엇이 영원히 고정되어 있고, 누가 아직 권한을 쥐고 있는지</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>nullifier.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-001: 일회용 증명을 한 번에 검증하고 소비; 재사용 거부</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>threshold-update.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-002: 검증된 n 중 t 승인, 공개 이의 제기 창, 거부권</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>pqc-size-budget.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-003: 어떤 포스트 양자 서명이 Solana 거래 하나에 들어가는지. Solana가 예비 키용으로 지정한 세 방식(Falcon-512, ML-DSA-44, SLH-DSA-128s) 포함</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>ledger-record.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기록 관리: 균형 잡히고 해시로 연결된 분개장과 정확한 인보이스 대조</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>e2-fee-model.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2: 램포트 수수료와 실효 수수료율 r(V) = p + f/V</td></tr></tbody></table></div>
+<div aria-label="파일 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">파일</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">모델링하는 것</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>b2w-fact-custody.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">민트를 읽음: 무엇이 영원히 고정되어 있고, 누가 아직 권한을 쥐고 있는지</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>nullifier.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-001: 일회용 증명을 한 번에 검증하고 소비; 재사용 거부</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>threshold-update.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-002: 검증된 n 중 t 승인, 공개 이의 제기 창, 거부권</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>pqc-size-budget.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-003: 어떤 포스트 양자 서명이 Solana 거래 하나에 들어가는지. Solana가 예비 키용으로 지정한 세 방식(Falcon-512, ML-DSA-44, SLH-DSA-128s) 포함</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>ledger-record.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">기록 관리: 균형 잡히고 해시로 연결된 분개장과 정확한 인보이스 대조</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><code>e2-fee-model.mjs</code></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">E2Ec: 램포트 수수료와 실효 수수료율 r(V) = p + f/V</td></tr></tbody></table></div>
 <pre class="lab-code" tabindex="0"><code>cd lab/code
 npm run test:qws</code></pre>
 <p>검증 로그, 2026년 12월 4일(Node 22, 네트워크 없음, 키 없음). <em>review</em> 표시가 된 검사는 초안 코드에서 발견된 문제를 막습니다:</p>
@@ -263,10 +290,10 @@ PASS  PQC budget review: a 32-byte key slot cannot hold any ML-DSA public key (d
 PASS  Ledger: every entry balances; an unbalanced entry is refused
 PASS  Ledger: the history keeps itself honest; editing any past entry breaks the chain from there
 PASS  Ledger: an invoice is matched by exact memo, once, and not below its amount
-PASS  E2: one signature costs 5,000 lamports; half is burned
-PASS  E2: the network fee does not depend on the amount; a percentage fee does
-PASS  E2: priority fee = CU price x CU limit / 1,000,000, rounded up, all to the validator
-PASS  E2 formula: r(V) = p + f/V; a fixed part weighs most on small payments, a percentage part on everyone
+PASS  E2Ec: one signature costs 5,000 lamports; half is burned
+PASS  E2Ec: the network fee does not depend on the amount; a percentage fee does
+PASS  E2Ec: priority fee = CU price x CU limit / 1,000,000, rounded up, all to the validator
+PASS  E2Ec formula: r(V) = p + f/V; a fixed part weighs most on small payments, a percentage part on everyone
 PASS  Test review: the draft "challenge window" test passes even when the window does NOT stop finalization
 PASS  QWS-003: Solana backup-key schemes (Dec 3, 2026) against one transaction</code></pre>
 <h3>Rust: 같은 규칙을 Solana 프로그램으로</h3>
@@ -402,8 +429,9 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
 <p><strong>직접 재현하기.</strong> Rust, Solana CLI(Agave), Node를 설치한 뒤: <code>lab/code/qws-rs/scripts/run_litesvm_checks.sh</code>가 모든 단계를 순서대로 실행하고 로그를 저장합니다. 키 없음, 다운로드 후 네트워크 없음, 어떤 클러스터에도 올리지 않음.</p>
 </section>
 <section id="t45" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
-<p class="dyk-kicker" style="margin:0 0 4px">탭 4.5</p><h2 style="margin-top:0">4.5 · E2: 램포트 경제</h2>
+<p class="dyk-kicker" style="margin:0 0 4px">탭 4.5</p><h2 style="margin-top:0">4.5 · E2Ec: 램포트 경제</h2>
 <figure style="margin:6px auto 16px;"><img alt="은하와 고리가 있는 행성 아래, 유리 피라미드와 빛나는 강이 있는 상상의 사막 위에서 아이들과 함께 손을 흔드는 우주복 차림의 Wen, 표기 Nova Dreamland, Edge of the New World" decoding="async" height="337" loading="lazy" src="../../wen-media-f/qws/qws-10-e2-lamports.jpg" style="width:100%;height:auto;border-radius:12px;display:block" width="1024"/><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">서명당 5,000 램포트 · 절반 소각 · Wen의 그림, AI 도구로 제작.</figcaption></figure>
+      <p class="lab-box" style="border-left:4px solid #c9a2ff;margin:12px 0"><strong>E2Ec는 &ldquo;E2, 경제&rdquo;로 읽습니다.</strong> E2는 모델의 기본 용어로, 경로의 길이이며 비용이 붙지 않는 렌즈입니다(<a href="#pbqp2-terms">탭 4.12 용어</a>). E2Ec는 경제에서 여기에 귀속되는 부분, 즉 서명당 램포트로 계산되는 수수료와 모든 수수료의 실효 수수료율입니다. 램포트와 컴퓨트 유닛은 E2Ec와 공학 탭 4.4, 4.5에 속하며, 기본 E2에는 절대 붙지 않습니다.</p>
 <p>Solana의 기본 수수료는 금액과 상관없이 <strong>서명당 5,000 램포트</strong>입니다. 절반은 소각되고 절반은 검증자에게 가며, 선택적인 우선순위 수수료는 전부 검증자에게 갑니다(<a href="../../sources.html#qws-7">Solana 문서</a>). 비율 수수료는 금액과 함께 커지지만, 램포트 수수료는 그렇지 않습니다:</p>
 <div aria-label="보낸 금액(램포트) 표" role="region" style="overflow-x:auto" tabindex="0"><table style="width:100%;border-collapse:collapse;font-size:.95em"><thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">보낸 금액, 램포트 단위</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">네트워크 수수료, 서명 하나</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">2.5% 비율 수수료</th></tr></thead><tbody><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000(0.001 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 램포트 = 금액의 0.5%</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000 램포트 = 2.5%</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000,000(1 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 램포트 = 금액의 0.0005%</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000,000 램포트 = 2.5%</td></tr><tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">1,000,000,000,000(1,000 SOL)</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">5,000 램포트 = 금액의 0.0000005%</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">25,000,000,000 램포트 = 2.5%</td></tr></tbody></table></div>
 <p>메모에 있던 린 생산의 아이디어입니다. 한 번의 동작 비용은 측정되고, 작으며, 모두에게 같고, 가치의 일부를 떼어 가지 않습니다. 정직한 한계 두 가지: 수수료는 <strong>0이 아니며</strong>, 기본 수수료 절반을 소각한다고 해서 SOL이 그 자체로 디플레이션이 되지는 않습니다. 새 SOL이 여전히 스테이킹 보상으로 발행되기 때문입니다. 토큰 수준 수수료는 민트가 추가할 수 있지만(Token-2022 전송 수수료), WEN에는 없습니다. 우리의 <a href="counter.html">Wen 계산대</a>는 같은 아이디어를 상점 계산대에 적용합니다. 파일: <code>lab/code/qws/e2-fee-model.mjs</code>.</p>
@@ -538,6 +566,220 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
       <h3 id="pbqp-plain">같은 내용을 쉬운 말로</h3>
       <p><strong>&ldquo;언제&rdquo;보다 나은 질문.</strong> 사람들은 양자 컴퓨터가 언제 암호화폐를 깨뜨릴지 묻습니다. 아무도 모르고, 우리는 추측하지 않습니다. 대신 더 어려운 질문을 던졌습니다: 언젠가 일반 컴퓨터가 양자 컴퓨터가 하는 모든 일을 할 수 있다면? 그렇게 된다고 말하지 않습니다. 최악의 경우로 삼아 무엇이 남는지 봅니다.</p><p><strong>무너질 것.</strong> 솔라나, 비트코인, 많은 은행이 오늘 서명에 쓰는 자물쇠, 즉 타원 곡선은 예고 없이 무너질 것입니다. 특별한 기계가 필요 없기 때문입니다.</p><p><strong>견딜 것.</strong> 해시와 격자 위에 세운 자물쇠. 솔라나가 포스트 양자 계획에 고른 새 자물쇠 세 가지가 모두 여기에 속합니다.</p><p><strong>아예 무너질 수 없는 것: 존재하지 않는 문.</strong> WEN에는 발행 키도 동결 키도 없습니다. 팀이든 도둑이든 양자 컴퓨터든, 누구도 WEN을 더 찍어내거나 누군가의 WEN을 묶을 수 없습니다. 훔칠 키가 없기 때문입니다. 체인에서 직접 확인할 수 있습니다 (<a href="#t3">탭 3</a>).</p><p><strong>당신이 지키는 것은 당신의 키입니다.</strong> 지갑 주소는 곧 공개 키이며, 자금이 있는 한 계속 보입니다. 지갑이 포스트 양자 복구 키를 제공하면 그곳에서 직접 설정하세요. 시드 문구는 절대 공유하지 마세요. 누구를 위해서도 &ldquo;마이그레이션&rdquo;을 승인하지 마세요: WEN에는 옮길 것이 없고, 급하게 재촉하는 메시지는 알려진 사기 수법입니다.</p><p><strong>왜 시간이 비밀보다 강한가.</strong> 공격자에게는 당신의 공개 키와 시간이 필요합니다. 수년간 보이는 키는 그들에게 수년을 줍니다. 전송이 최종 확정될 때까지만 보이는 일회용 키는 거의 아무것도 주지 않습니다.</p><p><strong>한 문장으로.</strong> 곡선이 언젠가 무너진다면, 양자 컴퓨터 때문이든 아무도 예상 못 한 지름길 때문이든, WEN의 사실은 그대로입니다. 그 뒤에 키가 없기 때문입니다. QWS의 규칙도 그대로입니다. 해시 위에 서 있기 때문입니다. 누구든 할 일은 하나, 지갑이 방법을 제공할 때 차분하게 자신의 키를 지키는 것뿐입니다.</p>
       <p><strong>정직한 한계.</strong> 공개 초안입니다: 감사받지 않았고 배포되지 않았습니다. devnet 관문(<a href="#gate-devnet">기준 A1&ndash;C4</a>)은 아직 실행하지 않았습니다. 텍스트 CC BY 4.0, 코드 Apache-2.0.</p>
+    </section>
+
+    <section id="pbqp2" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
+      <p class="dyk-kicker" style="margin:0 0 4px">탭 4.12 · P = BQP → QWS</p><h2 style="margin-top:0">4.12 · P = BQP → QWS: 곡선, 파동, 그리고 다리</h2>
+      <p style="font-size:13px;color:var(--ink-dim)">이 부분은 기준이 되는 <a href="../../lab/qws.html#pbqp2">영어 페이지 탭 4.12</a>의 번역입니다. 아래의 모든 숫자는 영어 페이지에서 페이지 테스트로 확인됩니다.</p>
+
+      <div class="lab-box" style="border-left:4px solid var(--teal)">
+      <h3 style="margin-top:0">한눈에 보기: 이 모든 작업이 뜻하는 것</h3>
+      <p>한꺼번에 너무 많다면 이것만 읽으십시오. 우리가 만들고 확인한 세 가지이며, 예측은 하나도 없습니다.</p>
+      <p><strong>1 &middot; 권한이 없다는 것으로 얻는 안전.</strong> CheckWen은 살아 있는 WEN 민트(82바이트, 메인넷 slot 477,517,132)를 읽습니다. 민트 권한도 동결 권한도 없는 고전적인 SPL Token입니다. 팀도, 도둑도, 양자 컴퓨터도 누구도 WEN을 더 찍어 내거나 보유자를 동결할 수 없습니다. 그렇게 할 키 자체가 없기 때문입니다. 공급량은 줄어들 수만 있습니다. 약속이 아니라 확인할 수 있는 사실입니다.</p>
+      <p><strong>2 &middot; 공개적으로 확인한 공학.</strong> Rust 검사 43개, LiteSVM(로컬에서 실행한 Solana 가상 머신, 살아 있는 민트 포함)에서 30/30, 퍼징, 그리고 실행 지문이 붙은 컴퓨트 유닛 측정입니다. 모든 거부에는 정확한 코드(REPLAY 0x1, FULL 0x2, NOT_WEN 0x14, WINDOW_OPEN 0xe)가 붙으며, 이의 제기 창이 정확한 slot에서 열리고 닫히는지도 테스트했습니다. 저장소를 복제하면 같은 결과를 얻습니다.</p>
+      <p><strong>3 &middot; 지배자 없는 규칙.</strong> QWS-001은 nullifier로, 증명은 한 번만 쓰입니다. QWS-002는 공개 창과 거부권이 있는 n 중 t 승인으로, 단일 키로는 아무것도 바꿀 수 없고 미리 바뀌거나 마지막 순간에 막히는 일도 없습니다. DKG 오라클도, transfer hook도, 영구 위임도 아닙니다. Solana에서 수수료는 서명당 5,000 램포트로 고정되어 있고, 절반은 소각되며, 누구에게나 같고, 금액의 일정 비율이 아닙니다(세계은행은 2025년 초 고향에 200달러를 보내는 평균 비용을 6.49%로 집계했고, UN의 목표는 3% 미만입니다).</p>
+      <p style="margin-bottom:0"><em>정직한 한계:</em> 공개 초안입니다. 감사를 받지 않았고, 배포되지 않았으며, devnet은 아직 실행하지 않았습니다. 백서도 DKG 오라클도 없습니다(가끔 우리에게 붙지만 우리 것이 아닌 주장입니다). 코드는 Apache-2.0, 글은 CC BY 4.0입니다. 우리는 어떤 가격도 예측하지 않고 어떤 시장도 평가하지 않습니다. 검증을 통한 신뢰: 여기의 모든 숫자에는 출처가 있고, 다시 실행할 수 있는 테스트가 있습니다.</p>
+      </div>
+      <p><strong>이 탭은 알마낙의 두 글을 하나의 그림으로 모읍니다.</strong> 확립된 부분은 Shor의 것입니다. P = BQP라면 타원 곡선 이산 로그는 일반 컴퓨터에서 풀리고, 따라서 곡선은 무너집니다. 이것은 조건이지 예측이 아니며, 우리는 그 확률을 추정하지 않습니다(<a href="#pbqp">탭 4.11</a>). 해석은 우리의 것입니다. WEN의 고정된 사실에는 키가 없으므로 어떤 세계에서도 영향을 받지 않으며, 누구나 쥘 수 있는 유일한 지렛대는 자기 키의 노출 창입니다. 그래프를 세 가지 관점으로 바꿔 보십시오.</p>
+      <figure id="pbqp2-graph" style="margin:14px 0">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px" role="group" aria-label="그래프 보기">
+          <button type="button" class="qg-btn" data-mode="curve" aria-pressed="false">곡선 &middot; Shor</button>
+          <button type="button" class="qg-btn" data-mode="wave" aria-pressed="false">파동 &middot; QWS(TP&ndash;TT&ndash;TF)</button>
+          <button type="button" class="qg-btn" data-mode="bridge" aria-pressed="true">P = BQP &rarr; QWS</button>
+          <button type="button" class="qg-btn" data-mode="dynamics" aria-pressed="false">구 &middot; 동역학</button>
+          <button type="button" class="qg-btn" data-act="pause" aria-pressed="false">일시 정지</button>
+        </div>
+        <canvas id="qg" width="960" height="620" role="img" aria-label="하나의 생각을 보는 세 가지 관점: 점 덧셈이 있는 Shor의 타원 곡선, 과거·현재·미래의 시대와 WEN 점이 있는 QWS의 파동 투영, 그리고 먼저 Shor를 쌓은 뒤 그것을 WEN의 파동 속으로 녹여 내는 다리." style="width:100%;height:auto;border-radius:12px;background:#0b0f1c;display:block"></canvas>
+        <figcaption id="qg-cap" style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"></figcaption>
+      </figure>
+      <style>.qg-btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--panel-line,#2a3350);background:transparent;color:inherit;cursor:pointer}.qg-btn[aria-pressed="true"]{border-color:var(--teal,#5eeae0);color:var(--teal,#5eeae0)}</style>
+      <script>
+(function(){
+  var cvEl=document.getElementById('qg'); if(!cvEl||!cvEl.getContext) return;
+// Shared graph core: modes 'curve' (Shor), 'wave' (QWS TP-TT-TF), 'bridge' (P=BQP -> QWS)
+var cv=document.getElementById('qg'),cx=cv.getContext('2d'),W,H,SC;
+function qgsetup(lw,lh,sc){W=lw;H=lh;SC=sc||1;cv.width=lw*SC;cv.height=lh*SC;cx.setTransform(SC,0,0,SC,0,0);}
+var TEAL='#5eeae0',AMBER='#ffcd6e',ROSE='#ff8a8a',INK='#e8ecf5',DIM='rgba(232,236,245,.30)',FAINT='rgba(232,236,245,.14)';
+function bg(){cx.fillStyle='#0b0f1c';cx.fillRect(0,0,W,H);}
+function tt(t,x,y,c,s,wgt){cx.font=(wgt||'700')+' '+(s||22)+'px Inter,system-ui,sans-serif';cx.fillStyle=c;cx.fillText(t,x,y);}
+// ---------- CURVE (real addition) ----------
+function fR(x){return x*x*x+7;} var XMIN=-Math.cbrt(7);
+var cX0=-3.2,cX1=4.2,cY0=-9,cY1=9;
+function cpx(x){return (x-cX0)/(cX1-cX0)*W;} function cpy(y){return H-(y-cY0)/(cY1-cY0)*H;}
+var Pp={x:-1.85},Qq={x:0};
+function curveDraw(t){
+  bg();
+  Pp.y=Math.sqrt(fR(Pp.x));Qq.y=Math.sqrt(fR(Qq.x));
+  var sl=(Qq.y-Pp.y)/(Qq.x-Pp.x),x3=sl*sl-Pp.x-Qq.x,y3=sl*(Pp.x-x3)-Pp.y,R3={x:x3,y:-y3},S={x:x3,y:y3};
+  cx.strokeStyle=FAINT;cx.lineWidth=1;for(var gx=Math.ceil(cX0);gx<=cX1;gx++){cx.beginPath();cx.moveTo(cpx(gx),0);cx.lineTo(cpx(gx),H);cx.stroke();}
+  for(var gy=-9;gy<=9;gy+=3){cx.beginPath();cx.moveTo(0,cpy(gy));cx.lineTo(W,cpy(gy));cx.stroke();}
+  var T=t%9,fr=Math.min(1,T/1.4);
+  cx.strokeStyle=TEAL;cx.lineWidth=3.5;cx.shadowColor=TEAL;cx.shadowBlur=12;var n=600,end=Math.max(2,Math.floor(n*fr));
+  [1,-1].forEach(function(sg){cx.beginPath();for(var i=0;i<=end;i++){var x=XMIN+(cX1-XMIN)*Math.pow(i/n,1.6);var y=sg*Math.sqrt(Math.max(0,fR(x)));if(i===0)cx.moveTo(cpx(x),cpy(y));else cx.lineTo(cpx(x),cpy(y));}cx.stroke();});cx.shadowBlur=0;
+  function dot(p,c,l,r){cx.fillStyle=c;cx.shadowColor=c;cx.shadowBlur=14;cx.beginPath();cx.arc(cpx(p.x),cpy(p.y),r||8,0,7);cx.fill();cx.shadowBlur=0;if(l){tt(l,cpx(p.x)+12,cpy(p.y)-12,c,22);}}
+  if(T>1.4)dot(Pp,AMBER,'P');if(T>1.9)dot(Qq,AMBER,'Q');
+  var A={x:Pp.x-0.5,y:Pp.y-0.5*sl};
+  if(T>2.4){var k=Math.min(1,(T-2.4)/1.4);cx.strokeStyle='rgba(232,236,245,.6)';cx.lineWidth=2.5;cx.beginPath();cx.moveTo(cpx(A.x),cpy(A.y));cx.lineTo(cpx(A.x+(R3.x+0.4-A.x)*k),cpy(A.y+(R3.y+0.4*sl-A.y)*k));cx.stroke();}
+  if(T>3.9)dot(R3,ROSE,'−(P+Q)',7);
+  if(T>4.5){cx.strokeStyle=ROSE;cx.lineWidth=2.5;cx.setLineDash([7,7]);cx.beginPath();cx.moveTo(cpx(R3.x),cpy(R3.y));var k2=Math.min(1,(T-4.5)/1);cx.lineTo(cpx(R3.x),cpy(R3.y+(S.y-R3.y)*k2));cx.stroke();cx.setLineDash([]);}
+  if(T>5.6)dot(S,'#fff','P + Q',10);
+  tt('y² = x³ + 7',24,40,INK,26);
+  tt('Shor · 규칙 하나를 반복 = k·G(빠름) · 되돌리기 = 이산 로그(어려움)',24,H-22,'rgba(232,236,245,.65)',16,'500');
+}
+// ---------- FIELD (for bridge phase 1) ----------
+var P97=97,PTS=[],MULT=[];
+for(var x=0;x<P97;x++)for(var y=0;y<P97;y++)if((y*y-(x*x*x+7))%P97===0)PTS.push([x,y]);
+function inv(a){a=((a%P97)+P97)%P97;var r=1,e=P97-2,b=a;while(e){if(e&1)r=r*b%P97;b=b*b%P97;e>>=1;}return r;}
+function padd(A,B){if(!A)return B;if(!B)return A;if(A[0]===B[0]&&(A[1]+B[1])%P97===0)return null;var m=A[0]===B[0]?(3*A[0]*A[0])*inv(2*A[1])%P97:((B[1]-A[1])%P97+P97)*inv(((B[0]-A[0])%P97+P97))%P97;var x3=((m*m-A[0]-B[0])%P97+2*P97)%P97;var y3=((m*(A[0]-x3)-A[1])%P97+P97*P97)%P97;return [x3,y3];}
+var Gp=PTS.filter(function(q){return q[1]!==0;})[3],cur=Gp;while(cur&&MULT.length<60){MULT.push(cur);cur=padd(cur,Gp);}
+var FM=44;function fpx(x){return FM+x*(W-2*FM)/(P97-1);} function fpy(y){return H-FM-y*(H-2*FM-30)/(P97-1);}
+// ---------- WAVE (QWS) ----------
+function waveDraw(t,alpha,collapse){
+  var CXv=W*0.40,CYv=H*0.54,RMAX=Math.min(W,H)*0.74;
+  var WP=[{a:-2.5,r:0.30},{a:-1.75,r:0.52},{a:-1.05,r:0.42},{a:-0.35,r:0.62},{a:0.5,r:0.36},{a:1.15,r:0.66},{a:2.0,r:0.5},{a:2.7,r:0.6}];
+  function ring(r,st,w,dash){cx.globalAlpha=alpha;cx.strokeStyle=st;cx.lineWidth=w;cx.setLineDash(dash||[]);cx.beginPath();cx.arc(CXv,CYv,r,0,7);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1;}
+  var EP=2.4,phase=(t/EP),settled=Math.floor(phase);
+  for(var k=settled+1;k<=settled+4;k++){var r=(k-phase+1)*(RMAX/5);if(r>0&&r<RMAX*1.1)ring(r,FAINT,1,[5,7]);}
+  for(var k=1;k<=settled+1;k++){var isNow=(k===settled+1);var rr=isNow?((phase-settled))*(RMAX/5)+settled*(RMAX/5):k*(RMAX/5);ring(Math.min(rr,RMAX),isNow?'rgba(94,234,224,.9)':DIM,isNow?2.5:1.3);}
+  cx.globalAlpha=alpha;
+  WP.forEach(function(p){var pr=p.r*RMAX,x=CXv+Math.cos(p.a)*pr,y=CYv+Math.sin(p.a)*pr,born=p.r*5;
+    if(collapse){x=CXv+(x-CXv)*collapse;y=CYv+(y-CYv)*collapse;}
+    if(phase>born||collapse){cx.strokeStyle='rgba(232,236,245,.18)';cx.lineWidth=1;cx.beginPath();cx.moveTo(CXv,CYv);cx.lineTo(x,y);cx.stroke();
+      for(var i=0;i<3;i++){var a=p.a+Math.PI*0.5+(i-1)*0.26;cx.strokeStyle='rgba(94,234,224,.55)';cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+Math.cos(a)*14,y+Math.sin(a)*14);cx.stroke();}
+      cx.fillStyle=TEAL;cx.shadowColor=TEAL;cx.shadowBlur=10;cx.beginPath();cx.arc(x,y,6,0,7);cx.fill();cx.shadowBlur=0;}});
+  // lemniscate
+  cx.strokeStyle='rgba(94,234,224,.8)';cx.lineWidth=2.5;cx.beginPath();var Al=RMAX*0.26;
+  for(var i=0;i<=120;i++){var th=i/120*2*Math.PI,d=1+Math.sin(th)*Math.sin(th),x=CXv+Al*Math.cos(th)/d,y=CYv+Al*Math.sin(th)*Math.cos(th)/d;if(i===0)cx.moveTo(x,y);else cx.lineTo(x,y);}cx.stroke();
+  var th=(t*0.9)%(2*Math.PI),d=1+Math.sin(th)*Math.sin(th);cx.fillStyle=AMBER;cx.beginPath();cx.arc(CXv+Al*Math.cos(th)/d,CYv+Al*Math.sin(th)*Math.cos(th)/d,5,0,7);cx.fill();
+  cx.fillStyle=INK;cx.beginPath();cx.arc(CXv,CYv,8,0,7);cx.fill();cx.globalAlpha=1;
+  if(alpha>0.6){tt('TP · 굳어짐',20,H-54,'rgba(232,236,245,.75)',15,'600');tt('TT · 지금의 파동',20,H-32,'rgba(94,234,224,.95)',15,'600');tt('TF · 아직 닿지 않음',20,H-10,'rgba(232,236,245,.45)',15,'600');}
+}
+function waveMode(t){bg();waveDraw(t,1,0);tt('QWS · TP–TT–TF',W-230,34,AMBER,18,'700');}
+// ---------- BRIDGE: field (Shor) -> collapse -> waves (QWS) ----------
+function bridgeDraw(t){
+  var T=t%13;
+  bg();
+  if(T<5){ // field jumps
+    var n=Math.min(MULT.length,1+Math.floor(T*4.5));
+    cx.fillStyle='rgba(232,236,245,.35)';PTS.forEach(function(q){cx.beginPath();cx.arc(fpx(q[0]),fpy(q[1]),3.5,0,7);cx.fill();});
+    cx.lineWidth=2;for(var i=1;i<n;i++){cx.strokeStyle='rgba(94,234,224,'+(0.15+0.65*i/n)+')';cx.beginPath();cx.moveTo(fpx(MULT[i-1][0]),fpy(MULT[i-1][1]));cx.lineTo(fpx(MULT[i][0]),fpy(MULT[i][1]));cx.stroke();}
+    for(var j=0;j<n;j++){var q=MULT[j];cx.fillStyle=j===n-1?AMBER:TEAL;cx.shadowColor=cx.fillStyle;cx.shadowBlur=j===n-1?16:6;cx.beginPath();cx.arc(fpx(q[0]),fpy(q[1]),j===n-1?9:5,0,7);cx.fill();}cx.shadowBlur=0;
+    tt('Shor · 곡선 위의 k·G',24,40,INK,24);
+    tt('P = BQP라면 이 일방향 단계는 더 이상 일방향이 아닙니다',24,H-20,'rgba(255,138,138,.9)',17,'600');
+  } else if(T<6.6){ // collapse toward centre
+    var c=1-(T-5)/1.6; // 1 -> 0
+    var CXv=W*0.40,CYv=H*0.54;
+    cx.fillStyle='rgba(232,236,245,.2)';PTS.forEach(function(q){var x=fpx(q[0]),y=fpy(q[1]);x=CXv+(x-CXv)*c;y=CYv+(y-CYv)*c;cx.beginPath();cx.arc(x,y,3,0,7);cx.fill();});
+    cx.fillStyle=AMBER;cx.beginPath();cx.arc(CXv,CYv,8,0,7);cx.fill();
+    tt('곡선은 무너진다 — 그러나 키가 없는 것은 무너질 수 없다',24,H-20,'rgba(232,236,245,.75)',17,'600');
+  } else { // waves grow (QWS)
+    var tw=T-6.6, a=Math.min(1,tw/1.2);
+    waveDraw(tw,a,0);
+    tt('WEN · QWS — 키 없는 사실, 어떤 세계에서도 그대로',24,44,'rgba(94,234,224,.95)',18,'700');
+    tt('QWS · TP–TT–TF',W-230,34,AMBER,18,'700');
+  }
+}
+// ---------- DYNAMICS (sphere: great circles, real intersections, conditional expansion) ----------
+function cr3(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function nz3(a){var m=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/m,a[1]/m,a[2]/m];}
+function dt3(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function ad3(a,b){return[a[0]+b[0],a[1]+b[1],a[2]+b[2]];}
+function sc3(a,s){return[a[0]*s,a[1]*s,a[2]*s];}
+function rot3(v,ax,d){return ad3(ad3(sc3(v,Math.cos(d)),sc3(cr3(ax,v),Math.sin(d))),sc3(ax,dt3(ax,v)*(1-Math.cos(d))));}
+var NK3=[],BAS3=[],OM3=[0.17,0.2404,0.2252,0.19,0.3354,0.3175,0.1817];
+(function(){var k,th,ph,n,a;for(k=0;k<7;k++){th=k*2*Math.PI/7;ph=0.9+0.5*Math.sin(k*1.3);NK3.push(nz3([Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th)]));}
+for(k=0;k<7;k++){n=NK3[k];a=Math.abs(n[1])<0.9?cr3(n,[0,1,0]):cr3(n,[1,0,0]);a=nz3(a);BAS3.push([a,nz3(cr3(n,a))]);}})();
+var XS3=[];(function(){var i,j,d;for(i=0;i<7;i++)for(j=i+1;j<7;j++){d=nz3(cr3(NK3[i],NK3[j]));XS3.push(d);XS3.push(sc3(d,-1));}})();
+var OCTV=[[0,1,0],[0,-1,0],[1,0,0],[0,0,1],[-1,0,0],[0,0,-1]];
+var CYAN='127,212,255';
+function dynamicsDraw(t){
+  bg();
+  var CX=W/2,CY=H*0.52,Rs=Math.min(W,H)*0.37,EE=0.52;
+  function P3(v){var y1=v[1]*Math.cos(EE)-v[2]*Math.sin(EE),z1=v[1]*Math.sin(EE)+v[2]*Math.cos(EE);return[CX+v[0]*Rs,CY-y1*Rs,z1];}
+  function circ(a,b,baseA,col,wd,scl){var f=1,s,tt2,u,p,al;cx.lineWidth=wd;cx.beginPath();for(s=0;s<=56;s++){tt2=s/56*2*Math.PI;u=ad3(sc3(a,Math.cos(tt2)),sc3(b,Math.sin(tt2)));if(scl)u=sc3(u,scl);p=P3(u);al=baseA*(0.45+0.5*(p[2]*0.5+0.5));cx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';if(f){cx.moveTo(p[0],p[1]);f=0;}else cx.lineTo(p[0],p[1]);}cx.stroke();}
+  var PU=0.5+0.5*Math.sin(t*2.0),k,m,i;
+  // faint sphere wireframe (volume)
+  for(m=0;m<3;m++){var thm=m*Math.PI/3;circ([Math.cos(thm),0,Math.sin(thm)],[0,1,0],0.5,CYAN,0.6,1);}
+  for(var li=0;li<2;li++){var lat=li?-0.5:0.5,rr=Math.sqrt(1-lat*lat),f2=1,s2,p2;cx.lineWidth=0.6;cx.beginPath();for(s2=0;s2<=56;s2++){var a2=s2/56*2*Math.PI,pp=P3([rr*Math.cos(a2),lat,rr*Math.sin(a2)]);if(f2){cx.moveTo(pp[0],pp[1]);f2=0;}else cx.lineTo(pp[0],pp[1]);}cx.strokeStyle='rgba(232,236,245,0.05)';cx.stroke();}
+  // conditional expansion: every circle pulses copies outward, tilting into other planes
+  for(k=0;k<7;k++){var a=BAS3[k][0],b=BAS3[k][1];for(m=0;m<3;m++){var ph=((t/3.2)+m/3+k*0.09)%1,scl=1+ph*0.72,al=0.34*(1-ph);circ(nz3(rot3(a,a,ph*0.6)),nz3(rot3(b,a,ph*0.6)),al,CYAN,1.0,scl);}}
+  // inscribed octahedron (teal) — the volume
+  var E4=[2,3,4,5];cx.strokeStyle='rgba(94,234,224,0.45)';cx.lineWidth=1.6;
+  for(i=0;i<4;i++){var A=P3(OCTV[E4[i]]),B=P3(OCTV[E4[(i+1)%4]]);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();}
+  for(var pl=0;pl<2;pl++)for(i=0;i<4;i++){var A2=P3(OCTV[pl]),B2=P3(OCTV[E4[i]]);cx.beginPath();cx.moveTo(A2[0],A2[1]);cx.lineTo(B2[0],B2[1]);cx.stroke();}
+  // seven great circles
+  for(k=0;k<7;k++)circ(BAS3[k][0],BAS3[k][1],0.85,CYAN,1.0,1);
+  // 42 real intersection stars
+  for(i=0;i<XS3.length;i++){var sp=P3(XS3[i]),fr=sp[2]>0,tw=0.4+0.6*Math.abs(Math.sin(t*1.3+i));cx.globalAlpha=(fr?0.95:0.3)*tw;cx.fillStyle='#fff';cx.beginPath();cx.arc(sp[0],sp[1],fr?1.7:1.0,0,7);cx.fill();}cx.globalAlpha=1;
+  // seven points: six fan + one always along its circle; wavefront lengthening
+  for(k=0;k<7;k++){var s=OM3[k]*t*6,aa=BAS3[k][0],bb=BAS3[k][1];
+    var Pk=nz3(ad3(sc3(aa,Math.cos(s)),sc3(bb,Math.sin(s)))),Tg=nz3(ad3(sc3(aa,-Math.sin(s)),sc3(bb,Math.cos(s))));
+    var pk=P3(Pk),front=pk[2]>0,cap=((t*0.25)%1)*Math.PI,polar=Math.acos(Pk[1]),hit=Math.max(0,1-Math.abs(polar-cap)/0.22);
+    // the vector ALWAYS along its circle (geodesic arc)
+    cx.strokeStyle='rgba(255,205,110,'+(0.6+0.3*hit).toFixed(2)+')';cx.lineWidth=2.0;cx.beginPath();var f3=1,q;for(q=0;q<=14;q++){var ss=s+q/14*0.8,u3=nz3(ad3(sc3(aa,Math.cos(ss)),sc3(bb,Math.sin(ss)))),p3=P3(u3);if(f3){cx.moveTo(p3[0],p3[1]);f3=0;}else cx.lineTo(p3[0],p3[1]);}cx.stroke();
+    // six fan vectors in the tangent plane (pulsing)
+    var u1=Tg,u2=nz3(cr3(Pk,Tg)),j;for(j=0;j<6;j++){var ang=-1.25+j*0.5,len=(0.14+0.06*Math.sin(t*(1.7+0.37*j)+k))*(1+2.4*hit),dir=nz3(ad3(sc3(u1,Math.cos(ang)),sc3(u2,Math.sin(ang)))),ev=nz3(ad3(Pk,sc3(dir,Math.max(0.05,len)))),pe=P3(ev);cx.strokeStyle=hit>0.05?('rgba(255,205,110,'+(0.4+0.5*hit).toFixed(2)+')'):'rgba(127,212,255,0.4)';cx.lineWidth=hit>0.05?1.3:0.9;cx.beginPath();cx.moveTo(pk[0],pk[1]);cx.lineTo(pe[0],pe[1]);cx.stroke();}
+    cx.fillStyle=AMBER;cx.shadowColor=AMBER;cx.shadowBlur=(front?9:4)+9*hit;cx.globalAlpha=front?1:0.5;cx.beginPath();cx.arc(pk[0],pk[1],3.6+2*hit,0,7);cx.fill();cx.shadowBlur=0;cx.globalAlpha=1;}
+  // energy descending the polar axis (two lines)
+  var NP=P3([0,1,0]),SP=P3([0,-1,0]),dxs=[-5,5],di,mm;
+  for(di=0;di<2;di++){var dx=dxs[di];cx.strokeStyle='rgba(255,178,74,0.22)';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(NP[0]+dx,NP[1]);cx.lineTo(SP[0]+dx,SP[1]);cx.stroke();for(mm=0;mm<4;mm++){var php=((t*0.33)+mm/4)%1,yy=NP[1]+php*(SP[1]-NP[1]),xx=NP[0]+php*(SP[0]-NP[0]),av=Math.sin(php*Math.PI);cx.fillStyle='rgba(255,178,74,'+(0.9*av).toFixed(2)+')';cx.shadowColor='#ffb24a';cx.shadowBlur=9;cx.beginPath();cx.arc(xx+dx,yy,2.8,0,7);cx.fill();cx.shadowBlur=0;}}
+  // centre value
+  cx.strokeStyle='rgba(94,234,224,'+(0.55+0.35*PU).toFixed(2)+')';cx.lineWidth=2;cx.beginPath();cx.ellipse(CX,CY,20+7*PU,(20+7*PU)*0.5,0,0,7);cx.stroke();
+  cx.fillStyle='#fff';cx.shadowColor='#fff';cx.shadowBlur=16+10*PU;cx.beginPath();cx.arc(CX,CY,5+1.3*PU,0,7);cx.fill();cx.shadowBlur=0;
+  tt('동역학 · 구 · 하나의 렌즈',24,36,INK,20);
+  tt('대원 7개 · 실제 교점 42개 · 늘 원을 따르는 벡터 하나 · 조건부 확장',24,H-20,'rgba(232,236,245,.6)',14,'500');
+}
+function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')waveMode(t); else if(mode==='dynamics')dynamicsDraw(t); else bridgeDraw(t); }
+
+  var mode='bridge', paused=false, t0=null, raf=null;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CAP={curve:'실수 위에서: 모든 타원 곡선 서명이 기대는 단 하나의 규칙 — 두 점을 지나는 직선, 세 번째 점, 그리고 반사. 앞으로(k·G)는 싸고, 되돌리는 것은 Shor가 푸는 이산 로그입니다.',
+           wave:'QWS 해석: 닿을 수 있는 지식의 시대가 바깥으로 퍼지며 넓어지기만 합니다. TP는 굳어짐, TT는 현재의 가장자리, TF는 아직 닿지 않음. WEN 점은 굳어진 시대 위에 놓여 뿌리로 갈라집니다 — 분산된 고정 사실.',
+           bridge:'P = BQP → QWS. 먼저 곡선 위에 Shor를 쌓습니다. P = BQP라면 일방향 단계는 더 이상 일방향이 아니고 곡선은 무너집니다. 그다음 그것은 WEN의 파동 속으로 녹아듭니다: 키 없는 사실, 어떤 세계에서도 그대로. 측정이 아니라 해석입니다.',
+           dynamics:'구 위의 동역학: 대원 일곱 개, 각 원 위의 점이 벡터 일곱 개를 내보내며 그중 하나는 늘 자기 원을 따릅니다. 원들은 42개의 실제 교점(별)에서 만나 구를 44개의 영역으로 나누고, 모두 다른 평면으로 조건부 확장을 맥동합니다. 렌즈로 쓴 기하 — 시간, 움직임, 성장을 보여 줄 뿐 공식은 아무것도 바꾸지 않습니다.'};
+  function dpr(){var r=Math.min(2,window.devicePixelRatio||1);qgsetup(960,620,r);}
+  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;qgDraw(mode,t);if(!paused&&!reduce)raf=requestAnimationFrame(frame);}
+  function start(){cancelAnimationFrame(raf);dpr();t0=null;if(reduce){qgDraw(mode,mode==='dynamics'?2:(mode==='bridge'?9.5:(mode==='wave'?9:4)));}else raf=requestAnimationFrame(frame);document.getElementById('qg-cap').innerHTML=CAP[mode];}
+  [].forEach.call(document.querySelectorAll('.qg-btn[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('.qg-btn[data-mode]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});paused=false;var pb=document.querySelector('.qg-btn[data-act]');pb.textContent='일시 정지';pb.setAttribute('aria-pressed','false');start();});});
+  document.querySelector('.qg-btn[data-act]').addEventListener('click',function(e){paused=!paused;e.target.textContent=paused?'재생':'일시 정지';e.target.setAttribute('aria-pressed',paused?'true':'false');if(!paused&&!reduce){t0=null;raf=requestAnimationFrame(frame);}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!paused)start();else cancelAnimationFrame(raf);});}).observe(cvEl);}
+  start();
+})();
+      </script>
+      <h3>이론이 아니라 정리 &mdash; 짧게</h3>
+      <p>확인할 수 있는 세 가지 진술. <strong>하나:</strong> Shor의 결과(1994)를 타원 곡선에 맞게 쓴 것(2003)과 NIST 곡선에 대한 비용 추정(2017). 복잡도 클래스의 정의상 P = BQP라면 곡선은 무너집니다. <strong>둘:</strong> 민트 권한과 동결 권한이 없는 민트는 추가 발행되거나 동결될 수 없습니다. 살아 있는 WEN 민트에서 읽고 Solana 가상 머신에서 확인했습니다. <strong>셋:</strong> 공격 시간이 어떤 분포를 따르든, 더 짧은 노출이 더 큰 위험을 지는 일은 없습니다. <a href="../../posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">전체 글(영어) &rarr;</a></p>
+      <h3>렌즈일 뿐, 법칙이 아님 &mdash; 짧게</h3>
+      <p>그 하나의 정리 위에 우리는 해석을 얹고, 해석이라고 밝혀 둡니다. 세 가지 시제입니다. 과거는 굳어진 상수(TP), 현재는 우리가 행동할 수 있는 단 하나의 단면(TT), 미래는 아직 닿지 않은 다발(TF)입니다. 이것은 아무것도 증명하지 않고 아무것도 고치지 않습니다. 다만 왜 현재가 우리가 행동할 수 있는 유일한 시제인지를 보여 주며, 노출 창이 놓인 곳이 바로 거기입니다. <a href="../../posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html">전체 글(영어) &rarr;</a></p>
+      <h3>모델의 용어, 공개적으로</h3>
+      <p>이 곡선에는 누구나 쓸 수 있는(CC BY 4.0) 작은 어휘가 있습니다. 에너지 <strong>E</strong>는 모델의 계산 단위로, 시간 속에서 포트폴리오가 존재하는 정도를 재는 방법이며 물리적 에너지도 가격도 아닙니다. <strong>E1</strong>은 보존되는 부분이고, <strong>E2</strong>는 경로의 길이입니다. 중심을 지나면 E2로의 <em>전이</em>가 일어납니다. 경로가 길어지는 것이지 개수가 불어나는 것이 아닙니다. 탈취 시도는 경로를 늘리고 이름으로 거부되며(REPLAY, FULL), 결코 그 점을 빼앗지 못합니다. 곱하기(k&middot;G)와 나누기(이산 로그)는 거울 사상이며, 커스터디가 누가 역연산을 적용할 수 있는지를 정합니다. 명제를 포함한 전체 진술은 <a href="../../posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html#formal">A Lens, Not a Law</a>(영어)에 있습니다.</p>
+      <p style="border-left:3px solid var(--teal);padding-left:14px;margin:16px 0;font-size:1.02em"><strong>당신이 잠든 사이, 세상은 새 길을 꿰매고 있습니다.</strong> 그중 하나에는 딸 자물쇠가 없습니다. WEN의 민트 권한과 동결 권한은 철회되었으므로, 그곳에서 컨트랙트는 조작될 수 없습니다. 공급량도, 당신의 잔액도 마찬가지입니다. 그 문은 돌처럼 닫혀 있습니다. 새길 것도, 빼앗을 것도 없습니다. 공개되어 있고, 확인할 수 있으며, 무료입니다.</p>
+      <p>X에서 짝을 이루는 글을 확인해 달라는 요청에 Grok은 핵심 주장이 성립한다고 답했습니다(<a href="../../sources.html#ntt-grok">답변</a>). 판결이 아니라 외부의 교차 확인입니다. 무게는 모든 줄이 공개되어 있고 다시 실행할 수 있다는 데 있습니다.</p>
+      <div class="lab-box" id="pbqp2-dynamics-note" style="border-left:4px solid var(--teal);margin:14px 0">
+        <h3 style="margin-top:0">동역학 보기에 대한 메모(해독)</h3>
+        <p style="margin-bottom:0"><strong>정확한 것(기하):</strong> 구 위의 대원 일곱 개는 둘씩 n(n&minus;1)=42개의 점에서 만나고 구를 n&sup2;&minus;n+2=44개의 영역으로 나눕니다(별은 이 실제 교점입니다). 각 점의 벡터 하나는 자기 원을 따라 달립니다(측지선). 맥동은 서로 통약 불가능한 주파수를 쓰므로 정확히 반복되지 않습니다. 원들은 다른 평면으로 <em>조건부</em> 확장을 맥동합니다. <strong>렌즈(의미):</strong> 이 보기는 시간의 흐름, 움직임, 확장을 보여 줄 뿐 <strong>모델에 아무것도 더하지 않습니다</strong>. 명제 1&ndash;3, 키 없는 불변량, E/E1/E2는 이로 인해 바뀌지 않으며, 평면 보기와 구 보기는 한 대상의 두 투영입니다. 애니메이션의 시계는 명제 1의 노출 시간이 <strong>아니며</strong>, 시각적 맥동은 측정된 양이 아닙니다. 렌즈일 뿐, 법칙이 아닙니다.</p>
+      </div>
+      <h3 id="pbqp2-terms">모델의 용어, 열어 둔 채로</h3>
+      <p>그래서 이 해석의 어휘는 짝을 이루는 글뿐 아니라 이 페이지 자체에 있습니다. 렌즈라고 밝힌 렌즈이며, 자유롭게 다시 쓸 수 있습니다(CC BY 4.0).</p>
+      <dl style="margin:8px 0 0;font-size:14.5px">
+        <dt style="font-weight:600;margin-top:10px">세 가지 시제 &mdash; TP, TT, TF</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">TP, 굳어진 시대: 고정되어 있고 확인할 수 있는 과거. TT, 현재: 열려 있는 노출 창. TF, 아직 닿지 않음: 목표일 뿐, 결코 예측이 아님.</dd>
+        <dt style="font-weight:600;margin-top:10px">에너지 &mdash; E, E1, E2</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">E는 모델의 유일한 계산 단위이며, 우리는 무엇에도 돈으로 값을 매기지 않습니다. E1은 커스터디가 보존하는 부분입니다. E2는 경로의 길이입니다. 탈취는 이를 늘리며, 이는 백분율이 아니라 중심에서의 전이이고, 다차원 블록 속 광선의 2D 투영으로 읽힙니다.</dd>
+        <dt style="font-weight:600;margin-top:10px">E2Ec &mdash; E2, 경제</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">기본 E2에 붙는 경제(탭 4.5): 서명당 램포트 수수료와 실효 수수료율 r(V) = p + f/V. 비용은 E2Ec와 공학 탭에 있으며, 기본 E2는 비용 없는 경로로 남습니다.</dd>
+        <dt style="font-weight:600;margin-top:10px">명제 1&ndash;3</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">1 &middot; 공격 위험은 노출 시간에 대해 감소하지 않습니다(더 짧은 노출이 더 큰 위험인 경우는 없습니다). 2 &middot; 키 없는 불변량: 민트 권한과 동결 권한 집합이 비어 있으면, 이 사실들은 어떤 서명 방식에서도 성립합니다. 3 &middot; 탈취는 경로를 늘립니다. nullifier가 항목 하나를 더할 뿐(REPLAY, FULL) 아무것도 빼앗지 못합니다.</dd>
+        <dt style="font-weight:600;margin-top:10px">거울, 그리고 &ldquo;렌즈일 뿐, 법칙이 아님&rdquo;</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">곱하기(k&middot;G, 빠름) 대 나누기(이산 로그, 어려움)를 커스터디와 나란히 둡니다. 이 모든 것은 Shor의 증명된 결과 위에 얹은 우리의 해석이며, 그 결과와 분리해 둡니다. 렌즈일 뿐, 법칙이 아닙니다.</dd>
+        <dt style="font-weight:600;margin-top:10px">동역학 &mdash; 구와 확장</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">구 위의 대원 일곱 개가 42개의 실제 교점에서 만나고, 각 점은 벡터 일곱 개를 내보내며 그중 하나는 늘 자기 원을 따릅니다. 모든 원은 다른 평면으로 조건부 확장을 맥동합니다. 시간, 움직임, 성장을 보여 줄 뿐 공식은 아무것도 바꾸지 않습니다. 렌즈일 뿐, 법칙이 아닙니다.</dd>
+      </dl>
+      <div class="lab-box" id="pbqp2-uniqueness" style="border-left:4px solid var(--amber,#ffcd6e);margin:14px 0">
+        <h3 style="margin-top:0">비교가 더해 주는 것: 설정이 아닌 구조적 보호</h3>
+        <p style="margin-bottom:0">WEN을 다른 토큰 옆에 두면 한 가지가 눈에 띄며, 실시간으로 확인할 수 있습니다. WEN은 <strong>원래의 SPL Token 프로그램</strong> 위에서 동작하는데, 거기서는 transfer hook, 전송 수수료, 영구 위임이 <em>아예 불가능합니다</em>. Token-2022에서처럼 꺼 둔 것이 아닙니다. 게다가 민트 권한과 동결 권한이 모두 비어 있습니다. 그래서 이 보호는 <strong>구조적</strong>입니다. 되돌릴 설정도 없고, 이전할 것도 없습니다. P = BQP 해석을 겹치면 요점은 더 분명해집니다. 이 사실들은 어떤 키에도 기대지 않으므로, 고전적이든 양자든 어떤 공격자도 서명할 수단이 없습니다. 우리는 WEN이 이런 유일한 토큰이라고 주장하지 않습니다. 오히려 반대가 쉽게 확인된다고 말합니다. <a href="../../compare-wen.html">Compare WEN</a>으로 어떤 토큰이든 같은 방식으로 읽고 누가 아직 권한을 쥐고 있는지 보십시오. 확인할 수 있는 권한의 부재, 선택이 아닌 구조: 이것이 이 탭에서 WEN의 위치를 구별되게 합니다.</p>
+      </div>
+      <p style="font-size:13px;color:var(--ink-dim)">우리의 입장: 어떤 시장도 평가하지 않고, P = BQP나 어떤 공격의 확률도 내놓지 않으며, 예측하지 않습니다. 오직 유용함과 대안뿐입니다. 공개 초안이며, 감사를 받지 않았고, devnet은 아직 실행하지 않았습니다. 글은 CC BY 4.0입니다.</p>
+
     </section>
 
 <section id="t7" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">

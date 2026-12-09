@@ -3,7 +3,7 @@
 // What it gives:
 //   1. CU per instruction (min / median / max over repeated runs), and how the nullifier insert grows
 //      as the registry fills (the "bit frame": one row per fill level).
-//   2. The honest fee arithmetic for Tab 4.5 (E2): the base fee depends on signatures, not on CU;
+//   2. The honest fee arithmetic for Tab 4.5 (E2Ec): the base fee depends on signatures, not on CU;
 //      CU only matters for the priority fee (CU limit x price) and for the per-transaction CU cap.
 //   3. A run fingerprint: SHA-256 over the canonical results. Keys are derived from fixed seeds, so the
 //      same program and the same LiteSVM give the same fingerprint on any machine. A different number

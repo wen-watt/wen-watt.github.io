@@ -1,4 +1,5 @@
-// QWS E2: the lamport economy. Fees on Solana are counted in lamports per signature,
+// QWS E2Ec (E2, economy): the lamport economy. The base E2 is the model's path term and carries no cost.
+// Fees on Solana are counted in lamports per signature,
 // not as a share of the amount. Source: solana.com/docs/core/fees (base fee 5,000 lamports
 // per signature, 50% of it burned; priority fee optional, 100% to the validator).
 // All math in BigInt lamports. No prices.

@@ -178,3 +178,32 @@ test('section 0 · road map: NIST → Solana → QWS → March 31, 2027, with th
   assert.equal(date('march-2027'), '2027-03-31'); assert.ok(page.includes('March 31, 2027'));
   assert.match(steps.find((x) => x.step === 'march-2027').html, /not our forecast/, 'a target, not a forecast');
 });
+
+// December 10, 2026: E2 is the base term of the model (the path); E2Ec ("E2, economy") carries the lamport fees.
+// The same rule holds on the English page and on its three translations, which also carry Tab 4.12 and both diagrams.
+const pages = Object.fromEntries(['', 'it-wen/', 'cn-wen/', 'ko-wen/'].map((d) => [d || 'en/', readFileSync(join(root, d, 'lab', 'qws.html'), 'utf8')]));
+const FEE = /lamport|램포트|commission|费用|수수료|\bfee|\bCU\b|compute unit|计算单元|컴퓨트/i;
+
+test('E2 and E2Ec: no page lets the base E2 carry fees; the fee model is named E2Ec', () => {
+  for (const [lang, html] of Object.entries(pages)) {
+    for (const m of html.matchAll(/\bE2\b/g)) {
+      const near = html.slice(Math.max(0, m.index - 60), m.index + 90).replace(/<[^>]+>/g, ' ');
+      if (/E2Ec/.test(html.slice(Math.max(0, m.index - 200), m.index + 200))) continue; // the E2Ec definition names the base E2 on purpose
+      assert.ok(!FEE.test(near.slice(near.indexOf('E2'), near.indexOf('E2') + 70)), `${lang}: "E2" next to a fee word: …${near.trim().slice(0, 120)}…`);
+    }
+    assert.match(html, /<h2[^>]*>4\.5 · E2Ec[:：]/, `${lang}: Tab 4.5 is titled E2Ec`);
+    assert.match(html, /<dt[^>]*>E2Ec/, `${lang}: the glossary in Tab 4.12 defines E2Ec`);
+  }
+});
+
+test('translations carry both Tab 0 diagrams in the English order, and Tab 4.12 with its glossary', () => {
+  const order = (html, name) => [...(html.match(new RegExp(`<ol[^>]*data-qws-diagram="${name}"[^>]*>([\\s\\S]*?)</ol>`)) ?? [, ''])[1].matchAll(/data-step="([^"]+)"/g)].map((x) => x[1]);
+  for (const [lang, html] of Object.entries(pages)) {
+    assert.deepEqual(order(html, 'utility-flow'), ['wen-facts', 'qws-001', 'qws-002', 'e2', 'holder', 'economy'], `${lang}: flow`);
+    assert.deepEqual(order(html, 'road-map'), ['nist', 'solana', 'qws', 'march-2027'], `${lang}: road map`);
+    for (const id of ['pbqp2', 'pbqp2-graph', 'pbqp2-terms', 'pbqp2-dynamics-note', 'pbqp2-uniqueness']) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
+    assert.ok(html.includes('<li><a href="#pbqp2">'), `${lang}: Tab 4.12 is in the section menu`);
+    for (const [, id] of html.matchAll(/<a href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: link #${id} has no target`);
+    assert.ok(!html.includes('class="qf"'), `${lang}: the old grid is gone`);
+  }
+});

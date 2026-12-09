@@ -15,7 +15,7 @@ npm run test:qws      # 25 checks
 | `threshold-update.mjs` | QWS-002: t-of-n checked approvals, then a public challenge window with veto |
 | `pqc-size-budget.mjs` | QWS-003: whether ML-DSA signatures fit into one Solana transaction |
 | `ledger-record.mjs` | Record-keeping: a balanced, hash-linked journal and exact invoice matching |
-| `e2-fee-model.mjs` | E2: fees in lamports per signature; effective rate r(V) = p + f/V |
+| `e2-fee-model.mjs` | E2Ec (E2, economy): fees in lamports per signature; effective rate r(V) = p + f/V |
 | `qws.test.mjs` | All checks, including regressions for the issues found in the draft code |
 
 Rust version (Solana program, 28 checks): [`../qws-rs/`](../qws-rs/) — `cargo test`.

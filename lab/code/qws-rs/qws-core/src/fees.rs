@@ -1,4 +1,4 @@
-//! E2: fees counted in lamports per signature, and the effective rate of any fee.
+//! E2Ec (E2, economy): fees counted in lamports per signature, and the effective rate of any fee.
 //!   r(V) = p + f / V        retention  eta(V) = 1 - r(V)
 pub const LAMPORTS_PER_SIGNATURE: u64 = 5_000;
 pub const BURN_PERCENT: u64 = 50;
