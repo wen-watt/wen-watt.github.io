@@ -2,7 +2,7 @@
 
 The working log of the Wen Almanac (wen-watt.github.io), the gateway wen-crypto.com and the skills mirror: rules, decisions and the dated record of every update. Kept as an open copy next to the code.
 
-- `WEN_PROTOCOL.md` — the protocol. The current summary of open plans is §115 (25.11.2026), at the end of the file. Written in Russian.
+- `WEN_PROTOCOL.md` — the working protocol in English: permanent facts, rules, systems, what is done and what is open, and how we work. The detailed day-by-day log is kept privately; § numbers point to it.
 - `MARKET-ANALYSIS-241124.md` — gateway languages and crypto rules per market (overview of open sources, not legal advice).
 - `IQWIKI-EDITS-251126.md` — ready-to-paste IQ.wiki edits: Solana mint addresses for the WEN, WIF, MEW and USDC pages, with sources.
 - `X-POST-021226-reader-fix.md` — X post about the reader's Compare WEN fix (Lab reader findings, report 3).
