@@ -20,4 +20,25 @@ cargo build-sbf && (cd .. && npx tsx qws-rs/tests-svm/qws.litesvm.ts)
 # cd .. && npm run snapshot:refresh -- --pin
 ```
 
+## Build warning: link-time optimisation (LTO), explained
+
+`cargo build-sbf` may say that link-time optimisation is not applied because `qws-program`
+is built as both `cdylib` and `lib`. This is expected, and we keep it on purpose.
+
+- **Why both.** `crate-type = ["cdylib", "lib"]`. The `cdylib` is `target/deploy/qws_program.so`,
+  the file LiteSVM loads. The `lib` is what the 19 program checks in `qws-program/tests/`
+  import (`host.rs` 6, `fuzz.rs` 6, `spl_layout.rs` 7). Checked on December 10, 2026: with
+  `crate-type = ["cdylib"]` alone, `cargo test` stops with `unresolved import qws_program`.
+- **Why no LTO.** Cargo cannot run LTO on a crate that is also built as a Rust library, so it
+  builds the program without it. Host cargo 1.97 does the same without a message: with
+  `CARGO_PROFILE_RELEASE_LTO=fat`, rustc gets `-C opt-level=3` and no `-C lto` for this crate.
+- **What it changes.** Nothing in what is checked. Every check runs on the binary that is
+  measured, so the program size, the compute units and the run fingerprint on the page all come
+  from this build without LTO. LTO could make the program smaller and perhaps a few compute units
+  cheaper. That is not measured here, and the page does not claim it.
+- **How it could go.** Split the crate into a library and a thin `cdylib` wrapper, or build the
+  wrapper alone. Either way the binary changes, so the change needs a fresh `cargo build-sbf`,
+  LiteSVM 30/30 and a new compute-unit report with its fingerprint on a real machine before the
+  page changes. Until then the page test would refuse the new program size.
+
 Not audited. Devnet only. Code Apache-2.0. Page: https://wen-watt.github.io/lab/qws.html

@@ -16,7 +16,7 @@ In short, from the law: trust only what can be checked, no hype, say what is mis
 
 ```bash
 # no packages, no network (this is what runs on every pull request)
-node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 18 checks
+node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 21 checks
 node --test lab/code/qws/qws.test.mjs            # the JavaScript model: 25 checks
 
 # Rust
@@ -48,7 +48,7 @@ Each one exists because we made the mistake first. See the self-audit: `lab/qws.
 - **A second machine.** Run the full script and compare the fingerprint. One matching run elsewhere is worth more than any review.
 - **Devnet.** A run from a new, empty wallet with public logs (devnet only).
 - **Coverage-guided fuzzing** of the byte readers, on top of the seeded fuzz tests.
-- **The build warning** about `cdylib` and `lib` crate types (link-time optimisation).
+- **The build warning** about `cdylib` and `lib` crate types (link-time optimisation): why it is expected and what removing it takes is in `lab/code/qws-rs/README.md`. A fix must come with a fresh measured build (LiteSVM, compute units, fingerprint).
 - **A plain-words holder guide**, once Solana's migration guides are published, checked against them.
 - **Translations** of the QWS page (Italian, Chinese, Korean) when the owner opens them.
 
