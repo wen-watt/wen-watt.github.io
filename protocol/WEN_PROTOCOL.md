@@ -32,7 +32,8 @@
 | The run fingerprint | the same script, step 5 | `e372782170789de299357c1bb57ba921912362a8710cd9d2aed11767d42f295d` |
 | The page | `node --test lab/code/qws/qws-claims.test.mjs` (also on every pull request) | 26 of 26: every number on the QWS page equals its source file |
 | The batch constant | `node --test lab/code/qws/batch-constant.test.mjs` | 9 of 9: B = 22 against real serialization |
-| The batch in a VM | `cd lab/code && npx tsx qws-rs/tests-svm/qws.batch.litesvm.ts` | 22 proofs under one signature; the 23rd does not fit; a 64-entry registry fills in 3 transactions, then FULL (0x2) |
+| The batch in a VM | `cd lab/code && npx tsx qws-rs/tests-svm/qws.batch.litesvm.ts` | 6 of 6: 22 proofs under one signature in 1,210 bytes and 38,913 compute units; the 23rd refused at 1,256 bytes; a 64-entry registry fills in 3 transactions, then FULL (0x2) |
+| Four mints, read-only | `cd lab/code && npx tsx qws-rs/scripts/read-mints.ts` | WEN, BONK, POPCAT, WIF: each an original SPL Token mint, mint and freeze authority none (read December 11, 2026) |
 | Compare WEN | `python3 tools/compare/compare-wen.e2e.py` (with `python3 -m http.server 8790` running) | 41 of 41 |
 
 **How to recognise a clone or a forged trail.** A different mint address. Numbers with no file and no test behind them. A fingerprint that does not reproduce. A request for a seed phrase, a private key or a "migration" of WEN. WEN has nothing to migrate. Any one of these is enough.
@@ -110,11 +111,12 @@
   - Tabs 4.11 and 4.12 in four languages;
   - the formulas behind each view, the batch constant B = 22, and batch in the token world (presence, not a ranking);
   - the comparison in plain words and the honest limits;
-  - a formula cycle anyone can check by hand, and a note from the workbench.
+  - a formula cycle anyone can check by hand, and a note from the workbench;
+  - December 11, 2026, on the keeper's machine: Rust 43/43, LiteSVM 30/30 on the live mint (slot 479,957,599; supply 72,755,197,702,703,670, down by 16,603,137,656 base units since the pinned snapshot), the same fingerprint `e3727821…`, the batch run 6/6, and a read-only reading of four mints (record: `lab/code/qws-rs/tests-svm/run-2026-12-11-keeper.json`).
 
 ## 6 · Next
 
-- **QWS on a real machine:** the 22-proof run in LiteSVM; a dated read-only reading of the WEN, BONK, POPCAT and WIF mints; the same fingerprint on a second machine; devnet from an empty wallet (owner's wallet and explicit yes; mainnet strictly after).
+- **QWS on a real machine:** the same fingerprint on a second machine; devnet from an empty wallet (owner's wallet and explicit yes; mainnet strictly after).
 - **Translations:** the batch-in-the-token-world section, the formula cycle and the workbench note in it/zh/ko.
 - **Lab:** devnet runs of the till and the plugin; then WordPress.org; dynamic strings in dictionaries.
 - **Media and publishing:** graphics for the batch post; X, YouTube, TikTok, Behance, Pinterest; an IQ.wiki paragraph (owner submits).
