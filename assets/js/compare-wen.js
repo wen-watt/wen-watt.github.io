@@ -248,6 +248,56 @@
     return c;
   }
 
+  /* Five axes from Quantum Wen Save (lab/qws.html#pbqp2-batch-world): presence of open evidence, never a score.
+     Axis 1 and axis 5 are read live for any token; axes 2-4 point to open evidence for WEN and say "not checked here" for others. */
+  var QWS = 'lab/qws.html';
+  var AXES = [
+    ['Post-quantum resilience', 'Does any key rule the token? No key, nothing for a quantum computer to break.', '#t3'],
+    ['Architectural resilience', 'Is a reused proof refused by name, and can rules change only in public?', '#t44'],
+    ['Institutional resilience', 'Can a shop or an organisation accept it with a check it runs itself?', '#t7'],
+    ['Social resilience', 'Is the code open and checked again on every change?', '#t410'],
+    ['Economic resilience', 'Is the fee a fixed network charge per signature, or a share of the amount?', '#t45']
+  ];
+  var POWER_NAME = { mint: 'mint', freeze: 'freeze', fee: 'transfer fee', delegate: 'permanent delegate', hook: 'transfer hook', frozen: 'frozen by default', close: 'close', pause: 'pause' };
+  function presence(a, isWen) {
+    var keyless = !a.rows.mint.power && !a.rows.freeze.power;
+    var keys = a.powers.map(function (k) { return POWER_NAME[k] || k; });
+    var ax1 = keyless && !keys.length ? ['live', 'Read live now: mint and freeze authority revoked, no other key (' + a.program + ').']
+      : keyless ? ['key', 'Read live now: mint and freeze revoked; other keys: ' + keys.join(', ') + '.']
+      : ['key', 'Read live now: a key is present (' + keys.join(', ') + ').'];
+    var fee = a.rows.fee && a.rows.fee.v !== 'None';
+    var ax5 = fee ? ['key', 'Read live now: a token transfer fee takes a share (' + a.rows.fee.v + '), on top of the network fee.']
+      : ['live', 'Read live now: no token fee on transfers; only the fixed network fee per signature.' + (isWen ? ' One signature carries up to 22 QWS-001 proofs (B = 22, computed and checked).' : '')];
+    if (isWen) return [ax1,
+      ['open', 'QWS-001 refuses a replay by name; QWS-002 needs t of n approvals, a public window and a veto; 30 of 30 in LiteSVM.'],
+      ['open', 'Wen Counter and the shop plugin: receive-only, a five-point payment check, receipts.'],
+      ['open', 'Apache-2.0 code, CC BY 4.0 texts, a page test on every change.'], ax5];
+    return [ax1, ['none', 'Not checked here. The QWS rules are open and fit any SPL token.'], ['none', 'Not checked here.'], ['none', 'Not checked here. We judge no team.'], ax5];
+  }
+  var STATE = { open: '● open evidence here', live: '◎ read live', key: '◆ a key or a fee is present', none: '○ not checked here' };
+  function presenceTable(w, o) {
+    var wrap = el('div', 'cw-presence');
+    wrap.appendChild(el('h3', 'cw-h3', 'Technology present: five axes from Quantum Wen Save'));
+    wrap.appendChild(el('p', 'cw-foot', 'Presence of open evidence, not a score and not a ranking. Axis 1 and axis 5 are read live from the chain for both tokens. An unchecked axis is unchecked, never absent. There is no single number for all five.'));
+    var t = el('table', 'cw-table cw-ax'); var th = el('thead'); var hr = el('tr');
+    ['Axis · the question', 'WEN', o.name || short(o.addr)].forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    th.appendChild(hr); t.appendChild(th); var tb = el('tbody');
+    var pw = presence(w, true), po = presence(o, false);
+    AXES.forEach(function (A, i) {
+      var tr = el('tr'); var h = el('th', '', (i + 1) + '. ' + A[0] + ' ');
+      var lk = el('a', '', 'in QWS →'); lk.href = QWS + A[2]; h.appendChild(lk);
+      h.appendChild(el('span', 'n', A[1])); tr.appendChild(h);
+      [pw[i], po[i]].forEach(function (c) { var td = el('td', 'cw-ax-' + c[0]); td.appendChild(el('span', 'cw-st ax ax-' + c[0], STATE[c[0]])); td.appendChild(el('span', 'n', c[1])); tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    var tr6 = el('tr'); tr6.appendChild(el('th', '', '6. One number for all of it?'));
+    ['No. Five axes stay five.', 'No. Ask which axis has no open evidence yet.'].forEach(function (x) { tr6.appendChild(el('td', '', x)); });
+    tb.appendChild(tr6); t.appendChild(tb); wrap.appendChild(t);
+    var more = el('p', 'cw-foot'); var a1 = el('a', '', 'How the five axes are defined, and batch in the token world →'); a1.href = QWS + '#pbqp2-batch-world'; more.appendChild(a1);
+    wrap.appendChild(more);
+    return wrap;
+  }
+
   function render(w, o) {
     var box = $('cw-result'); box.textContent = '';
     var head = el('div', 'cw-cards'); head.appendChild(card('WEN', w)); head.appendChild(card('Compared token', o)); box.appendChild(head);
@@ -278,6 +328,7 @@
       if (ex) tb.appendChild(er);
     });
     t.appendChild(tb); box.appendChild(t);
+    box.appendChild(presenceTable(w, o));
     if (w.iq || o.iq) {
       box.appendChild(el('h3', 'cw-h3', 'In the open crypto encyclopedia: IQ.wiki'));
       box.appendChild(el('p', 'cw-foot', 'Checked live with the public IQ.wiki API: is there a wiki page for the token? A page is a sign of public documentation, not of quality or value.'));
@@ -375,5 +426,5 @@
     if (q && B58.test(q)) { $('cw-mint').value = q; run(); }
   });
 
-  window.__compareWen = { analyze: analyze, fmtSupply: fmtSupply };
+  window.__compareWen = { analyze: analyze, fmtSupply: fmtSupply, presence: presence };
 })();
