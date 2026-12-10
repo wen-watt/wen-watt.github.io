@@ -50,6 +50,9 @@ Earlier walkthroughs, articles and videos mention 37 checks; that was the count 
 
 ## Dependency audit (December 11, 2026)
 
-`npm audit` went from 9 findings to 3. `package.json` overrides `uuid` (^11.1.1) and `stream-json` (^3.9.0) inside `jayson`, the RPC client of `@solana/web3.js` 1.x. All checks pass with the overrides.
+`npm audit`: **0 vulnerabilities** (was 9).
 
-The 3 that remain are one package, `bigint-buffer` (high, buffer overflow in `toBigIntLE`). It comes in through `@solana/spl-token` → `@solana/buffer-layout-utils`, and no patched version exists. It runs only in these local tests and scripts: nothing in it is shipped to the site, and nothing here feeds it untrusted input. Do not run `npm audit fix --force`, because it would downgrade `spl-token` and break the tests. It goes away when the Lab moves to `@solana/kit` for token layouts.
+- `uuid` and `stream-json` are overridden to fixed versions inside `jayson`, the RPC client of `@solana/web3.js` 1.x.
+- `bigint-buffer` is replaced by `vendor/bigint-buffer-js`. The native `bigint-buffer@1.1.5` has an out-of-bounds read in `toBigIntLE` (GHSA-3gc7-fjrx-p6mg), with no patched release. It reaches the Lab only through `@solana/spl-token` → `@solana/buffer-layout-utils`. The replacement has the same four functions in pure JS: every read is bounded by the buffer, and there is no native code. It has its own test (`node --test vendor/bigint-buffer-js/test.mjs`). It is wired in as a root dependency plus `"overrides": { "bigint-buffer": "$bigint-buffer" }`, so every package that asks for `bigint-buffer` gets it.
+- Every check passes with the replacement: Lab models, QWS JS, page test, batch constant and PQ libraries.
+- After `git pull`, run `npm install` again in `lab/code`. Do not run `npm audit fix --force`.

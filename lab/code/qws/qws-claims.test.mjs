@@ -322,3 +322,14 @@ test('Tab 4.12 · batch in the token world: presence, not a ranking; no scores, 
   const d = page.slice(page.indexOf('id="pbqp2-open-mind"'), page.indexOf('id="pbqp2-formula-cycle"'));
   assert.ok(/We do not play &ldquo;who is better&rdquo;/.test(d) && /Where there is gravity and no oxygen, there is still a way to melt the ice\. Open your mind: your WEN/.test(d));
 });
+
+test('Tab 4.12 · from the sketch to the constant: the numbers are derivation(); FAQ answers name no price or date', async () => {
+  const { derivation } = await import('./batch-constant.mjs');
+  const d = derivation(64, 3);
+  const box = page.slice(page.indexOf('id="pbqp2-batch-derivation"'), page.indexOf('id="pbqp2-faq"'));
+  for (const s of [`= ${d.fill.join(', ')}`, `= ${d.tau} for C = 64`, `= ${d.settled.slice(1).join(', ')}`, `= ${d.signaturesPerEpoch} per epoch`, `C = ${d.signaturesAlonePerEpoch} one at a time`])
+    assert.ok(box.includes(s), `derivation box lacks ${s}`);
+  const faq = page.slice(page.indexOf('id="pbqp2-faq"'), page.indexOf('</div>', page.indexOf('id="pbqp2-faq"'))).replace(/<[^>]+>/g, ' ');
+  assert.ok((faq.match(/<summary|\?/g) || []).length >= 12);
+  assert.ok(!/\$|\busd\b|dollar|\d+(\.\d+)?\s*%/i.test(faq), 'no money, no percentages in the answers');
+});

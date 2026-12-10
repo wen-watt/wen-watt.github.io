@@ -109,6 +109,21 @@ export function formulaCycle() {
   ];
 }
 
+/**
+ * The derivation shown on the page (#pbqp2-batch-derivation): the keeper's sketch in symbols, met by the code.
+ *   N(e, t)  registry entries after t batched transactions in epoch e: min(C, t·B)
+ *   tau      transactions that saturate one epoch: ceil(C / B)
+ *   S_n      settled records after n full epochs: n·C (records only grow; nothing is evicted)
+ *   sigma_n  signatures per epoch, counted apart from the path (E2Ec): ceil(C / B)
+ */
+export function derivation(C = 64, epochs = 3) {
+  const { B } = batchConstant(1);
+  const tau = Math.ceil(C / B);
+  const fill = Array.from({ length: tau + 1 }, (_, t) => Math.min(C, t * B));
+  const settled = Array.from({ length: epochs + 1 }, (_, n) => n * C);
+  return { C, B, tau, fill, settled, signaturesPerEpoch: tau, signaturesAlonePerEpoch: C, monotone: settled.every((x, i) => i === 0 || x >= settled[i - 1]) };
+}
+
 export function report() {
   const cu = measuredUseProof();
   const one = batchConstant(1);

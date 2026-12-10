@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { Keypair, PublicKey, Transaction, TransactionInstruction, PACKET_DATA_SIZE, SIGNATURE_LENGTH_IN_BYTES } from '@solana/web3.js';
-import { NET, USE_PROOF, txSize, perInstruction, batchConstant, cycle, efficiency, lamportsPerSignature, measuredUseProof, report } from './batch-constant.mjs';
+import { NET, USE_PROOF, txSize, perInstruction, batchConstant, cycle, efficiency, lamportsPerSignature, measuredUseProof, report, derivation } from './batch-constant.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PROGRAM = new PublicKey('Qws1111111111111111111111111111111111111111');
@@ -86,4 +86,13 @@ test('efficiency without any price: 22 times fewer signatures, 244 -> 55 bytes p
   assert.deepEqual([e.bytesPerAction.alone, e.bytesPerAction.batched], [244, 55]);
   assert.equal(realSize(1), 244);
   assert.ok(!/\$|usd|dollar|price/i.test(JSON.stringify(report())), 'the report speaks of signatures, bytes and compute, never of money');
+});
+
+test('the derivation: N(t) = min(C, t·B) reaches C at tau = ceil(C/B); settled records only grow, n·C; signatures per epoch = tau, not C', () => {
+  const d = derivation(64, 3);
+  assert.deepEqual(d.fill, [0, 22, 44, 64]);
+  assert.equal(d.tau, 3); assert.deepEqual(d.settled, [0, 64, 128, 192]); assert.ok(d.monotone);
+  assert.equal(d.signaturesPerEpoch, 3); assert.equal(d.signaturesAlonePerEpoch, 64);
+  const run = JSON.parse(readFileSync(join(here, '..', 'qws-rs', 'tests-svm', 'run-2026-12-11-keeper.json'), 'utf8'));
+  assert.ok(run.batch.rows.some((r) => r.includes('22 + 22 + 20, registry 64')), 'the run on a real machine filled the registry the same way');
 });
