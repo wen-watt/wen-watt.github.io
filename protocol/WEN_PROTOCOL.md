@@ -56,6 +56,7 @@
 14. Honesty over hype: "no key" means no authority; a lens is a lens, not a law; no personal financial data in any file.
 15. No sums of money in the model's sections: efficiency is stated in signatures, bytes and compute.
 16. Comparisons show presence of open evidence, never scores, rankings or forecasts; unchecked is not absent.
+17. Rights of use: the rights belong to the protocol, not to a key. Anyone may build on the WEN techniques of the Almanac (Apache-2.0, CC BY 4.0) and must name WEN and Quantum Wen Save in the path: code, architecture and project documents. A copy may not present itself as the original, as WEN or as QWS; the original is told apart by the fingerprint, the mint read from the chain and the dated record in git. Details: lab/qws.html#qws-rights.
 
 ## 3 · The engineering note: P = BQP and Quantum Wen Save
 
