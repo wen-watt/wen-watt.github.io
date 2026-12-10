@@ -263,7 +263,11 @@ test('Tab 4.12 · batch constant: the numbers on the page are what batch-constan
     `${(r.efficiency.bytesPerAction.alone / r.efficiency.bytesPerAction.batched).toFixed(1)} times less block space`, 'LAMPORTS_PER_SIGNATURE', 'FULL (0x2)', 'open a new epoch, never evict', 'batch-constant.test.mjs'])
     assert.ok(txt.includes(s), `batch box is missing "${s}"`);
   assert.ok(!/\$|\busd\b|dollar/i.test(txt), 'the batch box names no money');
-  assert.match(txt, /computed and serialized; the run of one transaction with 22 proofs in LiteSVM, and then on devnet, is the next step/, 'computed and serialized; the chain run is next');
+  const run = JSON.parse(readFileSync(join(code, 'qws-rs', 'tests-svm', 'run-2026-12-11-keeper.json'), 'utf8'));
+  assert.equal(run.batch.passed, run.batch.of);
+  assert.ok(txt.includes(`${run.batch.cu_22_proofs.toLocaleString('en-US')} compute units`) && txt.includes(`${run.batch.passed} of ${run.batch.of} checks`), 'the run on the page is the recorded run');
+  assert.ok(txt.includes(`(${(run.batch.cu_22_proofs / 1_400_000 * 100).toFixed(1)}% of the limit)`));
+  assert.equal(run.fingerprint, json('cu-report-2026-12-05-current.json').fingerprint, 'the keeper run reproduced the fingerprint');
   assert.match(txt, /welcome to the world of WEN/);
 });
 
