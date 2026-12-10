@@ -49,7 +49,7 @@
 7. `wen-media/` belongs to the owner and is not touched.
 8. The IndexNow key file in the root is never removed or changed.
 9. Everything in git is English.
-10. Another AI's analysis is raw material: keep the structure, check every fact, drop what cannot be confirmed.
+10. An analysis prepared together by a biological and a digital mind is the first important stage of shaping a brighter world, and it is material for open learning. Open your mind by checking: check every fact against the chain, and drop everything a test cannot confirm.
 11. A picture's caption must match what the picture shows; no third-party characters or franchises.
 12. Licences: code Apache-2.0 + NOTICE; texts CC BY 4.0.
 13. A test proves exactly what its line says; bytes are never typed by hand; the page test stays green on every pull request.

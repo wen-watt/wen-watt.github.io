@@ -1,0 +1,7 @@
+{
+  "name": "bigint-buffer",
+  "version": "1.1.5-wen.1",
+  "description": "Pure-JS drop-in for bigint-buffer (toBigIntLE/BE, toBufferLE/BE) with bounds checks; replaces the native module flagged in GHSA-3gc7-fjrx-p6mg. Wen Open Lab, Apache-2.0.",
+  "main": "index.js",
+  "license": "Apache-2.0"
+}
