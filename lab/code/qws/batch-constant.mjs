@@ -89,6 +89,26 @@ export function efficiency(s = 1) {
   };
 }
 
+/**
+ * The formula cycle shown on the page (#pbqp2-formula-cycle): eight steps, each with a forward value and its
+ * mirror (the inverse that takes you back), so a person can check every line by hand. Step 8 returns to step 1.
+ */
+export function formulaCycle() {
+  const fixed = txSize(0, 1), per = perInstruction(), P = NET.PACKET_DATA_SIZE, cu = measuredUseProof().max;
+  const B = batchConstant(1).B, room = P - fixed;
+  const holders = [1, 2, 3, 4, 5].map((s) => ({ s, fixed: txSize(0, s), B: Math.floor((P - txSize(0, s)) / per) }));
+  return [
+    { n: 1, name: 'size', forward: { k: B, size: fixed + per * B }, mirror: { size: fixed + per * B, k: (fixed + per * B - fixed) / per } },
+    { n: 2, name: 'bound', forward: { room, B: Math.floor(room / per) }, mirror: { lower: per * B, upper: per * (B + 1), room } },
+    { n: 3, name: 'compute', forward: { B, cu, total: B * cu, share: (B * cu) / NET.MAX_COMPUTE_UNITS_PER_TX }, mirror: { total: B * cu, B: (B * cu) / cu } },
+    { n: 4, name: 'signatures', forward: { C: 64, B, tx: Math.ceil(64 / B) }, mirror: { below: (Math.ceil(64 / B) - 1) * B, above: Math.ceil(64 / B) * B } },
+    { n: 5, name: 'holders', forward: holders, mirror: { perSigner: NET.SIGNATURE + NET.PUBKEY, fixedOne: fixed, base: fixed - (NET.SIGNATURE + NET.PUBKEY) } },
+    { n: 6, name: 'bytes per proof', forward: { alone: txSize(1, 1), batched: (fixed + per * B) / B }, mirror: { ratio: txSize(1, 1) / ((fixed + per * B) / B) } },
+    { n: 7, name: 'registry cycle', forward: [0, B, 2 * B, 64].map((x) => Math.min(x, 64)), mirror: { next: 'FULL (0x2)', newEpoch: 0 } },
+    { n: 8, name: 'per-signature constant', forward: { signaturesAlone: B, signaturesBatched: 1 }, mirror: { backTo: 1 } },
+  ];
+}
+
 export function report() {
   const cu = measuredUseProof();
   const one = batchConstant(1);
@@ -101,6 +121,7 @@ export function report() {
     bySigners: [1, 2, 3, 4, 5].map((s) => { const b = batchConstant(s); return { s, B: b.B, binds: b.binds }; }),
     cycle64: cycle(64, 1),
     efficiency: efficiency(1),
+    formulaCycle: formulaCycle(),
   };
 }
 

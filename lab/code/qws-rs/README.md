@@ -14,6 +14,8 @@ cargo clippy --all-targets -- -D warnings
 # with Solana platform tools installed:
 cargo build-sbf && (cd .. && npx tsx qws-rs/tests-svm/qws.litesvm.ts)
 # or everything in order, with logs:
+cd .. && npx tsx qws-rs/tests-svm/qws.batch.litesvm.ts   # the batch constant: one signature, 22 proofs, in LiteSVM
+cd .. && npx tsx qws-rs/scripts/read-mints.ts             # read-only: program, mint and freeze authority of WEN, BONK, POPCAT, WIF
 ./scripts/run_litesvm_checks.sh   # 6 steps; step 6 checks every number on lab/qws.html against its source file
 # self-audit only (no network): cd .. && npm run test:claims
 # refresh the WEN mint snapshot, read-only, never overwrites history (--pin to replace the pinned one):

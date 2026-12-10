@@ -289,3 +289,28 @@ test('the batch box and the formulas box, in all four languages: same formulas, 
     assert.ok(!/\$200|200 dollari|200 美元|200달러/.test(html.slice(html.indexOf('<section id="pbqp2"'), html.indexOf('</section>', html.indexOf('<section id="pbqp2"')))), `${lang}: Tab 4.12 names no dollar sum`);
   }
 });
+
+test('Tab 4.12 · formula cycle: every bold number is what formulaCycle() computes; step 8 returns to step 1', async () => {
+  const { formulaCycle } = await import('./batch-constant.mjs');
+  const c = formulaCycle();
+  const box = page.slice(page.indexOf('id="pbqp2-formula-cycle"'), page.indexOf('</div>', page.indexOf('id="pbqp2-formula-cycle"')));
+  const bold = [...box.matchAll(/<strong>([\d,]+(?:, [\d,]+)*)<\/strong>/g)].map((m) => m[1]);
+  const n = (x) => x.toLocaleString('en-US');
+  assert.deepEqual(bold, [n(c[0].forward.size), n(c[0].mirror.k), n(c[1].forward.B), n(c[2].forward.total), n(c[3].forward.tx), c[4].forward.map((h) => h.B).join(', '), n(c[5].forward.batched)]);
+  assert.equal(c[0].mirror.k, c[1].forward.B); assert.equal(c[1].mirror.lower <= c[1].forward.room && c[1].forward.room < c[1].mirror.upper, true);
+  assert.equal(c[4].mirror.base + c[4].mirror.perSigner, c[4].mirror.fixedOne);
+  assert.ok(box.includes(`(1,232 &minus; fixed(s)) / 46`) && box.includes('102 + 96s'));
+  assert.deepEqual(c[6].forward, [0, 22, 44, 64]); assert.equal(c[7].mirror.backTo, 1);
+  assert.ok(box.includes('formulaCycle()') && box.includes('qws.batch.litesvm.ts') && box.includes('batch-constant.test.mjs'));
+});
+
+test('Tab 4.12 · batch in the token world: presence, not a ranking; no scores, no money, no forecast; the disclaimer and the aphorism stay', () => {
+  const w = page.slice(page.indexOf('id="pbqp2-batch-world"'), page.indexOf('id="pbqp2-open-mind"'));
+  const txt = w.replace(/<script>[\s\S]*?<\/script>/, ' ').replace(/<[^>]+>/g, ' ');
+  assert.ok(/not a ranking/.test(txt) && /does not help anyone choose a token/.test(txt) && /fact of presence/.test(txt));
+  assert.ok(!/\b0\.\d\b|\d+(\.\d+)?\s*(×|x\b)|\$|\busd\b|dollar|will (survive|grow|lose)|liquidity|investor/i.test(txt), 'no scores, gaps, money or forecasts in the comparison');
+  assert.ok(!/transfer hook|DKG oracle|zero.?commission|whitepaper|quantum-wen-save/i.test(txt.replace(/not a transfer hook/i, '')), 'none of the claims we do not make');
+  for (const id of ['bw-1', 'bw-2', 'bw-3', 'bw-4', 'bw-5']) assert.ok(w.includes(`../sources.html#${id}`), id);
+  const d = page.slice(page.indexOf('id="pbqp2-open-mind"'), page.indexOf('id="pbqp2-formula-cycle"'));
+  assert.ok(/We do not play &ldquo;who is better&rdquo;/.test(d) && /Where there is gravity and no oxygen, there is still a way to melt the ice\. Open your mind: your WEN/.test(d));
+});

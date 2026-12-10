@@ -5310,7 +5310,7 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-crypto.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -10352,6 +10352,18 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.8</priority>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://wen-watt.github.io/posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html</loc>

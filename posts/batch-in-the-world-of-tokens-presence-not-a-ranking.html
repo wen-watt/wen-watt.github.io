@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Batch in the World of Tokens: Presence, Not a Ranking</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html">
+<meta name="description" content="WEN's batch is already in the model: Solana counts its base fee per signature, so one signature carries up to 22 QWS-001 proofs, computed and checked against the library. Here every comparison key is written down, with a presence map of five axes, the ways the token world already batches, a plain disclaimer and a formula cycle anyone can check by hand. Presence, not a ranking.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, batch, batch constant, Solana, signature, transaction size, QWS-001, nullifier, payment batching, ERC-4337, Jito bundles, state compression, presence map">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Batch in the World of Tokens: Presence, Not a Ranking">
+<meta property="og:description" content="WEN's batch is already in the model: Solana counts its base fee per signature, so one signature carries up to 22 QWS-001 proofs, computed and checked against the library. Here every comparison key is written down, with a presence map of five axes, the ways the token world already batches, a plain disclaimer and a formula cycle anyone can check by hand. Presence, not a ranking.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg">
+<meta property="og:image:alt" content="Outside the curve group — WEN, the curve family, fuzzing, and the independent path">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg">
+<meta property="article:published_time" content="2026-12-10">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Batch in the World of Tokens: Presence, Not a Ranking", "description": "WEN's batch is already in the model: Solana counts its base fee per signature, so one signature carries up to 22 QWS-001 proofs, computed and checked against the library. Here every comparison key is written down, with a presence map of five axes, the ways the token world already batches, a plain disclaimer and a formula cycle anyone can check by hand. Presence, not a ranking.", "datePublished": "2026-12-10", "image": "https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg", "url": "https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "isAccessibleForFree": true}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261027">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">QUANTUM WEN SAVE &middot; December 10, 2026</p>
+    <h1>Batch in the World of Tokens: Presence, Not a Ranking</h1>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">Batching is old and everywhere: Bitcoin pays many people in one transaction, Ethereum bundles user operations, Solana bundles transactions and compresses records into one root. WEN&rsquo;s batch was already in the model before anyone named it. This post writes down every key we compare by, shows where the evidence is, and refuses to turn any of it into a score.</p>
+
+    <h2 id="already">The batch that is already there</h2>
+    <p>Solana counts its base fee per signature, not per amount and not per action. So one signature can carry several QWS-001 proofs, and how many is set by the network&rsquo;s own limits, not by us. A transaction is 198 + 46k bytes for one holder and may not exceed 1,232, so <strong>B = 22</strong>. 22 proofs fit in 1,210 bytes, and the library itself refuses 23. The same useful work then needs 22 times fewer signatures and 55 bytes per proof instead of 244. All of it is computed by a script and checked against real serialization: <a href="../lab/qws.html#pbqp2-batch">QWS Tab 4.12, the batch constant</a>.</p>
+
+    <h2 id="keys">Every comparison key, written down</h2>
+    <p>A comparison is only fair when its keys are public. These are all of ours, in one place, so anyone can use the same keys on any token and reach their own reading.</p>
+    <ol>
+      <li><strong>Program</strong>: which program owns the mint, original SPL Token or Token-2022? Read live with <a href="../compare-wen.html">Compare WEN</a>.</li>
+      <li><strong>Mint authority</strong>: is it empty? If it is, no one can issue more.</li>
+      <li><strong>Freeze authority</strong>: is it empty? If it is, no one can freeze a holder.</li>
+      <li><strong>One-time proofs</strong>: is a reused proof refused by name (REPLAY 0x1, FULL 0x2)? Open in <a href="../lab/qws.html#t44">QWS Tab 4.4</a>.</li>
+      <li><strong>Public rules for change</strong>: t of n approvals, a public window, a veto. Open in <a href="../lab/qws.html#t47">QWS Tab 4.7</a>.</li>
+      <li><strong>Open integration tools</strong>: receive-only checkout and a five-point payment check. Open in <a href="../lab/counter.html">Wen Counter</a> and <a href="../lab/qws.html#t7">QWS Tab 7</a>.</li>
+      <li><strong>Open code, checked on every change</strong>: licences and a page test on each pull request. Open in <a href="../lab/qws.html#t410">QWS Tab 4.10</a>.</li>
+      <li><strong>Batch under one signature</strong>: how many useful actions one signature carries, and what binds it. For QWS-001: <a href="../lab/qws.html#pbqp2-batch">B = 22, bound by bytes</a>.</li>
+      <li><strong>The cycle</strong>: what happens at saturation? For QWS-001: FULL (0x2), a new epoch, nothing evicted.</li>
+      <li><strong>The honest limit</strong>: what is run, what is only computed, what is not audited. For QWS: open draft, not audited, not deployed; the 22-proof run in LiteSVM is next.</li>
+    </ol>
+    <p>The modelling is not there for choosing. It records the fact that the technology is present: what is open, what is tested, what anyone can re-run today.</p>
+
+    <h2 id="presence">The presence map</h2>
+    <div class="lab-box" id="pbqp2-batch-world" style="border-left:6px solid #f0be5a;margin:18px 0;padding-top:14px">
+        <p class="dyk-kicker" style="margin:0 0 4px;color:#f0be5a">Tab 4.12 &middot; batch in the token world</p>
+        <h3 style="margin-top:0">Batch in the world of tokens: presence, not a ranking</h3>
+        <p><strong>Read this first.</strong> This section does not help anyone choose a token, and it does not score one. Our modelling records a fact of presence: which pieces of technology are open, tested and checkable here, for WEN, today. We compare to show <em>where the evidence is</em>, not who is ahead. The batch is already part of the model (<a href="../lab/qws.html#pbqp2-batch">the batch constant, B = 22</a>). What follows places it among the ways the rest of the token world already batches.</p>
+
+        <h4 style="margin:14px 0 6px">The presence map: five axes, one question per axis</h4>
+        <p style="margin-bottom:6px">Choose a token. Each axis asks one question: <em>is there open evidence for this, here?</em> A filled point means the page shows open, re-runnable evidence. A ring means the fact can be read live by anyone, with the link given. A faint point means we have not checked it, and that is not a claim that it is absent.</p>
+        <div role="group" aria-label="Token on the presence map" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px">
+          <button type="button" class="qg-btn" data-pm="WEN" aria-pressed="true">WEN</button>
+          <button type="button" class="qg-btn" data-pm="BONK" aria-pressed="false">BONK</button>
+          <button type="button" class="qg-btn" data-pm="POPCAT" aria-pressed="false">POPCAT</button>
+          <button type="button" class="qg-btn" data-pm="WIF" aria-pressed="false">WIF</button>
+        </div>
+        <svg id="pm-svg" viewBox="0 0 680 470" role="img" aria-labelledby="pm-title" style="width:100%;max-width:680px;height:auto;display:block;margin:0 auto;background:#0b0f1c;border-radius:12px"><title id="pm-title">Presence map: five axes, the evidence this page shows for the chosen token</title></svg>
+        <ul id="pm-list" style="font-size:14px;margin:8px 0 0"></ul>
+        <script>
+(function(){
+  var AX=['Facts with no key','One-time proofs, refused by name','Open integration tools','Open code, checked on every change','Batch under one signature'];
+  var AXS=['No-key facts','One-time proofs','Integration tools','Open code, tested','Batch per signature'];
+  var LINK=['../lab/qws.html#t3','../lab/qws.html#t44','../lab/counter.html','../lab/qws.html#t410','../lab/qws.html#pbqp2-batch'];
+  var MINT={BONK:'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',POPCAT:'7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr',WIF:'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm'};
+  var WEN=[['open','mint and freeze authority read as none on the live mint (CheckWen, Tab 3)'],['open','QWS-001 and QWS-002, open draft, 30 of 30 in LiteSVM (Tab 4.4)'],['open','Wen Counter and the shop plugin: receive-only, five-point check (Lab stages 7 and 8)'],['open','Apache-2.0 code, CC BY 4.0 texts, a page test on every pull request (Tab 4.10)'],['open','B = 22 proofs per signature, computed and serialized (Tab 4.12)']];
+  function other(n){return[['live','read the mint live in Compare WEN: the same three facts for any token',('../compare-wen.html?mint='+MINT[n])],['none','not checked here; the QWS rules are open and fit any SPL token'],['none','not checked here'],['none','not checked here'],['live','the network batches every SPL token the same way: one constant per signature','../lab/qws.html#pbqp2-batch']];}
+  var svg=document.getElementById('pm-svg'),list=document.getElementById('pm-list'),NS='http://www.w3.org/2000/svg',CX=340,CY=245,R=165;
+  function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;svg.appendChild(e);return e;}
+  function draw(name){
+    while(svg.childNodes.length>1)svg.removeChild(svg.lastChild);
+    [0.34,0.67,1].forEach(function(f){var pts=[];for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5;pts.push((CX+R*f*Math.cos(a)).toFixed(1)+','+(CY+R*f*Math.sin(a)).toFixed(1));}el('polygon',{points:pts.join(' '),fill:'none',stroke:'rgba(232,236,245,.12)'});});
+    var rows=name==='WEN'?WEN:other(name);list.innerHTML='';
+    for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5,x=CX+R*Math.cos(a),y=CY+R*Math.sin(a),st=rows[i][0];
+      el('line',{x1:CX,y1:CY,x2:x.toFixed(1),y2:y.toFixed(1),stroke:'rgba(232,236,245,.25)'});
+      el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:11,fill:st==='open'?'#5eeae0':'none',stroke:st==='none'?'rgba(232,236,245,.25)':(st==='live'?'#f0be5a':'#5eeae0'),'stroke-width':3});
+      var lx=CX+(R+34)*Math.cos(a),ly=CY+(R+34)*Math.sin(a)+4,anc=Math.abs(Math.cos(a))<0.2?'middle':(Math.cos(a)>0?'start':'end');
+      el('text',{x:lx.toFixed(1),y:ly.toFixed(1),'text-anchor':anc,fill:'#e8ecf5','font-size':13},AXS[i]);
+      var li=document.createElement('li'),b0=document.createElement('strong'),ln=document.createElement('a');b0.textContent=AX[i]+': ';li.appendChild(b0);li.appendChild(document.createTextNode(rows[i][1]+' \u00b7 '));ln.setAttribute('href',rows[i][2]||LINK[i]);ln.textContent=(st==='live'?'read it':'see it')+' \u2192';li.appendChild(ln);if(st==='none')li.style.color='var(--ink-dim)';list.appendChild(li);}
+    el('text',{x:CX,y:CY+5,'text-anchor':'middle',fill:'#f0be5a','font-size':16,'font-weight':700},name);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pm]'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(document.querySelectorAll('[data-pm]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});draw(b.getAttribute('data-pm'));});});
+  draw('WEN');
+})();
+        </script>
+
+        <h4 style="margin:16px 0 6px">The same five axes, as a table</h4>
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Presence table"><table style="width:100%;border-collapse:collapse;font-size:.93em">
+          <thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Axis &middot; the question</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">WEN, here</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">BONK &middot; POPCAT &middot; WIF</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Where in QWS</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>Facts with no key</strong>: are mint and freeze authority empty?</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Read live: none and none, original SPL Token</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Read them live, the same three facts: <a href="../compare-wen.html?mint=DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</a> &middot; <a href="../compare-wen.html?mint=7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr">POPCAT</a> &middot; <a href="../compare-wen.html?mint=EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm">WIF</a></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#t3">Tab 3</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>One-time proofs</strong>: is a reused proof refused by name?</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">QWS-001 and QWS-002, open draft, tested in LiteSVM</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not checked here. The rules are open and fit any SPL token.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#t44">Tab 4.4</a> &middot; <a href="../lab/qws.html#t47">4.7</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>Open integration tools</strong>: can a shop take it safely?</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Wen Counter and the plugin: receive-only, five-point check</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not checked here.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#t7">Tab 7</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>Open code, checked on every change</strong></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Apache-2.0 and CC BY 4.0; a page test on every pull request</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Not checked here. We judge no team.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#t410">Tab 4.10</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>Batch under one signature</strong></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">B = 22 QWS-001 proofs, computed and serialized</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">The same network constant for every SPL token: batching is the network&rsquo;s, not ours.</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#pbqp2-batch">Tab 4.12</a></td></tr>
+          </tbody></table></div>
+
+        <h4 style="margin:16px 0 6px">Batch is already in the model, and the token world batches too</h4>
+        <p>Grouping work under one envelope is old and everywhere. The forms differ, and the idea is the same. We give no figures for the others here: only what each one groups, and where its rule lives.</p>
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Batch in the token world"><table style="width:100%;border-collapse:collapse;font-size:.93em">
+          <thead><tr><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Where</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">What is grouped</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Under what</th><th scope="col" style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--panel-line)">Source</th></tr></thead>
+          <tbody>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Bitcoin &middot; payment batching</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">many payments, as outputs</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one transaction</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../sources.html#bw-1">Bitcoin Optech</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Ethereum &middot; ERC-4337 bundlers</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">user operations from many accounts</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one call to a shared entry point</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../sources.html#bw-2">ERC-4337</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Solana &middot; Jito bundles</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">several whole transactions</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one bundle, in order, all or none</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../sources.html#bw-3">Jito docs</a></td></tr>
+            <tr><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">Solana &middot; state compression</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">many records, as leaves</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one Merkle root on chain</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../sources.html#bw-4">Solana docs</a></td></tr>
+            <tr style="background:rgba(94,234,224,.06)"><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><strong>WEN &middot; QWS-001</strong></td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one-time proofs, as instructions</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top">one signature, B = 22, then a registry epoch</td><td style="padding:6px 8px;border-bottom:1px solid var(--panel-line);vertical-align:top"><a href="../lab/qws.html#pbqp2-batch">this tab</a> &middot; <a href="../sources.html#bw-5">Solana docs</a></td></tr>
+          </tbody></table></div>
+        <p>Where WEN stands among them: QWS uses the plainest form, several instructions under one signature, which every Solana transaction already allows. It adds no new mechanism. It adds the arithmetic, stated, computed and checked against the library, and a registry that closes and opens a new epoch instead of growing without end.</p>
+
+        <h4 style="margin:16px 0 6px">What this model is not, and what it confirms</h4>
+        <ul>
+          <li><strong>Not a measurement of others.</strong> An unchecked axis is unchecked, nothing more.</li>
+          <li><strong>Not a forecast.</strong> It says nothing about where any token goes.</li>
+          <li><strong>Not investment advice, and not a ranking.</strong> No points, no gaps, no &ldquo;times better&rdquo;.</li>
+          <li><strong>Confirmed and re-runnable:</strong> WEN&rsquo;s mint and freeze authority are none (Tab 3). QWS-001 and QWS-002 pass in LiteSVM, 30 of 30 (Tab 4.4). B = 22 holds against the library&rsquo;s serializer (<code>batch-constant.test.mjs</code>). The page is tested on every pull request.</li>
+        </ul>
+        <p style="margin-bottom:0"><strong>March 31, 2027, for everyone alike.</strong> Solana&rsquo;s target is recovery keys that holders register in their own wallets (<a href="../lab/qws.html#t2">Tab 2</a>). A token whose mint and freeze authority are empty has nothing to migrate, whoever it is. Each holder&rsquo;s own key is the open item, for every token alike (<a href="../lab/qws.html#t48">Tab 4.8</a>).</p>
+      </div>
+
+      <div class="lab-box" id="pbqp2-open-mind" style="border-left:6px solid #ff7a7a;margin:18px 0">
+        <h3 style="margin-top:0">A disclaimer, said plainly</h3>
+        <p>If you came here for a leaderboard, you are on the wrong page, and we are glad you stayed. We do not play &ldquo;who is better&rdquo;. We do not sort tokens into heroes and villains, and we do not hand out medals for points we invented. A chart that gives one token 0.9 and its neighbours 0.1 is not analysis: it is a mood with axes. We will not draw one.</p>
+        <p>What we do is harder and less fun to watch. We open the code, we write the arithmetic down, and we let anyone break it. If a number here is wrong, the test fails in public, and we fix it in public. That is the whole game: there is no other.</p>
+        <p style="font-size:1.08em;border-left:3px solid #f0be5a;padding-left:14px;margin:14px 0 0"><em>Where there is gravity and no oxygen, there is still a way to melt the ice. Open your mind: your WEN&hellip;</em></p>
+      </div>
+
+      <div class="lab-box" id="pbqp2-formula-cycle" style="border-left:4px solid var(--teal);margin:18px 0">
+        <h3 style="margin-top:0">The formula cycle: forward, mirror, back to the start</h3>
+        <p>Eight steps. Each has a forward line and a mirror line that takes you back. You can check every one with a pencil, and step 8 returns to step 1. Bytes: a proof adds 46, one holder&rsquo;s fixed part is 198, a transaction may hold 1,232.</p>
+        <ol style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.55;padding-left:22px">
+          <li><strong>Size.</strong> size(k) = 198 + 46k &rarr; size(22) = 198 + 1,012 = <strong>1,210</strong>.<br>Mirror: k = (size &minus; 198) / 46 = (1,210 &minus; 198) / 46 = 1,012 / 46 = <strong>22</strong>.</li>
+          <li><strong>Bound.</strong> room = 1,232 &minus; 198 = 1,034 &rarr; B = &lfloor;1,034 / 46&rfloor; = <strong>22</strong>.<br>Mirror: 46 &times; 22 = 1,012 &le; 1,034 &lt; 1,058 = 46 &times; 23.</li>
+          <li><strong>Compute.</strong> 22 &times; 1,839 = <strong>40,458</strong> units &rarr; 40,458 / 1,400,000 = 2.9%.<br>Mirror: 40,458 / 1,839 = 22. Compute does not bind; bytes do.</li>
+          <li><strong>Signatures.</strong> a 64-entry registry: &lceil;64 / 22&rceil; = <strong>3</strong> transactions.<br>Mirror: 2 &times; 22 = 44 &lt; 64 &le; 66 = 3 &times; 22.</li>
+          <li><strong>Holders.</strong> fixed(s) = 102 + 96s, B(s) = &lfloor;(1,232 &minus; fixed(s)) / 46&rfloor; &rarr; s = 1&hellip;5: <strong>22, 20, 18, 16, 14</strong>.<br>Mirror: 96 = 64 (signature) + 32 (key); fixed(1) = 102 + 96 = 198.</li>
+          <li><strong>Bytes per proof.</strong> alone 198 + 46 = 244; batched 1,210 / 22 = <strong>55</strong>.<br>Mirror: 244 / 55 &asymp; 4.4, the block space saved.</li>
+          <li><strong>Registry cycle.</strong> 0 &rarr; 22 &rarr; 44 &rarr; 64, then FULL (0x2), then a new epoch at 0.<br>Mirror: the epoch is inside the nullifier, so the same proof bytes in the new epoch are a new entry, and the old epoch stays settled.</li>
+          <li><strong>The constant.</strong> the base fee counts signatures: 22 proofs alone take 22 signatures, batched they take 1.<br>Mirror: 1 signature over 22 proofs brings you back to step 1, k = 22.</li>
+        </ol>
+        <h4 style="margin:10px 0 6px">The link to the script that checks it</h4>
+        <p style="margin-bottom:0">Each line above is produced by <code>formulaCycle()</code> in <code>lab/code/qws/batch-constant.mjs</code>. The page test reads the same box on QWS Tab 4.12 and compares every bold number with the script&rsquo;s output. <code>batch-constant.test.mjs</code> then checks the script against the Solana library&rsquo;s real serialization, and <code>qws-rs/tests-svm/qws.batch.litesvm.ts</code> runs one transaction with 22 proofs inside the Solana virtual machine. Run them with <code>node --test lab/code/qws/batch-constant.test.mjs</code> and <code>cd lab/code &amp;&amp; npx tsx qws-rs/tests-svm/qws.batch.litesvm.ts</code>. The LiteSVM run is next, on a real machine.</p>
+      </div>
+
+    <h2 id="limit">The honest limit</h2>
+    <p>Computed and serialized, not yet run: one transaction with 22 proofs in LiteSVM, and then on devnet, is the next step, on a real machine. Quantum Wen Save is an open draft, not audited and not deployed. Graphics for this post are being prepared and will be added.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save">
+      <h2 style="margin-top:0">Open the model</h2>
+      <p style="margin:0"><a href="../lab/qws.html#pbqp2-batch-world">&#9883; Quantum Wen Save, Tab 4.12: batch in the token world &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#pbqp2-batch">the batch constant</a> &middot; <a href="../lab/qws.html#pbqp2-formula-cycle">the formula cycle</a> &middot; <a href="../lab/qws.html#pbqp2-formulas">the formulas behind each view</a> &middot; <a href="../lab/qws.html#pbqp2-terms">the model&rsquo;s terms</a> &middot; <a href="../sources.html#batch-in-the-world-of-tokens-presence-not-a-ranking">sources</a></p>
+    </section>
+
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261210" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

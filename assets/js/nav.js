@@ -59,6 +59,29 @@
   }
   labSub += '</ul>';
 
+  // Quantum Wen Save: its own top-level item with its sections; open on the QWS page itself
+  var QWS_SECTIONS = [
+    ['t0', '0 · Today → March 2027'], ['t3', '3 · Safe & fixed points'], ['t44', '4.4 · RFC drafts, LiteSVM'], ['t45', '4.5 · E2Ec lamports'],
+    ['pbqp', '4.11 · P = BQP'], ['pbqp2', '4.12 · P = BQP → QWS'], ['pbqp2-batch', '4.12 · Batch constant'], ['pbqp2-batch-world', '4.12 · Batch in the token world'], ['pbqp2-terms', '4.12 · The model’s terms'], ['t7', '7 · Use in the economy']
+  ];
+  var QWS_I18N = {
+    'it': { 't0': '0 · Oggi → marzo 2027', 't3': '3 · Punti sicuri e fissi', 't44': '4.4 · Bozze RFC, LiteSVM', 't45': '4.5 · E2Ec lamport', 'pbqp2-batch': '4.12 · Costante del batch', 'pbqp2-terms': '4.12 · I termini del modello', 't7': '7 · Uso nell’economia' },
+    'zh-CN': { 't0': '0 · 从今天到2027年3月', 't3': '3 · 安全点与固定点', 't44': '4.4 · RFC 草案，LiteSVM', 't45': '4.5 · E2Ec lamport', 'pbqp2-batch': '4.12 · 批处理常数', 'pbqp2-terms': '4.12 · 模型术语', 't7': '7 · 在经济中的使用' },
+    'ko': { 't0': '0 · 오늘부터 2027년 3월까지', 't3': '3 · 안전한 지점과 고정된 지점', 't44': '4.4 · RFC 초안, LiteSVM', 't45': '4.5 · E2Ec 램포트', 'pbqp2-batch': '4.12 · 배치 상수', 'pbqp2-terms': '4.12 · 모델 용어', 't7': '7 · 경제에서의 활용' }
+  };
+  var onQws = inLab && here === 'qws.html';
+  var qwsBase = labBase + 'qws.html';
+  var qwsI18n = labAttr !== null ? QWS_I18N[docLang] : null;
+  var qwsSub = '<ul class="lab-sub" id="qws-sub">';
+  for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
+    var qid = QWS_SECTIONS[qi][0];
+    // Sections not yet translated are left out of a translated menu, so no link points nowhere
+    if (qwsI18n && qid === 'pbqp2-batch-world') continue;
+    var qlabel = (qwsI18n && qwsI18n[qid]) || QWS_SECTIONS[qi][1];
+    qwsSub += '<li><a href="' + (onQws ? '' : qwsBase) + '#' + qid + '">' + qlabel.replace(/&(?![a-z#0-9]+;)/g, '&amp;') + '</a></li>';
+  }
+  qwsSub += '</ul>';
+
   var sidebarHTML = ''
     + '<aside class="sidebar" id="site-menu" aria-label="Site menu">'
     + '  <button type="button" class="m-close" aria-label="Close menu">&times;</button>'
@@ -81,6 +104,7 @@
     + '    <ul>'
     + '      <li><a href="' + p + 'about-wen-token-wen-coin-crypto.html#wen-crypto">About Wen token, WEN coin crypto</a></li>'
     + '      <li class="has-sub' + (inLab ? ' open' : '') + '"><a href="' + labBase + 'index.html"><strong>&#9733; Wen Open Lab</strong></a><button type="button" class="sub-toggle" aria-controls="lab-sub" aria-expanded="' + (inLab ? 'true' : 'false') + '" aria-label="Show Wen Open Lab stages"></button>' + labSub + '</li>'
+    + '      <li class="has-sub' + (onQws ? ' open' : '') + '"><a href="' + qwsBase + '"><strong>&#9883; Q · Quantum Wen Save</strong></a><button type="button" class="sub-toggle" aria-controls="qws-sub" aria-expanded="' + (onQws ? 'true' : 'false') + '" aria-label="Show Quantum Wen Save sections"></button>' + qwsSub + '</li>'
     + '      <li><a href="' + p + 'quiz.html"><strong>&#10067; What do you know about Wen?</strong></a></li>'
     + '      <li><a href="' + p + 'compare-wen.html"><strong>&#9878; Compare WEN with any token</strong></a></li>'
     + '      <li><a href="' + p + 'about.html#wen-token">More about Wen ($Wen) token</a></li>'
