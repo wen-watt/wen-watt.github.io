@@ -494,9 +494,9 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-coin-one-usdt.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
-  </url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/12-batch-token-world.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/posts/solanas-wns-roadmap-how-a-meme-cat-poem.html</loc>
     <image:image>
@@ -2743,9 +2743,9 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-lab-saga-01-desert-two-suns.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.7</priority>
-  </url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/02-twenty-two.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/lab/receipt-warranty-wns.html</loc>
     <image:image>
@@ -2826,7 +2826,7 @@
   </url>
   <url>
     <loc>https://wen-watt.github.io/lab/counter.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-counter-og.png</image:loc>
@@ -2867,7 +2867,7 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-counter-shop-pizza.jpg</image:loc>
     </image:image>
-  </url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/01-one-constant.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/lab/counter-safety.html</loc>
     <lastmod>2026-11-17</lastmod>
@@ -3022,9 +3022,9 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-crypto-buy.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-10-19</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
-  </url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/16-open-constant.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/about.html</loc>
     <image:image>
@@ -3047,9 +3047,9 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/wen-w-coin-matrix-btc.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
-  </url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/09-four-mints.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/wen-coin-with-pinterest.html</loc>
     <image:image>
@@ -10352,7 +10352,7 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/compare-wen-poster-2.jpg</image:loc></image:image>
-  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/20-compare-wen.jpg</image:loc></image:image></url>
+  <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/20-compare-wen.jpg</image:loc></image:image><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/13-one-number-no.jpg</image:loc></image:image></url>
   <url>
     <loc>https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html</loc>
     <lastmod>2026-12-11</lastmod>
