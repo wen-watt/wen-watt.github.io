@@ -62,7 +62,7 @@
   // Quantum Wen Save: its own top-level item with its sections; open on the QWS page itself
   var QWS_SECTIONS = [
     ['t0', '0 · Today → March 2027'], ['t3', '3 · Safe & fixed points'], ['t44', '4.4 · RFC drafts, LiteSVM'], ['t45', '4.5 · E2Ec lamports'],
-    ['pbqp', '4.11 · P = BQP'], ['pbqp2', '4.12 · P = BQP → QWS'], ['pbqp2-batch', '4.12 · Batch constant'], ['pbqp2-batch-world', '4.12 · Batch in the token world'], ['pbqp2-terms', '4.12 · The model’s terms'], ['t7', '7 · Use in the economy']
+    ['pbqp', '4.11 · P = BQP'], ['pbqp2', '4.12 · P = BQP → QWS'], ['pbqp2-batch', '4.12 · Batch constant'], ['pbqp2-batch-world', '4.12 · Batch in the token world'], ['pbqp2-workbench-note', '4.12 · A note from the workbench'], ['pbqp2-terms', '4.12 · The model’s terms'], ['t7', '7 · Use in the economy']
   ];
   var QWS_I18N = {
     'it': { 't0': '0 · Oggi → marzo 2027', 't3': '3 · Punti sicuri e fissi', 't44': '4.4 · Bozze RFC, LiteSVM', 't45': '4.5 · E2Ec lamport', 'pbqp2-batch': '4.12 · Costante del batch', 'pbqp2-terms': '4.12 · I termini del modello', 't7': '7 · Uso nell’economia' },
@@ -76,7 +76,7 @@
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];
     // Sections not yet translated are left out of a translated menu, so no link points nowhere
-    if (qwsI18n && qid === 'pbqp2-batch-world') continue;
+    if (qwsI18n && (qid === 'pbqp2-batch-world' || qid === 'pbqp2-workbench-note')) continue;
     var qlabel = (qwsI18n && qwsI18n[qid]) || QWS_SECTIONS[qi][1];
     qwsSub += '<li><a href="' + (onQws ? '' : qwsBase) + '#' + qid + '">' + qlabel.replace(/&(?![a-z#0-9]+;)/g, '&amp;') + '</a></li>';
   }

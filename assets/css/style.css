@@ -458,7 +458,9 @@ a[data-pending]{pointer-events:none;cursor:default;opacity:.5;text-decoration:no
 
 /* ---------- Menu levels: open / close a sub-level ---------- */
 .sidebar nav.key-pages li.has-sub{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;}
-.sidebar nav.key-pages li.has-sub > a{flex:1 1 auto;min-width:0;}
+.sidebar nav.key-pages li.has-sub{flex-wrap:wrap;}
+.sidebar nav.key-pages li.has-sub > a{flex:1 1 0;min-width:0;}
+.sidebar nav.key-pages li.has-sub > .sub-toggle{flex:0 0 auto;align-self:flex-start;}
 .sidebar nav.key-pages li.has-sub > .lab-sub{flex:0 0 100%;}
 .sidebar .has-sub:not(.open) > .lab-sub{display:none;}
 .sidebar .sub-toggle{flex:0 0 auto;width:26px;height:26px;border:1px solid var(--panel-line);border-radius:6px;background:transparent;color:var(--ink-dim);cursor:pointer;position:relative;}

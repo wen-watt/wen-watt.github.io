@@ -5,10 +5,10 @@ name: QWS claims
 
 on:
   pull_request:
-    paths: ["lab/qws.html", "lab/code/**", "protocol/PUBLISH-*.md", ".github/workflows/qws-claims.yml"]
+    paths: ["lab/qws.html", "lab/code/**", "protocol/WEN_PROTOCOL.md", ".github/workflows/qws-claims.yml"]
   push:
     branches: [main]
-    paths: ["lab/qws.html", "lab/code/**", "protocol/PUBLISH-*.md", ".github/workflows/qws-claims.yml"]
+    paths: ["lab/qws.html", "lab/code/**", "protocol/WEN_PROTOCOL.md", ".github/workflows/qws-claims.yml"]
   workflow_dispatch:
 
 permissions:
