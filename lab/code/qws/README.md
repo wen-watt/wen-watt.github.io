@@ -16,6 +16,7 @@ npm run test:qws      # 25 checks
 | `pqc-size-budget.mjs` | QWS-003: whether ML-DSA signatures fit into one Solana transaction |
 | `ledger-record.mjs` | Record-keeping: a balanced, hash-linked journal and exact invoice matching |
 | `e2-fee-model.mjs` | E2Ec (E2, economy): fees in lamports per signature; effective rate r(V) = p + f/V |
+| `batch-constant.mjs` | The batch constant B: how many QWS-001 proofs one signature carries (22), from the network limits and the instruction layout; `batch-constant.test.mjs` checks it against real serialization (9 checks, needs `@solana/web3.js`) |
 | `qws.test.mjs` | All checks, including regressions for the issues found in the draft code |
 
 Rust version (Solana program, 28 checks): [`../qws-rs/`](../qws-rs/) — `cargo test`.
