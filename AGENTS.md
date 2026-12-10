@@ -28,6 +28,7 @@ php integrations/woocommerce/wen-counter-pay/tests/test-gateway.php
 php integrations/woocommerce/wen-counter-pay/tests/test-safety.php
 cd lab/code && npm install && npm test
 cd ../.. && node --test lab/code/qws/qws-claims.test.mjs   # QWS page against its sources (also on every pull request)
+node --test lab/code/qws/batch-constant.test.mjs           # QWS batch constant B = 22 against real serialization
 bash lab/code/qws-rs/scripts/run_litesvm_checks.sh   # QWS: Rust, Solana VM build, LiteSVM, compute units, page check
 ```
 

@@ -201,7 +201,7 @@ test('translations carry both Tab 0 diagrams in the English order, and Tab 4.12 
   for (const [lang, html] of Object.entries(pages)) {
     assert.deepEqual(order(html, 'utility-flow'), ['wen-facts', 'qws-001', 'qws-002', 'e2', 'holder', 'economy'], `${lang}: flow`);
     assert.deepEqual(order(html, 'road-map'), ['nist', 'solana', 'qws', 'march-2027'], `${lang}: road map`);
-    for (const id of ['pbqp2', 'pbqp2-graph', 'pbqp2-terms', 'pbqp2-dynamics-note', 'pbqp2-uniqueness']) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
+    for (const id of ['pbqp2', 'pbqp2-graph', 'pbqp2-terms', 'pbqp2-dynamics-note', 'pbqp2-uniqueness', 'pbqp2-formulas', 'pbqp2-batch']) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
     assert.ok(html.includes('<li><a href="#pbqp2">'), `${lang}: Tab 4.12 is in the section menu`);
     for (const [, id] of html.matchAll(/<a href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: link #${id} has no target`);
     assert.ok(!html.includes('class="qf"'), `${lang}: the old grid is gone`);
@@ -243,4 +243,49 @@ test('no broken internal link on any Lab page, in all four languages: files, in-
       }
     }
   assert.deepEqual(bad, []);
+});
+
+// Tab 4.12 · the batch constant: every number in the box is the script's output, and the script has its own test.
+test('Tab 4.12 · batch constant: the numbers on the page are what batch-constant.mjs computes, and no money is named', async () => {
+  const { report } = await import('./batch-constant.mjs');
+  const r = report();
+  const box = (page.match(/<div[^>]*id="pbqp2-batch"[\s\S]*?<\/div>/) ?? [''])[0];
+  const txt = box.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ');
+  const n = (x) => x.toLocaleString('en-US');
+  assert.equal(r.batch.B, 22);
+  for (const s of [`${r.useProof.perInstructionBytes} bytes`, `${r.fixedBytes} bytes`, `B = ${r.batch.B}`, `${n(r.batch.bytesAtB)} bytes`, `${n(r.batch.bytesAtBplus1)} > 1,232`,
+    `min(${r.batch.byBytes}, ${r.batch.byCompute}, ${r.batch.byTrace}) = ${r.batch.B}`, `${n(r.useProof.measuredCU.max)} compute units`, `${n(r.batch.cuAtB)} units`,
+    `${(r.efficiency.computeShareOfTxLimit * 100).toFixed(1)}%`, `B = ${r.bySigners.map((x) => x.B).join(', ')}`, `= ${r.cycle64.txToSaturate} transactions (22 + 22 + ${r.cycle64.lastTxProofs})`,
+    `${r.efficiency.signaturesPerAction.fewerTimes} times fewer signatures`, `${r.efficiency.bytesPerAction.batched} bytes per proof instead of ${r.efficiency.bytesPerAction.alone}`,
+    `${(r.efficiency.bytesPerAction.alone / r.efficiency.bytesPerAction.batched).toFixed(1)} times less block space`, 'LAMPORTS_PER_SIGNATURE', 'FULL (0x2)', 'open a new epoch, never evict', 'batch-constant.test.mjs'])
+    assert.ok(txt.includes(s), `batch box is missing "${s}"`);
+  assert.ok(!/\$|\busd\b|dollar/i.test(txt), 'the batch box names no money');
+  assert.match(txt, /not yet run/, 'computed and serialized, not yet run on a chain');
+});
+
+test('Tab 4.12 · the formulas box matches the code that draws each view', () => {
+  const sec = page.slice(page.indexOf('<section id="pbqp2"'), page.indexOf('</section>', page.indexOf('<section id="pbqp2"')));
+  const js = (sec.match(/<script>\n\(function\(\)\{[\s\S]*?<\/script>/) ?? [''])[0];
+  const box = (sec.match(/<div[^>]*id="pbqp2-formulas"[\s\S]*?<\/div>/) ?? [''])[0];
+  const pairs = [
+    ['function fR(x){return x*x*x+7;}', 'y&sup2; = x&sup3; + 7'], ['P97=97', '(mod 97)'],
+    ['var sl=(Qq.y-Pp.y)/(Qq.x-Pp.x),x3=sl*sl-Pp.x-Qq.x,y3=sl*(Pp.x-x3)-Pp.y', '&lambda;&sup2; &minus; x<sub>P</sub> &minus; x<sub>Q</sub>'],
+    ['d=1+Math.sin(th)*Math.sin(th),x=CXv+Al*Math.cos(th)/d,y=CYv+Al*Math.sin(th)*Math.cos(th)/d', 'A&middot;cos&theta; / (1 + sin&sup2;&theta;)'],
+    ['for(k=0;k<7;k++)circ(', 'For n = 7 that is 42 and 44'], ['Math.sin(t*2.0)', 'The pulse runs at 2 rad/s'], ['(t/3.2)', 'repeats every 3.2 s'], ['scl=1+ph*0.72', '1 + 0.72&middot;&phi;'],
+  ];
+  for (const [code, text] of pairs) { assert.ok(js.includes(code), `script lacks ${code}`); assert.ok(box.includes(text), `formulas box lacks ${text}`); }
+  const n = 7; assert.deepEqual([n * (n - 1), n * n - n + 2], [42, 44]);
+});
+
+test('the batch box and the formulas box, in all four languages: same formulas, B = 22, the same checks to run, no money', () => {
+  for (const [lang, html] of Object.entries(pages)) {
+    const batch = (html.match(/<div[^>]*id="pbqp2-batch"[\s\S]*?<\/div>/) ?? [''])[0];
+    const formulas = (html.match(/<div[^>]*id="pbqp2-formulas"[\s\S]*?<\/div>/) ?? [''])[0];
+    for (const s of ['B = 22', 'min(22, 761, 64) = 22', 'size(k, 1) = 198 + 46k', '&lceil;64 / 22&rceil; = 3', 'LAMPORTS_PER_SIGNATURE', 'FULL (0x2)', 'batch-constant.test.mjs', 'href="#t45"'])
+      assert.ok(batch.includes(s), `${lang}: batch box lacks ${s}`);
+    for (const s of ['y&sup2; = x&sup3; + 7', '(mod 97)', 'n(n &minus; 1)', 'n&sup2; &minus; n + 2', '1 + 0.72&middot;&phi;', 'P = BQP &rArr; ECDLP &isin; P'])
+      assert.ok(formulas.includes(s), `${lang}: formulas box lacks ${s}`);
+    assert.ok(!/\$|\busd\b|dollar|dollari|美元|달러/i.test(batch.replace(/<[^>]+>/g, ' ')), `${lang}: the batch box names no money`);
+    assert.ok(!/\$200|200 dollari|200 美元|200달러/.test(html.slice(html.indexOf('<section id="pbqp2"'), html.indexOf('</section>', html.indexOf('<section id="pbqp2"')))), `${lang}: Tab 4.12 names no dollar sum`);
+  }
 });

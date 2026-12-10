@@ -16,8 +16,11 @@ In short, from the law: trust only what can be checked, no hype, say what is mis
 
 ```bash
 # no packages, no network (this is what runs on every pull request)
-node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 21 checks
+node --test lab/code/qws/qws-claims.test.mjs     # the QWS page against its sources: 24 checks
 node --test lab/code/qws/qws.test.mjs            # the JavaScript model: 25 checks
+
+# one library (cd lab/code && npm install), also on every pull request
+node --test lab/code/qws/batch-constant.test.mjs # the batch constant B = 22 against real serialization: 9 checks
 
 # Rust
 cd lab/code/qws-rs && cargo test && cargo clippy --all-targets -- -D warnings   # 43 checks

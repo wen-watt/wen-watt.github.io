@@ -76,7 +76,7 @@
 @keyframes qwsPulse{0%,100%{box-shadow:0 0 0 0 rgba(63,208,201,.55)}50%{box-shadow:0 0 0 7px rgba(63,208,201,0)}}
 @media (prefers-reduced-motion:reduce){#qws-nav-toggle .arr{animation:none}}
 </style>
-<nav aria-label="QWS 各部分" id="qws-nav"><button aria-controls="qws-nav-list" aria-expanded="false" id="qws-nav-toggle" type="button"><span>⚛ QWS 各部分</span><span aria-hidden="true" class="arr">▾</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · 从今天到 2027 年 3 月</a></li><li><a href="#faq">? · 量子悬崖：问答</a></li><li><a href="#t1">1 · 量子事实</a></li><li><a href="#t2">2 · Solana 与后量子密码</a></li><li><a href="#t21">2.1 · WEN、JUP、SOL</a></li><li><a href="#t3">3 · 安全点与固定点</a></li><li><a href="#t4">4 · 四个模型</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · 批判性审查</a></li><li><a href="#t43">4.3 · 内部报告</a></li><li><a href="#t44">4.4 · RFC 草案</a></li><li><a href="#t45">4.5 · E2Ec lamport</a></li><li><a href="#t46">4.6 · 人人的边界</a></li><li><a href="#t47">4.7 · 我们的决定</a></li><li><a href="#t48">4.8 · 人的瞬间</a></li><li><a href="#t49">4.9 · 12月4日：P-256 与 Ed25519</a></li><li><a href="#t410">4.10 · 自我审计</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#pbqp2">4.12 · P = BQP → QWS</a></li><li><a href="#t7">7 · 在经济中的用途</a></li><li><a href="#t8">8 · 路线图</a></li><li><a href="#log">我们是怎么走到这里的</a></li><li><a href="#wen">前言：Wen</a></li></ul></nav>
+<nav aria-label="QWS 各部分" id="qws-nav"><button aria-controls="qws-nav-list" aria-expanded="false" id="qws-nav-toggle" type="button"><span>⚛ QWS 各部分</span><span aria-hidden="true" class="arr">▾</span></button><ul id="qws-nav-list"><li><a href="#t0">0 · 从今天到 2027 年 3 月</a></li><li><a href="#faq">? · 量子悬崖：问答</a></li><li><a href="#t1">1 · 量子事实</a></li><li><a href="#t2">2 · Solana 与后量子密码</a></li><li><a href="#t21">2.1 · WEN、JUP、SOL</a></li><li><a href="#t3">3 · 安全点与固定点</a></li><li><a href="#t4">4 · 四个模型</a></li><li><a href="#t41">4.1 · Shield v1</a></li><li><a href="#t42">4.2 · 批判性审查</a></li><li><a href="#t43">4.3 · 内部报告</a></li><li><a href="#t44">4.4 · RFC 草案</a></li><li><a href="#t45">4.5 · E2Ec lamport</a></li><li><a href="#t46">4.6 · 人人的边界</a></li><li><a href="#t47">4.7 · 我们的决定</a></li><li><a href="#t48">4.8 · 人的瞬间</a></li><li><a href="#t49">4.9 · 12月4日：P-256 与 Ed25519</a></li><li><a href="#t410">4.10 · 自我审计</a></li><li><a href="#pbqp">4.11 · P = BQP</a></li><li><a href="#pbqp2">4.12 · P = BQP → QWS</a></li><li><a href="#pbqp2-batch">4.12 · 批处理常数</a></li><li><a href="#t7">7 · 在经济中的用途</a></li><li><a href="#t8">8 · 路线图</a></li><li><a href="#log">我们是怎么走到这里的</a></li><li><a href="#wen">前言：Wen</a></li></ul></nav>
 <script>(function(){var n=document.getElementById('qws-nav'),b=document.getElementById('qws-nav-toggle');if(!n||!b)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){set(!n.classList.contains('open'));});n.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();</script>
 <section id="t0" style="scroll-margin-top:130px;margin:22px 0;padding:18px 20px;border:1px solid var(--panel-line);border-radius:var(--radius);background:var(--panel)">
 <p class="dyk-kicker" style="margin:0 0 4px">标签页 0 · 时间线</p><h2 style="margin-top:0">0 · 时间线：从今天到 2027 年 3 月</h2>
@@ -577,7 +577,7 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
       <p>如果一下子太多，只读这一段。我们构建并核对过的三件事——没有任何预测。</p>
       <p><strong>1 &middot; 以“没有权力”实现安全。</strong> CheckWen 实时读取 WEN 铸币账户（82 字节，主网 slot 477,517,132）：一个经典 SPL Token，没有铸币权限，也没有冻结权限。没有人——没有团队，没有窃贼，也没有量子计算机——能多印 WEN 或冻结持有者，因为根本没有可用的密钥；供应量只会减少。这是可核验的事实，不是承诺。</p>
       <p><strong>2 &middot; 公开核对的工程。</strong> 43 项 Rust 检查，LiteSVM 中 30/30（在本地运行的 Solana 虚拟机，包括实时铸币账户），模糊测试，以及带运行指纹的实测计算单元。每一次拒绝都带有精确的代码（REPLAY 0x1、FULL 0x2、NOT_WEN 0x14、WINDOW_OPEN 0xe），挑战窗口也经过测试，在精确的 slot 打开和关闭。克隆仓库，你会得到同样的结果。</p>
-      <p><strong>3 &middot; 没有统治者的规则。</strong> QWS-001，一个 nullifier：一个证明只能使用一次。QWS-002，带公开窗口和否决的 n 中取 t 批准：任何单一密钥都无法改变，不会提前，也不会在最后一刻被阻断——不是 DKG 预言机，没有 transfer hook，没有永久委托。在 Solana 上，费用固定为每个签名 5,000 lamport，一半销毁，人人相同，不是金额的一定比例（世界银行称，2025年初向家里汇款 200 美元的平均成本为 6.49%；联合国的目标是低于 3%）。</p>
+      <p><strong>3 &middot; 没有统治者的规则。</strong> QWS-001，一个 nullifier：一个证明只能使用一次。QWS-002，带公开窗口和否决的 n 中取 t 批准：任何单一密钥都无法改变，不会提前，也不会在最后一刻被阻断——不是 DKG 预言机，没有 transfer hook，没有永久委托。在 Solana 上，费用固定为每个签名 5,000 lamport，一半销毁，人人相同，不是金额的一定比例（世界银行称，2025年初向家里汇款的平均成本为 6.49%；联合国的目标是低于 3%）。</p>
       <p style="margin-bottom:0"><em>诚实的边界：</em> 开放草案——未经审计，未部署，devnet 尚未运行。没有白皮书，也没有 DKG 预言机（有时被安在我们身上、但并非我们的说法）。代码 Apache-2.0，文本 CC BY 4.0。我们不预测任何价格，也不评估任何市场。以核验建立信任：这里每个数字都有来源，也有你可以重新运行的测试。</p>
       </div>
       <p><strong>这个标签页把年鉴的两篇文章汇成一幅图。</strong>已确立的部分属于 Shor：如果 P = BQP，椭圆曲线离散对数就能在普通计算机上求解，因此曲线会被攻破——这是一个条件，不是预测，我们也不估计它的概率（<a href="#pbqp">标签页 4.11</a>）。解读是我们的：WEN 的固定事实背后没有密钥，所以在任何世界里都不受影响，而每个人唯一能掌握的杠杆，是自己密钥的暴露窗口。可以在三种视图之间切换图形。</p>
@@ -746,6 +746,35 @@ function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')w
   start();
 })();
       </script>
+      <div class="lab-box" id="pbqp2-formulas" style="border-left:4px solid var(--teal);margin:14px 0">
+        <h3 style="margin-top:0">每种视图背后的公式</h3>
+        <p>上面的每种视图都由一个公式画出，而且就是代码所用的那个公式。页面测试会同时读取脚本和这个方框，两者都无法偏离对方。</p>
+        <dl style="margin:6px 0 0;font-size:14.5px">
+          <dt style="font-weight:600;margin-top:8px">曲线 &middot; Shor</dt>
+          <dd style="margin:2px 0 0">曲线是 <code>y&sup2; = x&sup3; + 7</code>，画在实数上；它在有限域上的点 <code>y&sup2; &equiv; x&sup3; + 7 (mod 97)</code> 作为背后的点阵（与 secp256k1 形状相同）。两点 P 和 Q 给出弦的斜率 <code>&lambda; = (y<sub>Q</sub> &minus; y<sub>P</sub>) / (x<sub>Q</sub> &minus; x<sub>P</sub>)</code>，然后 <code>x<sub>R</sub> = &lambda;&sup2; &minus; x<sub>P</sub> &minus; x<sub>Q</sub></code>，<code>y<sub>R</sub> = &lambda;(x<sub>P</sub> &minus; x<sub>R</sub>) &minus; y<sub>P</sub></code>。这条直线第三次与曲线相交于 (x<sub>R</sub>, &minus;y<sub>R</sub>)，它的反射就是和 R = P + Q。重复这条规则，大约 log&#8322;k 次倍加就得到 <code>k&middot;G</code>，速度很快。从 k&middot;G 求回 k 是离散对数，这很难。</dd>
+          <dt style="font-weight:600;margin-top:8px">波 &middot; QWS（TP&ndash;TT&ndash;TF）</dt>
+          <dd style="margin:2px 0 0">已沉淀的记录只会增长：对 <code>t&#8321; &le; t&#8322;</code> 有 <code>S(t&#8321;) &sube; S(t&#8322;)</code>，所以每个纪元环的半径从不缩小。TP 是已沉淀的环，TT 是明亮的边缘，TF 是淡淡的虚线环。中心附近的环是伯努利双纽线，<code>x = A&middot;cos&theta; / (1 + sin&sup2;&theta;)</code>，<code>y = A&middot;sin&theta;&middot;cos&theta; / (1 + sin&sup2;&theta;)</code>：每一次经过都穿过中心 c 再返回。</dd>
+          <dt style="font-weight:600;margin-top:8px">桥 &middot; P = BQP &rarr; QWS</dt>
+          <dd style="margin:2px 0 0">条件是 <code>P = BQP &rArr; ECDLP &isin; P</code>：如果成立，每一种曲线签名 &sigma; &isin; {Ed25519, P-256, secp256k1} 都会被攻破。不变量是 <code>M = &empty; &and; Z = &empty; &rArr; 事实对每个 &sigma; 都成立</code>，其中 M 和 Z 是铸币权限和冻结权限（命题 2）。杠杆是 <code>E(k&#8321;) &le; E(k&#8322;) &rArr; F(E(k&#8321;)) &le; F(E(k&#8322;))</code>，对任何不减的 F 都成立（命题 1）。这个视图先构建第一行，再把它溶入第二行。</dd>
+          <dt style="font-weight:600;margin-top:8px">球面 &middot; 动态</dt>
+          <dd style="margin:2px 0 0">n 个处于一般位置的大圆相交于 <code>n(n &minus; 1)</code> 个点，把球面分成 <code>n&sup2; &minus; n + 2</code> 个区域。n = 7 时是 42 和 44。脉动为 2 rad/s，扩展每 3.2 秒重复一次（2&pi;/3.2 rad/s）。两者之比 3.2/&pi; 是无理数，所以画面永远不会完全重复。扩展的比例是 <code>1 + 0.72&middot;&phi;</code>，&phi; 是每个副本的相位。</dd>
+        </dl>
+      </div>
+      <div class="lab-box" id="pbqp2-batch" style="border-left:6px solid #c9a2ff;margin:18px 0;padding-top:14px">
+        <p class="dyk-kicker" style="margin:0 0 4px;color:#c9a2ff">标签页 4.12 &middot; 批处理常数</p>
+        <h3 style="margin-top:0">一个常数，一个签名：已经存在的批处理</h3>
+        <p><strong>常数。</strong>Solana 按<em>签名</em>计算基础费用。它不按转移的金额计算，也不按一笔交易携带的操作数量计算。这条规则固定在协议里，同一个常数也写在我们的代码中：<code>LAMPORTS_PER_SIGNATURE</code>（<a href="#t45">标签页 4.5</a>，E2Ec）。所以一个签名可以携带多个有用的操作。批处理不是我们加在 QWS 之上的东西，而是模型本来就有的性质。能放下多少个操作也不由我们选择：它取决于网络自身的限制和我们指令的形状。</p>
+        <p><strong>证明，以字节计。</strong>一个 QWS-001 证明（UseProof）由一个标签、一个 32 字节的证明和一个 8 字节的纪元组成：41 字节数据和两个账户。它让一笔交易增加 <strong>46 字节</strong>。由 s 个持有者签名的交易有一个固定部分，只有一个持有者时为 <strong>198 字节</strong>：</p>
+        <p style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:rgba(255,255,255,.03);padding:10px 12px;border-radius:10px;overflow-x:auto">size(k, s) = 1 + 64s + 3 + 1 + 32(s + 2) + 32 + 1 + 46k &nbsp;&nbsp;(字节, k &lt; 128)<br>size(k, 1) = 198 + 46k &le; 1,232 &rArr; k &le; 22.47 &rArr; <strong>B = 22</strong><br>size(22, 1) = 1,210 字节 &middot; size(23, 1) = 1,256 &gt; 1,232: 被拒绝</p>
+        <p>有三个限制，取最小者：<code>B = min(B<sub>bytes</sub>, B<sub>compute</sub>, B<sub>trace</sub>) = min(22, 761, 64) = 22</code>。起约束作用的是字节，而不是计算。22 个证明按实测最高成本每个 1,839 个计算单元，共用 40,458 个单元，只占一笔交易可用的 1,400,000 的 <strong>2.9%</strong>。多个持有者共用一笔交易时，每多一个签名者增加 64 + 32 = 96 字节，所以一到五个持有者对应 B = 22、20、18、16、14。</p>
+        <p><strong>经过核对，而非断言。</strong>一个脚本根据网络限制、程序自身的解码器和实测的计算单元报告算出 B。它自己的测试再用 Solana 库构建真实交易并序列化。对每个不超过上限的 k、以及一到五个持有者，大小公式都与库计算的字节数一致。22 个证明时交易为 1,210 字节；23 个时库本身就以“过大”拒绝。运行：<code>node --test lab/code/qws/batch-constant.test.mjs</code>（9 项检查），或用 <code>node lab/code/qws/batch-constant.mjs</code> 打印完整报告。</p>
+        <h4 style="margin:14px 0 6px">循环：饱和，运动，带着固定下来的投资组合返回</h4>
+        <p>QWS-001 的登记表就是缓冲区。它以容量 C 开启。证明不断进入，每个签名最多 B 个。当它装满 C 条记录时就饱和了，下一个证明会被按名称拒绝：<strong>FULL (0x2)</strong>。代码写明了接下来发生什么：<em>open a new epoch, never evict</em>，即开启新纪元，从不剔除。装满的登记表作为已沉淀的记录保留下来（TP，固定），下一个纪元从原点重新开始，之前的一切都被保留。nullifier 绑定纪元，所以一个循环中的证明无法在下一个循环里重放。对于我们实测的 64 条登记表，<code>&lceil;64 / 22&rceil; = 3</code> 笔交易（22 + 22 + 20）就能让它饱和。</p>
+        <p>按模型的解读（一种透镜）：每用掉一个证明，路径就延长一段；关闭的登记表就是保持被持有的部分，E1。效率这一面，即签名、字节和计算，属于 E2Ec 和工程标签页，从不属于基础路径。</p>
+        <h4 style="margin:14px 0 6px">它为经济带来什么</h4>
+        <p>同样的有用工作只需要<strong>少 22 倍的签名</strong>：每 22 个证明一个签名，而不是每个证明一个。区块空间也<strong>少 4.4 倍</strong>：每个证明 55 字节，而不是 244 字节。这两个数字都来自库自身的序列化器，不是估算。这就是最朴素意义上的效率：用更少的资源得到同样的结果。它对每个持有者都一样，因为这个常数属于网络，谁也无法调高或调低。我们直说，因为任何人都可以重新运行。</p>
+        <p style="font-size:13px;color:var(--ink-dim);margin-bottom:0"><strong>它不主张什么。</strong>这是计算和序列化的结果，还没有实际运行：在 LiteSVM 中运行一笔含 22 个证明的交易，然后在 devnet 上运行，是下一步，要在真实机器上完成。它不是 transfer hook，那在 WEN 的原始 SPL Token 上不可能存在。它也不是零费用，因为每个签名仍要支付网络的常数（标签页 4.5）。它不使用任何网络整体吞吐量的数字，也不提任何价格。开放草案，未经审计。</p>
+      </div>
       <h3>不是理论，是定理——简述</h3>
       <p>三个可核对的陈述。<strong>一：</strong>Shor 的结果（1994），针对椭圆曲线写出（2003），并针对 NIST 曲线估算了成本（2017）——按复杂度类的定义，如果 P = BQP，曲线就会被攻破。<strong>二：</strong>没有铸币权限和冻结权限的铸币账户，无法被增发或冻结；这是从实时 WEN 铸币账户读取，并在 Solana 虚拟机中核对的。<strong>三：</strong>无论攻击时间服从什么分布，更短的暴露都不会带来更多风险。<a href="../../posts/not-a-theory-a-theorem-probability-and-time-in-qws.html">完整文章（英文）&rarr;</a></p>
       <h3>一种透镜，不是定律——简述</h3>
@@ -767,6 +796,8 @@ function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')w
         <dd style="margin:2px 0 0;color:var(--ink-dim)">E 是模型唯一的计量单位；我们不给任何东西标上货币价格。E1 是托管所保存的部分。E2 是路径的长度：一次夺取会让它变长——是中心处的一次转变，不是百分比——可读作多维块中射线的二维投影。</dd>
         <dt style="font-weight:600;margin-top:10px">E2Ec——E2，经济</dt>
         <dd style="margin:2px 0 0;color:var(--ink-dim)">附着在基础 E2 上的经济（标签页 4.5）：按每个签名计算的 lamport 费用，以及有效费率 r(V) = p + f/V。成本存在于 E2Ec 和工程标签页中；基础的 E2 仍然是一条路径，不带成本。</dd>
+        <dt style="font-weight:600;margin-top:10px">B——批处理常数</dt>
+        <dd style="margin:2px 0 0;color:var(--ink-dim)">一个签名能携带多少个 QWS-001 证明：B = min(字节, 计算, 指令数) = 22（一个持有者），受 1,232 字节交易大小约束。它是计算并序列化得出的，不是一项设置（<a href="#pbqp2-batch">批处理常数</a>）。</dd>
         <dt style="font-weight:600;margin-top:10px">命题 1&ndash;3</dt>
         <dd style="margin:2px 0 0;color:var(--ink-dim)">1 &middot; 攻击风险随暴露时间不减（更短的暴露从不意味着更多风险）。2 &middot; 无密钥不变量：铸币权限和冻结权限集合为空时，这些事实在任何签名方案下都成立。3 &middot; 一次夺取会延长路径——nullifier 增加一条记录（REPLAY、FULL）——它夺不走任何东西。</dd>
         <dt style="font-weight:600;margin-top:10px">镜像，以及“一种透镜，不是定律”</dt>

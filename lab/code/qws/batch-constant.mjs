@@ -1,0 +1,107 @@
+// QWS · the batch constant B: how many QWS-001 proofs one signature can carry.
+//
+// Solana charges its base fee per signature, a constant that does not depend on the amount moved
+// or on the number of instructions a transaction carries (LAMPORTS_PER_SIGNATURE in
+// qws-rs/qws-core/src/fees.rs). So several useful actions can share one signature. How many is not a
+// setting we choose: it follows from the network's own limits and from our instruction layout.
+//
+//   B = min( floor((PACKET - fixed(s)) / per_ix),  floor(CU_TX / cu_max),  TRACE )
+//
+// PACKET 1232 bytes per transaction, CU_TX 1,400,000 compute units per transaction, TRACE 64
+// instructions per transaction; per_ix and fixed(s) come from the legacy wire format below;
+// cu_max is the largest UseProof cost measured in LiteSVM (cu-report-2026-12-05-current.json).
+// Code Apache-2.0. Not audited. A computation and a serialization check, not yet a run on a chain.
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const here = dirname(fileURLToPath(import.meta.url));
+
+/** Network limits (Solana). Each is cross-checked in batch-constant.test.mjs where a library exposes it. */
+export const NET = Object.freeze({
+  PACKET_DATA_SIZE: 1232, // bytes, the largest serialized transaction
+  SIGNATURE: 64, // bytes, ed25519 signature
+  PUBKEY: 32, // bytes
+  BLOCKHASH: 32, // bytes
+  MESSAGE_HEADER: 3, // bytes
+  MAX_COMPUTE_UNITS_PER_TX: 1_400_000,
+  MAX_INSTRUCTION_TRACE: 64, // instructions per transaction, top level and inner together
+});
+
+/** Read the per-signature constant from the Rust source, so the two never drift apart. */
+export function lamportsPerSignature() {
+  const src = readFileSync(join(here, '..', 'qws-rs', 'qws-core', 'src', 'fees.rs'), 'utf8');
+  return Number(src.match(/pub const LAMPORTS_PER_SIGNATURE: u64 = ([\d_]+);/)[1].replaceAll('_', ''));
+}
+
+/** UseProof as the program decodes it: tag u8 | proof [u8;32] | epoch u64; accounts [registry (w), sender (signer)]. */
+export const USE_PROOF = Object.freeze({ data: 1 + 32 + 8, accounts: 2 });
+
+/** compact-u16 ("shortvec") length prefix used by the Solana wire format. */
+export const shortvec = (n) => (n < 0x80 ? 1 : n < 0x4000 ? 2 : 3);
+
+/** Bytes one UseProof adds to a legacy message: program index, account list, data. */
+export const perInstruction = () => 1 + shortvec(USE_PROOF.accounts) + USE_PROOF.accounts + shortvec(USE_PROOF.data) + USE_PROOF.data;
+
+/**
+ * Serialized size of one legacy transaction carrying k UseProof instructions signed by s holders
+ * (each holder signs for their own proofs; the first holder pays). Account keys: s signers,
+ * the registry, the program.
+ */
+export function txSize(k, s = 1) {
+  const keys = s + 2;
+  return shortvec(s) + NET.SIGNATURE * s + NET.MESSAGE_HEADER + shortvec(keys) + NET.PUBKEY * keys + NET.BLOCKHASH + shortvec(k) + k * perInstruction();
+}
+
+/** The largest measured UseProof cost, from the LiteSVM report the page already cites. */
+export function measuredUseProof() {
+  const r = JSON.parse(readFileSync(join(here, '..', 'qws-rs', 'tests-svm', 'cu-report-2026-12-05-current.json'), 'utf8'));
+  const u = r.summary.find((x) => x.instruction === 'UseProof');
+  return { min: u.min, median: u.median, max: u.max, runs: u.runs, capacity: 64, fingerprint: r.fingerprint };
+}
+
+/** B for s signing holders: the three limits, and which one binds. */
+export function batchConstant(s = 1) {
+  const cu = measuredUseProof();
+  let byBytes = 0;
+  while (txSize(byBytes + 1, s) <= NET.PACKET_DATA_SIZE) byBytes++;
+  const byCompute = Math.floor(NET.MAX_COMPUTE_UNITS_PER_TX / cu.max);
+  const byTrace = NET.MAX_INSTRUCTION_TRACE;
+  const B = Math.min(byBytes, byCompute, byTrace);
+  const binds = B === byBytes ? 'bytes' : B === byCompute ? 'compute' : 'trace';
+  return { s, B, byBytes, byCompute, byTrace, binds, bytesAtB: txSize(B, s), bytesAtBplus1: txSize(B + 1, s), cuAtB: B * cu.max };
+}
+
+/** The cycle of one registry of capacity C: transactions to saturate it, then FULL (0x2), then a new epoch. */
+export function cycle(C, s = 1) {
+  const { B } = batchConstant(s);
+  return { C, B, txToSaturate: Math.ceil(C / B), lastTxProofs: C - B * (Math.ceil(C / B) - 1), nextProof: 'refused by name: FULL (0x2); open a new epoch, never evict' };
+}
+
+/** Efficiency without any price: signatures, bytes and compute per useful action. */
+export function efficiency(s = 1) {
+  const b = batchConstant(s);
+  const alone = txSize(1, 1);
+  return {
+    signaturesPerAction: { alone: 1, batched: s / b.B, fewerTimes: b.B / s },
+    bytesPerAction: { alone, batched: b.bytesAtB / b.B },
+    computeShareOfTxLimit: b.cuAtB / NET.MAX_COMPUTE_UNITS_PER_TX,
+  };
+}
+
+export function report() {
+  const cu = measuredUseProof();
+  const one = batchConstant(1);
+  return {
+    constant: { name: 'LAMPORTS_PER_SIGNATURE', value: lamportsPerSignature(), meaning: 'the base fee is counted per signature, not per amount and not per instruction' },
+    network: NET,
+    useProof: { ...USE_PROOF, perInstructionBytes: perInstruction(), measuredCU: cu },
+    fixedBytes: txSize(0, 1),
+    batch: one,
+    bySigners: [1, 2, 3, 4, 5].map((s) => { const b = batchConstant(s); return { s, B: b.B, binds: b.binds }; }),
+    cycle64: cycle(64, 1),
+    efficiency: efficiency(1),
+  };
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(JSON.stringify(report(), null, 2));
