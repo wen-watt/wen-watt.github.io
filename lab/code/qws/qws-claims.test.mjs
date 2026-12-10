@@ -260,7 +260,8 @@ test('Tab 4.12 · batch constant: the numbers on the page are what batch-constan
     `${(r.efficiency.bytesPerAction.alone / r.efficiency.bytesPerAction.batched).toFixed(1)} times less block space`, 'LAMPORTS_PER_SIGNATURE', 'FULL (0x2)', 'open a new epoch, never evict', 'batch-constant.test.mjs'])
     assert.ok(txt.includes(s), `batch box is missing "${s}"`);
   assert.ok(!/\$|\busd\b|dollar/i.test(txt), 'the batch box names no money');
-  assert.match(txt, /not yet run/, 'computed and serialized, not yet run on a chain');
+  assert.match(txt, /computed and serialized; the run of one transaction with 22 proofs in LiteSVM, and then on devnet, is the next step/, 'computed and serialized; the chain run is next');
+  assert.match(txt, /welcome to the world of WEN/);
 });
 
 test('Tab 4.12 · the formulas box matches the code that draws each view', () => {
