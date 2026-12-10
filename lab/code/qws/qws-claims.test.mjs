@@ -14,7 +14,7 @@ const code = join(here, '..');                       // lab/code
 const root = join(code, '..', '..');                 // site root
 const svm = join(code, 'qws-rs', 'tests-svm');
 const page = readFileSync(join(root, 'lab', 'qws.html'), 'utf8');
-const article = readFileSync(join(root, 'protocol', 'PUBLISH-11-QWS.md'), 'utf8');
+const protocol = readFileSync(join(root, 'protocol', 'WEN_PROTOCOL.md'), 'utf8');
 const json = (f) => JSON.parse(readFileSync(join(svm, f), 'utf8'));
 const fmt = (n) => (typeof n === 'bigint' ? n : Number(n)).toLocaleString('en-US');
 
@@ -57,8 +57,11 @@ test('current build: every CU number in the table on the page comes from the rep
   assert.ok(page.includes(`Propose with 5 signatures, ${fmt(s.Propose.max)} CU`), 'the "Limits" line is stale');
 });
 
-test('the dev.to and Hashnode article carries the current fingerprint', () => {
-  assert.ok(article.includes(json('cu-report-2026-12-05-current.json').fingerprint));
+test('the public protocol carries the current fingerprint and program size (the open constant)', () => {
+  const r = json('cu-report-2026-12-05-current.json');
+  assert.ok(protocol.includes(r.fingerprint));
+  assert.ok(protocol.includes(r.program_bytes.toLocaleString('en-US') + ' bytes'));
+  assert.ok(protocol.includes('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'));
 });
 
 test('the pinned WEN snapshot decodes to the facts the page states', () => {
