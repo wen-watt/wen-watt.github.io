@@ -47,3 +47,9 @@ Two readers reviewed Model 3 and found two gaps. Thank you.
    rejects it.
 
 Earlier walkthroughs, articles and videos mention 37 checks; that was the count before this fix.
+
+## Dependency audit (December 11, 2026)
+
+`npm audit` went from 9 findings to 3. `package.json` overrides `uuid` (^11.1.1) and `stream-json` (^3.9.0) inside `jayson`, the RPC client of `@solana/web3.js` 1.x. All checks pass with the overrides.
+
+The 3 that remain are one package, `bigint-buffer` (high, buffer overflow in `toBigIntLE`). It comes in through `@solana/spl-token` → `@solana/buffer-layout-utils`, and no patched version exists. It runs only in these local tests and scripts: nothing in it is shipped to the site, and nothing here feeds it untrusted input. Do not run `npm audit fix --force`, because it would downgrade `spl-token` and break the tests. It goes away when the Lab moves to `@solana/kit` for token layouts.

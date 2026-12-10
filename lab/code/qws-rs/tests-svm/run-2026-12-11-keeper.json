@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "machine": "keeper's computer (macOS, Apple Silicon): rustc 1.100.1, cargo 1.100.1, solana-cli 4.4.2 (Agave), Node 26.13.1",
+  "machine": "Alexwoogo's computer (macOS, Apple Silicon): rustc 1.100.1, cargo 1.100.1, solana-cli 4.4.2 (Agave), Node 26.13.1",
   "source": "Transcribed from the unedited console output of run_litesvm_checks.sh, qws.batch.litesvm.ts and read-mints.ts. The JSON reports those scripts wrote stay on that machine.",
   "rust": { "passed": 43, "of": 43, "parts": { "core": 24, "fuzz": 6, "host": 6, "spl_layout": 7 } },
   "program_bytes": 37648,
