@@ -7,6 +7,10 @@
 
 ---
 
+
+![Wen waves over a lagoon with an island of waterfalls while children watch.](../wen-media-f/qws/batch/16-open-constant.jpg)
+*The open constant: the facts, and how to check each one. Art of Wen, made with AI tools.*
+
 ## 0 · The constant: facts that do not change, read live from the chain
 
 | Fact | Value |

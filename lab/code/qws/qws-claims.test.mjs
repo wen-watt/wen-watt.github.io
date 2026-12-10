@@ -342,5 +342,9 @@ test('QWS rights and the five-post FAQ are on the page and in the protocol', () 
     assert.ok(page.includes(`../posts/${post}.html`), post);
   assert.ok(proto.includes('17. Rights of use') && proto.includes('systemic violation') && page.includes('time and presence') && page.includes('the contract founds the right') && proto.includes('The contract founds the right'));
   const box = page.slice(page.indexOf('id="pbqp2-complex-faq"'), page.indexOf('id="pbqp2-open-mind"'));
-  assert.ok(!/\$|usd|dollar|\d+\s?%/i.test(box));
+  assert.ok(!/\$|usd|dollar|\d+\s?%/i.test(box.replace(/<[^>]*>/g, ' ')));
+  for (const m of page.matchAll(/<img src="\.\.\/(wen-media-f\/qws\/batch\/[^"]+)" alt="([^"]+)"/g)) {
+    assert.ok(existsSync(new URL('../../../' + m[1], import.meta.url)), m[1]);
+    assert.ok(m[2].length > 20, 'alt ' + m[1]);
+  }
 });

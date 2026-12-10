@@ -1,0 +1,162 @@
+[
+ {
+  "file": "wen-media-f/qws/batch/01-one-constant.jpg",
+  "square": "wen-media-f/qws/batch/01-one-constant-sq.jpg",
+  "title": "One constant, one signature",
+  "fact": "The fee is set per signature, not per amount.",
+  "alt": "Wen the astronaut cat waves beside a pink robot cat and a boy in a yellow helmet above a city of waterfalls and spires.",
+  "where": "QWS 4.12 #pbqp2-batch (hero) · OG of batch post"
+ },
+ {
+  "file": "wen-media-f/qws/batch/02-twenty-two.jpg",
+  "square": "wen-media-f/qws/batch/02-twenty-two-sq.jpg",
+  "title": "Twenty-two",
+  "fact": "B = 22 proofs fit under one signature. Proofs per signature: B = 22.",
+  "alt": "Wen points to the sky while elves and children look up together among crystal towers.",
+  "where": "4.12 batch · post"
+ },
+ {
+  "file": "wen-media-f/qws/batch/03-23rd-does-not-fit.jpg",
+  "square": "wen-media-f/qws/batch/03-23rd-does-not-fit-sq.jpg",
+  "title": "The 23rd does not fit",
+  "fact": "The transaction has a hard size limit. 22 proofs: 1,210 B · OK. 23 proofs: 1,256 B · REFUSED.",
+  "alt": "Wen waves among crystal towers and floating islands while elves with butterfly wings, children and eagles look on.",
+  "where": "4.12 batch"
+ },
+ {
+  "file": "wen-media-f/qws/batch/04-ran-not-promised.jpg",
+  "square": "wen-media-f/qws/batch/04-ran-not-promised-sq.jpg",
+  "title": "Ran, not promised",
+  "fact": "Tested in LiteSVM, not just described. Tests: 6/6 PASS. Compute: 38,913 CU · 2.8%.",
+  "alt": "Wen smiles and points ahead on a glowing path of light through a sky city, a pink robot cat behind him.",
+  "where": "4.12 batch · Tab 4.4"
+ },
+ {
+  "file": "wen-media-f/qws/batch/05-the-cycle.jpg",
+  "square": "wen-media-f/qws/batch/05-the-cycle-sq.jpg",
+  "title": "The cycle",
+  "fact": "0 → 22 → 44 → 64 → FULL → new epoch.",
+  "alt": "The boy in the yellow helmet points along a spiral of light through the galaxies while Wen and a pink robot cat follow.",
+  "where": "4.12 formula cycle"
+ },
+ {
+  "file": "wen-media-f/qws/batch/06-never-evict.jpg",
+  "square": "wen-media-f/qws/batch/06-never-evict-sq.jpg",
+  "title": "Never evict",
+  "fact": "A full registry is never cleared. It opens a new epoch.",
+  "alt": "Wen waves at floating islands and airships in the clouds at sunset while children watch.",
+  "where": "Tab 4.4 · 4.12"
+ },
+ {
+  "file": "wen-media-f/qws/batch/07-presence-not-ranking.jpg",
+  "square": "wen-media-f/qws/batch/07-presence-not-ranking-sq.jpg",
+  "title": "Presence, not a ranking",
+  "fact": "Five axes are read side by side. No score.",
+  "alt": "Wen, a pink robot cat and the boy in the yellow helmet among waterfalls and crystal towers under a ring of light.",
+  "where": "4.12 batch-world · post"
+ },
+ {
+  "file": "wen-media-f/qws/batch/08-no-key-facts.jpg",
+  "square": "wen-media-f/qws/batch/08-no-key-facts-sq.jpg",
+  "title": "No-key facts",
+  "fact": "Read on the live mint, not taken on trust. Mint authority: NONE. Freeze authority: NONE.",
+  "alt": "Wen waves in a snowy kingdom of ice under the northern lights, with children beside him.",
+  "where": "Tab 3 · Compare WEN"
+ },
+ {
+  "file": "wen-media-f/qws/batch/09-four-mints.jpg",
+  "square": "wen-media-f/qws/batch/09-four-mints-sq.jpg",
+  "title": "Four mints, read the same way",
+  "fact": "WEN · BONK · POPCAT · WIF: original SPL, no keys. Read on Dec 11.",
+  "alt": "Crystal, sky city and nebula side by side, with Wen, a pink robot cat and the boy in the yellow helmet.",
+  "where": "4.12 map · Compare"
+ },
+ {
+  "file": "wen-media-f/qws/batch/10-fee-does-not-grow.jpg",
+  "square": "wen-media-f/qws/batch/10-fee-does-not-grow-sq.jpg",
+  "title": "A fee that does not grow",
+  "fact": "Fixed per signature. Never a share of the amount.",
+  "alt": "Wen waves in a meadow beside cottages with round roofs while children stand around him.",
+  "where": "Tab 4.5 (E2Ec) · Tab 7"
+ },
+ {
+  "file": "wen-media-f/qws/batch/11-e2-e2ec.jpg",
+  "square": "wen-media-f/qws/batch/11-e2-e2ec-sq.jpg",
+  "title": "E2 and E2Ec",
+  "fact": "E2 is the path. E2Ec is the fee.",
+  "alt": "Wen waves along winding rivers of light between floating islands, a pink robot cat and the boy flying nearby.",
+  "where": "Tab 4.5 · 4.12 terms"
+ },
+ {
+  "file": "wen-media-f/qws/batch/12-batch-token-world.jpg",
+  "square": "wen-media-f/qws/batch/12-batch-token-world-sq.jpg",
+  "title": "Batch in the token world",
+  "fact": "BTC outputs · ERC-4337 · Jito · compression · QWS.",
+  "alt": "Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds between them in a sky city.",
+  "where": "4.12 batch-world"
+ },
+ {
+  "file": "wen-media-f/qws/batch/13-one-number-no.jpg",
+  "square": "wen-media-f/qws/batch/13-one-number-no-sq.jpg",
+  "title": "One number? No",
+  "fact": "Five axes stay five. They are never added up.",
+  "alt": "Wen, a pink robot cat and the boy glide over crystal towers along trails of light.",
+  "where": "4.12 · Compare WEN"
+ },
+ {
+  "file": "wen-media-f/qws/batch/14-three-tenses.jpg",
+  "square": "wen-media-f/qws/batch/14-three-tenses-sq.jpg",
+  "title": "Three tenses",
+  "fact": "TP settled · TT present · TF next.",
+  "alt": "Three lands in one scene, waterfalls, a glowing forest and fire, with Wen in the middle.",
+  "where": "4.12 honest limits · Tab 0"
+ },
+ {
+  "file": "wen-media-f/qws/batch/15-march-31-2027.jpg",
+  "square": "wen-media-f/qws/batch/15-march-31-2027-sq.jpg",
+  "title": "March 31, 2027 for everyone",
+  "fact": "Authorities are empty: nothing to migrate.",
+  "alt": "Wen walks beneath fiery eagles in flight, a pink robot cat beside him.",
+  "where": "Tab 2 · Tab 0"
+ },
+ {
+  "file": "wen-media-f/qws/batch/16-open-constant.jpg",
+  "square": "wen-media-f/qws/batch/16-open-constant-sq.jpg",
+  "title": "The open constant",
+  "fact": "The facts, and how to check each one.",
+  "alt": "Wen waves over a lagoon with an island of waterfalls while children watch.",
+  "where": "protocol README · home"
+ },
+ {
+  "file": "wen-media-f/qws/batch/17-spot-a-clone.jpg",
+  "square": "wen-media-f/qws/batch/17-spot-a-clone-sq.jpg",
+  "title": "How to spot a clone",
+  "fact": "Wrong mint · no tests · fingerprint mismatch · a request for your seed.",
+  "alt": "A row of identical cat figures in knitted purple suits stands with children and elves under falling green code.",
+  "where": "FAQ · Tab 3 · home"
+ },
+ {
+  "file": "wen-media-f/qws/batch/18-check-it-yourself.jpg",
+  "square": "wen-media-f/qws/batch/18-check-it-yourself-sq.jpg",
+  "title": "Check it yourself",
+  "fact": "Welcome to the world of WEN.",
+  "alt": "A cat figure in a purple knitted suit leads children and elves across a bridge of light toward a glowing portal.",
+  "where": "4.12 workbench note · post"
+ },
+ {
+  "file": "wen-media-f/qws/batch/19-gravity-without-oxygen.jpg",
+  "square": "wen-media-f/qws/batch/19-gravity-without-oxygen-sq.jpg",
+  "title": "Gravity without oxygen",
+  "fact": "An aphorism: open your mind.",
+  "alt": "Wen waves in a night forest of crystals under a ringed planet, children beside him.",
+  "where": "4.12 open-mind"
+ },
+ {
+  "file": "wen-media-f/qws/batch/20-compare-wen.jpg",
+  "square": "wen-media-f/qws/batch/20-compare-wen-sq.jpg",
+  "title": "Compare WEN, five axes",
+  "fact": "Axes 1 and 5 are read live for any token.",
+  "alt": "Wen waves in a desert of rainbow crystals under a pearl moon.",
+  "where": "compare-wen.html"
+ }
+]
