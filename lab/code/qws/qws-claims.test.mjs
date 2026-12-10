@@ -333,3 +333,14 @@ test('Tab 4.12 · from the sketch to the constant: the numbers are derivation();
   assert.ok((faq.match(/<summary|\?/g) || []).length >= 12);
   assert.ok(!/\$|\busd\b|dollar|\d+(\.\d+)?\s*%/i.test(faq), 'no money, no percentages in the answers');
 });
+
+test('QWS rights and the five-post FAQ are on the page and in the protocol', () => {
+  const page = readFileSync(new URL('../../qws.html', import.meta.url), 'utf8');
+  const proto = readFileSync(new URL('../../../protocol/WEN_PROTOCOL.md', import.meta.url), 'utf8');
+  assert.ok(page.includes('id="qws-rights"') && page.includes('id="pbqp2-complex-faq"'));
+  for (const post of ['batch-in-the-world-of-tokens-presence-not-a-ranking','not-a-theory-a-theorem-probability-and-time-in-qws','ultimate-solana-token-2022-and-wen-compliance-and-testing','verified-chain-wen-spl-token-wns-token-2022','w-coin-wen-crypto-coin-expanding-the-gates'])
+    assert.ok(page.includes(`../posts/${post}.html`), post);
+  assert.ok(proto.includes('17. Rights of use'));
+  const box = page.slice(page.indexOf('id="pbqp2-complex-faq"'), page.indexOf('id="pbqp2-open-mind"'));
+  assert.ok(!/\$|usd|dollar|\d+\s?%/i.test(box));
+});
