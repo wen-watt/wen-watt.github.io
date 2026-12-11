@@ -108,6 +108,7 @@ test('NN computed core: every value has a mirror, and the CU comes from the keep
   assert.equal(nn.lane, 55);
   assert.equal(nn.bytes, 55);
   assert.equal(nn.cu.toFixed(1), '1768.8');
+  assert.equal(nn.e2ecPerProof.toFixed(2), '227.27');
   assert.equal(nn.tau, 3);
   assert.deepEqual(nn.settled, [64, 128, 192]);
   for (const [k, v] of Object.entries(nn.mirrors)) assert.ok(v, 'mirror ' + k);
