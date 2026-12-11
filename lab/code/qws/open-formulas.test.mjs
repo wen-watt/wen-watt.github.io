@@ -129,12 +129,13 @@ test('QWS NN: block and post carry the aphorism as an aphorism, the conclusion t
   const lean = read('../qws-lean/QWS.lean');
   const nn = page.slice(page.indexOf('id="qws-nn"'), page.indexOf('<div class="lab-box"', page.indexOf('id="qws-nn"') + 5));
   for (const doc of [nn, post]) {
-    assert.ok(doc.includes('Kept strictly as an aphorism'));
+    assert.ok(doc.includes('NN is no longer an aphorism'));
+    assert.ok(doc.includes('id="nn-core"') && doc.includes('18.18 ms') && doc.includes('55 per second') && doc.includes('1,768.8'));
     assert.ok(doc.includes('as deep as a biological mind and a digital mind can know in the present'));
     assert.ok(doc.includes('Hasta la vista'));
     assert.ok(doc.includes('id="nn-checker"'));
     for (const t of doc.matchAll(/<code>([a-z_0-9]+)<\/code>/g)) {
-      if (/^(no_replay|never_evict|capture|batch_bound|size_22|refuses_23|fill_cycle|tau_3)$/.test(t[1])) assert.ok(lean.includes(`theorem ${t[1]}`), t[1]);
+      if (/^(no_replay|never_evict|capture|batch_bound|size_22|refuses_23|fill_cycle|tau_3|exposure)$/.test(t[1])) assert.ok(lean.includes(`theorem ${t[1]}`), t[1]);
     }
     for (const p of doc.matchAll(/<code>(lab\/code\/[^<]+)<\/code>/g)) assert.ok(existsSync(new URL('../../../' + p[1], import.meta.url)), p[1]);
     for (const a of doc.matchAll(/sources\.html#(bw-\d)/g)) assert.ok(sources.includes(`id="${a[1]}"`), a[1]);

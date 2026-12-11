@@ -124,6 +124,38 @@ export function derivation(C = 64, epochs = 3) {
   return { C, B, tau, fill, settled, signaturesPerEpoch: tau, signaturesAlonePerEpoch: C, monotone: settled.every((x, i) => i === 0 || x >= settled[i - 1]) };
 }
 
+/**
+ * NN, Not Now: the computed core of the moment a proof becomes the past.
+ * The NN event of a proof p is the slot s* of the transaction that inserts p's nullifier:
+ * TF before s*, TT at s*, TP after. Its four properties are proved in Lean
+ * (no_replay, never_evict, capture, fill_cycle). The divisor that catches the moment is B.
+ *   share    = slotMs / B        a share of one slot per proof (accounting, from a declared input)
+ *   lane     = B / (slotMs/1000) proofs per second on one signature lane, one batch per slot
+ *   bytes    = size(B) / B       bytes per proof in a full batch
+ *   cu       = measured / B      compute units per proof, measured on the keeper's machine
+ *   fee      = 1 / B             the share of one signature (one fee) carried by each proof
+ * slotMs is a model input (400 ms), not a measurement; share and lane inherit that status.
+ */
+export function nnConstant(slotMs = 400, measured22 = 38913, C = 64) {
+  const { B } = batchConstant(1);
+  const share = slotMs / B;
+  const lane = B / (slotMs / 1000);
+  const bytes = txSize(B, 1) / B;
+  const cu = measured22 / B;
+  const tau = Math.ceil(C / B);
+  return {
+    B, slotMs, share, lane, bytes, cu, feeShare: 1 / B, C, tau, settled: [1, 2, 3].map((n) => n * C),
+    mirrors: {
+      share: Math.round(share * B * 1e9) / 1e9 === slotMs,
+      lane: Math.round(lane * (slotMs / 1000) * 1e9) / 1e9 === B,
+      bytes: bytes * B === txSize(B, 1),
+      cu: Math.round(cu * B * 1e6) / 1e6 === measured22,
+      fee: Math.round((1 / B) * B * 1e12) / 1e12 === 1,
+      epoch: (tau - 1) * B < C && C <= tau * B,
+    },
+  };
+}
+
 export function report() {
   const cu = measuredUseProof();
   const one = batchConstant(1);
