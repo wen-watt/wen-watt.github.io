@@ -120,6 +120,7 @@
   - a formula cycle anyone can check by hand, and a note from the workbench;
   - December 11, 2026, on the keeper's machine: Rust 43/43, LiteSVM 30/30 on the live mint (slot 479,957,599; supply 72,755,197,702,703,670, down by 16,603,137,656 base units since the pinned snapshot), the same fingerprint `e3727821…`, the batch run 6/6, and a read-only reading of four mints (record: `lab/code/qws-rs/tests-svm/run-2026-12-11-keeper.json`).
   - December 11, 2026, on the keeper's machine: QWS in Lean 4.36.0 proved, `lake build` successful, standard axioms only (record: `lab/code/qws-lean/run-2026-12-11-keeper.json`).
+  - December 11, 2026, second keeper build: NN theorems `nn_bytes_per_proof`, `nn_lane`, `nn_epoch_between` proved (no axioms); post-quantum overlay test 3 of 3 with real Falcon-512 and ML-DSA-44 signatures.
 
 ## 6 · Next
 

@@ -5,13 +5,62 @@
   "command": "lake build && lake env lean Axioms.lean",
   "build": "Build completed successfully (4 jobs).",
   "axioms": {
-    "QWS.batch_bound": ["propext", "Quot.sound"],
-    "QWS.no_replay": ["propext", "Classical.choice", "Quot.sound"],
-    "QWS.never_evict": ["propext", "Classical.choice", "Quot.sound"],
-    "QWS.capture": ["propext", "Classical.choice", "Quot.sound"],
-    "QWS.exposure": []
+    "QWS.batch_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "QWS.no_replay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QWS.never_evict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QWS.capture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QWS.exposure": [],
+    "QWS.nn_bytes_per_proof": [],
+    "QWS.nn_lane": [],
+    "QWS.nn_epoch_between": []
   },
-  "theorems": ["fits_22", "size_22", "refuses_23", "batch_bound", "holders_bound", "holders_table", "fill_cycle", "tau_3", "no_replay", "full_refuses", "never_evict", "capture", "exposure"],
+  "theorems": [
+    "fits_22",
+    "size_22",
+    "refuses_23",
+    "batch_bound",
+    "holders_bound",
+    "holders_table",
+    "fill_cycle",
+    "tau_3",
+    "no_replay",
+    "full_refuses",
+    "never_evict",
+    "capture",
+    "exposure",
+    "nn_bytes_per_proof",
+    "nn_lane",
+    "nn_epoch_between"
+  ],
   "sorry": 0,
-  "note": "Every theorem in QWS.lean passed the Lean kernel; only the standard axioms appear."
+  "note": "Every theorem in QWS.lean passed the Lean kernel; only the standard axioms appear.",
+  "runs": [
+    {
+      "run": 2,
+      "command": "bash lab/code/qws-lean/check.sh",
+      "build": "Build completed successfully (4 jobs).",
+      "result": "OK: built, standard axioms only, no sorry, native_decide, new axiom, implemented_by or extern",
+      "added": [
+        "nn_bytes_per_proof",
+        "nn_lane",
+        "nn_epoch_between"
+      ],
+      "pq_overlay": "node --test qws/pq-overlay.test.mjs: 3 of 3 (Falcon-512 666 bytes and ML-DSA-44 2,420 bytes, real signatures over a 7-proof batch digest, verified)"
+    }
+  ]
 }

@@ -187,3 +187,13 @@ test('QWS-NN-2: zero period, four vectors and the post-quantum overlay are on th
   assert.equal(overlay('Falcon-512').B, 7);
   assert.equal(overlay('ML-DSA-44').fitsAtAll, false);
 });
+
+test('NN theorems proved in the second keeper build, need no axioms, and the page says so', () => {
+  const run = JSON.parse(read('../qws-lean/run-2026-12-11-keeper.json'));
+  for (const n of ['nn_bytes_per_proof', 'nn_lane', 'nn_epoch_between']) {
+    assert.deepEqual(run.axioms['QWS.' + n], []);
+    assert.ok(run.theorems.includes(n));
+  }
+  assert.match(run.runs.at(-1).result, /^OK: built, standard axioms only/);
+  assert.ok(page.includes('the keeper&rsquo;s second build on December 11, 2026 passed'));
+});
