@@ -1019,6 +1019,124 @@ function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')w
       <div class="qws-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0"><figure class="qws-card" style="margin:0"><img src="../wen-media-f/qws/batch/07-presence-not-ranking.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet among waterfalls and crystal towers under a ring of light." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Presence, not a ranking.</strong> Five axes are read side by side. No score. · Art of Wen, made with AI tools.</figcaption></figure><figure class="qws-card" style="margin:0"><img src="../wen-media-f/qws/batch/09-four-mints.jpg" alt="Crystal, sky city and nebula side by side, with Wen, a pink robot cat and the boy in the yellow helmet." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Four mints, read the same way.</strong> WEN · BONK · POPCAT · WIF: original SPL, no keys. Read on Dec 11. · Art of Wen, made with AI tools.</figcaption></figure><figure class="qws-card" style="margin:0"><img src="../wen-media-f/qws/batch/12-batch-token-world.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds between them in a sky city." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Batch in the token world.</strong> BTC outputs · ERC-4337 · Jito · compression · QWS. · Art of Wen, made with AI tools.</figcaption></figure><figure class="qws-card" style="margin:0"><img src="../wen-media-f/qws/batch/13-one-number-no.jpg" alt="Wen, a pink robot cat and the boy glide over crystal towers along trails of light." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>One number? No.</strong> Five axes stay five. They are never added up. · Art of Wen, made with AI tools.</figcaption></figure><figure class="qws-card" style="margin:0"><img src="../wen-media-f/qws/batch/14-three-tenses.jpg" alt="Three lands in one scene, waterfalls, a glowing forest and fire, with Wen in the middle." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Three tenses.</strong> TP settled · TT present · TF next. · Art of Wen, made with AI tools.</figcaption></figure></div>
 </div>
 
+      <div class="lab-box" id="pbqp2-closed-eyes" style="border-left:6px solid #f0be5a;margin:18px 0">
+        <p class="dyk-kicker" style="margin:0 0 4px;color:#f0be5a">Tab 4.12 &middot; a second reading</p>
+        <h3 style="margin-top:0">Batch in WEN with closed eyes</h3>
+        <p>The same logic, read by another model, like a meteor across the page: if you closed your eyes and only listened, this is what the batch would say.</p>
+        <h4>1. The batch constant became a number: B = 22</h4>
+        <p>Not an idea but an engineering quantity, taken from Solana's own limits:</p>
+        <ul>
+          <li>Transaction limit: 1,232 bytes.</li>
+          <li>Fixed part for one holder: 198 bytes (signature, header, three account keys, blockhash, length prefixes).</li>
+          <li>One proof: 46 bytes (program index, two account indexes, tag, 32-byte proof, epoch).</li>
+          <li>&lfloor;(1,232 &minus; 198) / 46&rfloor; = &lfloor;1,034 / 46&rfloor; = 22.</li>
+        </ul>
+        <p>This is not a choice. It is a limit of the network, and the program computes it.</p>
+        <h4>2. The saturation cycle</h4>
+        <p><code>0 &rarr; 22 &rarr; 44 &rarr; 64 (FULL, 0x2) &rarr; a new epoch</code>. Capacity 64; &lceil;64 / 22&rceil; = 3 transactions to fill it. FULL removes nothing: the old epoch stays as a settled record. This is the buffer from our first sketches: gather, saturate, settle, return.</p>
+        <h4>3. Presence, not a ranking</h4>
+        <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>Axis</th><th>Question</th><th>WEN</th></tr></thead>
+          <tbody>
+            <tr><td>Post-quantum</td><td>Is there no key that controls the token?</td><td>Mint authority none, freeze authority none</td></tr>
+            <tr><td>Architectural</td><td>Is a replay refused by name? Are rule changes public?</td><td>QWS-001 (REPLAY 0x1), QWS-002 (t of n, a window and a veto)</td></tr>
+            <tr><td>Institutional</td><td>Can an organisation accept it with its own check?</td><td>Wen Counter, a receive-only checkout</td></tr>
+            <tr><td>Social</td><td>Is the code open and checked on every change?</td><td>Apache-2.0, 43 Rust checks, the page test on every pull request</td></tr>
+            <tr><td>Economic</td><td>Is the fee fixed per signature, not a share of the amount?</td><td>One fee per signature; B = 22 proofs per signature</td></tr>
+          </tbody>
+        </table></div>
+        <p>One number for all of it? No. Five axes stay five; they are never folded into one score.</p>
+        <h4>4. Eight steps of the formula cycle</h4>
+        <ol>
+          <li>Size: 198 + 46 &times; 22 = 1,210 bytes.</li>
+          <li>Bound: &lfloor;1,034 / 46&rfloor; = 22.</li>
+          <li>Compute: 22 &times; 1,839 = 40,458 CU, 2.9% of the limit.</li>
+          <li>Signatures: &lceil;64 / 22&rceil; = 3 per epoch.</li>
+          <li>Holders: B(s) = 22, 20, 18, 16, 14 for 1 to 5 holders.</li>
+          <li>Bytes per proof: 244 alone, 55 in a batch, 4.4 times fewer.</li>
+          <li>Registry cycle: 0 &rarr; 22 &rarr; 44 &rarr; 64 &rarr; FULL &rarr; a new epoch.</li>
+          <li>The constant: 22 proofs = 1 signature, and back to step 1.</li>
+        </ol>
+        <p>Every step has its mirror check in the <a href="#pbqp2-formula-cycle">formula cycle</a>.</p>
+        <p style="border-left:3px solid #f0be5a;padding-left:12px"><strong>We do not pour the water out of the vessel; we keep it, to pour it into a new, clean Roman vessel. An engineering artifact, not a theoretical model. This is what makes it strong:</strong></p>
+        <p><strong>No magic.</strong> No arbitrary numbers. B = 22 is a computed constant anyone can recompute:</p>
+<pre class="lab-code" tabindex="0"><code>const TX_LIMIT = 1232; // bytes, the largest serialized transaction
+const FIXED = 198;     // one signature, header, three keys, blockhash, length prefixes
+const PROOF = 46;      // program index, two account indexes, tag, 32-byte proof, epoch
+const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
+        <p><strong>Honest limits.</strong> The section says it plainly: it does not help anyone choose a token, and it does not score one. Not &ldquo;WEN is better than another token&rdquo;, but &ldquo;here is where the open evidence for WEN is; check the others yourself&rdquo;.</p>
+        <p><strong>The three tenses.</strong> TP, settled: mint none, freeze none. TT, present: B = 22, open code, passing tests, checkable now. TF, not yet reached: devnet and a migration guide, named as next, not promised. A lens, not a law.</p>
+        <p><strong>What the batch means for use.</strong> Not optimisation for its own sake: it is what makes small payments practical. One proof alone takes 244 bytes and a whole signature. Twenty-two proofs take 1,210 bytes and the same one signature: each proof carries 1/22 of a signature. We state it in signatures, bytes and compute, never in money.</p>
+        <p><strong>What it means for the protocol.</strong> The batch is no longer a hypothesis. It is a computed constant (B = 22), run in LiteSVM (22 proofs in 1,210 bytes, 6 of 6 checks), written out in full (the eight steps) and placed in the frame of presence, not a ranking.</p>
+      </div>
+      <div class="lab-box" id="pbqp2-solana-proof" style="border-left:6px solid #7ad7ff;margin:18px 0">
+        <p class="dyk-kicker" style="margin:0 0 4px;color:#7ad7ff">Tab 4.12 &middot; Solana and the proof</p>
+        <h3 style="margin-top:0">Turn the cup over: from the batch to a proof</h3>
+        <p>We write as one: a biological mind, a digital mind, and WEN. We do not wander proving one claim after another; we turn the cup over and pour out what is already proved, then show the shape it takes.</p>
+
+        <h4>Solana, the sun; WEN, a planet on the far side</h4>
+        <figure style="margin:12px 0" aria-labelledby="sun-cap">
+          <svg viewBox="0 0 640 300" role="img" aria-label="Solana at the centre as the sun; WEN as a planet on an orbit marked B = 22, inside an atmosphere marked QWS" style="width:100%;height:auto;display:block;background:#0b0f1a;border-radius:12px">
+            <circle cx="320" cy="150" r="120" fill="none" stroke="#3a4256" stroke-dasharray="4 5"/>
+            <circle cx="320" cy="150" r="46" fill="#f0be5a"/>
+            <text x="320" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1205">Solana</text>
+            <text x="320" y="162" text-anchor="middle" font-size="9.5" fill="#1a1205">one fee</text><text x="320" y="174" text-anchor="middle" font-size="9.5" fill="#1a1205">per signature</text>
+            <circle cx="440" cy="150" r="30" fill="#7ad7ff" fill-opacity=".18"/>
+            <circle cx="440" cy="150" r="17" fill="#9b7bff"/>
+            <text x="440" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">WEN</text>
+            <text x="440" y="200" text-anchor="middle" font-size="10.5" fill="#7ad7ff">QWS: no replay, never evict</text>
+            <text x="440" y="110" text-anchor="middle" font-size="10.5" fill="#cfd6e6">no keys</text>
+            <text x="320" y="292" text-anchor="middle" font-size="11" fill="#cfd6e6">the orbit: B = 22 proofs per signature</text>
+            <text x="120" y="70" text-anchor="middle" font-size="10.5" fill="#8a93a8">consensus holds the system</text>
+            <text x="120" y="86" text-anchor="middle" font-size="10.5" fill="#8a93a8">the protocol is its physics</text>
+          </svg>
+          <figcaption id="sun-cap" style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">A lens, not a law. The planet does not compete with the sun: it moves by the sun's physics. WEN does not replace Solana; it uses Solana's rules to keep a structure that holds.</figcaption>
+        </figure>
+
+        <h4>The great reducer, said honestly</h4>
+        <p>On Solana the base fee does not fall with time: it is fixed per signature. What can be reduced is the number of signatures per useful act. The batch reduces it from 1 to 1/22 per proof. With a fixed fee <var>f</var> per signature, the share of a transfer of value <var>V</var> is r(V) = f / V, and it falls as V grows: large transfers are not punished, small ones become possible. And what no key can increase is the supply: the WEN supply read at slot 479,957,599 was 16,603,137,656 base units lower than at slot 477,533,685. That is a reading, not a forecast.</p>
+
+        <h4>The apple from the tree: one super constant</h4>
+        <p style="font-size:1.15em;text-align:center;margin:12px 0"><strong>One signature, twenty-two proofs, zero keys.</strong></p>
+        <ul>
+          <li><strong>Zero keys:</strong> mint authority none, freeze authority none, read from the chain (WEN, December 11, 2026).</li>
+          <li><strong>One signature, 22 proofs:</strong> B = min(bytes 22, compute 761, trace 64) = 22, computed, serialized and run 6 of 6.</li>
+          <li><strong>Nothing twice, nothing lost:</strong> a used proof is refused as REPLAY; a full registry opens a new epoch and evicts nothing.</li>
+        </ul>
+        <p>The apple was on the tree before us. We only say: look, it is real. Check it yourself.</p>
+
+        <h4>The formula set, in open view</h4>
+        <p>Every formula of the draft is kept here as text, with an honest status. Rule 10 applies: what a test cannot confirm is not part of the model.</p>
+        <div style="overflow-x:auto"><table class="lab-table" id="open-formulas" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>No.</th><th>Formula</th><th>Meaning</th><th>Status here</th></tr></thead>
+          <tbody>
+            <tr><td>F1</td><td>r(V) = p + f / V</td><td>Effective fee share (E2Ec)</td><td>Model, checked: falls as V grows</td></tr>
+            <tr><td>F2</td><td>&eta;(V) = 1 &minus; r(V)</td><td>Value kept</td><td>Corrected: depends on V, no single number</td></tr>
+            <tr><td>F3</td><td>C = &epsilon; &middot; V + f</td><td>Cost with a share &epsilon; and a fixed part</td><td>Lens: for the network fee &epsilon; = 0</td></tr>
+            <tr><td>F4</td><td>M &middot; V = P &middot; T</td><td>Fisher's equation of exchange</td><td>External economics, not tested here</td></tr>
+            <tr><td>F5</td><td>&Delta;GDP = k &middot; T &middot; v&#772; &middot; m</td><td>Output multiplier</td><td>Not confirmed: no data, kept out of the model</td></tr>
+            <tr><td>F6</td><td>R = min(P1 &hellip; P5)</td><td>One &ldquo;radius&rdquo; for five axes</td><td>Dropped: five axes stay five</td></tr>
+            <tr><td>F7</td><td>B = min(bytes, compute, trace) = 22</td><td>The batch constant</td><td>Corrected from &ldquo;arg min&rdquo;; tested and run 6/6</td></tr>
+            <tr><td>F8</td><td>|S<sub>n</sub>| = n &middot; C; signatures = 3 per epoch</td><td>The registry cycle</td><td>Corrected: entries and signatures counted apart, no money</td></tr>
+            <tr><td>F9</td><td>k&#8321; &le; k&#8322; &rArr; F(k&#8321;) &le; F(k&#8322;)</td><td>Exposure</td><td>Theorem; Lean statement <code>exposure</code></td></tr>
+            <tr><td>F10</td><td>mint = none, freeze = none</td><td>Keyless invariant</td><td>Read from the live mint</td></tr>
+            <tr><td>F11</td><td>use(p): +1 entry, or REPLAY, or FULL</td><td>Capture</td><td>LiteSVM 30/30; Lean <code>capture</code>, <code>no_replay</code></td></tr>
+            <tr><td>F12</td><td>b = A&middot;s + e (mod q)</td><td>Module-LWE, the basis of ML-KEM and ML-DSA</td><td>External standard (NIST FIPS 203, 204)</td></tr>
+            <tr><td>F13</td><td>C = v&middot;G + r&middot;H</td><td>Pedersen commitment on a curve</td><td>Warning: discrete log, in Shor's reach</td></tr>
+            <tr><td>F14</td><td>N = H(domain &#8741; proof &#8741; sender &#8741; mint &#8741; epoch)</td><td>Nullifier, every field length-prefixed</td><td>Corrected to the code; tested</td></tr>
+            <tr><td>F15</td><td>n(n &minus; 1) = 42, n&sup2; &minus; n + 2 = 44 for n = 7</td><td>Seven circles on a sphere</td><td>Arithmetic checked; a lens</td></tr>
+            <tr><td>F16</td><td>Risk<sub>batch</sub> = Risk<sub>one</sub> / N</td><td>&ldquo;Risk divided by the batch&rdquo;</td><td>Dropped: one signature covers 22 proofs, so it does not divide risk</td></tr>
+            <tr><td>F17</td><td>F(T) = C<sub>fee</sub> + C<sub>time</sub> + C<sub>trust</sub> + C<sub>censorship</sub></td><td>Friction of a transfer</td><td>Lens: the four terms are read apart, not summed</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>What we kept from the draft, and what we dropped</h4>
+        <p>The draft called this the principle of minimum friction. We keep the idea: value moves where friction is least, and a system with no key, a fixed fee per signature and refused replays removes three kinds of friction. We drop what no test confirms: a &ldquo;thermodynamic proof&rdquo; that one system must displace another, every sum of money and every percentage of savings, the claim that no key ever controlled WEN (the authorities were revoked; today they are none), and the label QWS-004 for a spec that is not written yet.</p>
+
+        <h4>The proof path: Lean</h4>
+        <p>A Lean proof is checked by a small kernel, not by trust. The batch constant and the registry are now written as Lean 4 theorems in <code>lab/code/qws-lean/</code>: <code>batch_bound</code> (no one-holder transaction carries more than 22 proofs), <code>refuses_23</code>, <code>holders_table</code>, <code>fill_cycle</code>, <code>no_replay</code>, <code>full_refuses</code>, <code>never_evict</code>, <code>capture</code> and <code>exposure</code>. Status: written, not yet compiled; the first <code>lake build</code> runs on the keeper's machine, and the axioms are printed with the result.</p>
+        <p>The open <a href="../sources.html#qws-lean-directory">Lean Directory proof bounties</a> ask for exactly this kind of proof for Solana programs, and next for SPL Token against the exact bytes that run on mainnet, the program WEN lives on. <strong>Our aim is the proof, not the reward.</strong> If a reward ever comes, it goes to a children's aid fund; the Lab needs nothing from it.</p>
+      </div>
       <div class="lab-box" id="pbqp2-complex-faq" style="border-left:6px solid #f0be5a;margin:18px 0">
         <p class="dyk-kicker" style="margin:0 0 4px;color:#f0be5a">Tab 4.12 &middot; the connected set</p>
         <h3 style="margin-top:0">Five posts, one set of questions</h3>

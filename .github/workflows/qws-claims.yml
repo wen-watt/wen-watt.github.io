@@ -25,7 +25,7 @@ jobs:
       - name: The page against its sources (qws-claims.test.mjs)
         run: node --test lab/code/qws/qws-claims.test.mjs
       - name: The JavaScript model (qws.test.mjs)
-        run: node --test lab/code/qws/qws.test.mjs
+        run: node --test lab/code/qws/qws.test.mjs lab/code/qws/open-formulas.test.mjs
       - name: The batch constant against real serialization (batch-constant.test.mjs; installs one library, @solana/web3.js)
         run: |
           mkdir -p /tmp/web3 && cd /tmp/web3 && npm init -y >/dev/null && npm install --no-audit --no-fund @solana/web3.js@1.99.0 >/dev/null
