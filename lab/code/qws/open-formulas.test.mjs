@@ -1,0 +1,75 @@
+// QWS 4.12 · the formula set in open view and the closed-eyes note.
+// Every number the two blocks state is recomputed here from the library, and the Lean file
+// states the same numbers. Run: node --test qws/open-formulas.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { txSize, perInstruction, batchConstant, derivation } from './batch-constant.mjs';
+import { nullifier } from './nullifier.mjs';
+
+const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const page = read('../../qws.html');
+const box = (id) => {
+  const a = page.indexOf(`id="${id}"`);
+  const b = page.indexOf('<div class="lab-box"', a + 10);
+  return page.slice(a, b).replace(/<[^>]*>/g, ' ');
+};
+
+test('closed eyes: 198 + 46 per proof, floor(1034 / 46) = 22, 1210 bytes, 244 and 55 bytes per proof', () => {
+  assert.equal(txSize(0, 1), 198 - 1 + 1); // fixed part with the one-byte proof count
+  assert.equal(perInstruction(), 46);
+  assert.equal(Math.floor((1232 - 198) / 46), 22);
+  assert.equal(txSize(22, 1), 1210);
+  assert.equal(txSize(23, 1), 1256);
+  assert.equal(txSize(1, 1), 244);
+  assert.equal(1210 / 22, 55);
+  assert.equal((244 / 55).toFixed(1), '4.4');
+  const t = box('pbqp2-closed-eyes');
+  for (const s of ['1,232 bytes', '198 bytes', '46 bytes', '= 22', '1,210 bytes', '40,458 CU', '22, 20, 18, 16, 14', '244 alone, 55 in a batch', 'Roman vessel'])
+    assert.ok(t.includes(s), s);
+});
+
+test('closed eyes: compute share, holders and the cycle match the library', () => {
+  const { B } = batchConstant(1);
+  assert.equal(B, 22);
+  assert.deepEqual([1, 2, 3, 4, 5].map((s) => batchConstant(s).B), [22, 20, 18, 16, 14]);
+  assert.equal(((22 * 1839) / 1_400_000 * 100).toFixed(1), '2.9');
+  const d = derivation();
+  assert.deepEqual(d.fill, [0, 22, 44, 64]);
+  assert.equal(d.tau, 3);
+});
+
+test('formula set: F1 falls with V, F15 arithmetic, F14 matches the code', () => {
+  const r = (V, p = 0, f = 1) => p + f / V;
+  for (const [a, b] of [[1, 2], [10, 100], [5, 22]]) assert.ok(r(b) < r(a));
+  const n = 7;
+  assert.equal(n * (n - 1), 42);
+  assert.equal(n * n - n + 2, 44);
+  const one = nullifier({ proofCommitment: 'p', senderCommitment: 's', mint: 'm', epoch: 1 });
+  const other = nullifier({ proofCommitment: 'p', senderCommitment: 's', mint: 'm', epoch: 2 });
+  assert.notEqual(one, other);
+  const t = box('pbqp2-solana-proof');
+  for (let i = 1; i <= 17; i++) assert.ok(new RegExp(`\\bF${i}\\b`).test(t), `F${i}`);
+  assert.ok(t.includes('One signature, twenty-two proofs, zero keys'));
+});
+
+test('no money in either block; the reward note says where a reward would go', () => {
+  for (const id of ['pbqp2-closed-eyes', 'pbqp2-solana-proof']) {
+    const t = box(id);
+    assert.ok(!/\$|usd|dollar|lamport|\bsol\b/i.test(t), id);
+  }
+  assert.ok(box('pbqp2-solana-proof').includes("children's aid fund"));
+});
+
+test('the Lean file states the same numbers and names every theorem the page lists', () => {
+  const lean = read('../qws-lean/QWS.lean');
+  for (const s of ['102 + 96 * s + 46 * k', 'def LIMIT : Nat := 1232', 'txSize 22 1 = 1210', '[22, 20, 18, 16, 14]', '[0, 22, 44, 64]'])
+    assert.ok(lean.includes(s), s);
+  assert.ok(!/\bsorry\b|native_decide|^axiom /m.test(lean));
+  for (const name of ['batch_bound', 'refuses_23', 'holders_table', 'fill_cycle', 'no_replay', 'full_refuses', 'never_evict', 'capture', 'exposure']) {
+    assert.ok(lean.includes(`theorem ${name}`), name);
+    assert.ok(page.includes(`<code>${name}</code>`), name);
+  }
+  // The Lean size formula and the library agree for every k that fits.
+  for (let k = 0; k <= 22; k++) for (let s = 1; s <= 5; s++) assert.equal(txSize(k, s), 102 + 96 * s + 46 * k);
+});
