@@ -86,3 +86,24 @@ test('the Lean run is recorded and the page says proved', () => {
   for (const t of run.theorems) assert.ok(lean.includes(`theorem ${t}`), t);
   assert.ok(box('pbqp2-solana-proof').includes('Status: proved.'));
 });
+
+test('the formal definition is on the page and in the post; the post carries every FAQ with working links', async () => {
+  const { existsSync } = await import('node:fs');
+  const post = read('../../../posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html');
+  for (const doc of [page, post]) {
+    for (const s of ['C(t) = f for every t', 'r(V) = C / V', 'C / B = C / 22', 'One signature, twenty-two proofs, zero keys'])
+      assert.ok(doc.includes(s), s);
+  }
+  const faq = page.slice(page.indexOf('id="pbqp2-faq"'), page.indexOf('<div class="lab-box"', page.indexOf('id="pbqp2-faq"') + 5));
+  const nPage = (faq.match(/<details/g) || []).length;
+  const nPost = (post.slice(post.indexOf('id="faq"')).match(/<details/g) || []).length;
+  assert.equal(nPage, 19);
+  assert.equal(nPost, nPage);
+  assert.match(post, /"@type": "FAQPage"/);
+  for (const m of post.matchAll(/href="(\.\.\/[^"#]+)(#[^"]*)?"/g)) {
+    const file = new URL('../../../posts/' + m[1], import.meta.url);
+    assert.ok(existsSync(file), m[1]);
+    if (m[2] && m[1].endsWith('qws.html')) assert.ok(page.includes(`id="${m[2].slice(1)}"`), m[2]);
+  }
+  assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<[^>]*>/g, ' ')));
+});

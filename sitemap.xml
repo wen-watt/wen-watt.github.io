@@ -176,7 +176,7 @@
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media/pinterest-wen-coin-crypto.jpeg</image:loc>
     </image:image>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -10813,4 +10813,5 @@
     <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
   </url>
+<url><loc>https://wen-watt.github.io/posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/batch/04-ran-not-promised.jpg</image:loc></image:image></url>
 </urlset>
