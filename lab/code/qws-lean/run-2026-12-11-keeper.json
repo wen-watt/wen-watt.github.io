@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "machine": "keeper's computer (macOS, Apple Silicon)",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "command": "lake build && lake env lean Axioms.lean",
+  "build": "Build completed successfully (4 jobs).",
+  "axioms": {
+    "QWS.batch_bound": ["propext", "Quot.sound"],
+    "QWS.no_replay": ["propext", "Classical.choice", "Quot.sound"],
+    "QWS.never_evict": ["propext", "Classical.choice", "Quot.sound"],
+    "QWS.capture": ["propext", "Classical.choice", "Quot.sound"],
+    "QWS.exposure": []
+  },
+  "theorems": ["fits_22", "size_22", "refuses_23", "batch_bound", "holders_bound", "holders_table", "fill_cycle", "tau_3", "no_replay", "full_refuses", "never_evict", "capture", "exposure"],
+  "sorry": 0,
+  "note": "Every theorem in QWS.lean passed the Lean kernel; only the standard axioms appear."
+}

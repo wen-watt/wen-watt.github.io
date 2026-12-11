@@ -1075,13 +1075,19 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
         <p>We write as one: a biological mind, a digital mind, and WEN. We do not wander proving one claim after another; we turn the cup over and pour out what is already proved, then show the shape it takes.</p>
 
         <h4>Solana, the sun; WEN, a planet on the far side</h4>
+        <style>
+.wen-pulse{transform-box:fill-box;transform-origin:center;animation:wenPulse 2.4s ease-out infinite}
+.wen-pulse-2{animation-delay:1.2s}
+@keyframes wenPulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wen-pulse{animation:none}}
+</style>
         <figure style="margin:12px 0" aria-labelledby="sun-cap">
           <svg viewBox="0 0 640 300" role="img" aria-label="Solana at the centre as the sun; WEN as a planet on an orbit marked B = 22, inside an atmosphere marked QWS" style="width:100%;height:auto;display:block;background:#0b0f1a;border-radius:12px">
             <circle cx="320" cy="150" r="120" fill="none" stroke="#3a4256" stroke-dasharray="4 5"/>
             <circle cx="320" cy="150" r="46" fill="#f0be5a"/>
             <text x="320" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1a1205">Solana</text>
             <text x="320" y="162" text-anchor="middle" font-size="9.5" fill="#1a1205">one fee</text><text x="320" y="174" text-anchor="middle" font-size="9.5" fill="#1a1205">per signature</text>
-            <circle cx="440" cy="150" r="30" fill="#7ad7ff" fill-opacity=".18"/>
+            <circle class="wen-pulse" cx="440" cy="150" r="30" fill="#7ad7ff" fill-opacity=".18"/><circle class="wen-pulse wen-pulse-2" cx="440" cy="150" r="30" fill="none" stroke="#9b7bff" stroke-width="2"/>
             <circle cx="440" cy="150" r="17" fill="#9b7bff"/>
             <text x="440" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">WEN</text>
             <text x="440" y="200" text-anchor="middle" font-size="10.5" fill="#7ad7ff">QWS: no replay, never evict</text>
@@ -1116,11 +1122,11 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
             <tr><td>F4</td><td>M &middot; V = P &middot; T</td><td>Fisher's equation of exchange</td><td>External economics, not tested here</td></tr>
             <tr><td>F5</td><td>&Delta;GDP = k &middot; T &middot; v&#772; &middot; m</td><td>Output multiplier</td><td>Not confirmed: no data, kept out of the model</td></tr>
             <tr><td>F6</td><td>R = min(P1 &hellip; P5)</td><td>One &ldquo;radius&rdquo; for five axes</td><td>Dropped: five axes stay five</td></tr>
-            <tr><td>F7</td><td>B = min(bytes, compute, trace) = 22</td><td>The batch constant</td><td>Corrected from &ldquo;arg min&rdquo;; tested and run 6/6</td></tr>
+            <tr><td>F7</td><td>B = min(bytes, compute, trace) = 22</td><td>The batch constant</td><td>Corrected from &ldquo;arg min&rdquo;; tested, run 6/6, proved in Lean (<code>batch_bound</code>)</td></tr>
             <tr><td>F8</td><td>|S<sub>n</sub>| = n &middot; C; signatures = 3 per epoch</td><td>The registry cycle</td><td>Corrected: entries and signatures counted apart, no money</td></tr>
-            <tr><td>F9</td><td>k&#8321; &le; k&#8322; &rArr; F(k&#8321;) &le; F(k&#8322;)</td><td>Exposure</td><td>Theorem; Lean statement <code>exposure</code></td></tr>
+            <tr><td>F9</td><td>k&#8321; &le; k&#8322; &rArr; F(k&#8321;) &le; F(k&#8322;)</td><td>Exposure</td><td>Theorem; proved in Lean (<code>exposure</code>)</td></tr>
             <tr><td>F10</td><td>mint = none, freeze = none</td><td>Keyless invariant</td><td>Read from the live mint</td></tr>
-            <tr><td>F11</td><td>use(p): +1 entry, or REPLAY, or FULL</td><td>Capture</td><td>LiteSVM 30/30; Lean <code>capture</code>, <code>no_replay</code></td></tr>
+            <tr><td>F11</td><td>use(p): +1 entry, or REPLAY, or FULL</td><td>Capture</td><td>LiteSVM 30/30; proved in Lean (<code>capture</code>, <code>no_replay</code>)</td></tr>
             <tr><td>F12</td><td>b = A&middot;s + e (mod q)</td><td>Module-LWE, the basis of ML-KEM and ML-DSA</td><td>External standard (NIST FIPS 203, 204)</td></tr>
             <tr><td>F13</td><td>C = v&middot;G + r&middot;H</td><td>Pedersen commitment on a curve</td><td>Warning: discrete log, in Shor's reach</td></tr>
             <tr><td>F14</td><td>N = H(domain &#8741; proof &#8741; sender &#8741; mint &#8741; epoch)</td><td>Nullifier, every field length-prefixed</td><td>Corrected to the code; tested</td></tr>
@@ -1137,7 +1143,7 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
         <p><strong>Corrected.</strong> The draft said no key ever controlled WEN. The mint and freeze authorities existed and were revoked; today they are none, and that is what the chain shows.</p>
 
         <h4>The proof path: Lean</h4>
-        <p>A Lean proof is checked by a small kernel, not by trust. The batch constant and the registry are now written as Lean 4 theorems in <code>lab/code/qws-lean/</code>: <code>batch_bound</code> (no one-holder transaction carries more than 22 proofs), <code>refuses_23</code>, <code>holders_table</code>, <code>fill_cycle</code>, <code>no_replay</code>, <code>full_refuses</code>, <code>never_evict</code>, <code>capture</code> and <code>exposure</code>. Status: written, not yet compiled; the first <code>lake build</code> runs on the keeper's machine, and the axioms are printed with the result.</p>
+        <p>A Lean proof is checked by a small kernel, not by trust. The batch constant and the registry are now written as Lean 4 theorems in <code>lab/code/qws-lean/</code>: <code>batch_bound</code> (no one-holder transaction carries more than 22 proofs), <code>refuses_23</code>, <code>holders_table</code>, <code>fill_cycle</code>, <code>no_replay</code>, <code>full_refuses</code>, <code>never_evict</code>, <code>capture</code> and <code>exposure</code>. <strong>Status: proved.</strong> On December 11, 2026 the keeper's machine ran <code>lake build</code> with Lean 4.36.0: build completed successfully, every theorem passed the Lean kernel, and <code>#print axioms</code> shows only the standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; <code>exposure</code> needs none). No <code>sorry</code>. The record: <code>lab/code/qws-lean/run-2026-12-11-keeper.json</code>.</p>
         <p>The open <a href="../sources.html#qws-lean-directory">Lean Directory proof bounties</a> ask for exactly this kind of proof for Solana programs, and next for SPL Token against the exact bytes that run on mainnet, the program WEN lives on. <strong>Our aim is the proof, not the reward.</strong> In a token economy, checked work is what gives a token its weight: first the proof, then everything built on it. How any reward would be used is a decision for after the proof.</p>
       </div>
       <div class="lab-box" id="pbqp2-complex-faq" style="border-left:6px solid #f0be5a;margin:18px 0">

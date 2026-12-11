@@ -2,7 +2,7 @@
 
 The batch constant and the QWS-001 registry, written as Lean theorems (core Lean, no Mathlib).
 
-Status: written, not yet compiled. The first build runs on the keeper's machine:
+Status: proved. On 2026-12-11 the keeper's machine (macOS, Apple Silicon, Lean 4.36.0) built every theorem; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound` (`exposure` needs none). Record: `run-2026-12-11-keeper.json`. Repeat it:
 
 ```sh
 cd lab/code/qws-lean
