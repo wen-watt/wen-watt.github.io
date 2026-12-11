@@ -107,3 +107,17 @@ test('the formal definition is on the page and in the post; the post carries eve
   }
   assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<[^>]*>/g, ' ')));
 });
+
+test('the four Solana-and-the-proof cards exist, carry alt text and sit in the section and the post', async () => {
+  const { existsSync } = await import('node:fs');
+  const man = JSON.parse(read('../../../wen-media-f/qws/solana-proof/manifest-solana-proof.json'));
+  const post = read('../../../posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html');
+  const sec = page.slice(page.indexOf('id="pbqp2-solana-proof"'), page.indexOf('<div class="lab-box"', page.indexOf('id="pbqp2-solana-proof"') + 5));
+  assert.equal(man.length, 4);
+  for (const m of man) {
+    for (const f of [m.file, m.square]) assert.ok(existsSync(new URL('../../../' + f, import.meta.url)), f);
+    assert.ok(m.alt.length > 30);
+    assert.ok(sec.includes(m.file) && post.includes(m.file), m.file);
+  }
+  assert.match(post, /og:image" content="https:\/\/wen-watt\.github\.io\/wen-media-f\/qws\/solana-proof\/01-zero-keys\.jpg/);
+});

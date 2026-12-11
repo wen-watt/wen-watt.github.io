@@ -1079,6 +1079,8 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
       <div class="lab-box" id="pbqp2-solana-proof" style="border-left:6px solid #7ad7ff;margin:18px 0">
         <p class="dyk-kicker" style="margin:0 0 4px;color:#7ad7ff">Tab 4.12 &middot; Solana and the proof</p>
         <h3 style="margin-top:0">Turn the cup over: from the batch to a proof</h3>
+        <figure class="qws-card" style="margin:14px 0"><img src="../wen-media-f/qws/solana-proof/01-zero-keys.jpg" alt="Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>One signature, twenty-two proofs, zero keys.</strong> Mint authority NONE, freeze authority NONE, read on December 11, 2026; B = 22. · Art of Wen, made with AI tools.</figcaption></figure>
+
         <p>We write as one: a biological mind, a digital mind, and WEN. We do not wander proving one claim after another; we turn the cup over and pour out what is already proved, then show the shape it takes.</p>
 
         <h4>Solana, the sun; WEN, a planet on the far side</h4>
@@ -1121,6 +1123,7 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
           <p style="margin:0;font-size:13px;color:var(--ink-dim)">The draft called corollary 1 &ldquo;deflation&rdquo;. A falling fee share is not deflation; the reading that is, is the supply: lower at a later slot, and no key can raise it.</p>
         </div>
 
+        <figure class="qws-card" style="margin:14px 0"><img src="../wen-media-f/qws/solana-proof/04-nothing-twice.jpg" alt="Close view of Wen waving in a golden world of crystals and waterfalls." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Nothing twice, nothing lost.</strong> C(t) = f per signature, C / 22 per proof; a reused proof is refused, a full registry opens a new epoch. · Art of Wen, made with AI tools.</figcaption></figure>
         <h4>The apple from the tree: one super constant</h4>
         <p style="font-size:1.15em;text-align:center;margin:12px 0"><strong>One signature, twenty-two proofs, zero keys.</strong></p>
         <ul>
@@ -1130,6 +1133,7 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
         </ul>
         <p>The apple was on the tree before us. We only say: look, it is real. Check it yourself.</p>
 
+        <figure class="qws-card" style="margin:14px 0"><img src="../wen-media-f/qws/solana-proof/03-b-equals-min.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds in a sky city." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>B = min(22, 761, 64) = 22.</strong> Bytes, compute, trace: the smallest limit wins. Computed, serialized, run 6/6. · Art of Wen, made with AI tools.</figcaption></figure>
         <h4>The formula set, in open view</h4>
         <p>Every formula of the draft is kept here as text, with an honest status. Rule 10 applies: what a test cannot confirm is not part of the model.</p>
         <div style="overflow-x:auto"><table class="lab-table" id="open-formulas" style="width:100%;border-collapse:collapse">
@@ -1165,6 +1169,7 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
         <p>A Lean proof is checked by a small kernel, not by trust. The batch constant and the registry are now written as Lean 4 theorems in <code>lab/code/qws-lean/</code>: <code>batch_bound</code> (no one-holder transaction carries more than 22 proofs), <code>refuses_23</code>, <code>holders_table</code>, <code>fill_cycle</code>, <code>no_replay</code>, <code>full_refuses</code>, <code>never_evict</code>, <code>capture</code> and <code>exposure</code>. <strong>Status: proved.</strong> On December 11, 2026 the keeper's machine ran <code>lake build</code> with Lean 4.36.0: build completed successfully, every theorem passed the Lean kernel, and <code>#print axioms</code> shows only the standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; <code>exposure</code> needs none). No <code>sorry</code>. The record: <code>lab/code/qws-lean/run-2026-12-11-keeper.json</code>. <a href="../posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html">The post: Lean, Solana and the proof &rarr;</a></p>
         <p>The open <a href="../sources.html#qws-lean-directory">Lean Directory proof bounties</a> ask for exactly this kind of proof for Solana programs, and next for SPL Token against the exact bytes that run on mainnet, the program WEN lives on. <strong>Our aim is the proof, not the reward.</strong> In a token economy, checked work is what gives a token its weight: first the proof, then everything built on it. How any reward would be used is a decision for after the proof.</p>
       
+        <figure class="qws-card" style="margin:14px 0"><img src="../wen-media-f/qws/solana-proof/02-proved-in-lean.jpg" alt="Wen waves beside a glowing blue and violet WEN emblem on a floating platform at night." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Proved in Lean 4, no sorry.</strong> Nine theorems; lake build with Lean 4.36.0 passes; standard axioms only. · Art of Wen, made with AI tools.</figcaption></figure>
         <h4 id="lean-readiness">Readiness for an open proof checker</h4>
         <p>Lean Directory checks proofs of Solana programs by a published protocol. We hold our own proofs to the same rules, so the step from our model to their checker is short. What each rule asks, and where we stand:</p>
         <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
