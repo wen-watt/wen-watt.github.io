@@ -67,7 +67,7 @@ def page(i, it):
     <p>Wherever Wen walks, the same check works: <a href="../compare-wen.html">compare WEN with any Solana token</a>, read from the chain itself.</p>
     <div class="ww-wish"><p style="margin:0"><span style="color:#4fd1c5;font-weight:700;letter-spacing:.12em;font-size:.8rem">WEN SAYS</span><br><strong>{E(c['wish'][0])}</strong> {E(c['wish'][1])}</p></div>
     <div class="ww-nav"><a href="{prev}.html">&larr; previous place</a><a href="./">all places</a><a href="../wen-says/">six wishes</a><a href="{nxt}.html">next place &rarr;</a></div>
-    <p style="margin-top:22px;font-size:13.5px;color:var(--ink-dim)">Wen hero art made with AI image tools from the Wen character; the scene is imagined, the city is real. City history is general reference knowledge; Solana facts link to their sources. Texts CC BY 4.0. Not financial advice.</p>
+    <p style="margin-top:22px;font-size:13.5px;color:var(--ink-dim)">Wen hero art made by a biological mind and a digital mind, a first important stage, material for open learning, from the Wen character; the scene is imagined, the city is real. City history is general reference knowledge; Solana facts link to their sources. Texts CC BY 4.0. Not financial advice.</p>
     </article>
 {tail}'''
 
