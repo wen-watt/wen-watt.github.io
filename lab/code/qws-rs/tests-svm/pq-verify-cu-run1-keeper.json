@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "machine": "keeper's computer (macOS, Apple Silicon)",
+  "build": "cargo build-sbf, qws-pq-verify 0.1.0, VerifyingKeyStandard (Falcon 512/1024) and ml-dsa VerifyingKey<MlDsa44>",
+  "build_warnings": {
+    "fn_dsa_vrfy VerifyingKeyStandard::decode": "frame 4288 bytes > 4096",
+    "fn_dsa_vrfy VerifyingKeyStandard::verify": "frame 6272 bytes > 4096",
+    "qws_pq_verify::verify_mldsa44": "frame 92800 bytes > 4096",
+    "qws_pq_verify::verify_falcon512": "frame 4288 bytes > 4096"
+  },
+  "litesvm": {
+    "Falcon-512": { "result": "failed", "cu": 112192, "program_cu": 111836, "error": "Access violation writing 2112 bytes (in unallocated region): stack frame overflow" },
+    "ML-DSA-44": { "result": "failed", "cu": 1400000, "error": "exceeded CUs meter: the full 1,400,000-unit budget was spent" }
+  },
+  "host": "cargo test --release: 3 of 3 (real signatures verify, a changed message fails)",
+  "reading": "Neither scheme runs as built inside the Solana VM: both exceed the 4,096-byte stack frame. Not a final answer: run 2 uses the 512-only Falcon type and splits ML-DSA into steps to locate its stack."
+}
