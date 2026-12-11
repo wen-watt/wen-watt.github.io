@@ -1,0 +1,34 @@
+[
+ {
+  "file": "wen-media-f/qws/solana-proof/01-zero-keys.jpg",
+  "square": "wen-media-f/qws/solana-proof/01-zero-keys-sq.jpg",
+  "title": "One signature, twenty-two proofs, zero keys",
+  "fact": "Mint authority NONE, freeze authority NONE, read on December 11, 2026; B = 22.",
+  "alt": "Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby.",
+  "where": "QWS 4.12 #pbqp2-solana-proof · post Lean, Solana and the Proof"
+ },
+ {
+  "file": "wen-media-f/qws/solana-proof/02-proved-in-lean.jpg",
+  "square": "wen-media-f/qws/solana-proof/02-proved-in-lean-sq.jpg",
+  "title": "Proved in Lean 4, no sorry",
+  "fact": "Nine theorems; lake build with Lean 4.36.0 passes; standard axioms only.",
+  "alt": "Wen waves beside a glowing blue and violet WEN emblem on a floating platform at night.",
+  "where": "QWS 4.12 #pbqp2-solana-proof · post Lean, Solana and the Proof"
+ },
+ {
+  "file": "wen-media-f/qws/solana-proof/03-b-equals-min.jpg",
+  "square": "wen-media-f/qws/solana-proof/03-b-equals-min-sq.jpg",
+  "title": "B = min(22, 761, 64) = 22",
+  "fact": "Bytes, compute, trace: the smallest limit wins. Computed, serialized, run 6/6.",
+  "alt": "Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds in a sky city.",
+  "where": "QWS 4.12 #pbqp2-solana-proof · post Lean, Solana and the Proof"
+ },
+ {
+  "file": "wen-media-f/qws/solana-proof/04-nothing-twice.jpg",
+  "square": "wen-media-f/qws/solana-proof/04-nothing-twice-sq.jpg",
+  "title": "Nothing twice, nothing lost",
+  "fact": "C(t) = f per signature, C / 22 per proof; a reused proof is refused, a full registry opens a new epoch.",
+  "alt": "Close view of Wen waving in a golden world of crystals and waterfalls.",
+  "where": "QWS 4.12 #pbqp2-solana-proof · post Lean, Solana and the Proof"
+ }
+]

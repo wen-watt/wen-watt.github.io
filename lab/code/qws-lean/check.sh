@@ -7,6 +7,6 @@ lake build
 out="$(lake env lean Axioms.lean)"
 echo "$out"
 if echo "$out" | grep -E "sorryAx|depends on axioms: \[.*\b(ofReduceBool|ofReduceNat)\b" >/dev/null; then echo "FAIL: forbidden axiom"; exit 1; fi
-if echo "$out" | grep -oE "\[[^]]*\]" | tr -d '[] ' | tr ',' '\n' | grep -vE "^(propext|Classical\.choice|Quot\.sound|)$" >/dev/null; then echo "FAIL: non-standard axiom"; exit 1; fi
+if echo "$out" | grep -oE "\[[^]]*\]" | tr -d '[] ' | tr ',' '\n' | grep -v '^$' | grep -vxE "propext|Classical\.choice|Quot\.sound" >/dev/null; then echo "FAIL: non-standard axiom"; exit 1; fi
 if grep -nE "\bsorry\b|native_decide|^axiom |implemented_by|@\[extern" QWS.lean; then echo "FAIL: forbidden construct"; exit 1; fi
 echo "OK: built, standard axioms only, no sorry, native_decide, new axiom, implemented_by or extern"
