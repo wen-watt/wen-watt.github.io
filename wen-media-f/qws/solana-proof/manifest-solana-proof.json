@@ -30,5 +30,13 @@
   "fact": "C(t) = f per signature, C / 22 per proof; a reused proof is refused, a full registry opens a new epoch.",
   "alt": "Close view of Wen waving in a golden world of crystals and waterfalls.",
   "where": "QWS 4.12 #pbqp2-solana-proof · post Lean, Solana and the Proof"
+ },
+ {
+  "file": "wen-media-f/qws/solana-proof/05-solana-proof-deflation.jpg",
+  "square": "wen-media-f/qws/solana-proof/05-solana-proof-deflation-sq.jpg",
+  "title": "Solana proof: deflation, read on chain",
+  "fact": "Deflation is the supply, not the fee: C(t) = f is fixed, r(V) = C / V falls as V grows, and the supply reads lower between two slots. A reading, not a forecast.",
+  "alt": "Wen waves beside a giant golden SOLANA emblem on a floating platform, friends dancing nearby, in a golden city of crystals.",
+  "where": "QWS 4.12 #pbqp2-solana-proof (the great reducer) · Tab 7 · post"
  }
 ]
