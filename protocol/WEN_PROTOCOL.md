@@ -991,6 +991,22 @@
 - 2026-12-11 Image pass on the last seven posts: NN post cover now human-second/04 (was a duplicate of the Lean post cover) plus inline 03; batch history gains inline 05; silence post carries the whole technical model (tree, layer table with status, study path, run command); README gallery = six human-second cards, row thumbnails = each post's own cover, no duplicate images.
 - 2026-12-11 Lean Directory: three applications received; update 4 held (beta intake closed). Reviewer path added under #lean-readiness (#lean-reviewer-path: six-step chain Lean → NN → VM runs → QWS-SQ → 4.13 → candidates) and four FAQ items; readiness table now 16 theorems; qws-lean README gains the reviewer chain and five candidate theorems.
 ## 6 · Next
+
+### Open after December 11, 2026: post-quantum is measured, not yet built in
+Verdict of the day: feasibility is shown (a real Falcon-512 signature verified inside the Solana VM twice, 611,462 and 611,730 CU, a changed message refused both times). Protection of the batch is not built yet. The honest wording on every page stays "measured, not built in".
+
+| # | Step | What closes it | Where it runs | Status |
+|---|---|---|---|---|
+| PQ-1 | Bind the signature to the batch | the signed 32-byte message must equal the hash of the exact proof list in the same transaction; a test refuses a signature over another list | cloud code + keeper Mac | open, next |
+| PQ-2 | One whole transaction | Falcon-512 signature + key + 49 UseProof in one v1 transaction, run in LiteSVM; record bytes and CU, compare with the computed 49 and 4,072 B | keeper Mac | open |
+| PQ-3 | Devnet | the same transaction on devnet, signature and slot recorded; devnet before any mainnet, mainnet only on the keeper's yes | keeper Mac | open |
+| PQ-4 | Lean candidates | falcon_pk_bytes, mldsa_sizes, legacy_step, pq_batch_49, falcon_two_per_tx stated and proved in QWS.lean, standard axioms only | keeper Mac build | open |
+| PQ-5 | ML-DSA-44, path A | a streaming verifier that keeps the matrix, polynomials and SHAKE state in account memory, one polynomial (1,024 B) at a time, split across instructions if needed; checked against the standard's test vectors before any CU number is quoted | cloud code + keeper Mac | open, path chosen |
+| PQ-6 | ML-DSA-44, paths B and C | B: zero-knowledge proof of verification checked with the alt_bn128 syscalls (large circuit, trusted setup); C: the Keccak-p1600 syscall when the network offers it (cost, not stack) | later | option |
+| PQ-7 | Second machine | the VM runs repeated on another machine, fingerprint recorded | any helper | open |
+| PQ-8 | The verifier itself | fn-dsa and ml-dsa are outside code we did not review; say so on the page, never imply a proof of the verifier | text | standing rule |
+
+Order: PQ-1 → PQ-2 → PQ-3, PQ-4 in parallel; PQ-5 after PQ-2. Nothing here changes WEN: there is no key that could.
 - 2026-12-11 PQ verify run 2 (keeper machine, commit 1825e854): Falcon-512 verified on-chain in 611,462 CU, changed message refused 0x12; 2 verifications per transaction; compute does not bind the PQ batch, bytes do (7 legacy, 63 v1). ML-DSA-44 split steps 70,080 / 23,040 / 35,008 B of stack; path A (account memory) confirmed.
 - 2026-12-11 PQ verify run 3 (commit 8db0aff3): Falcon-512 611,730 CU with a fresh key; spread to run 2 is 268 CU (about 0.04 %); derived values unchanged.
 - 2026-12-11 QWS-SQ self-quantization root model: bytes from scheme parameters (Falcon key 897, ML-DSA key 1312, sig 2420), legacy B=22 as a 46-byte step function (next step 1256 B), PQ batch B_PQ=49 with one Falcon signature + key in v1 (63 signature only), 2 Falcon verifies per transaction. Outside reading checked: Falcon is not the root of B=22; nullifier not from Falcon; Falcon not deterministic; ms timings replaced by CU.
