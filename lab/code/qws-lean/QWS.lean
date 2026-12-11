@@ -1,6 +1,6 @@
 /-
   Quantum Wen Save in Lean 4: the batch constant and the QWS-001 registry as theorems.
-  Core Lean only (no Mathlib). Status: written, not yet compiled. Check it yourself:
+  Core Lean only (no Mathlib). Status: proved on 2026-12-11 (run-2026-12-11-keeper.json). Check it yourself:
     lake build && lake env lean Axioms.lean
   Only the standard axioms (propext, Classical.choice, Quot.sound) may appear.
   Code Apache-2.0. Not audited.

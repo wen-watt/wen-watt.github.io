@@ -75,3 +75,14 @@ test('the Lean file states the same numbers and names every theorem the page lis
   // The Lean size formula and the library agree for every k that fits.
   for (let k = 0; k <= 22; k++) for (let s = 1; s <= 5; s++) assert.equal(txSize(k, s), 102 + 96 * s + 46 * k);
 });
+
+test('the Lean run is recorded and the page says proved', () => {
+  const run = JSON.parse(read('../qws-lean/run-2026-12-11-keeper.json'));
+  assert.match(run.build, /Build completed successfully/);
+  assert.equal(run.sorry, 0);
+  const allowed = new Set(['propext', 'Classical.choice', 'Quot.sound']);
+  for (const ax of Object.values(run.axioms)) for (const a of ax) assert.ok(allowed.has(a), a);
+  const lean = read('../qws-lean/QWS.lean');
+  for (const t of run.theorems) assert.ok(lean.includes(`theorem ${t}`), t);
+  assert.ok(box('pbqp2-solana-proof').includes('Status: proved.'));
+});

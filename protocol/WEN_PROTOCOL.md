@@ -37,6 +37,7 @@
 | The page | `node --test lab/code/qws/qws-claims.test.mjs` (also on every pull request) | 26 of 26: every number on the QWS page equals its source file |
 | The batch constant | `node --test lab/code/qws/batch-constant.test.mjs` | 9 of 9: B = 22 against real serialization |
 | The batch in a VM | `cd lab/code && npx tsx qws-rs/tests-svm/qws.batch.litesvm.ts` | 6 of 6: 22 proofs under one signature in 1,210 bytes and 38,913 compute units; the 23rd refused at 1,256 bytes; a 64-entry registry fills in 3 transactions, then FULL (0x2) |
+| The batch and the registry in Lean | `cd lab/code/qws-lean && lake build && lake env lean Axioms.lean` | Build completed; every theorem (B = 22, the 23rd refused, no replay, never evict, capture, exposure) passes the Lean kernel; only propext, Classical.choice, Quot.sound |
 | Four mints, read-only | `cd lab/code && npx tsx qws-rs/scripts/read-mints.ts` | WEN, BONK, POPCAT, WIF: each an original SPL Token mint, mint and freeze authority none (read December 11, 2026) |
 | Compare WEN | `python3 tools/compare/compare-wen.e2e.py` (with `python3 -m http.server 8790` running) | 41 of 41 |
 
@@ -118,6 +119,7 @@
   - the comparison in plain words and the honest limits;
   - a formula cycle anyone can check by hand, and a note from the workbench;
   - December 11, 2026, on the keeper's machine: Rust 43/43, LiteSVM 30/30 on the live mint (slot 479,957,599; supply 72,755,197,702,703,670, down by 16,603,137,656 base units since the pinned snapshot), the same fingerprint `e3727821…`, the batch run 6/6, and a read-only reading of four mints (record: `lab/code/qws-rs/tests-svm/run-2026-12-11-keeper.json`).
+  - December 11, 2026, on the keeper's machine: QWS in Lean 4.36.0 proved, `lake build` successful, standard axioms only (record: `lab/code/qws-lean/run-2026-12-11-keeper.json`).
 
 ## 6 · Next
 
