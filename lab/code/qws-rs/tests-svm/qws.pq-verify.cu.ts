@@ -11,7 +11,7 @@ import { Keypair, PublicKey, Transaction, TransactionInstruction, ComputeBudgetP
 import { getTransactionDecoder, address, lamports } from '@solana/kit';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const fx = JSON.parse(readFileSync(new URL('../qws-pq-verify/fixtures.json', import.meta.url), 'utf8'));
+const fx = JSON.parse(readFileSync(new URL('../qws-pq-verify/target/fixtures.json', import.meta.url), 'utf8'));
 const so = readFileSync(new URL('../qws-pq-verify/target/deploy/qws_pq_verify.so', import.meta.url));
 const seed = (i: number) => Keypair.fromSeed(new Uint8Array(32).fill(i));
 const svm = new LiteSVM();

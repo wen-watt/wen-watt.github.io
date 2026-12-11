@@ -52,5 +52,5 @@ fn write_fixtures_for_litesvm() {
         "falcon512": { "pk": hex::encode(&fvk), "sig": hex::encode(&fsig) },
         "mldsa44": { "pk": hex::encode(&mvk), "sig": hex::encode(&msig) }
     });
-    std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/fixtures.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
+    std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/target/fixtures.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
 }
