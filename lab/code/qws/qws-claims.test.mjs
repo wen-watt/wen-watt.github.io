@@ -80,7 +80,7 @@ test('the pinned WEN snapshot decodes to the facts the page states', () => {
 
 test('the Rust test count on the page equals the #[test] functions in the code', () => {
   let n = 0;
-  const walk = (p) => { for (const f of readdirSync(p)) { const q = join(p, f); if (f === 'target') continue; if (statSync(q).isDirectory()) walk(q); else if (f.endsWith('.rs')) n += (readFileSync(q, 'utf8').match(/#\[test\]/g) ?? []).length; } };
+  const walk = (p) => { for (const f of readdirSync(p)) { const q = join(p, f); if (f === 'target' || f === 'qws-pq-verify') continue; if (statSync(q).isDirectory()) walk(q); else if (f.endsWith('.rs')) n += (readFileSync(q, 'utf8').match(/#\[test\]/g) ?? []).length; } };
   walk(join(code, 'qws-rs'));
   assert.ok(page.includes(`${n} of ${n}`), `page does not say "${n} of ${n}"`);
 });

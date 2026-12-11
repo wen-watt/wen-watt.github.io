@@ -1,0 +1,115 @@
+{
+ "tool": "@solana/kit 8.6.0, compileTransaction + getTransactionEncoder (lab/code/qws/v1-serialize.mjs)",
+ "date": "2026-12-11",
+ "note": "UseProof: 2 accounts (registry writable, sender signer), 41 data bytes; extra instruction: no accounts, n data bytes; one fee-payer signer",
+ "rows": [
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 0,
+   "bytes": 249
+  },
+  {
+   "format": "v1",
+   "k": 2,
+   "extraData": 0,
+   "bytes": 296
+  },
+  {
+   "format": "v1",
+   "k": 3,
+   "extraData": 0,
+   "bytes": 343
+  },
+  {
+   "format": "v1",
+   "k": 10,
+   "extraData": 0,
+   "bytes": 672
+  },
+  {
+   "format": "v1",
+   "k": 22,
+   "extraData": 0,
+   "bytes": 1236
+  },
+  {
+   "format": "v1",
+   "k": 40,
+   "extraData": 0,
+   "bytes": 2082
+  },
+  {
+   "format": "v1",
+   "k": 63,
+   "extraData": 0,
+   "bytes": 3163
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 32,
+   "bytes": 285
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 127,
+   "bytes": 380
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 128,
+   "bytes": 381
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 666,
+   "bytes": 919
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 1563,
+   "bytes": 1816
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 2420,
+   "bytes": 2673
+  },
+  {
+   "format": "v1",
+   "k": 1,
+   "extraData": 3732,
+   "bytes": 3985
+  },
+  {
+   "format": "legacy",
+   "k": 1,
+   "extraData": 32,
+   "bytes": 279
+  },
+  {
+   "format": "legacy",
+   "k": 1,
+   "extraData": 127,
+   "bytes": 374
+  },
+  {
+   "format": "legacy",
+   "k": 1,
+   "extraData": 128,
+   "bytes": 376
+  },
+  {
+   "format": "legacy",
+   "k": 1,
+   "extraData": 666,
+   "bytes": 914
+  }
+ ]
+}
