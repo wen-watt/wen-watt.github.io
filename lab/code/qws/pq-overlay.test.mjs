@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { falcon512padded } from '@noble/post-quantum/falcon.js';
 import { ml_dsa44 } from '@noble/post-quantum/ml-dsa.js';
 import { nullifier } from './nullifier.mjs';
-import { overlay, overlayTable, extraInstruction } from './pq-overlay.mjs';
+import { overlay, overlayTable, extraInstruction, overlayV1, v1Size, V1 } from './pq-overlay.mjs';
+import { readFileSync } from 'node:fs';
 import { txSize } from './batch-constant.mjs';
 
 // A batch digest: SHA-256 over the nullifiers of the proofs in the batch.
@@ -26,7 +27,7 @@ test('legacy layout: Falcon-512 leaves room for 7 proofs; with its key, or ML-DS
   assert.equal(overlay('ML-DSA-44', { withPublicKey: true }).fitsAtAll, false);
 });
 
-test('v1 limit (estimate under the same layout): Falcon-512 64 (trace binds), with key 50; ML-DSA-44 32, with key 3', () => {
+test('legacy-layout estimate under the v1 limit, kept for the record (superseded by the exact v1 model below)', () => {
   const t = overlayTable();
   const pick = (s, k, fmt) => t.rows.find((r) => r.scheme === s && r.withPublicKey === k && r.format === fmt).B;
   assert.equal(t.base, 22);
@@ -48,4 +49,20 @@ test('real signatures over a 7-proof batch digest: Falcon-512 is 666 bytes and v
   assert.equal(ms.length, 2420);
   assert.equal(ml_dsa44.verify(ms, d, mk.publicKey), true);
   assert.equal(ml_dsa44.verify(ms, batchDigest(6), mk.publicKey), false);
+});
+
+test('v1 exact: the size model equals real serialization with @solana/kit 8.6 at every recorded point', () => {
+  const fx = JSON.parse(readFileSync(new URL('./pq-v1-sizes.json', import.meta.url), 'utf8'));
+  for (const r of fx.rows) {
+    if (r.format === 'v1') assert.equal(v1Size(r.k, r.extraData), r.bytes, `v1 k=${r.k} n=${r.extraData}`);
+    else assert.equal(244 + extraInstruction(r.extraData) - 0, r.bytes, `legacy n=${r.extraData}`);
+  }
+});
+
+test('v1 exact overlay: batch alone 64 (instructions and registry bind; bytes allow 82); Falcon-512 63, with key 49; ML-DSA-44 31, with key 3', () => {
+  const base = overlayV1('none');
+  assert.deepEqual([base.bytesOnly, base.B], [82, 64]);
+  assert.deepEqual([overlayV1('Falcon-512').B, overlayV1('Falcon-512', { withPublicKey: true }).B], [63, 49]);
+  assert.deepEqual([overlayV1('ML-DSA-44').B, overlayV1('ML-DSA-44', { withPublicKey: true }).B], [31, 3]);
+  for (const r of [overlayV1('Falcon-512'), overlayV1('ML-DSA-44'), overlayV1('ML-DSA-44', { withPublicKey: true })]) assert.ok(r.size <= V1.limit);
 });

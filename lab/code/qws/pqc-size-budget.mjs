@@ -1,6 +1,6 @@
 // Does a post-quantum signature fit into one Solana transaction?
 // Sizes from FIPS 204 (ML-DSA). Transaction limits: 1,232 bytes (legacy and v0),
-// 4,096 bytes (v1 format, live on mainnet in 2026).
+// 4,096 bytes (v1 format, live on mainnet in 2026). Exact v1 sizes for the batch: pq-overlay.mjs (V1).
 export const ML_DSA = {
   'ML-DSA-44': { publicKey: 1312, signature: 2420 },
   'ML-DSA-65': { publicKey: 1952, signature: 3309 },
