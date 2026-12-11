@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { Keypair, PublicKey, Transaction, TransactionInstruction, PACKET_DATA_SIZE, SIGNATURE_LENGTH_IN_BYTES } from '@solana/web3.js';
-import { NET, USE_PROOF, txSize, perInstruction, batchConstant, cycle, efficiency, lamportsPerSignature, measuredUseProof, report, derivation } from './batch-constant.mjs';
+import { NET, USE_PROOF, txSize, perInstruction, batchConstant, cycle, efficiency, lamportsPerSignature, measuredUseProof, report, derivation, nnConstant } from './batch-constant.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PROGRAM = new PublicKey('Qws1111111111111111111111111111111111111111');
@@ -95,4 +95,20 @@ test('the derivation: N(t) = min(C, t·B) reaches C at tau = ceil(C/B); settled 
   assert.equal(d.signaturesPerEpoch, 3); assert.equal(d.signaturesAlonePerEpoch, 64);
   const run = JSON.parse(readFileSync(join(here, '..', 'qws-rs', 'tests-svm', 'run-2026-12-11-keeper.json'), 'utf8'));
   assert.ok(run.batch.rows.some((r) => r.includes('22 + 22 + 20, registry 64')), 'the run on a real machine filled the registry the same way');
+});
+
+test('NN computed core: every value has a mirror, and the CU comes from the keeper run', async () => {
+  const { readFileSync } = await import('node:fs');
+  const run = JSON.parse(readFileSync(new URL('../qws-rs/tests-svm/run-2026-12-11-keeper.json', import.meta.url), 'utf8'));
+  const cu22 = run.batch?.cu_22_proofs ?? run.cu_22_proofs;
+  assert.equal(cu22, 38913);
+  const nn = nnConstant(400, cu22);
+  assert.equal(nn.B, 22);
+  assert.equal(nn.share.toFixed(2), '18.18');
+  assert.equal(nn.lane, 55);
+  assert.equal(nn.bytes, 55);
+  assert.equal(nn.cu.toFixed(1), '1768.8');
+  assert.equal(nn.tau, 3);
+  assert.deepEqual(nn.settled, [64, 128, 192]);
+  for (const [k, v] of Object.entries(nn.mirrors)) assert.ok(v, 'mirror ' + k);
 });

@@ -82,4 +82,15 @@ theorem capture (r r' : Reg) (x : Nat) (h : insert r x = .ok r') :
 theorem exposure (F : Nat → Nat) (mono : ∀ a b, a ≤ b → F a ≤ F b) (k₁ k₂ : Nat) (h : k₁ ≤ k₂) :
     F k₁ ≤ F k₂ := mono k₁ k₂ h
 
+/-! NN, Not Now: the computed core. The moment a proof becomes the past is divided by B. -/
+
+/-- Bytes per proof in a full batch: 1,210 / 22 = 55, exactly. -/
+theorem nn_bytes_per_proof : txSize 22 1 / 22 = 55 ∧ txSize 22 1 % 22 = 0 := by decide
+
+/-- Proofs per second on one signature lane at a 400 ms slot: 22 · 1000 / 400 = 55, exactly. -/
+theorem nn_lane : 22 * 1000 / 400 = 55 ∧ 22 * 1000 % 400 = 0 := by decide
+
+/-- One epoch of 64 sits between two and three full batches: 2 · 22 < 64 ≤ 3 · 22. -/
+theorem nn_epoch_between : 2 * 22 < 64 ∧ 64 ≤ 3 * 22 := by decide
+
 end QWS

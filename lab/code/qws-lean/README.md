@@ -20,6 +20,7 @@ lake env lean Axioms.lean   # only propext, Classical.choice, Quot.sound may app
 | `full_refuses` | a full registry refuses as FULL |
 | `never_evict` | a successful insert keeps every earlier entry |
 | `capture` | a successful insert adds exactly one entry |
+| `nn_bytes_per_proof`, `nn_lane`, `nn_epoch_between` | NN computed core: 55 bytes per proof, 55 proofs per second on one lane at a 400 ms slot, 2·22 < 64 ≤ 3·22 (added 2026-12-11; confirmed by the next keeper build) |
 | `exposure` | a shorter exposure can only lower a risk that grows with exposure |
 
 The model mirrors `qws/batch-constant.mjs` and `qws/nullifier.mjs`; the program itself is tested in LiteSVM (30/30).
