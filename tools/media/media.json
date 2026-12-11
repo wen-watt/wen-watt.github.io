@@ -1,5 +1,221 @@
 [
  {
+  "file": "wen-media-f/qws/human-second/01-ship-outside-gravity.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen in an astronaut suit waves with children and a girl in a green robe among sailing airships above the clouds; card: a ship outside gravity, a ledger without roots leans on nothing",
+  "note": "In free fall a ship leans on nothing and every push drifts it away.",
+  "caption": "The human second · A ship outside gravity",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/01-ship-outside-gravity.jpg",
+  "detail": "In free fall a ship leans on nothing and every push drifts it away. A ledger without roots is the same: its numbers hold only while people trust whoever named them. The anchor is a root anyone can repeat, not an authority.",
+  "notes": [
+   "metaphor that opens section 4.13",
+   "roots: algebra, network limit, measurement, time"
+  ],
+  "how": "lab/qws.html#qws-sq"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/02-roots-not-authority.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with a girl holding a glowing staff and children before spiral stairways, a clock and gears in a starry sky; card: roots, not authority",
+  "note": "Every number in QWS stands on one of four roots: the algebra of a scheme (a Falcon-512 key is 1 + 512·14/8 = 897 bytes), a network limit (1,232 or 4,096 bytes, 1.4M CU), a measurement anyone can repeat, and the 400 ms slot..",
+  "caption": "The human second · Roots, not authority",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/02-roots-not-authority.jpg",
+  "detail": "Every number in QWS stands on one of four roots: the algebra of a scheme (a Falcon-512 key is 1 + 512·14/8 = 897 bytes), a network limit (1,232 or 4,096 bytes, 1.4M CU), a measurement anyone can repeat, and the 400 ms slot.",
+  "notes": [
+   "the root model is QWS-SQ",
+   "each root has its test in self-quantization.test.mjs"
+  ],
+  "how": "lab/qws.html#qws-sq"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/03-one-human-second.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen floats inside a golden ring among planets and a bright sun, a pink companion in a bubble beside him; card: one human second, 55 proofs on one lane",
+  "note": "We measure in human seconds, not in money.",
+  "caption": "The human second · One human second",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/03-one-human-second.jpg",
+  "detail": "We measure in human seconds, not in money. One second of a person's time on one Solana lane holds 55 proofs: 22 per 400 ms slot.",
+  "notes": [
+   "55 = 22 × 1,000 / 400",
+   "each proof is unique, signed and checkable"
+  ],
+  "how": "lab/qws.html#qws-hs"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/04-eighteen-ms.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen and children drift past planetary orbits under a bright sun; card: 18.18 ms, 400 / 22, NN proved in Lean",
+  "note": "Each proof takes 18.18 ms of a 400 ms slot.",
+  "caption": "The human second · 18.18 ms",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/04-eighteen-ms.jpg",
+  "detail": "Each proof takes 18.18 ms of a 400 ms slot. This is NN, the Not Now share, computed from the batch constant and proved in Lean with no axioms.",
+  "notes": [
+   "τ = 400 / 22",
+   "Lean theorems nn_lane, nn_bytes_per_proof, nn_epoch_between"
+  ],
+  "how": "lab/qws.html#qws-nn"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/05-energy-not-money.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with children and a girl in green beside solar panels and a golden city, an eagle overhead; card: 12,500 E2Ec, we count energy, people decide what it is worth",
+  "note": "2.5 signatures a second at 5,000 lamports each: 12,500 E2Ec per lane-second, the same as 55 × 5,000 / 22.",
+  "caption": "The human second · 12,500 E2Ec",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/05-energy-not-money.jpg",
+  "detail": "2.5 signatures a second at 5,000 lamports each: 12,500 E2Ec per lane-second, the same as 55 × 5,000 / 22. Energy is counted; its worth is not quoted.",
+  "notes": [
+   "E2Ec = lamports per signature, our energy unit",
+   "no prices, no money sums"
+  ],
+  "how": "lab/qws.html#qws-hs"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/06-falcon-49.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with children and a girl holding a staff before floating islands with waterfalls, an eagle in the sky; card: one Falcon, 49 proofs, 122.5 per second with a post-quantum signature",
+  "note": "One Falcon-512 signature with its key covers 49 proofs in a v1 transaction of 4,096 bytes.",
+  "caption": "The human second · One Falcon, 49 proofs",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/06-falcon-49.jpg",
+  "detail": "One Falcon-512 signature with its key covers 49 proofs in a v1 transaction of 4,096 bytes. Bytes bind, not compute. At 2.5 transactions a second that is 122.5 proofs per lane with a post-quantum signature on every batch.",
+  "notes": [
+   "B_PQ = 49 with key, 63 with the key stored on-chain",
+   "two Falcon verifications fit one transaction"
+  ],
+  "how": "lab/qws.html#qws-sq"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/07-measured-twice.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen and friends fly over floating islands and a rainbow among planets; card: measured twice, 611,462 and 611,730 CU, spread 0.04 %",
+  "note": "A real Falcon-512 signature verified inside the Solana VM on the keeper machine: 611,462 CU in run 2, 611,730 CU in run 3 with a fresh key.",
+  "caption": "The human second · Measured twice",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/07-measured-twice.jpg",
+  "detail": "A real Falcon-512 signature verified inside the Solana VM on the keeper machine: 611,462 CU in run 2, 611,730 CU in run 3 with a fresh key. A changed message was refused with 0x12 both times.",
+  "notes": [
+   "LiteSVM, budget 1.4M CU",
+   "records pq-verify-cu-run2/run3-keeper.json"
+  ],
+  "how": "lab/qws.html#qws-nn-2"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/08-shor-chain.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen beside a glowing sphere of circuit lines and floating cubes, a girl with a staff and children near him; card: the Shor chain, six links, each carried by a file",
+  "note": "Shor breaks ed25519; Falcon-512 answers; its cost is measured; the batch shares it by 49; NN shares the slot; the result is the human second.",
+  "caption": "The human second · The Shor chain",
+  "keywords": [
+   "Wen",
+   "WEN token",
+   "Solana",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "human second",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/08-shor-chain.jpg",
+  "detail": "Shor breaks ed25519; Falcon-512 answers; its cost is measured; the batch shares it by 49; NN shares the slot; the result is the human second. Each link names the file that carries it, and a test fails if one goes missing.",
+  "notes": [
+   "Shor 1994 on sources.html#th-1",
+   "human-second.test.mjs, 5 checks"
+  ],
+  "how": "lab/qws.html#qws-hs"
+ },
+ {
   "file": "wen-media-f/qws/wen-checks-its-own-paws-x.jpg",
   "link": "posts/why-wen-checks-its-own-paws-doc-zero.html",
   "series": "Quantum Wen Save",

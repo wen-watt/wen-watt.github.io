@@ -81,7 +81,12 @@ def build(db):
         wh = dims(f)
         size = f' width="{wh[0]}" height="{wh[1]}"' if wh else ''
         pos = f' style="object-position:{E(d["pos"])}"' if d.get('pos') else ''
-        tiles.append(f'<a href="{E(href)}"{cls} title="{E(title)}"><img src="{E(src(f))}" alt="{E(d["alt"])}" loading="lazy" decoding="async"{size}{pos}></a>')
+        if d.get('detail'):
+            cls = ' class="has-note has-detail"'
+            dd = f' data-cap="{E(d.get("caption",""))}" data-detail="{E(d["detail"])}" data-notes="{E(" | ".join(d.get("notes",[])))}" data-how="{E(d.get("how",""))}" data-full="{E(src(f))}"'
+        else:
+            dd = ''
+        tiles.append(f'<a href="{E(href)}"{cls}{dd} title="{E(title)}"><img src="{E(src(f))}" alt="{E(d["alt"])}" loading="lazy" decoding="async"{size}{pos}></a>')
     grid = '<div id="media-grid">\n' + '\n'.join(tiles) + '\n</div>'
     s = re.sub(r'<div id="media-grid">.*?</div>(?=\s*\n\s*<(p|section) )', grid, s, count=1, flags=re.S) if '<div id="media-grid">\n<a' in s \
         else s.replace('<div id="media-grid"></div>', grid, 1)
@@ -138,6 +143,21 @@ def build(db):
     css = ('<style id="media-css">#media-grid a.has-note::after{content:"\\2197";position:absolute;top:6px;right:6px;width:20px;height:20px;'
            'border-radius:50%;background:var(--teal,#4fd1c5);color:#06201d;font:700 12px/20px Inter,sans-serif;text-align:center;}'
            '</style>')
+    det = ('<div id="media-detail"><style>#md-box{max-width:min(920px,94vw);border:1px solid var(--panel-line,#333);border-radius:14px;background:var(--panel,#11141f);color:inherit;padding:0}'
+           '#md-box::backdrop{background:rgba(0,0,0,.7)}#md-box img{width:100%;height:auto;display:block;border-radius:14px 14px 0 0}#md-box .b{padding:14px 18px}'
+           '#md-box h3{margin:0 0 6px}#md-box ul{margin:8px 0;padding-left:18px;font-size:.92em}#md-box .how{display:inline-flex;align-items:center;gap:6px;margin-top:6px}'
+           '#md-box .how i{font-style:normal;display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--teal,#4fd1c5);color:#06201d;font:700 12px/20px Inter,sans-serif;text-align:center}'
+           '#md-box .x{float:right;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}</style>'
+           '<dialog id="md-box" aria-label="Image details"><img alt=""><div class="b"><button class="x" type="button" aria-label="Close">&times;</button><h3></h3><p class="d"></p><ul></ul>'
+           '<p style="margin:6px 0 0"><a class="post">Read the post &rarr;</a></p><p style="margin:4px 0 0"><a class="how"><i>?</i><span>How this was made</span></a></p></div></dialog>'
+           '<script>(function(){var g=document.getElementById("media-grid"),m=document.getElementById("md-box");if(!g||!m||!m.showModal)return;'
+           'g.addEventListener("click",function(e){var a=e.target.closest("a.has-detail");if(!a)return;e.preventDefault();'
+           'm.querySelector("img").src=a.dataset.full;m.querySelector("img").alt=a.querySelector("img").alt;m.querySelector("h3").textContent=a.dataset.cap;'
+           'm.querySelector(".d").textContent=a.dataset.detail;var ul=m.querySelector("ul");ul.innerHTML="";(a.dataset.notes||"").split(" | ").filter(Boolean).forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});'
+           'm.querySelector(".post").href=a.getAttribute("href");var h=m.querySelector(".how");h.href=a.dataset.how;h.style.display=a.dataset.how?"":"none";m.showModal()});'
+           'm.querySelector(".x").addEventListener("click",function(){m.close()});m.addEventListener("click",function(e){if(e.target===m)m.close()})})();</script></div>')
+    s = re.sub(r'<div id="media-detail">.*?</script></div>', '', s, count=1, flags=re.S)
+    s = s.replace('</body>', det + '\n</body>', 1)
     if 'id="media-css"' not in s:
         s = s.replace('</head>', css + '\n</head>', 1)
     open(PAGE, 'w').write(s)
