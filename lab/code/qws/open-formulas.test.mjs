@@ -147,8 +147,10 @@ test('QWS NN: the five environments are told in words in the block and the post'
   const nn = page.slice(page.indexOf('id="qws-nn"'), page.indexOf('<div class="lab-box"', page.indexOf('id="qws-nn"') + 5));
   for (const doc of [nn, post]) {
     assert.ok(doc.includes('class="nn-prose"'));
-    for (const s of ['Five environments in one table, now in words', 'Ethereum, ERC-4337.', 'Solana, Jito.', 'Solana, state compression.', 'WEN, QWS-001.', 'saves space, not signatures', 'exactly twenty-two proofs'])
+    for (const s of ['Five environments in one table, now in words', 'Ethereum, ERC-4337.', 'Solana, Jito.', 'Solana, state compression.', 'WEN, QWS-001.', 'saves space, not signatures', 'exactly twenty-two proofs', 'Our conclusion, with its foundations'])
       assert.ok(doc.includes(s), s);
+    assert.ok(doc.includes('class="nn-grounded"'));
+    assert.equal((doc.match(/Grounded in:/g) || []).length, 6);
     assert.equal((doc.match(/Bitcoin, read closer/g) || []).length, 1);
   }
 });
