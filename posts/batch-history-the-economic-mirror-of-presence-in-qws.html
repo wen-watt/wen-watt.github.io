@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Batch History: The Economic Mirror of Presence in QWS</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/batch-history-the-economic-mirror-of-presence-in-qws.html">
+<meta name="description" content="Batch history as the economic mirror of presence in QWS: the WEN batch proof repeated from Shor to Lean, then SWIFT, ACH, exchange auctions, card networks and central banks, a contrast of trigger and size, historical questions, and a checker of every source.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, Lean 4, formal proof, Solana, batch constant, QWS-001, nullifier, Lean kernel, SPL Token, minimum friction, QWS-PMF">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Batch History: The Economic Mirror of Presence in QWS">
+<meta property="og:description" content="Batch history as the economic mirror of presence in QWS: the WEN batch proof repeated from Shor to Lean, then SWIFT, ACH, exchange auctions, card networks and central banks, a contrast of trigger and size, historical questions, and a checker of every source.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/batch-history-the-economic-mirror-of-presence-in-qws.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/batch/12-batch-token-world.jpg">
+<meta property="og:image:alt" content="Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/batch/12-batch-token-world.jpg">
+<meta property="article:published_time" content="2026-12-11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Batch History: The Economic Mirror of Presence in QWS", "description": "Batch history as the economic mirror of presence in QWS: the WEN batch proof repeated from Shor to Lean, then SWIFT, ACH, exchange auctions, card networks and central banks, a contrast of trigger and size, historical questions, and a checker of every source.", "datePublished": "2026-12-11", "image": "https://wen-watt.github.io/wen-media-f/qws/batch/12-batch-token-world.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/batch-history-the-economic-mirror-of-presence-in-qws.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">QUANTUM WEN SAVE &middot; BATCH HISTORY &middot; December 11, 2026</p>
+    <h1>Batch History: The Economic Mirror of Presence in QWS</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/batch/12-batch-token-world.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds between them in a sky city." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>Batch in the token world.</strong> Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</figcaption></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">Finance spent half a century arriving at the batch. In Quantum Wen Save it was there before anyone named it. This post first repeats how the WEN batch is proved, then tells the history it mirrors, and keeps every table open to check. A note about WEN: the token has no key over it, and the batch belongs to the QWS model built around it, not to a promise.</p>
+    <p style="font-style:italic;border-left:3px solid #f0be5a;padding-left:12px">You will not understand it at once. If you understand it, read it again. If you did not understand it twice, read it once more.</p>
+
+    <h2 id="shor">Start from Shor: the foundation</h2>
+    <p>Everything here rests on one published result. Shor&rsquo;s algorithm puts the discrete logarithm in reach of a large quantum computer, and with it the elliptic-curve signatures Solana uses, Ed25519 among them. WEN&rsquo;s own rules carry no key: mint and freeze authority are none, so nothing in them waits for a signature. Each holder&rsquo;s wallet still does. QWS answers for that part: one-time proofs, a registry that refuses a replay, rule changes made in public, and twenty-two proofs under one signature.</p>
+    <p><strong>We prove it. Look. Use it. Here are the sources.</strong> <a href="../sources.html#th-1">Shor, 1994</a> &middot; <a href="../lab/qws.html#pbqp2-solana-proof">Solana and the proof</a> &middot; <a href="../lab/qws.html#qws-nn">QWS NN</a></p>
+
+    <h2 id="proof">The proof of the batch, repeated</h2>
+    <p>A legacy Solana transaction with <var>k</var> proofs and <var>s</var> holders takes size(k, s) = 102 + 96s + 46k bytes, and no transaction may exceed 1,232. For one holder that is 198 + 46k &le; 1,232, so k &le; 22.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Limit</th><th>Bound</th><th>How it is checked</th></tr></thead>
+      <tbody>
+        <tr><td>Bytes: 1,232 per transaction</td><td>22</td><td>real serialization in the test; Lean <code>batch_bound</code>, <code>refuses_23</code></td></tr>
+        <tr><td>Compute: 1,400,000 units at 1,839 per proof</td><td>761</td><td>measured in LiteSVM: 22 proofs used 38,913 units</td></tr>
+        <tr><td>Trace: a registry of 64</td><td>64</td><td>Lean <code>fill_cycle</code>: 0, 22, 44, 64</td></tr>
+        <tr><td><strong>The smallest wins</strong></td><td><strong>B = 22</strong></td><td>run 6 of 6 on the keeper&rsquo;s machine; Lean build with standard axioms only</td></tr>
+      </tbody>
+    </table></div>
+    <p>The registry cycle is 0 &rarr; 22 &rarr; 44 &rarr; 64, then FULL and a new epoch; nothing is evicted (<code>never_evict</code>), every success adds one entry (<code>capture</code>), and a used proof is refused (<code>no_replay</code>).</p>
+
+    <h2 id="property">Batch as a property: the first reading</h2>
+    <p>The first reading of this work turned three habits around. We keep it as the reading that came before the history.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Before</th><th>Now</th><th>An image for it</th></tr></thead>
+      <tbody>
+        <tr><td>The batch is an optimisation we add</td><td>The batch is a property we found</td><td>The car always had four wheels; we only noticed them</td></tr>
+        <tr><td>One token ranks above another</td><td>Open evidence is present or not, axis by axis</td><td>This book has a chapter on quantum physics; check whether that one does</td></tr>
+        <tr><td>We built something new</td><td>We discovered what was there</td><td>The river was always here; we found the ford</td></tr>
+      </tbody>
+    </table></div>
+    <p>CheckWen holds what does not change; the batch makes what does change cheap per proof. Together they are QWS. Read as a lens: the facts stay fixed, the path grows by one entry per proof, and one signature carries up to twenty-two of them.</p>
+
+    <h2 id="history">The history: decades toward the batch</h2>
+    <p><strong>SWIFT, from 1973.</strong> Two hundred and thirty-nine banks from fifteen countries formed a cooperative to replace telex with one standard for cross-border payment messages; the network went live in 1977. A shared format made messages travel in bulk; settlement still ran through banks and their windows. <a href="../sources.html#bh-1">SWIFT: our history</a></p>
+    <p><strong>ACH, the clearing house.</strong> Payments gathered into files and settled in windows. For decades that meant one next-day settlement; on September 23, 2016 Nacha&rsquo;s Same Day ACH began, adding same-day windows, and the entries still travel as batches. <a href="../sources.html#bh-2">Nacha: history of the ACH Network</a> &middot; <a href="../sources.html#bh-3">Nacha: Same Day ACH, phase 1</a></p>
+    <p><strong>Exchanges, the closing auction.</strong> Orders are gathered and matched at one price in one event. On the NYSE the closing auction has grown to about a tenth of the volume of the stocks it lists: a batch kept in the age of continuous trading because it finds a price well. <a href="../sources.html#bh-4">NYSE: closing auction</a></p>
+    <p><strong>Card networks.</strong> Authorisation is instant, but the merchant&rsquo;s acquirer gathers the day&rsquo;s card payments into one batch for clearing, and settlement follows one to three business days later. <a href="../sources.html#bh-5">Stripe: clearing vs settlement</a></p>
+    <p><strong>Central banks.</strong> Large payments settle one by one in real time: in the euro area T2 replaced TARGET2 on March 20, 2023. In the United States the FedNow instant service went live on July 20, 2023 and runs alongside the older Fedwire and FedACH. Real time and batch stand side by side. <a href="../sources.html#bh-6">ECB: T2 launch</a> &middot; <a href="../sources.html#bh-7">Federal Reserve: FedNow</a></p>
+
+    <h2 id="organic">WEN: batch as an organic property</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>System</th><th>The road to the batch</th><th>The batch is</th><th>What triggers it</th><th>What stays separate</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SWIFT</strong></td><td>from 1973, a message standard for many banks</td><td>a necessity of shared formats</td><td>the bank&rsquo;s processing cycle</td><td>each payment message</td></tr>
+        <tr><td><strong>ACH</strong></td><td>decades of next-day files; same-day windows from 2016</td><td>the cheapest way to move many small items</td><td>the clock: processing deadlines</td><td>each entry</td></tr>
+        <tr><td><strong>NYSE close</strong></td><td>a call auction kept beside continuous trading</td><td>a way to find one price</td><td>the clock: the close</td><td>each order</td></tr>
+        <tr><td><strong>Cards</strong></td><td>authorisation online, clearing in daily batches</td><td>an industry practice</td><td>the clock: end of day</td><td>each authorisation</td></tr>
+        <tr><td><strong>QWS-001</strong> (the WEN model)</td><td>in the registry from its first design</td><td>a property of the model</td><td>fill: up to 22 proofs, whenever ready</td><td>each proof, checked and recorded on its own</td></tr>
+      </tbody>
+    </table></div>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Parameter</th><th>Traditional batches</th><th>QWS-001</th></tr></thead>
+      <tbody>
+        <tr><td>Batch size</td><td>variable, set by rules and volume</td><td>up to 22, set by the 1,232-byte limit</td></tr>
+        <tr><td>Trigger</td><td>a time window</td><td>fill: the sender decides when</td></tr>
+        <tr><td>All or nothing</td><td>depends on the system</td><td>yes: one Solana transaction lands whole or not at all</td></tr>
+        <tr><td>Cost basis</td><td>per message, per item or a share of the amount</td><td>one fee per signature, shared by every proof in it</td></tr>
+        <tr><td>Clearing window</td><td>hours to days before settlement</td><td>none: the transaction is the settlement</td></tr>
+      </tbody>
+    </table></div>
+    <p>The difference between adaptation and design: traditional systems reached the batch through decades of trial; the QWS model met it in its own registry, and the network only set the number. That is a statement about this model, measured and proved, not a ranking of the systems that carry the world&rsquo;s payments today.</p>
+
+    <h2 id="dropped">What we kept from the draft, and what we dropped</h2>
+    <p>Kept: the history, the contrast of trigger and size, the idea of batch as a property, and the table grid. Dropped, because no test or source here confirms it: every fee in money and every multiple of savings; a &ldquo;maturity&rdquo; score that ranks systems; finality given as a number; &ldquo;thermodynamic necessity&rdquo;; the claim that Token-2022 hooks shape the batch (WEN lives on the original SPL Token program); a size threshold for Fedwire; and the present tense for TARGET2, which T2 replaced in 2023.</p>
+
+    <h2 id="ecosystems">The mirror across ecosystems</h2>
+    <p>The same pattern runs through the chains: Bitcoin counts bytes, Ethereum gas, Jito transactions per bundle, compression one root, and Solana&rsquo;s base fee counts signatures, so in WEN one signature is filled with twenty-two proofs. The decoding, with its sources and the proof behind each line, is in <a href="qws-nn-not-now-batching-decoded-and-the-proof.html#decoded">QWS NN, Not Now</a>.</p>
+    <p style="text-align:center;font-style:italic;margin:14px 0">NN, an aphorism: between N and N there is a gap, and only a quantum, a computed divisor, can catch it.</p>
+
+    <h2 id="faq">Historical questions</h2>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Did WEN invent the batch?</summary><p style="margin:8px 0 2px">No. Banks, clearing houses and exchanges have batched for decades. What is new is where it came from: in QWS-001 the batch was not added on top, it was found inside the registry that was already there. <a href="../posts/batch-history-the-economic-mirror-of-presence-in-qws.html#history">the history &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Why did finance batch for so long?</summary><p style="margin:8px 0 2px">Because a run had a fixed cost and a clock: gather the day&rsquo;s items, net them, settle them in a window. Card merchants still send the day&rsquo;s authorisations as one batch, and ACH moved from one next-day settlement to several same-day windows only in 2016. <a href="../sources.html#bh-3">Nacha: Same Day ACH &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">What is different in the QWS batch?</summary><p style="margin:8px 0 2px">The trigger is fill, not a clock: a sender puts up to 22 proofs into one transaction whenever they are ready. The size is set by bytes, not by a rule book, and the transaction lands whole or not at all. <a href="../lab/qws.html#pbqp2-batch">the batch constant &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Is a batch slower than real time?</summary><p style="margin:8px 0 2px">Not by nature. Real time and batch answer different questions: speed of one item and cost of many. Central banks run both side by side, real-time gross settlement next to batch systems; a QWS batch is one transaction, so it waits for no window. <a href="../sources.html#bh-6">ECB: T2 &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Why are there no fees in money on this page?</summary><p style="margin:8px 0 2px">Because our model speaks in signatures, bytes and compute, never in sums. One signature is shared by up to 22 proofs; that is the whole economic statement, and it holds whatever money is worth. <a href="../lab/qws.html#t45">Tab 4.5 &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Is the QWS batch live on mainnet?</summary><p style="margin:8px 0 2px">No. It is computed, run in LiteSVM 6 of 6 and proved in Lean; the program is a model on the road to devnet, and mainnet waits for the keeper&rsquo;s explicit yes after a devnet test. <a href="../lab/qws.html#pbqp2-solana-proof">Solana and the proof &rarr;</a></p></details>
+    <details style="margin:8px 0;border:1px solid var(--panel-line);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-weight:600">Why does the story start from Shor?</summary><p style="margin:8px 0 2px">Because Shor&rsquo;s algorithm is the reason QWS exists: it puts the discrete logarithm, and with it elliptic-curve signatures such as Ed25519, in reach of a large quantum computer. WEN&rsquo;s facts need no key; QWS answers for the keys that people still hold. <a href="../sources.html#th-1">Shor, 1994 &rarr;</a></p></details>
+
+    <h2 id="checker">Checked before it was claimed</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Statement</th><th>Open data and path</th><th>Check</th></tr></thead>
+      <tbody>
+        <tr><td>B = 22, the 23rd refused, the registry cycle</td><td><code>lab/code/qws/batch-constant.mjs</code>, <code>lab/code/qws-lean/QWS.lean</code></td><td>test 10/10; Lean build, standard axioms; LiteSVM 6/6</td></tr>
+        <tr><td>Shor puts elliptic-curve signatures in reach</td><td><a href="../sources.html#th-1">Shor, 1994</a></td><td>published result, read</td></tr>
+        <tr><td>SWIFT founded in 1973 by 239 banks, live in 1977</td><td><a href="../sources.html#bh-1">SWIFT</a></td><td>external source, read</td></tr>
+        <tr><td>Same Day ACH from September 23, 2016</td><td><a href="../sources.html#bh-3">Nacha</a></td><td>external source, read</td></tr>
+        <tr><td>The NYSE closing auction near a tenth of listed volume</td><td><a href="../sources.html#bh-4">NYSE</a></td><td>external source, read</td></tr>
+        <tr><td>Cards: daily batch, settlement in 1 to 3 business days</td><td><a href="../sources.html#bh-5">Stripe</a></td><td>external source, read</td></tr>
+        <tr><td>T2 replaced TARGET2 on March 20, 2023; FedNow live July 20, 2023</td><td><a href="../sources.html#bh-6">ECB</a> &middot; <a href="../sources.html#bh-7">Federal Reserve</a></td><td>external sources, read</td></tr>
+        <tr><td>NN, Not Now</td><td>an aphorism</td><td>not a claim; nothing to check</td></tr>
+      </tbody>
+    </table></div>
+    <p>Repeat the proof yourself: <code>bash lab/code/qws-lean/check.sh</code>.</p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save"><h2 style="margin-top:0">Open the model</h2><p style="margin:0"><a href="../lab/qws.html#qws-nn">&#9883; QWS NN, Not Now &rarr;</a> &middot; <a href="../lab/qws.html#pbqp2-faq">questions nobody asks</a> &middot; <a href="qws-nn-not-now-batching-decoded-and-the-proof.html">batching decoded</a> &middot; <a href="lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html">Lean, Solana and the proof</a></p></section>
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Did WEN invent the batch?", "acceptedAnswer": {"@type": "Answer", "text": "No. Banks, clearing houses and exchanges have batched for decades. What is new is where it came from: in QWS-001 the batch was not added on top, it was found inside the registry that was already there."}}, {"@type": "Question", "name": "Why did finance batch for so long?", "acceptedAnswer": {"@type": "Answer", "text": "Because a run had a fixed cost and a clock: gather the day’s items, net them, settle them in a window. Card merchants still send the day’s authorisations as one batch, and ACH moved from one next-day settlement to several same-day windows only in 2016."}}, {"@type": "Question", "name": "What is different in the QWS batch?", "acceptedAnswer": {"@type": "Answer", "text": "The trigger is fill, not a clock: a sender puts up to 22 proofs into one transaction whenever they are ready. The size is set by bytes, not by a rule book, and the transaction lands whole or not at all."}}, {"@type": "Question", "name": "Is a batch slower than real time?", "acceptedAnswer": {"@type": "Answer", "text": "Not by nature. Real time and batch answer different questions: speed of one item and cost of many. Central banks run both side by side, real-time gross settlement next to batch systems; a QWS batch is one transaction, so it waits for no window."}}, {"@type": "Question", "name": "Why are there no fees in money on this page?", "acceptedAnswer": {"@type": "Answer", "text": "Because our model speaks in signatures, bytes and compute, never in sums. One signature is shared by up to 22 proofs; that is the whole economic statement, and it holds whatever money is worth."}}, {"@type": "Question", "name": "Is the QWS batch live on mainnet?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is computed, run in LiteSVM 6 of 6 and proved in Lean; the program is a model on the road to devnet, and mainnet waits for the keeper’s explicit yes after a devnet test."}}, {"@type": "Question", "name": "Why does the story start from Shor?", "acceptedAnswer": {"@type": "Answer", "text": "Because Shor’s algorithm is the reason QWS exists: it puts the discrete logarithm, and with it elliptic-curve signatures such as Ed25519, in reach of a large quantum computer. WEN’s facts need no key; QWS answers for the keys that people still hold."}}]}</script>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261211" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
