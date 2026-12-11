@@ -167,6 +167,18 @@
             <tr><td>ML-DSA-44</td><td>one frame of 92,800 bytes; the full budget spent</td><td>Kept, because its architecture matters: verification is a matrix-vector product over small integers. Run 2 splits decode and check to locate the stack. The way forward is a streaming verifier that works in account memory instead of the stack, the Keccak-p1600 syscall proposed to cut the cost of on-chain post-quantum schemes, and the 4,096-byte v1 format, where ML-DSA-44 and 31 proofs share one transaction.</td></tr>
           </tbody>
         </table></div>
+        <p><strong>Run 2 on the keeper machine (commit 1825e854): Falcon-512 verifies on-chain.</strong> A real Falcon-512 signature verified inside the Solana VM in <strong>611,462 CU</strong>; the same signature over a changed message was refused with 0x12. This is the constant the batch was waiting for.</p>
+        <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>What follows from 611,462 CU</th><th>Formula</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Falcon-512 verifications in one transaction</td><td>&lfloor;1,400,000 / 611,462&rfloor;</td><td><strong>2</strong></td></tr>
+            <tr><td>one verification measured in QWS proofs</td><td>611,462 / 1,768.8</td><td>&asymp; 345.7</td></tr>
+            <tr><td>room left for proofs after one verification</td><td>(1,400,000 &minus; 611,462) / 1,768.8</td><td>&asymp; 445: compute does not bind</td></tr>
+            <tr><td>what binds the PQ batch</td><td>bytes (overlay above)</td><td>7 in legacy, 63 in v1</td></tr>
+            <tr><td>one signature shared by a batch of 22</td><td>611,462 / 22</td><td>&asymp; 27,794 CU per proof</td></tr>
+          </tbody>
+        </table></div>
+        <p>ML-DSA-44 after the split: the three steps still need 70,080 B (key decode), 23,040 B (signature decode) and 35,008 B (check) of stack, and the run stops with a stack access violation after 6,444 CU. Every step is over the 4,096 B frame, which confirms path A: the data moves into account memory. Record: <code>lab/code/qws-rs/tests-svm/pq-verify-cu-run2-keeper.json</code>. Check it yourself.</p>
         <p><strong>Paths for ML-DSA-44, reviewed with a second opinion.</strong> One outside reading called ML-DSA-44 an architectural dead end on Solana. We checked that claim and do not keep it: verification never needs all its data at once, because w&prime; = A&middot;z &minus; c&middot;t&#8321;&middot;2<sup>d</sup> can be built one row at a time.</p>
         <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
           <thead><tr><th>Path</th><th>What it changes</th><th>What it costs</th><th>Our status</th></tr></thead>

@@ -1,0 +1,15 @@
+{
+  "run": 2,
+  "date": "2026-12-11",
+  "machine": "keeper Mac",
+  "commit": "1825e854",
+  "tool": "LiteSVM, qws-rs/tests-svm/qws.pq-verify.cu.ts, budget 1,400,000 CU, heap 256 KiB",
+  "falcon512": { "verify": "ok", "cu_total": 611462, "changed_message": "refused 0x12", "own_frames_over_4096": "none (VerifyingKey512 boxed); the unused VerifyingKeyStandard and VerifyingKey1024 types in the crate still report frames" },
+  "mldsa44": { "verify": "failed", "error": "Access violation in stack frame after 6,444 CU", "frames_bytes": { "mldsa_decode_vk": 70080, "mldsa_decode_sig": 23040, "mldsa_check": 35008 } },
+  "derived": {
+    "falcon_verifies_per_transaction": "floor(1,400,000 / 611,462) = 2",
+    "falcon_verify_in_qws_proofs": "611,462 / 1,768.8 = 345.7",
+    "falcon_shared_by_22_proofs": "611,462 / 22 = 27,794 CU per proof",
+    "room_left_after_one_verify": "(1,400,000 - 611,462) / 1,768.8 = 445 proofs, so compute does not bind; bytes do (7 legacy, 63 v1)"
+  }
+}
