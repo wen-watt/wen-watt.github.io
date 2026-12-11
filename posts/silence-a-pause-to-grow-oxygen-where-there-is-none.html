@@ -131,10 +131,52 @@
 
     <h2 id="during">What keeps moving during the silence</h2>
     <ul>
-      <li>Run 2 of the post-quantum check in the Solana VM: the Falcon-512 verifier sized for its own degree, and ML-DSA-44 split into steps to find its stack.</li>
+      <li>Run 2 of the post-quantum check in the Solana VM: the Falcon-512 verifier sized for its own degree, and ML-DSA-44 split into steps to find its stack. <em>Update: Falcon-512 verified, 611,462 CU, repeated at 611,730 CU.</em></li>
       <li>An open proof checker has our application; the reply will come in its own time.</li>
       <li>Nothing changes in WEN&rsquo;s rules: there is no key that could change them.</li>
     </ul>
+
+    <h2 id="model">After the silence: the whole technical model on one page</h2>
+    <p style="border-left:3px solid #14f195;padding-left:12px"><strong>If you are looking at this for the first time, start here.</strong> Everything below can be recomputed from its root. Pick one number, open its test, run it on your own machine. That is the whole invitation.</p>
+    <svg viewBox="0 0 760 380" role="img" aria-label="The QWS root model: roots, trunk, branches" style="width:100%;max-width:760px;height:auto;display:block;margin:10px auto">
+          <g font-family="system-ui,sans-serif" font-size="11" text-anchor="middle">
+            <rect x="10" y="280" width="178" height="78" rx="8" fill="none" stroke="#9b7bff"/><text x="99" y="302" fill="#9b7bff" font-weight="700" font-size="12">Root · algebra</text><text x="99" y="322" fill="currentColor">Falcon key 1+512·14/8 = 897</text><text x="99" y="340" fill="currentColor">ML-DSA sig 2,420, key 1,312</text>
+            <rect x="198" y="280" width="178" height="78" rx="8" fill="none" stroke="#9b7bff"/><text x="287" y="302" fill="#9b7bff" font-weight="700" font-size="12">Root · network</text><text x="287" y="322" fill="currentColor">1,232 / 4,096 B · 1.4M CU</text><text x="287" y="340" fill="currentColor">64 instr. · 4,096 B frame</text>
+            <rect x="386" y="280" width="178" height="78" rx="8" fill="none" stroke="#9b7bff"/><text x="475" y="302" fill="#9b7bff" font-weight="700" font-size="12">Root · measured</text><text x="475" y="322" fill="currentColor">UseProof ≤ 1,839 CU</text><text x="475" y="340" fill="currentColor">Falcon verify 611,730 CU</text>
+            <rect x="574" y="280" width="178" height="78" rx="8" fill="none" stroke="#9b7bff"/><text x="663" y="302" fill="#9b7bff" font-weight="700" font-size="12">Root · time</text><text x="663" y="322" fill="currentColor">slot 400 ms</text><text x="663" y="340" fill="currentColor">5,000 lamports / signature</text>
+            <path d="M99 280 L330 206 M287 280 L360 206 M475 280 L400 206 M663 280 L430 206" stroke="#14f195" fill="none"/>
+            <rect x="200" y="148" width="360" height="58" rx="8" fill="none" stroke="#14f195" stroke-width="2"/><text x="380" y="171" fill="#14f195" font-weight="700" font-size="12">Trunk · B = min(bytes, compute, instructions)</text><text x="380" y="191" fill="currentColor">legacy 22 · steps of 46 B · next step at 1,256 B</text>
+            <path d="M320 148 L130 88 M380 148 L380 88 M440 148 L630 88" stroke="#4a9eff" fill="none"/>
+            <rect x="20" y="28" width="220" height="60" rx="8" fill="none" stroke="#4a9eff"/><text x="130" y="52" fill="#4a9eff" font-weight="700" font-size="12">NN · τ = 400 / 22</text><text x="130" y="72" fill="currentColor">≈ 18.18 ms per proof (proved)</text>
+            <rect x="270" y="28" width="220" height="60" rx="8" fill="none" stroke="#4a9eff"/><text x="380" y="52" fill="#4a9eff" font-weight="700" font-size="12">Energy · E2Ec</text><text x="380" y="72" fill="currentColor">5,000 / 22 ≈ 227.27 per proof</text>
+            <rect x="520" y="28" width="220" height="60" rx="8" fill="none" stroke="#4a9eff"/><text x="630" y="52" fill="#4a9eff" font-weight="700" font-size="12">PQ batch · B_PQ = 49</text><text x="630" y="72" fill="currentColor">one Falcon sig + key, v1</text>
+          </g>
+        </svg>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Layer</th><th>Result</th><th>Status</th><th>Check it</th></tr></thead>
+      <tbody>
+        <tr><td>Roots · algebra</td><td>Falcon-512 key 897 B, ML-DSA-44 key 1,312 B and signature 2,420 B, from the schemes' parameters</td><td>computed</td><td><a href="../lab/qws.html#qws-sq">QWS-SQ</a></td></tr>
+        <tr><td>Trunk · batch</td><td>B = min(22, 761, 64) = 22 proofs under one signature; the 23rd needs 1,256 B</td><td>computed, run 6/6, proved</td><td><a href="../lab/qws.html#pbqp2-batch">batch constant</a></td></tr>
+        <tr><td>Proof · Lean</td><td>16 theorems, standard axioms only; the NN theorems use none</td><td>proved on the keeper machine</td><td><a href="../lab/qws.html#pbqp2-solana-proof">Solana and the proof</a></td></tr>
+        <tr><td>Branch · NN</td><td>&tau; = 400 / 22 &asymp; 18.18 ms per proof</td><td>computed and proved</td><td><a href="../lab/qws.html#qws-nn">QWS NN</a></td></tr>
+        <tr><td>Branch · energy</td><td>5,000 / 22 &asymp; 227.27 E2Ec per proof; we quote no value</td><td>computed</td><td><a href="../lab/qws.html#qws-nn">E2Ec row</a></td></tr>
+        <tr><td>Branch · post-quantum</td><td>Falcon-512 verified inside the Solana VM: 611,462 and 611,730 CU; one signature covers 49 proofs in v1</td><td>run twice</td><td><a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></td></tr>
+        <tr><td>Open · ML-DSA-44</td><td>still over the 4,096 B stack frame; path A streams it through account memory</td><td>open, path chosen</td><td><a href="../lab/qws.html#qws-nn-2">paths A, B, C</a></td></tr>
+        <tr><td>Fruit · the human second</td><td>55 proofs per lane per second, 122.5 with a Falcon-512 signature on every batch</td><td>computed from the runs</td><td><a href="the-human-second-falcon-512-and-the-shor-chain.html">the human second</a></td></tr>
+      </tbody>
+    </table></div>
+    <h3>A path to study, in order</h3>
+    <ol>
+      <li><a href="../lab/qws.html#pbqp2-batch">The batch constant</a>: why 22, and why not 23.</li>
+      <li><a href="../lab/qws.html#pbqp2-solana-proof">Solana and the proof</a>: the same rules as Lean theorems.</li>
+      <li><a href="../lab/qws.html#qws-nn">QWS NN</a>: the moment a proof is used, computed and proved.</li>
+      <li><a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a>: post-quantum signatures inside the Solana VM.</li>
+      <li><a href="../lab/qws.html#qws-sq">QWS-SQ</a>: the root model behind every number.</li>
+      <li><a href="the-human-second-falcon-512-and-the-shor-chain.html">The human second</a> and the Shor chain.</li>
+    </ol>
+    <pre style="white-space:pre-wrap;font-size:13px"><code>git clone https://github.com/wen-watt/wen-watt.github.io
+cd wen-watt.github.io/lab/code &amp;&amp; npm ci &amp;&amp; npm test</code></pre>
+    <p><strong>Read it, check it, read it again. Then take what makes sense for your own work.</strong></p>
 
     <section class="lab-box" aria-label="Quantum Wen Save"><h2 style="margin-top:0">When you are ready</h2><p style="margin:0"><a href="../lab/qws.html#qws-nn">&#9883; QWS NN, Not Now &rarr;</a> &middot; <a href="qws-nn-not-now-batching-decoded-and-the-proof.html">batching decoded</a> &middot; <a href="../lab/qws.html#pbqp2-faq">questions nobody asks</a></p></section>
     <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
