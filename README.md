@@ -16,6 +16,11 @@ The provenance in one line: poem → one NFT on WNS (Token-2022) → 1T WEN on t
 
 ## Quantum Wen Save: computed, run, proved
 
+<table>
+<tr><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof"><img src="wen-media-f/qws/solana-proof/01-zero-keys.jpg" alt="Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby." width="260"></a><br><sub><b>One signature, twenty-two proofs, zero keys</b></sub></td><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof"><img src="wen-media-f/qws/solana-proof/02-proved-in-lean.jpg" alt="Wen waves beside a glowing blue and violet WEN emblem on a floating platform at night." width="260"></a><br><sub><b>Proved in Lean 4, no sorry</b></sub></td><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof"><img src="wen-media-f/qws/solana-proof/03-b-equals-min.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet with glowing globes of worlds in a sky city." width="260"></a><br><sub><b>B = min(22, 761, 64) = 22</b></sub></td></tr>
+<tr><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof"><img src="wen-media-f/qws/solana-proof/04-nothing-twice.jpg" alt="Close view of Wen waving in a golden world of crystals and waterfalls." width="260"></a><br><sub><b>Nothing twice, nothing lost</b></sub></td><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof"><img src="wen-media-f/qws/solana-proof/05-solana-proof-deflation.jpg" alt="Wen waves beside a giant golden SOLANA emblem on a floating platform, friends dancing nearby, in a golden city of crystals." width="260"></a><br><sub><b>Solana proof: deflation, read on chain</b></sub></td><td align="center" width="33%"><a href="https://wen-watt.github.io/lab/qws.html#pbqp2-batch-world"><img src="wen-media-f/qws/batch/07-presence-not-ranking.jpg" alt="Wen, a pink robot cat and the boy in the yellow helmet among waterfalls and crystal towers under a ring of light." width="260"></a><br><sub><b>Presence, not a ranking</b></sub></td></tr>
+</table>
+
 **One signature, twenty-two proofs, zero keys.** Each part of that line has its own open check.
 
 | What | How it is shown | Check it yourself |
@@ -30,15 +35,15 @@ The provenance in one line: poem → one NFT on WNS (Token-2022) → 1T WEN on t
 
 **The key results of the last seven posts**
 
-| Post | The result in one line |
-|---|---|
-| [QWS NN, Not Now: Batching Decoded, and the Proof Behind It](https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html) | five batching environments told side by side, each conclusion tied to its source or theorem, and a checker of open data and paths |
-| [Lean, Solana and the Proof](https://wen-watt.github.io/posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html) | the batch constant and the registry proved in Lean 4, kernel-checked with standard axioms only; formulas F1 to F17 in open view with honest status |
-| [Batch in the World of Tokens: Presence, Not a Ranking](https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html) | B = 22 derived from Solana's limits and run 6 of 6; every comparison key written down; nineteen questions answered with links |
-| [Outside the Curve Group](https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html) | Ed25519, P-256 and secp256k1 are one elliptic-curve family; WEN's fixed facts carry no key, so they sit outside its reach, and the parser and registry are fuzzed and refuse by name |
-| [A Lens, Not a Law](https://wen-watt.github.io/posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html) | Shor and P = BQP exactly as published, then a labelled lens of three tenses: the past as fixed constants, today as a divider, the future as bundles; a lens, never a forecast |
-| [Not a Theory, a Theorem](https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html) | a shorter exposure can only lower risk, whatever the odds; now proved in Lean as `exposure` |
-| [No Key Is the Key](https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html) | WEN has no mint key and no freeze key, so there is nothing to steal; the news of December 3 to 6, 2026 on tokenization and post-quantum security laid over WEN and QWS |
+<table>
+<tr><td align="center" valign="middle"><h2>01</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html"><img src="wen-media-f/qws/solana-proof/05-solana-proof-deflation.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html"><b>QWS NN, Not Now: Batching Decoded, and the Proof Behind It</b></a><br>five batching environments told side by side, each conclusion tied to its source or theorem, and a checker of open data and paths</td></tr>
+<tr><td align="center" valign="middle"><h2>02</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html"><img src="wen-media-f/qws/solana-proof/02-proved-in-lean.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html"><b>Lean, Solana and the Proof</b></a><br>the batch constant and the registry proved in Lean 4, kernel-checked with standard axioms only; formulas F1 to F17 in open view with honest status</td></tr>
+<tr><td align="center" valign="middle"><h2>03</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html"><img src="wen-media-f/qws/batch/02-twenty-two.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html"><b>Batch in the World of Tokens: Presence, Not a Ranking</b></a><br>B = 22 derived from Solana's limits and run 6 of 6; every comparison key written down; nineteen questions answered with links</td></tr>
+<tr><td align="center" valign="middle"><h2>04</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html"><img src="wen-media-f/qws/batch/08-no-key-facts.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html"><b>Outside the Curve Group</b></a><br>Ed25519, P-256 and secp256k1 are one elliptic-curve family; WEN's fixed facts carry no key, so they sit outside its reach, and the parser and registry are fuzzed and refuse by name</td></tr>
+<tr><td align="center" valign="middle"><h2>05</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html"><img src="wen-media-f/qws/batch/14-three-tenses.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html"><b>A Lens, Not a Law</b></a><br>Shor and P = BQP exactly as published, then a labelled lens of three tenses: the past as fixed constants, today as a divider, the future as bundles; a lens, never a forecast</td></tr>
+<tr><td align="center" valign="middle"><h2>06</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html"><img src="wen-media-f/qws/solana-proof/04-nothing-twice.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html"><b>Not a Theory, a Theorem</b></a><br>a shorter exposure can only lower risk, whatever the odds; now proved in Lean as `exposure`</td></tr>
+<tr><td align="center" valign="middle"><h2>07</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html"><img src="wen-media-f/qws/batch/17-spot-a-clone.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html"><b>No Key Is the Key</b></a><br>WEN has no mint key and no freeze key, so there is nothing to steal; the news of December 3 to 6, 2026 on tokenization and post-quantum security laid over WEN and QWS</td></tr>
+</table>
 
 **Open to everyone.** Read the [QWS page](https://wen-watt.github.io/lab/qws.html), clone this repository and run the checks above on your own machine. If a number does not reproduce, open an issue: a refusal on record is how the model grows. Check it yourself… welcome to the world of WEN.
 
@@ -77,6 +82,93 @@ Posts live in `posts/`, the Lab in `lab/` (example code under `lab/code/`, Apach
 A community project, not the official Wen site — the official site is https://wenwencoin.com/. Educational content, not financial advice.
 Corrections are welcome through the community on X: https://x.com/i/communities/1865784545158496651
 
+
+## The map: every Quantum Wen Save section and the Wen Open Lab
+
+A map for the reader: open any line, read it, and check it yourself.
+
+<table>
+<tr><th align="left">Quantum Wen Save</th><th align="left">Wen Open Lab</th></tr>
+<tr><td valign="top">
+
+**Start**
+
+- [0 · Today → March 2027](https://wen-watt.github.io/lab/qws.html#t0)
+- [? · The quantum cliff: Q&A](https://wen-watt.github.io/lab/qws.html#faq)
+- [How we got here](https://wen-watt.github.io/lab/qws.html#log)
+- [Foreword: Wen](https://wen-watt.github.io/lab/qws.html#wen)
+
+**Facts and Solana**
+
+- [1 · Quantum facts](https://wen-watt.github.io/lab/qws.html#t1)
+- [2 · Solana & PQC](https://wen-watt.github.io/lab/qws.html#t2)
+- [2.1 · WEN, JUP, SOL](https://wen-watt.github.io/lab/qws.html#t21)
+- [3 · Safe & fixed points](https://wen-watt.github.io/lab/qws.html#t3)
+
+**Models and audits (Tab 4)**
+
+- [4 · Four models](https://wen-watt.github.io/lab/qws.html#t4)
+- [4.1 · Shield v1](https://wen-watt.github.io/lab/qws.html#t41)
+- [4.2 · Critical review](https://wen-watt.github.io/lab/qws.html#t42)
+- [4.3 · Internal report](https://wen-watt.github.io/lab/qws.html#t43)
+- [4.4 · RFC drafts](https://wen-watt.github.io/lab/qws.html#t44)
+- [4.5 · E2Ec lamports](https://wen-watt.github.io/lab/qws.html#t45)
+- [4.6 · Boundaries for all](https://wen-watt.github.io/lab/qws.html#t46)
+- [4.7 · Our decision](https://wen-watt.github.io/lab/qws.html#t47)
+- [4.8 · The human moment](https://wen-watt.github.io/lab/qws.html#t48)
+- [4.9 · Dec 4: P-256 & Ed25519](https://wen-watt.github.io/lab/qws.html#t49)
+- [4.10 · Self-audit](https://wen-watt.github.io/lab/qws.html#t410)
+
+**P = BQP, the batch and the proof (4.11 · 4.12)**
+
+- [4.11 · P = BQP](https://wen-watt.github.io/lab/qws.html#pbqp)
+- [4.12 · P = BQP → QWS](https://wen-watt.github.io/lab/qws.html#pbqp2)
+- [4.12 · Batch constant](https://wen-watt.github.io/lab/qws.html#pbqp2-batch)
+- [4.12 · From the sketch to the constant](https://wen-watt.github.io/lab/qws.html#pbqp2-batch-derivation)
+- [4.12 · Questions nobody asks](https://wen-watt.github.io/lab/qws.html#pbqp2-faq)
+- [4.12 · Batch in the token world](https://wen-watt.github.io/lab/qws.html#pbqp2-batch-world)
+- [4.12 · Batch with closed eyes](https://wen-watt.github.io/lab/qws.html#pbqp2-closed-eyes)
+- [4.12 · Solana and the proof](https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof)
+- [QWS NN · Not Now](https://wen-watt.github.io/lab/qws.html#qws-nn)
+- [4.12 · Five posts, one set of questions](https://wen-watt.github.io/lab/qws.html#pbqp2-complex-faq)
+- [QWS · Rights of use](https://wen-watt.github.io/lab/qws.html#qws-rights)
+- [4.12 · A note from the workbench](https://wen-watt.github.io/lab/qws.html#pbqp2-workbench-note)
+
+**Use and road map**
+
+- [7 · Use in the economy](https://wen-watt.github.io/lab/qws.html#t7)
+- [8 · Road map](https://wen-watt.github.io/lab/qws.html#t8)
+
+</td><td valign="top">
+
+- [Lab home: the open integration road map](https://wen-watt.github.io/lab/index.html)
+- [Stage 1 · NFT receipts and warranty cards on WNS](https://wen-watt.github.io/lab/receipt-warranty-wns.html)
+- [Stage 2 · Creator royalties with WNS transfer hooks](https://wen-watt.github.io/lab/creator-royalties-wns.html)
+- [Stage 3 · B2B invoice settlement with Token-2022](https://wen-watt.github.io/lab/b2b-invoices-token-2022.html)
+- [Stage 4 · Solana Pay bridge for e-commerce](https://wen-watt.github.io/lab/payments-acquiring-bridge.html)
+- [Stage 5 · Card vs on-chain payment simulator](https://wen-watt.github.io/lab/payment-simulator.html)
+- [Stage 6 · Run the models on devnet yourself](https://wen-watt.github.io/lab/devnet.html)
+- [Stage 7 · Wen Counter, an open till in the browser](https://wen-watt.github.io/lab/counter.html)
+- [Stage 7.1 · Counter safety, receive-only](https://wen-watt.github.io/lab/counter-safety.html)
+- [Stage 8 · Wen Counter for shops: plugin and AI skill](https://wen-watt.github.io/lab/shop-integration.html)
+- [Quantum Wen Save](https://wen-watt.github.io/lab/qws.html)
+- [Trust chain: how every claim is checked](https://wen-watt.github.io/lab/trust.html)
+- [Reader findings: questions, proofs, fixes](https://wen-watt.github.io/lab/findings.html)
+- [Ten walkthroughs in plain words](https://wen-watt.github.io/lab/walkthroughs.html)
+- [Short explainer videos](https://wen-watt.github.io/lab/videos.html)
+- [Who gains and where the models apply](https://wen-watt.github.io/lab/benefits.html)
+
+**Also**
+
+- [Compare WEN: five axes for any token](https://wen-watt.github.io/compare-wen.html)
+- [Sources: every external link](https://wen-watt.github.io/sources.html)
+- [The open constant: protocol](protocol/WEN_PROTOCOL.md)
+- [Lab in Italian](https://wen-watt.github.io/it-wen/lab/) · [Chinese](https://wen-watt.github.io/cn-wen/lab/) · [Korean](https://wen-watt.github.io/ko-wen/lab/)
+
+</td></tr>
+</table>
+
+**Give it your own check.** Every line on this map is open: the page, the code, the test and the source. Run `bash lab/code/qws-lean/check.sh`, `node --test lab/code/qws/qws-claims.test.mjs` and `cd lab/code && npm test`, read what they print, and compare it with the page. Check it yourself… welcome to the world of WEN.
 
 ## License
 
