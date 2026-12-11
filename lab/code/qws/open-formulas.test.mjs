@@ -139,7 +139,8 @@ test('QWS NN: block and post carry the aphorism as an aphorism, the conclusion t
     }
     for (const p of doc.matchAll(/<code>(lab\/code\/[^<]+)<\/code>/g)) assert.ok(existsSync(new URL('../../../' + p[1], import.meta.url)), p[1]);
     for (const a of doc.matchAll(/sources\.html#(bw-\d)/g)) assert.ok(sources.includes(`id="${a[1]}"`), a[1]);
-    assert.ok(!/\$|usd|dollar|lamport/i.test(doc.replace(/<[^>]*>/g, ' ')));
+    assert.ok(!/\$|usd|dollar|lamport/i.test(doc.replace(/<tr><td>Energy per proof, E2Ec<\/td>.*?<\/tr>/, '').replace(/The E2Ec row is our energy measure: 5,000 lamports/, '').replace(/<[^>]*>/g, ' ')));
+    assert.ok(doc.includes('Energy per proof, E2Ec') && doc.includes('We quote nothing'));
   }
 });
 

@@ -134,6 +134,7 @@ export function derivation(C = 64, epochs = 3) {
  *   bytes    = size(B) / B       bytes per proof in a full batch
  *   cu       = measured / B      compute units per proof, measured on the keeper's machine
  *   fee      = 1 / B             the share of one signature (one fee) carried by each proof
+ *   e2ec     = 5000 / B          energy per proof in E2Ec units (lamports per signature / B; we quote no value)
  * slotMs is a model input (400 ms), not a measurement; share and lane inherit that status.
  */
 export function nnConstant(slotMs = 400, measured22 = 38913, C = 64) {
@@ -144,13 +145,14 @@ export function nnConstant(slotMs = 400, measured22 = 38913, C = 64) {
   const cu = measured22 / B;
   const tau = Math.ceil(C / B);
   return {
-    B, slotMs, share, lane, bytes, cu, feeShare: 1 / B, C, tau, settled: [1, 2, 3].map((n) => n * C),
+    B, slotMs, share, lane, bytes, cu, feeShare: 1 / B, e2ecPerProof: 5000 / B, C, tau, settled: [1, 2, 3].map((n) => n * C),
     mirrors: {
       share: Math.round(share * B * 1e9) / 1e9 === slotMs,
       lane: Math.round(lane * (slotMs / 1000) * 1e9) / 1e9 === B,
       bytes: bytes * B === txSize(B, 1),
       cu: Math.round(cu * B * 1e6) / 1e6 === measured22,
       fee: Math.round((1 / B) * B * 1e12) / 1e12 === 1,
+      e2ec: Math.round((5000 / B) * B * 1e9) / 1e9 === 5000,
       epoch: (tau - 1) * B < C && C <= tau * B,
     },
   };
