@@ -113,7 +113,7 @@ test('the four Solana-and-the-proof cards exist, carry alt text and sit in the s
   const man = JSON.parse(read('../../../wen-media-f/qws/solana-proof/manifest-solana-proof.json'));
   const post = read('../../../posts/lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys.html');
   const sec = page.slice(page.indexOf('id="pbqp2-solana-proof"'), page.indexOf('<div class="lab-box"', page.indexOf('id="pbqp2-solana-proof"') + 5));
-  assert.equal(man.length, 4);
+  assert.equal(man.length, 5);
   for (const m of man) {
     for (const f of [m.file, m.square]) assert.ok(existsSync(new URL('../../../' + f, import.meta.url)), f);
     assert.ok(m.alt.length > 30);
