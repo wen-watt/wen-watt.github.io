@@ -1228,7 +1228,17 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
             <tr><td><strong>WEN, QWS-001</strong></td><td>Up to 22 one-time proofs in one transaction</td><td>One signature, so one fee</td><td>Each proof checked and recorded on its own; a repeat refused by name</td><td>1,232 bytes</td></tr>
           </tbody>
         </table></div>
-        <p><strong>Bitcoin, read closer.</strong> The oldest batch: an exchange pays a hundred people in one transaction instead of a hundred, and saves because the fixed part is paid once. But the fee follows bytes and every input brings its own signature, so a Bitcoin batch saves space, not signatures. The same pattern, another unit.</p>
+        <div class="nn-prose" style="margin:12px 0">
+        <p><strong>Five environments in one table, now in words.</strong> For each one we say what is gathered into the batch, what is shared, what stays separate, and what sets the limit.</p>
+        <p><strong>Bitcoin.</strong> Payments to many recipients are gathered into one transaction, in the model of unspent outputs. What they share is the fixed part of that transaction. The fee is paid for bytes, not for the amount sent. And every input still carries its own signature.</p>
+        <p><strong>Ethereum, ERC-4337.</strong> A bundler collects the operations of many users into one call to the EntryPoint contract. Yet each operation is checked by the rules and the signature of its own account. The limit is the gas of the block.</p>
+        <p><strong>Solana, Jito.</strong> Up to five transactions run in order, all or nothing: if any one fails, the whole bundle is refused. Each transaction keeps its own signatures and fees, and a tip is paid on top.</p>
+        <p><strong>Solana, state compression.</strong> Many records are folded into one Merkle root on the chain. The leaves themselves live in the ledger, and only an indexer can read them back.</p>
+        <p><strong>WEN, QWS-001.</strong> Up to twenty-two one-time proofs ride in one transaction under one signature, and so under one fee. Each proof is still checked and recorded on its own, and a repeat is refused by name. The limit is set by 1,232 bytes.</p>
+        <p><strong>Bitcoin, read closer.</strong> This is the oldest batch. An exchange pays a hundred people with one transaction instead of a hundred, and saves because it pays the fixed part only once. But the fee there follows bytes, and every input brings its own signature. So a Bitcoin batch saves space, not signatures. The principle is the same; the unit is different.</p>
+        <p><strong>Our conclusion.</strong> A batch appears wherever a cost is fixed per unit and the unit still has room. Every environment has its own unit: Bitcoin counts bytes, Ethereum counts gas, Jito counts transactions in a bundle, compression counts the root. Solana&rsquo;s base fee counts signatures, so in WEN the thing to fill is one signature, and what fills it is the transaction&rsquo;s limit of 1,232 bytes: exactly twenty-two proofs. That is why the batch lived in WEN&rsquo;s model before anyone named it. The registry already gathered proofs, refused a repeat and opened a new epoch when full; the network only set the number. The five environments are not ranked. Each solves its own task in its own world, and they simply stand side by side.</p>
+      </div>
+
         <h4>Our conclusion, tied to the proof</h4>
         <ul>
           <li>A batch appears wherever a cost is fixed per unit and the unit has room to spare.</li>

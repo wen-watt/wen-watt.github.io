@@ -141,3 +141,14 @@ test('QWS NN: block and post carry the aphorism as an aphorism, the conclusion t
     assert.ok(!/\$|usd|dollar|lamport/i.test(doc.replace(/<[^>]*>/g, ' ')));
   }
 });
+
+test('QWS NN: the five environments are told in words in the block and the post', () => {
+  const post = read('../../../posts/qws-nn-not-now-batching-decoded-and-the-proof.html');
+  const nn = page.slice(page.indexOf('id="qws-nn"'), page.indexOf('<div class="lab-box"', page.indexOf('id="qws-nn"') + 5));
+  for (const doc of [nn, post]) {
+    assert.ok(doc.includes('class="nn-prose"'));
+    for (const s of ['Five environments in one table, now in words', 'Ethereum, ERC-4337.', 'Solana, Jito.', 'Solana, state compression.', 'WEN, QWS-001.', 'saves space, not signatures', 'exactly twenty-two proofs'])
+      assert.ok(doc.includes(s), s);
+    assert.equal((doc.match(/Bitcoin, read closer/g) || []).length, 1);
+  }
+});
