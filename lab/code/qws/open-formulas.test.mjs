@@ -97,8 +97,8 @@ test('the formal definition is on the page and in the post; the post carries eve
   const faq = page.slice(page.indexOf('id="pbqp2-faq"'), page.indexOf('<div class="lab-box"', page.indexOf('id="pbqp2-faq"') + 5));
   const nPage = (faq.match(/<details/g) || []).length;
   const nPost = (post.slice(post.indexOf('id="faq"')).match(/<details/g) || []).length;
-  assert.equal(nPage, 19);
-  assert.equal(nPost, nPage);
+  assert.equal(nPage, 26);
+  assert.equal(nPost, 19);
   assert.match(post, /"@type": "FAQPage"/);
   for (const m of post.matchAll(/href="(\.\.\/[^"#]+)(#[^"]*)?"/g)) {
     const file = new URL('../../../posts/' + m[1], import.meta.url);
@@ -153,4 +153,22 @@ test('QWS NN: the five environments are told in words in the block and the post'
     assert.equal((doc.match(/Grounded in:/g) || []).length, 6);
     assert.equal((doc.match(/Bitcoin, read closer/g) || []).length, 1);
   }
+});
+
+test('batch history: post, historical FAQ in QWS and the NN post, sources and NN links', async () => {
+  const { existsSync } = await import('node:fs');
+  const post = read('../../../posts/batch-history-the-economic-mirror-of-presence-in-qws.html');
+  const nnPost = read('../../../posts/qws-nn-not-now-batching-decoded-and-the-proof.html');
+  const sources = read('../../../sources.html');
+  for (const q of ['Did WEN invent the batch?', 'Why does the story start from Shor?', 'Is the QWS batch live on mainnet?'])
+    for (const doc of [page, post, nnPost]) assert.ok(doc.includes(q), q);
+  for (const id of ['th-1', 'bh-1', 'bh-2', 'bh-3', 'bh-4', 'bh-5', 'bh-6', 'bh-7']) assert.ok(sources.includes(`id="${id}"`), id);
+  for (const m of post.matchAll(/href="(\.\.\/[^"#]+)(#[^"]*)?"/g)) {
+    assert.ok(existsSync(new URL('../../../posts/' + m[1], import.meta.url)), m[1]);
+    if (m[2] && m[1].endsWith('lab/qws.html')) assert.ok(page.includes(`id="${m[2].slice(1)}"`), m[2]);
+    if (m[2] && m[1].endsWith('sources.html')) assert.ok(sources.includes(`id="${m[2].slice(1)}"`), m[2]);
+  }
+  for (const s of ['Start from Shor', 'The proof of the batch, repeated', 'T2 replaced TARGET2', 'Checked before it was claimed']) assert.ok(post.includes(s), s);
+  assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<[^>]*>/g, ' ')));
+  assert.equal((page.match(/class="nn-link"/g) || []).length, 4);
 });
