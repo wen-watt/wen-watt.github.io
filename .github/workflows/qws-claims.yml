@@ -30,4 +30,4 @@ jobs:
         run: |
           mkdir -p /tmp/web3 && cd /tmp/web3 && npm init -y >/dev/null && npm install --no-audit --no-fund @solana/web3.js@1.99.0 @noble/post-quantum@0.7.1 >/dev/null
           ln -s /tmp/web3/node_modules "$GITHUB_WORKSPACE/lab/code/node_modules"
-          cd "$GITHUB_WORKSPACE" && node --test lab/code/qws/batch-constant.test.mjs lab/code/qws/pq-overlay.test.mjs lab/code/qws/self-quantization.test.mjs
+          cd "$GITHUB_WORKSPACE" && node --test lab/code/qws/batch-constant.test.mjs lab/code/qws/pq-overlay.test.mjs lab/code/qws/self-quantization.test.mjs lab/code/qws/human-second.test.mjs
