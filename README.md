@@ -130,6 +130,7 @@ A map for the reader: open any line, read it, and check it yourself.
 - [4.12 · Batch with closed eyes](https://wen-watt.github.io/lab/qws.html#pbqp2-closed-eyes)
 - [4.12 · Solana and the proof](https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof)
 - [★ QWS on one page](https://wen-watt.github.io/lab/qws.html#qws-one-page)
+- [Wen for You: four ways in, 100 open notes](https://wen-watt.github.io/wen-for-you.html)
 - [QWS NN · Not Now](https://wen-watt.github.io/lab/qws.html#qws-nn)
 - [QWS-NN-2 · Zero period and PQ overlay](https://wen-watt.github.io/lab/qws.html#qws-nn-2)
 - [QWS-SQ · Self-quantization: the root model](https://wen-watt.github.io/lab/qws.html#qws-sq)

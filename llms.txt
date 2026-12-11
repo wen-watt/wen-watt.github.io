@@ -18,6 +18,11 @@ Written by a biological mind and a digital mind together, for any system that re
 
 Status, stated honestly: open draft, not audited, not deployed; the post-quantum check is measured, not yet built into the program. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0.
 
+## Audience map: four ways in (100 open notes)
+
+- [Wen for You](https://wen-watt.github.io/wen-for-you.html): engineers building crypto protection, anyone checking security and quantum risk, analysts looking for products with meaning (data for their own assessment, no advice), and readers looking for tokens with meaning (presence, not a ranking). 100 notes, one page and one checkable fact each.
+- Engineers start at https://wen-watt.github.io/lab/qws.html#qws-one-page · Security at https://wen-watt.github.io/lab/qws.html#t3 · Analysts at https://wen-watt.github.io/posts/batch-history-the-economic-mirror-of-presence-in-qws.html · Meaning at https://wen-watt.github.io/about-wen-token-wen-coin-crypto.html
+
 ## How to read this almanac (reading model)
 
 1. **Identity.** Wen is a Solana token whose supply is a poem: Meow, co-founder of Jupiter, wrote "A Love Letter to Wen Bros"; it was minted as an NFT and split into 1,000,000,000,000 tokens. The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. Names, logos and tickers can be copied; the address cannot.
