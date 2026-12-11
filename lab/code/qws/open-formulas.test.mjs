@@ -173,3 +173,16 @@ test('batch history: post, historical FAQ in QWS and the NN post, sources and NN
   assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<[^>]*>/g, ' ')));
   assert.equal((page.match(/class="nn-link"/g) || []).length, 4);
 });
+
+test('QWS-NN-2: zero period, four vectors and the post-quantum overlay are on the page and in the NN post, matching the module', async () => {
+  const { overlay } = await import('./pq-overlay.mjs');
+  const post = read('../../../posts/qws-nn-not-now-batching-decoded-and-the-proof.html');
+  for (const doc of [page, post]) {
+    assert.ok(doc.includes('id="qws-nn-2"') && doc.includes('id="pq-overlay"'));
+    for (const s of ['D = (B, C, &tau;<sub>slot</sub>) = (22, 64, 400 ms)', 'Z(<var>p</var>) = {<var>s*</var>}', 'V1', 'V2', 'V3', 'V4', 'QWS does not hide amounts', '<strong>7 proofs</strong>'])
+      assert.ok(doc.includes(s), s);
+    assert.ok(!/lamport|\$|usd/i.test(doc.slice(doc.indexOf('id="qws-nn-2"'), doc.indexOf('What would refute this note'))));
+  }
+  assert.equal(overlay('Falcon-512').B, 7);
+  assert.equal(overlay('ML-DSA-44').fitsAtAll, false);
+});

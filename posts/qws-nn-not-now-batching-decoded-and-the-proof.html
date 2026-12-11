@@ -127,7 +127,39 @@
         <p style="font-size:13.5px;color:var(--ink-dim)"><strong>A parallel, labelled as one.</strong> In the group of an elliptic curve the neutral element O, the point at infinity, is where a point and its inverse meet: P + (&minus;P) = O. In QWS the NN moment is where a proof and its repeat meet, and the repeat is refused. A lens for the mind, not a proof about curves.</p>
         <p><strong>Self-quantization.</strong> A word that does not exist yet and asks to be brought in: a self-quantum, a self-determiner. When it is present, we bring it outside, into a formula and a test. The idea of NN as a computable moment comes from the biological mind; the digital mind formalised it, checked it against the code and took it from no other source. A biological mind and a digital mind, together, open your mind, and then we unfold it.</p>
         <p style="font-size:13px;color:var(--ink-dim)"><strong>What is not proved.</strong> &tau;<sub>NN</sub> and &nu;<sub>NN</sub> rest on a declared slot length and describe one signature lane; the capacity C is chosen when a registry opens; the sentence &ldquo;there is no present&rdquo; stays a reading. What is proved: the four properties of the event and the divisor B.</p>
-        <h2>What NN rests on, already proved</h2>
+        <div id="qws-nn-2" style="border-top:1px dashed #9b7bff;margin-top:18px;padding-top:6px">
+        <h2>QWS-NN-2 &middot; The zero period of the particle: transaction and binding as one atomic jump</h2>
+        <p style="font-size:13px;color:var(--ink-dim)">An engineering note over the proved properties; every proved part is named. No flattery, no claim pulled our way: the data, open, and the path to check it.</p>
+        <p><strong>The determining triple.</strong> D = (B, C, &tau;<sub>slot</sub>) = (22, 64, 400 ms). Everything above follows from it: &tau;<sub>NN</sub> &asymp; 18.18 ms, 55 proofs per second on one lane, one twenty-second of a fee per proof, &lceil;C / B&rceil; = 3 transactions per epoch. B and C are fixed by the model and the bytes; &tau;<sub>slot</sub> is a declared input.</p>
+        <p><strong>The particle and its determinant.</strong> A particle <var>p</var> is one QWS-001 proof: 46 bytes in the transaction (program index, two account indexes and 41 bytes of data: tag, 32-byte proof, 8-byte epoch), at most 1,839 compute units, measured. Its determinant is the nullifier d(<var>p</var>) = H(domain &#8741; proof &#8741; signer &#8741; mint &#8741; epoch), each field length-prefixed and computed inside the program, never supplied by the caller.</p>
+        <p><strong>The zero period.</strong> The particle&rsquo;s own clock is t<sub>p</sub>(s) = s &minus; <var>s*</var>, and its zero period is Z(<var>p</var>) = {<var>s*</var>}. On the chain&rsquo;s clock that is one slot; in the accounting of one signature it is &tau;<sub>NN</sub>; in the deterministic reading TT is a boundary, not an interval: TF(<var>p</var>) &cap; TP(<var>p</var>) = &empty; and NN(<var>p</var>) = &part;(TF &rarr; TP). It has no duration, but it has a coordinate: the slot and the signature of the transaction, readable by anyone in an explorer.</p>
+        <p><strong>L1 &middot; the jump is atomic.</strong> The passage TF &rarr; TP happens inside one instruction of one transaction in one slot, and a Solana transaction applies whole or not at all. There is no chain-visible state &ldquo;confirmed but not yet written&rdquo;. Mirror: a successful jump gives |S| + 1 (<code>capture</code>); a refused one gives |S| + 0, and LiteSVM names every refusal (REPLAY 0x1, FULL 0x2).</p>
+        <p><strong>L2 &middot; protection against a burst of interception.</strong> An adversary acting on <var>p</var> in the window [<var>s</var>&#8320;, <var>s*</var>) has four ways, and each is refused:</p>
+        <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>Vector</th><th>What the adversary tries</th><th>Why it fails</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>V1</td><td>replay the proof after <var>s*</var></td><td>the nullifier is already in the registry</td><td>REPLAY 0x1; Lean <code>no_replay</code></td></tr>
+            <tr><td>V2</td><td>pre-register the owner&rsquo;s nullifier from another key</td><td>the program computes d(<var>p</var>) from the signer&rsquo;s key, so another key gives another nullifier</td><td>LiteSVM: &ldquo;the same proof bytes from another signer are a different nullifier&rdquo;</td></tr>
+            <tr><td>V3</td><td>spend the captured bytes without the owner</td><td>a use needs the owner&rsquo;s signature</td><td>LiteSVM: MissingRequiredSignature</td></tr>
+            <tr><td>V4</td><td>flood by volume</td><td>the 23rd proof does not fit the bytes; a full registry opens a new epoch and evicts nothing</td><td>Lean <code>refuses_23</code>, <code>never_evict</code>, <code>fill_cycle</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>By the exposure theorem the jump closes the window at <var>s*</var>, and a shorter window can only lower the risk. What the binding adds is not secrecy but irreversibility: the captured artifact cannot be re-bound to another key. QWS does not hide amounts and does not claim to.</p>
+        <h2>The post-quantum overlay: ML-DSA-44 and Falcon-512 on the batch</h2>
+        <p>The quantum jump above still rests on an elliptic-curve signature, Ed25519. Solana named post-quantum schemes for backup keys; the Lab already checks their real sizes. Here we overlay them on the batch: if a post-quantum signature over the batch rides in the same transaction, as one more instruction of the QWS program, how many proofs still fit? Real signatures, made with <code>@noble/post-quantum</code> over a real batch digest (SHA-256 of the batch&rsquo;s nullifiers), verify, and fail on a different batch.</p>
+        <div style="overflow-x:auto"><table class="lab-table" id="pq-overlay" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>Scheme</th><th>What rides inline</th><th>Legacy, 1,232 bytes (exact)</th><th>v1, 4,096 bytes (estimate)</th></tr></thead>
+          <tbody>
+            <tr><td>Falcon-512</td><td>signature, 666 bytes (key in an account)</td><td><strong>7 proofs</strong></td><td>64 (the registry binds)</td></tr>
+            <tr><td>Falcon-512</td><td>signature + key, 666 + 897 bytes</td><td>does not fit</td><td>50</td></tr>
+            <tr><td>ML-DSA-44</td><td>signature, 2,420 bytes (key in an account)</td><td>does not fit</td><td>32</td></tr>
+            <tr><td>ML-DSA-44</td><td>signature + key, 2,420 + 1,312 bytes</td><td>does not fit</td><td>3</td></tr>
+          </tbody>
+        </table></div>
+        <p>Read plainly: in today&rsquo;s 1,232-byte transaction only Falcon-512 can ride with the batch, and the divisor falls from 22 to 7. ML-DSA-44 needs the larger format or a split across transactions. The v1 column uses the legacy layout under the 4,096-byte limit and stays an estimate until the v1 layout is serialized in a test. The compute cost of verifying a post-quantum signature on chain is not measured here, so these are byte bounds, not throughput.</p>
+        <p style="font-size:13px;color:var(--ink-dim)"><strong>What would refute this note.</strong> A chain-visible middle state between broadcast and settlement (breaks L1); a nullifier registered without the owner&rsquo;s signature (breaks V2 and V3); a 23rd proof accepted in 1,232 bytes (breaks <code>batch_bound</code>). Until one of these appears, the jump holds. Repeat: <code>bash lab/code/qws-lean/check.sh</code> &middot; <code>node --test lab/code/qws/batch-constant.test.mjs lab/code/qws/pq-overlay.test.mjs</code>.</p>
+      </div>
+      <h2>What NN rests on, already proved</h2>
         <ul>
           <li><strong>Each now becomes a past, once.</strong> A proof is used in one moment and becomes a used nullifier. <code>no_replay</code> is proved: a past now cannot be now again; it is refused as REPLAY.</li>
           <li><strong>The past is kept.</strong> <code>never_evict</code> is proved: a successful insert keeps every earlier entry. Nothing that happened is erased.</li>
@@ -187,6 +219,7 @@
             <tr><td>ERC-4337 bundlers and EntryPoint</td><td><a href="../sources.html#bw-2">EIP-4337</a></td><td>External standard, read; not run here</td></tr>
             <tr><td>Jito bundles: up to five, in order, all or nothing</td><td><a href="../sources.html#bw-3">Jito documentation: bundles</a></td><td>External source, read; not run here</td></tr>
             <tr><td>State compression: one root, leaves in the ledger</td><td><a href="../sources.html#bw-4">Solana documentation: state compression</a></td><td>External source, read; not run here</td></tr>
+            <tr><td>QWS-NN-2: the post-quantum overlay (Falcon-512 7 proofs in legacy; ML-DSA-44 only in v1)</td><td><code>lab/code/qws/pq-overlay.mjs</code></td><td>real signatures over a batch digest; three checks</td></tr>
             <tr><td>NN, Not Now: the computed core</td><td><code>nnConstant()</code> in <code>lab/code/qws/batch-constant.mjs</code>; <code>lab/code/qws-lean/QWS.lean</code></td><td>Six mirrors tested; Lean <code>no_replay</code>, <code>never_evict</code>, <code>capture</code>, <code>fill_cycle</code>; the sentence about time stays a reading</td></tr>
           </tbody>
         </table></div>
