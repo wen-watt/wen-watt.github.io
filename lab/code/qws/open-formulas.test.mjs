@@ -53,12 +53,14 @@ test('formula set: F1 falls with V, F15 arithmetic, F14 matches the code', () =>
   assert.ok(t.includes('One signature, twenty-two proofs, zero keys'));
 });
 
-test('no money in either block; the reward note says where a reward would go', () => {
+test('no money in either block; QWS-PMF named, the proof comes first', () => {
   for (const id of ['pbqp2-closed-eyes', 'pbqp2-solana-proof']) {
     const t = box(id);
     assert.ok(!/\$|usd|dollar|lamport|\bsol\b/i.test(t), id);
   }
-  assert.ok(box('pbqp2-solana-proof').includes("children's aid fund"));
+  const sp = box('pbqp2-solana-proof');
+  assert.ok(sp.includes('QWS-PMF') && !sp.includes('QWS-004') && sp.includes('Our aim is the proof'));
+  assert.ok(!/no key ever controlled WEN\b(?! \. The mint)/.test(sp.replace('The draft said no key ever controlled WEN. The mint', '')));
 });
 
 test('the Lean file states the same numbers and names every theorem the page lists', () => {
