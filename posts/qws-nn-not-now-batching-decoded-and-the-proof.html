@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>QWS NN, Not Now: Batching Decoded, and the Proof Behind It</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html">
+<meta name="description" content="QWS NN, Not Now: batching decoded across Bitcoin, Ethereum ERC-4337, Jito bundles, state compression and WEN, our conclusion tied to Lean theorems, an aphorism about the gap between N and N, and a checker that shows the open data and path behind every statement.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, Lean 4, formal proof, Solana, batch constant, QWS-001, nullifier, Lean kernel, SPL Token, minimum friction, QWS-PMF">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QWS NN, Not Now: Batching Decoded, and the Proof Behind It">
+<meta property="og:description" content="QWS NN, Not Now: batching decoded across Bitcoin, Ethereum ERC-4337, Jito bundles, state compression and WEN, our conclusion tied to Lean theorems, an aphorism about the gap between N and N, and a checker that shows the open data and path behind every statement.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/solana-proof/01-zero-keys.jpg">
+<meta property="og:image:alt" content="Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/solana-proof/01-zero-keys.jpg">
+<meta property="article:published_time" content="2026-12-11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS NN, Not Now: Batching Decoded, and the Proof Behind It", "description": "QWS NN, Not Now: batching decoded across Bitcoin, Ethereum ERC-4337, Jito bundles, state compression and WEN, our conclusion tied to Lean theorems, an aphorism about the gap between N and N, and a checker that shows the open data and path behind every statement.", "datePublished": "2026-12-11", "image": "https://wen-watt.github.io/wen-media-f/qws/solana-proof/01-zero-keys.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/qws-nn-not-now-batching-decoded-and-the-proof.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">QUANTUM WEN SAVE &middot; QWS NN &middot; December 11, 2026</p>
+    <h1>QWS NN, Not Now: Batching Decoded, and the Proof Behind It</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/solana-proof/01-zero-keys.jpg" alt="Wen waves beside a giant golden WEN emblem on a floating stone platform, friends dancing nearby." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px"><strong>One signature, twenty-two proofs, zero keys.</strong> Art of Wen, made with AI tools.</figcaption></figure>
+    <p style="font-style:italic;border-left:3px solid #f0be5a;padding-left:12px">You will not understand it at once. If you understand it, read it again. If you did not understand it twice, read it once more.</p>
+        <p style="font-size:1.05em"><strong>Batching is old and everywhere:</strong> Bitcoin pays many people in one transaction, Ethereum bundles user operations, Solana bundles transactions and compresses records into one root. WEN&rsquo;s batch was already in the model before anyone named it.</p>
+        <blockquote style="margin:14px 0;padding:10px 14px;border-left:4px solid #7ad7ff;background:rgba(122,215,255,.06);border-radius:8px"><strong>We asked ourselves a question and answered it ourselves, with a source, as deep as a biological mind and a digital mind can know in the present.</strong></blockquote>
+        <h2>NN: Not Now</h2>
+        <p style="text-align:center;font-style:italic;margin:12px 0">An aphorism. In determinism there is no present: every second we become the past, and the future arrives as the next second, at once. Between N and N there is a gap, and only a quantum, a computed divisor, can catch it. Quantum Wen Save lives in that gap.</p>
+        <p style="font-size:13px;color:var(--ink-dim)">Kept strictly as an aphorism: a way to hold the model in mind, not a claim to test.</p>
+        <h2>What the aphorism points at, in what we already proved</h2>
+        <ul>
+          <li><strong>Each now becomes a past, once.</strong> A proof is used in one moment and becomes a used nullifier. <code>no_replay</code> is proved: a past now cannot be now again; it is refused as REPLAY.</li>
+          <li><strong>The past is kept.</strong> <code>never_evict</code> is proved: a successful insert keeps every earlier entry. Nothing that happened is erased.</li>
+          <li><strong>Every now adds exactly one past.</strong> <code>capture</code> is proved: one success, one new entry.</li>
+          <li><strong>The quantum is the divisor.</strong> One signature divided by B = 22: each proof carries C / 22. <code>batch_bound</code> and <code>refuses_23</code> are proved: the divisor is 22, and the 23rd does not fit.</li>
+          <li><strong>The gap between N and N is the epoch.</strong> <code>fill_cycle</code> is proved: 0, 22, 44, 64, and a full registry opens the next epoch instead of overwriting the last.</li>
+        </ul>
+        <h2>Batching decoded: where each one lives</h2>
+        <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>Environment</th><th>What is batched</th><th>What is shared</th><th>What stays separate</th><th>The limit</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Bitcoin</strong> (UTXO)</td><td>Payments to many recipients in one transaction</td><td>The fixed part of the transaction; the fee follows bytes, not the amount</td><td>Each input still carries its own signature</td><td>Block weight</td></tr>
+            <tr><td><strong>Ethereum ERC-4337</strong></td><td>User operations, gathered by a bundler into one EntryPoint call</td><td>One on-chain call and its base cost</td><td>Each operation is checked by its own account&rsquo;s rules and signature</td><td>The block&rsquo;s gas limit</td></tr>
+            <tr><td><strong>Solana, Jito</strong></td><td>Up to five transactions, in order, all or nothing</td><td>One outcome in one block</td><td>Each transaction keeps its signatures and fees, plus a tip</td><td>Five per bundle</td></tr>
+            <tr><td><strong>Solana, state compression</strong></td><td>Many records into one Merkle root</td><td>One root on chain</td><td>The leaves live in the ledger and need an indexer</td><td>Tree depth and buffer</td></tr>
+            <tr><td><strong>WEN, QWS-001</strong></td><td>Up to 22 one-time proofs in one transaction</td><td>One signature, so one fee</td><td>Each proof checked and recorded on its own; a repeat refused by name</td><td>1,232 bytes</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Bitcoin, read closer.</strong> The oldest batch: an exchange pays a hundred people in one transaction instead of a hundred, and saves because the fixed part is paid once. But the fee follows bytes and every input brings its own signature, so a Bitcoin batch saves space, not signatures. The same pattern, another unit.</p>
+        <h2>Our conclusion, tied to the proof</h2>
+        <ul>
+          <li>A batch appears wherever a cost is fixed per unit and the unit has room to spare.</li>
+          <li>Each environment has its own unit: Bitcoin counts bytes, Ethereum gas, Jito transactions per bundle, compression the root.</li>
+          <li>Solana&rsquo;s base fee counts signatures, so in WEN the unit to fill is one signature, and the 1,232-byte transaction fills it with exactly 22 proofs. Proved: <code>batch_bound</code>, <code>size_22</code>, <code>refuses_23</code>.</li>
+          <li>That is why the batch was in WEN&rsquo;s model before anyone named it: the registry already gathered proofs, refused a repeat and opened a new epoch when full; the network only set the number. Proved: <code>no_replay</code>, <code>never_evict</code>, <code>capture</code>, <code>fill_cycle</code>.</li>
+          <li>The five are not ranked: each solves its own problem in its own environment, and they stand side by side.</li>
+        </ul>
+        <p style="font-size:1.1em;text-align:center;margin:16px 0"><strong>Hasta la vista</strong>: until we see each other again, at the next second, which is already the past.</p>
+        <h2 id="nn-checker">Checked before it was claimed</h2>
+        <p>Every statement above, with the open data and the path to check it. Nothing here rests on trust.</p>
+        <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+          <thead><tr><th>Statement</th><th>Open data and path</th><th>Check</th></tr></thead>
+          <tbody>
+            <tr><td>B = 22; 22 proofs take 1,210 bytes; the 23rd is refused</td><td><code>lab/code/qws/batch-constant.mjs</code>, <code>lab/code/qws-lean/QWS.lean</code></td><td>Test 10/10; Lean <code>batch_bound</code>, <code>size_22</code>, <code>refuses_23</code>; run 6/6 in <code>lab/code/qws-rs/tests-svm/run-2026-12-11-keeper.json</code></td></tr>
+            <tr><td>The 1,232-byte limit and signatures per transaction</td><td><a href="../sources.html#bw-5">Solana documentation: transactions</a></td><td>Mirrored by <code>LIMIT</code> in Lean and by real serialization in the test</td></tr>
+            <tr><td>No replay, nothing evicted, one entry per success</td><td><code>lab/code/qws-lean/QWS.lean</code>, LiteSVM suite in <code>lab/code/qws-rs</code></td><td>Lean <code>no_replay</code>, <code>never_evict</code>, <code>capture</code>; LiteSVM 30/30</td></tr>
+            <tr><td>0, 22, 44, 64 and three transactions per epoch</td><td><code>derivation()</code> in <code>batch-constant.mjs</code></td><td>Test against the keeper run; Lean <code>fill_cycle</code>, <code>tau_3</code></td></tr>
+            <tr><td>Zero keys: mint and freeze authority none</td><td><code>lab/code/qws-rs/scripts/read-mints.ts</code></td><td>Read from the chain on December 11, 2026, recorded in the keeper run</td></tr>
+            <tr><td>Bitcoin payment batching</td><td><a href="../sources.html#bw-1">Bitcoin Optech: payment batching</a></td><td>External source, read; not run here</td></tr>
+            <tr><td>ERC-4337 bundlers and EntryPoint</td><td><a href="../sources.html#bw-2">EIP-4337</a></td><td>External standard, read; not run here</td></tr>
+            <tr><td>Jito bundles: up to five, in order, all or nothing</td><td><a href="../sources.html#bw-3">Jito documentation: bundles</a></td><td>External source, read; not run here</td></tr>
+            <tr><td>State compression: one root, leaves in the ledger</td><td><a href="../sources.html#bw-4">Solana documentation: state compression</a></td><td>External source, read; not run here</td></tr>
+            <tr><td>Not Now, the gap between N and N</td><td>An aphorism</td><td>Not a claim; nothing to check</td></tr>
+          </tbody>
+        </table></div>
+        <p>Repeat the proof yourself: <code>bash lab/code/qws-lean/check.sh</code>. <a href="../lab/qws.html#pbqp2-solana-proof">Solana and the proof</a> &middot; <a href="../lab/qws.html#pbqp2-batch">the batch constant</a> &middot; <a href="../posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html#decoded">batching decoded, in the batch post</a></p>
+
+    <section class="lab-box" aria-label="Quantum Wen Save"><h2 style="margin-top:0">Open the model</h2><p style="margin:0"><a href="../lab/qws.html#qws-nn">&#9883; QWS NN, Not Now, in Quantum Wen Save &rarr;</a></p></section>
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261211" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
