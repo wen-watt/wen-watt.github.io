@@ -1999,6 +1999,28 @@ Verdict of the day: feasibility is shown (a real Falcon-512 signature verified i
 | PQ-8 | The verifier itself | fn-dsa and ml-dsa are outside code we did not review; say so on the page, never imply a proof of the verifier | text | standing rule |
 
 Order: PQ-1 → PQ-2 → PQ-3, PQ-4 in parallel; PQ-5 after PQ-2. Nothing here changes WEN: there is no key that could.
+
+### What QWS solves, what it covers, and what is still open (decision map, December 12, 2026)
+
+**What we solve, in one sentence.** A proof is used once, recorded in the slot of the transaction that uses it, signed (today with ed25519, next with Falcon-512), and checkable from its root by anyone, with energy counted per operation (E2Ec) and never a price.
+
+| Layer | What it covers today | How | Status |
+|---|---|---|---|
+| Nullifiers (QWS-001) | one use per proof; replay refused (REPLAY 0x1); a full registry refuses (FULL 0x2) and never evicts | nullifier = SHA-256 over a domain tag, the proof, the signer, the mint and the epoch, each field length-prefixed (`qws-core/src/nullifier.rs`) | built, run (LiteSVM 30/30), proved in Lean (no_replay, never_evict, capture) |
+| Batch | 22 proofs under one signature; 3 transactions fill an epoch of 64 | wire format + Lean `batch_bound` | built, run 6/6, proved |
+| Fixed facts of WEN | no mint key, no freeze key, supply only goes down | CheckWen on the live mint | built, run |
+| Post-quantum signature | Falcon-512 verifies inside the Solana VM; 49 proofs per signature in v1 | `qws-pq-verify` | measured twice, **not built in** |
+| ML-DSA-44 | stack frames 70,080 / 23,040 / 35,008 B | path A chosen: streaming verifier in account memory, one 1,024 B polynomial at a time | **open: code not written** |
+| Zero-knowledge proofs | **not used in QWS today.** The "proof" in QWS-001 is a 32-byte value, not a ZK proof. A nullifier hides nothing by itself; it only prevents reuse | — | ZK appears only as option PQ-6 (path B: a proof of ML-DSA verification checked with alt_bn128) |
+
+**What we must still decide and build (the connecting link to the model).**
+1. **PQ-1, the binding.** The Falcon-512 signature must sign the hash of the exact proof list (with the epoch and the program id) in the same transaction, and QWS-001 must refuse a batch whose list does not match. This is the link that turns "measured" into "protects".
+2. **Where the PQ key lives.** In the transaction (49 proofs per tx) or stored on-chain once per holder (63 per tx). Decide before PQ-2.
+3. **ZK: yes or no.** Decide whether QWS needs privacy at all. If proofs must hide who used them, nullifiers must come from a ZK statement (a commitment opened inside a proof), not from the signer key as today. If not, ZK stays only as path B for ML-DSA cost. Until decided, the page says plainly: QWS uses nullifiers, not ZK.
+4. **ML-DSA-44 path A.** Write the streaming verifier, check it against the standard's test vectors on the host, then measure in LiteSVM. No CU number is quoted before the vectors pass.
+5. **One whole run, then devnet** (PQ-2, PQ-3), and the Lean candidates (PQ-4).
+
+Owner input pending: an extended "form factor" brief (creative block) for the binding layer; it will be folded into PQ-1 and point 3 when it arrives.
 - 2026-12-11 PQ verify run 2 (keeper machine, commit 1825e854): Falcon-512 verified on-chain in 611,462 CU, changed message refused 0x12; 2 verifications per transaction; compute does not bind the PQ batch, bytes do (7 legacy, 63 v1). ML-DSA-44 split steps 70,080 / 23,040 / 35,008 B of stack; path A (account memory) confirmed.
 - 2026-12-11 PQ verify run 3 (commit 8db0aff3): Falcon-512 611,730 CU with a fresh key; spread to run 2 is 268 CU (about 0.04 %); derived values unchanged.
 - 2026-12-11 QWS-SQ self-quantization root model: bytes from scheme parameters (Falcon key 897, ML-DSA key 1312, sig 2420), legacy B=22 as a 46-byte step function (next step 1256 B), PQ batch B_PQ=49 with one Falcon signature + key in v1 (63 signature only), 2 Falcon verifies per transaction. Outside reading checked: Falcon is not the root of B=22; nullifier not from Falcon; Falcon not deterministic; ms timings replaced by CU.
