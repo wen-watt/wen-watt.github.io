@@ -121,3 +121,23 @@ test('the four Solana-and-the-proof cards exist, carry alt text and sit in the s
   }
   assert.match(post, /og:image" content="https:\/\/wen-watt\.github\.io\/wen-media-f\/qws\/solana-proof\/01-zero-keys\.jpg/);
 });
+
+test('QWS NN: block and post carry the aphorism as an aphorism, the conclusion tied to proved theorems, and a checker whose paths exist', async () => {
+  const { existsSync } = await import('node:fs');
+  const post = read('../../../posts/qws-nn-not-now-batching-decoded-and-the-proof.html');
+  const sources = read('../../../sources.html');
+  const lean = read('../qws-lean/QWS.lean');
+  const nn = page.slice(page.indexOf('id="qws-nn"'), page.indexOf('<div class="lab-box"', page.indexOf('id="qws-nn"') + 5));
+  for (const doc of [nn, post]) {
+    assert.ok(doc.includes('Kept strictly as an aphorism'));
+    assert.ok(doc.includes('as deep as a biological mind and a digital mind can know in the present'));
+    assert.ok(doc.includes('Hasta la vista'));
+    assert.ok(doc.includes('id="nn-checker"'));
+    for (const t of doc.matchAll(/<code>([a-z_0-9]+)<\/code>/g)) {
+      if (/^(no_replay|never_evict|capture|batch_bound|size_22|refuses_23|fill_cycle|tau_3)$/.test(t[1])) assert.ok(lean.includes(`theorem ${t[1]}`), t[1]);
+    }
+    for (const p of doc.matchAll(/<code>(lab\/code\/[^<]+)<\/code>/g)) assert.ok(existsSync(new URL('../../../' + p[1], import.meta.url)), p[1]);
+    for (const a of doc.matchAll(/sources\.html#(bw-\d)/g)) assert.ok(sources.includes(`id="${a[1]}"`), a[1]);
+    assert.ok(!/\$|usd|dollar|lamport/i.test(doc.replace(/<[^>]*>/g, ' ')));
+  }
+});
