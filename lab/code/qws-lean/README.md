@@ -25,3 +25,26 @@ lake env lean Axioms.lean   # only propext, Classical.choice, Quot.sound may app
 
 The model mirrors `qws/batch-constant.mjs` and `qws/nullifier.mjs`; the program itself is tested in LiteSVM (30/30).
 Code Apache-2.0. Not audited.
+
+## For reviewers: where this leads (updated 2026-12-11)
+
+The links sent in our applications still land on the same sections; from there the chain continues:
+
+1. **Proved here:** the 16 theorems above.
+2. **NN, the moment of use:** [QWS NN](https://wen-watt.github.io/lab/qws.html#qws-nn), τ = 400 / 22 ≈ 18.18 ms.
+3. **Post-quantum in the Solana VM (measured):** [QWS-NN-2](https://wen-watt.github.io/lab/qws.html#qws-nn-2), Falcon-512 verified in 611,462 and 611,730 CU (records in `../qws-rs/tests-svm/`).
+4. **Roots behind every number:** [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq), code `../qws/self-quantization.mjs`.
+5. **The human second:** [4.13](https://wen-watt.github.io/lab/qws.html#qws-hs), 55 proofs per lane-second, 122.5 with Falcon-512 on every batch.
+6. **The whole model on one page:** [the silence post](https://wen-watt.github.io/posts/silence-a-pause-to-grow-oxygen-where-there-is-none.html#model).
+
+### Candidate theorems (not yet in `QWS.lean`)
+
+Plain arithmetic, already checked in JavaScript tests; each can become a theorem in the next keeper build:
+
+| Candidate | Statement | Checked today in |
+|---|---|---|
+| `falcon_pk_bytes` | 1 + 512 · 14 / 8 = 897 | `qws/self-quantization.test.mjs` |
+| `mldsa_sizes` | 32 + 4·256·10/8 = 1312 and 32 + 4·256·18/8 + 84 = 2420 | `qws/self-quantization.test.mjs` |
+| `legacy_step` | size(22) = 1210 ≤ 1232 < 1256 = size(23) | `qws/self-quantization.test.mjs` |
+| `pq_batch_49` | 202 + 47·49 + 4 + 1563 ≤ 4096 < 202 + 47·50 + 4 + 1563 | `qws/self-quantization.test.mjs` |
+| `falcon_two_per_tx` | 2 · 611730 ≤ 1400000 < 3 · 611730 | `qws/human-second.test.mjs` |
