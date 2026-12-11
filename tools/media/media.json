@@ -1,5 +1,253 @@
 [
  {
+  "file": "wen-media-f/qws/pq/01-falcon-in-the-vm.jpg",
+  "link": "lab/qws.html#qws-nn-2",
+  "series": "Quantum Wen Save",
+  "alt": "Wen in an astronaut suit with children and a boy in a gold helmet in a jungle by a waterfall, a flying ship above; card: Falcon-512 in the Solana VM, verified, 611,462 and 611,730 CU",
+  "note": "A real Falcon-512 signature was verified inside the Solana VM on the keeper machine, twice, with two different keys: 611,462 and 611,730 CU.",
+  "caption": "Post-quantum · Falcon-512 in the Solana VM",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/01-falcon-in-the-vm.jpg",
+  "detail": "A real Falcon-512 signature was verified inside the Solana VM on the keeper machine, twice, with two different keys: 611,462 and 611,730 CU. Two verifications fit one transaction.",
+  "notes": [
+   "LiteSVM, budget 1,400,000 CU",
+   "records pq-verify-cu-run2/run3-keeper.json"
+  ],
+  "how": "lab/qws.html#qws-nn-2"
+ },
+ {
+  "file": "wen-media-f/qws/pq/02-changed-message-refused.jpg",
+  "link": "lab/qws.html#qws-nn-2",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with children in tunics and dresses before a glowing portal, a boy in a gold helmet and a small white robot beside them; card: a changed message is refused, 0x12, both runs",
+  "note": "The same signature over a changed message was refused with error 0x12 in both runs.",
+  "caption": "Post-quantum · A changed message is refused",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/02-changed-message-refused.jpg",
+  "detail": "The same signature over a changed message was refused with error 0x12 in both runs. The verifier checks the signature; it does not wave everything through.",
+  "notes": [
+   "error 0x12 = not verified",
+   "the tamper test runs right after each verify"
+  ],
+  "how": "lab/qws.html#qws-nn-2"
+ },
+ {
+  "file": "wen-media-f/qws/pq/03-measured-not-built-in.jpg",
+  "link": "lab/qws.html#qws-nn-2",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with a pink robot companion and a boy in a gold helmet on a balcony above a bay of sailboats and coral; card: measured, not built in, next bind the signature to the batch",
+  "note": "The post-quantum check is measured, not yet part of the QWS program.",
+  "caption": "Post-quantum · Measured, not built in",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/03-measured-not-built-in.jpg",
+  "detail": "The post-quantum check is measured, not yet part of the QWS program. The next step binds the signed message to the hash of the exact list of proofs in the same transaction.",
+  "notes": [
+   "protocol step PQ-1",
+   "then one whole v1 transaction, then devnet"
+  ],
+  "how": "protocol/WEN_PROTOCOL.md"
+ },
+ {
+  "file": "wen-media-f/qws/pq/04-one-polynomial-at-a-time.jpg",
+  "link": "lab/qws.html#qws-nn-2",
+  "series": "Quantum Wen Save",
+  "alt": "Wen beside a great clock and gears with a boy in a gold helmet and a child, ships in a golden sky; card: one polynomial at a time, ML-DSA-44",
+  "note": "ML-DSA-44 overflows the 4,096-byte stack frame when it holds everything at once.",
+  "caption": "Post-quantum · One polynomial at a time",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/04-one-polynomial-at-a-time.jpg",
+  "detail": "ML-DSA-44 overflows the 4,096-byte stack frame when it holds everything at once. One polynomial is 1,024 bytes and fits; the 16,384-byte matrix streams through account memory, one row at a time. That is path A.",
+  "notes": [
+   "frames today: 70,080 / 23,040 / 35,008 B",
+   "protocol step PQ-5"
+  ],
+  "how": "lab/qws.html#qws-nn-2"
+ },
+ {
+  "file": "wen-media-f/qws/pq/05-bytes-from-algebra.jpg",
+  "link": "lab/qws.html#qws-sq",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with a pink robot companion and a boy in a gold helmet on a balcony above a crystal city of waterfalls and floating islands; card: bytes from algebra, Falcon key 897",
+  "note": "Key and signature sizes are not chosen: they follow from each scheme's parameters.",
+  "caption": "Post-quantum · Bytes from algebra",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/05-bytes-from-algebra.jpg",
+  "detail": "Key and signature sizes are not chosen: they follow from each scheme's parameters. Falcon-512: 1 + 512 × 14 / 8 = 897 bytes. ML-DSA-44: 1,312 and 2,420.",
+  "notes": [
+   "14 = bits of q = 12289",
+   "test: self-quantization.test.mjs"
+  ],
+  "how": "lab/qws.html#qws-sq"
+ },
+ {
+  "file": "wen-media-f/qws/pq/06-steps-of-46.jpg",
+  "link": "lab/qws.html#qws-sq",
+  "series": "Quantum Wen Save",
+  "alt": "Wen with a pink robot companion and a boy in a gold helmet on a balcony above a bay, solar panels on a floating island; card: B moves in steps of 46 bytes",
+  "note": "Each proof adds 46 bytes, so the batch moves only in whole steps.",
+  "caption": "Post-quantum · B moves in steps of 46 bytes",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/06-steps-of-46.jpg",
+  "detail": "Each proof adds 46 bytes, so the batch moves only in whole steps. 22 proofs use 1,210 of 1,232 bytes; the 23rd would need 1,256.",
+  "notes": [
+   "legacyB(limit) recomputes it for any limit",
+   "a formula, not a forecast"
+  ],
+  "how": "lab/qws.html#qws-sq"
+ },
+ {
+  "file": "wen-media-f/qws/pq/07-sixteen-theorems.jpg",
+  "link": "lab/qws.html#lean-readiness",
+  "series": "Quantum Wen Save",
+  "alt": "Wen beside neon towers under a big moon, a boy in a gold helmet and a child with him; card: 16 theorems, kernel-checked",
+  "note": "Sixteen Lean theorems about Solana rules, built on the keeper machine: the batch bound, no replay, never evict, and the NN core.",
+  "caption": "Post-quantum · 16 theorems, kernel-checked",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/07-sixteen-theorems.jpg",
+  "detail": "Sixteen Lean theorems about Solana rules, built on the keeper machine: the batch bound, no replay, never evict, and the NN core. Standard axioms only; the NN theorems need none.",
+  "notes": [
+   "Lean 4.36.0, lake build",
+   "check.sh repeats the proof checker's rules"
+  ],
+  "how": "lab/qws.html#lean-readiness"
+ },
+ {
+  "file": "wen-media-f/qws/pq/08-next-theorems.jpg",
+  "link": "lab/qws.html#lean-reviewer-path",
+  "series": "Quantum Wen Save",
+  "alt": "Wen in an undersea world of jellyfish and a glowing whale, a boy in a gold helmet beside him; card: five theorems next",
+  "note": "Five candidate theorems, plain arithmetic already checked in JavaScript: the Falcon key bytes, the ML-DSA sizes, the legacy step, B_PQ = 49 and two verifications per transaction..",
+  "caption": "Post-quantum · Five theorems next",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Lean 4",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/pq/08-next-theorems.jpg",
+  "detail": "Five candidate theorems, plain arithmetic already checked in JavaScript: the Falcon key bytes, the ML-DSA sizes, the legacy step, B_PQ = 49 and two verifications per transaction.",
+  "notes": [
+   "listed in the qws-lean README",
+   "protocol step PQ-4"
+  ],
+  "how": "lab/qws.html#lean-reviewer-path"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/hashnode-cover-1600x840.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen in an astronaut suit waves beside a boy in a gold helmet and children in tunics in a green forest; card: the human second, one Falcon signature, 49 proofs",
+  "note": "Cover of the Hashnode article The Human Second.",
+  "caption": "The human second on Hashnode",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "Hashnode",
+   "Wen Almanac"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/hashnode-cover-1600x840.jpg"
+ },
+ {
+  "file": "wen-media-f/qws/human-second/devto-cover-1000x420.jpg",
+  "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen in an astronaut suit and a boy in a gold helmet above a bay of sailboats and coral; card: the human second, 55 proofs per lane-second",
+  "note": "Cover of the dev.to article The Human Second.",
+  "caption": "The human second on dev.to",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "dev.to",
+   "Wen Almanac"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/human-second/devto-cover-1000x420.jpg"
+ },
+ {
   "file": "wen-media-f/qws/human-second/01-ship-outside-gravity.jpg",
   "link": "posts/the-human-second-falcon-512-and-the-shor-chain.html",
   "series": "Quantum Wen Save",
