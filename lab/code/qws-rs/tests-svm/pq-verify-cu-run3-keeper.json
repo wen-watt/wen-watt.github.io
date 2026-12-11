@@ -1,0 +1,10 @@
+{
+  "run": 3,
+  "date": "2026-12-11",
+  "machine": "keeper Mac",
+  "commit": "8db0aff3",
+  "purpose": "repeat of run 2 with a fresh Falcon key and signature (host test draws keys from OsRng)",
+  "falcon512": { "verify": "ok", "cu_total": 611730, "changed_message": "refused 0x12" },
+  "mldsa44": { "verify": "failed", "error": "stack access violation after 6,444 CU", "frames_bytes": { "mldsa_decode_vk": 70080, "mldsa_decode_sig": 23040, "mldsa_check": 35008 } },
+  "repeatability": "Falcon-512 611,462 (run 2) and 611,730 (run 3): spread 268 CU, about 0.04 %; the derived values (2 verifications per transaction, compute does not bind) do not change"
+}
