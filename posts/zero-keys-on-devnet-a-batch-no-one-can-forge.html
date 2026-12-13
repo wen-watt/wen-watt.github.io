@@ -121,11 +121,25 @@
       <li><strong>Archive and ratchet</strong> as model tests only, written by us.</li>
     </ol>
 
+    <h2 id="faq">Questions and answers: the technology, in full</h2>
+    <dl>
+      <dt><strong>What is a proof here?</strong></dt><dd>A 32-byte value a holder uses once. It is not a zero-knowledge proof. QWS-001 turns it into a nullifier, SHA-256 over a fixed domain, the proof, the signer, the mint and the epoch, so it can be used once and only by its signer.</dd>
+      <dt><strong>Why can it be used only once?</strong></dt><dd>The registry stores every nullifier, sorted and exact. A second use is refused as REPLAY (1). A full registry is refused as FULL (2) and evicts nothing: a new epoch opens. Both rules are Lean theorems (<code>no_replay</code>, <code>never_evict</code>).</dd>
+      <dt><strong>Where does the post-quantum part come in?</strong></dt><dd>A Falcon-512 signature, a NIST-selected lattice scheme, covers the digest D of the program, mint, registry, epoch, count and every proof in order. The check reads the proofs from the same transaction through the instructions sysvar, so the signature covers exactly what is written.</dd>
+      <dt><strong>What happens to a forged batch?</strong></dt><dd>The check returns 4 (BAD_DIGEST) and the runtime rolls back the whole transaction. On devnet both forgeries left the registry at zero.</dd>
+      <dt><strong>Why 17 proofs on devnet and 49 in the VM?</strong></dt><dd>The network carries 1,232 bytes per packet today; 17 proofs and the check take 1,196. The 4,096-byte v1 format fits 49, measured at 740,540 of 1,400,000 compute units.</dd>
+      <dt><strong>What does the signature cost?</strong></dt><dd>About 600,000 compute units, once per batch. So each of 17 proofs carries about 38,705, each of 49 about 15,113. The same divisor that gives each proof its share of time (400 / B ms) gives it its share of the seal.</dd>
+      <dt><strong>What does "Authority: none" mean?</strong></dt><dd>The upgrade key of both programs was removed with <code>--final</code>. Nobody can change their code, including us. A fix would be a new program under a new address.</dd>
+      <dt><strong>Is Falcon on Solana new?</strong></dt><dd>No. Solana&rsquo;s core teams chose Falcon in April 2026, and other builders already verify Falcon-512 in programs. What this run adds is the binding of one signature to a one-time proof registry in the same transaction, the theorems behind the registry, and programs left with no key, all with open records.</dd>
+      <dt><strong>What is still open?</strong></dt><dd>ML-DSA-44 over the VM stack frame (path A), a stress test of every refusal, renumbered error codes for the next deployment, and the binding as a Lean lemma. Devnet only; not audited.</dd>
+    </dl>
+
     <h2 id="check">Check it yourself</h2>
     <pre style="white-space:pre-wrap;font-size:13px"><code>solana program show 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C --url devnet
 solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</code></pre>
+    <section class="lab-box" aria-label="Documentation" style="border-left:4px solid #7fb8ff"><h2 style="margin-top:0">The documentation that holds the link</h2><p style="margin:0">Every claim here is tied to a written spec and a record: <a href="../lab/code/qws/specs/QWS-004-pq-batch-binding.md">QWS-004, the batch binding</a> (instructions, limits, every error code) · <a href="../lab/code/qws-rs/devnet/README.md">the devnet guide</a> (repeat the run yourself) · <a href="../lab/qws.html#qws-coverage">the coverage map</a> (what each part protects and does not) · <a href="../lab/code/qws-rs/devnet/pq3-devnet-keeper.json">the devnet record</a>.</p></section>
     <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html"><strong>The Divisor in Motion</strong></a> &middot; <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html">Silence</a> &middot; <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></p></section>
-    <p style="font-size:14px;color:var(--ink-dim)">Also on <a href="../sources.html#pub14-1">dev.to</a> and <a href="../sources.html#pub14-2">Hashnode</a>.</p>
+    <p style="font-size:14px;color:var(--ink-dim)">Also on <a href="../sources.html#pub14-1">dev.to</a> and <a href="../sources.html#pub14-2">Hashnode</a>; the whole road as a release: <a href="../sources.html#pub15-1">dev.to</a> · <a href="../sources.html#pub15-2">Hashnode</a>.</p>
     <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
     </article>
 
