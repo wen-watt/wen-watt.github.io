@@ -1,0 +1,35 @@
+{
+  "run": 6,
+  "date": "2026-12-13",
+  "machine": "keeper Mac",
+  "commit": "450c5c99",
+  "k": 49,
+  "A_useproof_only": {
+    "cu": 91003,
+    "tx_bytes_v0": 2502
+  },
+  "B_useproof_plus_pq2": {
+    "cu": 740540,
+    "tx_bytes_v0": 2670,
+    "budget": 1400000
+  },
+  "F_falcon_alone": {
+    "cu": 599658
+  },
+  "parts": {
+    "useProof": 91003,
+    "pqInstruction": 649537,
+    "readAndHash": 49879
+  },
+  "refusals": {
+    "changedProof": {
+      "code": "not captured (script read 'error')",
+      "registryUnchanged": true
+    },
+    "fiftiethProof": {
+      "code": "not captured",
+      "registryUnchanged": true
+    }
+  },
+  "note": "Both refusals failed the whole transaction and left the registry unchanged; the error code was not parsed, script fixed to print it. LiteSVM does not enforce the packet limit; 2,670 bytes is above legacy 1,232 and under v1 4,096."
+}

@@ -2303,3 +2303,11 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - `qws-pq-verify` scheme 4: accounts [pk, sig, instructions sysvar, QWS-001 registry], data [4][QWS-001 program id]. It reads every UseProof (tag 1) of that program on that registry in the same transaction, requires one epoch, reads the mint from the registry header, builds the PQ-1 digest D and checks Falcon-512 over D; any mismatch is 0x4 BAD_DIGEST and fails the whole transaction.
 - Host 9/9: three new tests (collected and verified; a 50th, a dropped, a swapped, a changed proof, mixed epochs, an empty batch and a malformed UseProof all refused; mint read from the registry header).
 - LiteSVM script `qws.pq2.cu.ts` measures A (49 × UseProof), B (A + PQ-2 in one transaction), F (Falcon alone) and checks that a refused transaction leaves the registry unchanged. LiteSVM does not enforce the packet limit; the v1 size model stays the reference. Waiting for the keeper run.
+
+### PQ-2 run 6 (keeper Mac, December 13, 2026)
+
+- A, 49 × UseProof: 91,003 CU (≈ 1,857 per proof), 2,502 bytes.
+- B, the same plus PQ-2 in one transaction: **740,540 CU of 1,400,000 (≈ 53 %)**, 2,670 bytes (under 4,096 for v1, over 1,232 legacy).
+- F, Falcon-512 alone: 599,658 CU. PQ instruction B − A = 649,537; reading the 49 instructions and hashing D ≈ 49,879 CU (≈ 1,018 per proof): the instructions sysvar decode is the next thing to make cheaper.
+- Whole cost per proof ≈ 15,113 CU. The NN divisor holds for the whole transaction: 400 / 49 ≈ 8.16 ms and ≈ 15,113 CU per proof.
+- A changed proof and a 50th unsigned proof both failed the whole transaction and left the registry byte for byte unchanged; the error code was not parsed by the script (shown as "error"), fixed to print it; rerun to confirm 0x4.
