@@ -64,8 +64,10 @@ async function send(ixs: any[]) {
   svm.expireBlockhash();
   if (res instanceof FailedTransactionMetadata) {
     const logs = res.meta().logs();
-    const c = logs.join('\n').match(/custom program error: 0x([0-9a-f]+)/i);
-    return { ok: false, cu: Number(res.meta().computeUnitsConsumed()), code: c ? `0x${c[1]}` : 'error', bytes, tail: logs.slice(-3) };
+    const err = String(res.err());
+    const c = logs.join('\n').match(/custom program error: 0x([0-9a-f]+)/i) || err.match(/Custom\D*(\d+)/);
+    const code = c ? (c[0].startsWith('Custom') ? `0x${Number(c[1]).toString(16)}` : `0x${c[1]}`) : 'error';
+    return { ok: false, cu: Number(res.meta().computeUnitsConsumed()), code, err, bytes, tail: logs.slice(-4) };
   }
   return { ok: true, cu: Number((res as TransactionMetadata).computeUnitsConsumed()), code: 'ok', bytes, tail: [] as string[] };
 }
@@ -94,6 +96,6 @@ console.log(`F  Falcon-512 verify alone: ${F.ok ? F.cu + ' CU' : 'FAILED ' + F.c
 if (A.ok && B.ok && F.ok) console.log(`   parts: UseProof ${A.cu} | PQ instruction ${pq} | of which reading the batch and hashing D ~ ${read} | total ${B.cu} of 1,400,000`);
 console.log(`one changed proof: ${T1.code === '0x4' ? 'refused 0x4 BAD_DIGEST' : T1.code}; registry ${kept1 ? 'unchanged' : 'CHANGED'}`);
 console.log(`a 50th unsigned proof: ${T2.code === '0x4' ? 'refused 0x4 BAD_DIGEST' : T2.code}; registry ${kept2 ? 'unchanged' : 'CHANGED'}`);
-for (const [n, r] of [['A', A], ['B', B], ['F', F]] as const) if (!r.ok) console.log(`  ${n} last log lines:`, r.tail.join(' | '));
+for (const [n, r] of [['A', A], ['B', B], ['F', F], ['changed', T1], ['50th', T2]] as const) if (!r.ok && r.code !== '0x4') console.log(`  ${n}: ${(r as any).err ?? ''} | last log lines:`, r.tail.join(' | '));
 writeFileSync(new URL('./pq2-cu.json', import.meta.url), JSON.stringify({ date: new Date().toISOString().slice(0, 10), k: K, budget: 1_400_000, A, B, F, parts: { useProof: A.cu, pqInstruction: pq, readAndHash: read }, changedProof: { ...T1, registryUnchanged: kept1 }, fiftiethProof: { ...T2, registryUnchanged: kept2 } }, null, 2));
 console.log('wrote qws-rs/tests-svm/pq2-cu.json');
