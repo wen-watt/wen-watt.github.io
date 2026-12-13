@@ -121,6 +121,22 @@
       <li><strong>Archive and ratchet</strong> as model tests only, written by us.</li>
     </ol>
 
+    <h2 id="shor">Where we started: the Shor chain, now closed on a real network</h2>
+    <p>Every step of this road began from one fact. Shor&rsquo;s algorithm solves the discrete logarithm, so a large enough quantum computer breaks Ed25519, the signature every Solana wallet uses today (<a href="../sources.html#th-1">source</a>). The chain we set out in <a href="the-human-second-falcon-512-and-the-shor-chain.html">The Human Second</a> now has every link carried by a run:</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Link</th><th>What answers it</th><th>Carried by</th></tr></thead>
+      <tbody>
+        <tr><td>1 · The threat</td><td>Shor breaks the elliptic-curve family (Ed25519, P-256, secp256k1)</td><td><a href="outside-the-curve-group-wen-fuzzing-and-the-independent-path.html">Outside the curve group</a></td></tr>
+        <tr><td>2 · What is already safe</td><td>WEN&rsquo;s mint has no mint or freeze authority: no key, nothing to break; the 82-byte mint reader and the registry are fuzzed and refuse by exact code</td><td><code>qws-program/tests/fuzz.rs</code></td></tr>
+        <tr><td>3 · A signature Shor does not break</td><td>Falcon-512 (FN-DSA), verified inside the Solana VM, runs 2&ndash;5 within 352 CU</td><td>run records 2&ndash;5</td></tr>
+        <tr><td>4 · Bound to the batch</td><td>one signature over the digest of exactly 49 proofs (PQ-1)</td><td>run 5, 602,760 CU</td></tr>
+        <tr><td>5 · In one transaction</td><td>the check reads the proofs its own transaction records (PQ-2)</td><td>run 6, 740,540 CU</td></tr>
+        <tr><td>6 · On a real network</td><td>17 proofs on devnet; forgeries refused, nothing written (PQ-3)</td><td><code>pq3-devnet-keeper.json</code></td></tr>
+        <tr><td>7 · No key behind it</td><td>both programs final: Authority: none</td><td><code>solana program show</code></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>What the chain does not yet cover.</strong> Holders&rsquo; own wallets still sign with Ed25519 and follow Solana&rsquo;s migration (recovery keys by March 31, 2027). ML-DSA-44 does not fit the VM stack yet; SLH-DSA is sized in the model, not run. So the honest line is: WEN&rsquo;s fixed facts need no migration, and one-time rights can already carry a post-quantum seal on devnet. Not more.</p>
+
     <h2 id="ours">The path that is ours</h2>
     <p><strong>QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it.</strong> It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else. Falcon on Solana is not new; what is new is how the parts are put together:</p>
     <ol>
