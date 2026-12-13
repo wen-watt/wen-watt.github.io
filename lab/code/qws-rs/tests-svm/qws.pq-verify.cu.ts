@@ -5,7 +5,9 @@
 // written by the host test. Each scheme is sent with the full 1,400,000-unit budget and a 256 KiB heap,
 // once with the right message (must verify) and once with a changed message (must fail with 0x12).
 // If the program cannot run a scheme inside the Solana VM (stack or heap), the error is recorded as is:
-// that is a result too. Writes qws-rs/tests-svm/pq-verify-cu.json.
+// that is a result too. PQ-1 (scheme 3): the program recomputes the batch digest of 49 proofs and checks the
+// Falcon-512 signature over it; one changed proof must fail with BAD_DIGEST 0x4.
+// Writes qws-rs/tests-svm/pq-verify-cu.json.
 import { LiteSVM, FailedTransactionMetadata, TransactionMetadata } from 'litesvm';
 import { Keypair, PublicKey, Transaction, TransactionInstruction, ComputeBudgetProgram } from '@solana/web3.js';
 import { getTransactionDecoder, address, lamports } from '@solana/kit';
@@ -28,10 +30,13 @@ const put = (i: number, data: Uint8Array) => {
 const hex = (h: string) => Uint8Array.from(Buffer.from(h, 'hex'));
 
 function run(scheme: number, pk: PublicKey, sig: PublicKey, msg: Uint8Array) {
+  return runData(pk, sig, Buffer.from([scheme, ...msg]));
+}
+function runData(pk: PublicKey, sig: PublicKey, data: Buffer) {
   const tx = new Transaction().add(
     ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
     ComputeBudgetProgram.requestHeapFrame({ bytes: 256 * 1024 }),
-    new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: pk, isSigner: false, isWritable: false }, { pubkey: sig, isSigner: false, isWritable: false }], data: Buffer.from([scheme, ...msg]) }),
+    new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: pk, isSigner: false, isWritable: false }, { pubkey: sig, isSigner: false, isWritable: false }], data }),
   );
   tx.feePayer = payer.publicKey; tx.recentBlockhash = svm.latestBlockhash(); tx.sign(payer);
   const res = svm.sendTransaction(getTransactionDecoder().decode(tx.serialize()));
@@ -54,6 +59,16 @@ for (const [name, scheme, f] of [['Falcon-512', 1, fx.falcon512], ['ML-DSA-44', 
   const wrong = run(scheme, pk, sig, bad);
   rows.push({ scheme: name, pkBytes: hex(f.pk).length, sigBytes: hex(f.sig).length, verify: good, changedMessage: wrong });
   console.log(`${name}: verify ${good.ok ? 'ok' : 'FAILED ' + good.code} in ${good.cu} CU; changed message ${wrong.code === '0x12' ? 'refused 0x12' : wrong.code}`);
+  if (!good.ok) console.log('  last log lines:', good.tail.join(' | '));
+}
+if (fx.pq1) {
+  const pk = put(n++, hex(fx.pq1.pk)); const sig = put(n++, hex(fx.pq1.sig));
+  const body = hex(fx.pq1.body);
+  const good = runData(pk, sig, Buffer.from([3, ...body]));
+  const tampered = Uint8Array.from(body); tampered[105 + 17 * 32] ^= 1;
+  const wrong = runData(pk, sig, Buffer.from([3, ...tampered]));
+  rows.push({ scheme: 'PQ-1 Falcon-512 over the digest of 49 proofs', bodyBytes: body.length, verify: good, changedProof: wrong });
+  console.log(`PQ-1 batch of 49: ${good.ok ? 'bound and verified' : 'FAILED ' + good.code} in ${good.cu} CU; one changed proof ${wrong.code === '0x4' ? 'refused 0x4 BAD_DIGEST' : wrong.code}`);
   if (!good.ok) console.log('  last log lines:', good.tail.join(' | '));
 }
 const out = { date: new Date().toISOString().slice(0, 10), budget: 1_400_000, heapBytes: 262144, rows };
