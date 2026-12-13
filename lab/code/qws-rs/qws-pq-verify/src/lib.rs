@@ -11,6 +11,9 @@
 //!       this same transaction, builds D from their proofs in order (one epoch for all), reads the mint from the
 //!       registry, and checks the Falcon-512 signature over D. If it fails, the whole transaction fails, so no
 //!       proof is recorded without the signature.
+//!       [5 = write][offset u32 LE][bytes]: accounts [0] a data account owned by this program, which must sign
+//!       (devnet setup: the Falcon key and signature are written into accounts in chunks, since a 1,232-byte
+//!       transaction cannot carry them with the batch).
 //! Errors: 0x4 BAD_DIGEST (the signature does not cover this exact batch), 0x10 bad key,
 //!         0x11 bad signature encoding, 0x12 signature does not verify. 0x10-0x12 are renumbered at merge (protocol A2).
 //! Not audited, devnet only.
@@ -122,8 +125,18 @@ pub fn verify_mldsa44(pk: &[u8], sig: &[u8], m: &[u8]) -> Result<bool, u32> {
 solana_program::entrypoint!(process_instruction);
 
 pub fn process_instruction(_program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
-    let [pk, sig, ..] = accounts else { return Err(ProgramError::NotEnoughAccountKeys) };
     let (&scheme, m) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
+    if scheme == 5 {
+        let t = accounts.first().ok_or(ProgramError::NotEnoughAccountKeys)?;
+        if t.owner != _program_id { return Err(ProgramError::IncorrectProgramId); }
+        if !t.is_signer { return Err(ProgramError::MissingRequiredSignature); }
+        let off = u32::from_le_bytes(m.get(0..4).ok_or(ProgramError::InvalidInstructionData)?.try_into().unwrap()) as usize;
+        let bytes = &m[4..];
+        let mut d = t.try_borrow_mut_data()?;
+        d.get_mut(off..off + bytes.len()).ok_or(ProgramError::InvalidInstructionData)?.copy_from_slice(bytes);
+        return Ok(());
+    }
+    let [pk, sig, ..] = accounts else { return Err(ProgramError::NotEnoughAccountKeys) };
     let pk = pk.try_borrow_data()?;
     let sig = sig.try_borrow_data()?;
     if scheme == 4 {

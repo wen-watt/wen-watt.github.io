@@ -2312,3 +2312,11 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - Whole cost per proof ≈ 15,113 CU. The NN divisor holds for the whole transaction: 400 / 49 ≈ 8.16 ms and ≈ 15,113 CU per proof.
 - A changed proof and a 50th unsigned proof both failed the whole transaction and left the registry byte for byte unchanged; the error code was not parsed by the script (shown as "error"), fixed to print it; rerun to confirm 0x4.
 - Rerun 6b (same day): identical CU; one changed proof and a 50th unsigned proof both refused **0x4 BAD_DIGEST**, registry unchanged. **PQ-2 passed.** Next: PQ-3 devnet.
+
+### PQ-3 prepared: devnet (December 14, 2026)
+
+- The network carries at most 1,232 bytes per transaction, so the 49-proof PQ-2 transaction (2,670 bytes) stays a VM result until v1 is live. On devnet the same mechanism runs with **17 proofs** (1,196 bytes with the check).
+- `qws-pq-verify` scheme 5 writes the Falcon key and signature into accounts it owns, in chunks; the account itself must sign.
+- Keeper flow: a one-time devnet CLI key (public address J8eAgRnrBEb5ZuhHiZxKZRTFR8ewJt3CkcpGjkZUj76a), devnet SOL from the faucet; the Falcon secret key is generated on the keeper machine, used once and dropped. No wallet is exported; Jupiter and the main wallet are not used.
+- `devnet/pq3.ts` refuses any RPC that is not devnet, runs two refusals first (one changed proof; 17 proofs the key never signed) and checks the registry is unchanged, then the signed batch of 17; every signature is recorded with an explorer link.
+- After the run: decide whether to make both devnet programs immutable (`--final`).

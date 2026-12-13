@@ -168,3 +168,21 @@ fn pq2_mint_is_read_from_the_registry_header() {
     r[0] = b'X';
     assert_eq!(registry_mint(&r), None);
 }
+
+// ---- PQ-3: devnet fixture. Signs D for the real devnet program, mint and registry given in the environment
+// (hex), for the 17 proofs that fit a 1,232-byte transaction. Run on the keeper machine only:
+//   QWS_PROGRAM=.. QWS_MINT=.. QWS_REG=.. cargo test --release devnet_fixture -- --ignored
+// The Falcon secret key is generated, used once and dropped; it never leaves the process.
+pub const PQ3_K: usize = 17;
+#[test]
+#[ignore]
+fn devnet_fixture() {
+    let g = |k: &str| h32(&std::env::var(k).expect(k));
+    let (qws, mint, reg) = (g("QWS_PROGRAM"), g("QWS_MINT"), g("QWS_REG"));
+    let proofs = pq2_proofs(PQ3_K);
+    let d = batch_digest(&qws, &mint, &reg, PQ2_EPOCH, &proofs);
+    let (vk, sig) = falcon_over(&d);
+    assert_eq!(verify_falcon512(&vk, &sig, &d), Ok(true));
+    let j = serde_json::json!({ "pk": hex::encode(&vk), "sig": hex::encode(&sig), "k": PQ3_K, "epoch": PQ2_EPOCH, "digest": hex::encode(d) });
+    std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/target/devnet-fixture.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
+}
