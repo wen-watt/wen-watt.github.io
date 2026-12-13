@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>The Divisor in Motion: One Signature, Forty-Nine Proofs</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/the-divisor-in-motion-one-signature-forty-nine-proofs.html">
+<meta name="description" content="PQ-1 ran in the Solana VM: one Falcon-512 signature bound to 49 proofs, 602,760 CU, a changed proof refused. The NN divisor splits time and cost alike.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, Lean 4, formal proof, Solana, batch constant, QWS-001, nullifier, Lean kernel, SPL Token, minimum friction, QWS-PMF">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Divisor in Motion: One Signature, Forty-Nine Proofs">
+<meta property="og:description" content="PQ-1 ran in the Solana VM: one Falcon-512 signature bound to 49 proofs, 602,760 CU, a changed proof refused. The NN divisor splits time and cost alike.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/the-divisor-in-motion-one-signature-forty-nine-proofs.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/02-changed-message-refused.jpg">
+<meta property="og:image:alt" content="Wen in a spacesuit, a gold robot child and elf children before a glowing portal to a desert world with ships, an eagle above the forest; card: a changed message is refused">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/02-changed-message-refused.jpg">
+<meta property="article:published_time" content="2026-12-13">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "The Divisor in Motion: One Signature, Forty-Nine Proofs", "description": "PQ-1 ran in the Solana VM: one Falcon-512 signature bound to 49 proofs, 602,760 CU, a changed proof refused. The NN divisor splits time and cost alike.", "datePublished": "2026-12-13", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/02-changed-message-refused.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/the-divisor-in-motion-one-signature-forty-nine-proofs.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; PQ-1 &middot; December 13, 2026</p>
+    <h1>The Divisor in Motion: One Signature, Forty-Nine Proofs</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/pq/02-changed-message-refused.jpg" alt="Wen in a spacesuit, a gold robot child and elf children before a glowing portal to a desert world with ships, an eagle above the forest; card: a changed message is refused" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:13px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</figcaption></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">This post follows <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html">Silence</a>. The pause kept moving: the post-quantum signature is now bound to the batch it protects, and the run shows that the NN divisor is not only a theory of time. It divides time and cost the same way.</p>
+
+    <h2 id="measured">What was measured</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Check</th><th>Result</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>PQ-1 in the Solana VM (LiteSVM, keeper machine, run 5)</td><td>one Falcon-512 signature over the hash of 49 proofs verified in 602,760 CU; one changed proof refused with 0x4 BAD_DIGEST</td><td><code>lab/code/qws-rs/tests-svm/pq-verify-cu-run5-keeper.json</code></td></tr>
+        <tr><td>Falcon-512 alone, runs 2&ndash;5</td><td>611,462 &middot; 611,730 &middot; 611,378 &middot; 611,570 CU; a changed message refused 0x12</td><td><a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></td></tr>
+        <tr><td>Host tests</td><td>6 of 6, including three PQ-1 tests: accepted, any change refused, body size 1,673 bytes</td><td><code>cargo test --release</code></td></tr>
+        <tr><td>ML-DSA-44</td><td>still over the 4,096-byte stack frame; path A (account memory) chosen, not written</td><td>protocol PQ-5</td></tr>
+      </tbody>
+    </table></div>
+    <p>The hash D binds the domain, the program, the mint, the registry, the epoch, the count and every proof in order. Change any one of them and the signature no longer fits: BAD_DIGEST.</p>
+
+    <h2 id="divisor">The divisor in motion</h2>
+    <p>NN says that a slot of 400 ms divided by the batch B gives the share of time each proof holds: &tau; = 400 / B. The PQ-1 run shows the same divisor at work on cost. One signature is checked once and shared by the whole batch, so each proof carries 1/B of it.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Batch</th><th>Time per proof, 400 / B</th><th>Signature check per proof</th></tr></thead>
+      <tbody>
+        <tr><td>Legacy, B = 22</td><td>&asymp; 18.18 ms</td><td>no post-quantum signature</td></tr>
+        <tr><td>v1 with Falcon, B = 49</td><td>&asymp; 8.16 ms</td><td>602,760 / 49 &asymp; 12,301 CU</td></tr>
+      </tbody>
+    </table></div>
+    <p>A proof takes its fraction of the second and its fraction of the signature with one and the same divisor. The larger B, the shorter the share of time and the lighter the share of the check. The divisor has a physical ceiling: 49 proofs make a 1,673-byte body, more than a 1,232-byte legacy transaction carries, which is exactly where the first VM run stopped. The limit is set by bytes, not by wish.</p>
+
+    <h2 id="read">Three ways to read the same thing</h2>
+    <section class="lab-box" aria-label="For engineers"><h3 style="margin-top:0">For engineers</h3><p style="margin:0">D = SHA-256("QWS-PQ1/batch/v0", program_id, mint, registry, epoch u64 LE, k u16 LE, proof&#8321;&hellip;proof&#8342;). The program recomputes D from the body in account [2] and verifies Falcon-512 over D; length or signature mismatch returns 0x4. Amortized: 12,301 CU per proof at k = 49, under a 1.4M CU budget. Open: PQ-2 puts Falcon, 49 &times; UseProof and the digest into one v1 transaction and measures the three parts, with D built from the proofs the program itself recorded.</p></section>
+    <section class="lab-box" aria-label="For everyone"><h3 style="margin-top:0">For everyone</h3><p style="margin:0">Picture a sealed envelope with forty-nine letters inside. One strong seal on the envelope protects all of them, and the seal is designed to resist future quantum computers. If anyone swaps even one letter, the seal no longer matches and the envelope is refused. One seal, shared by forty-nine letters, costs each letter only a small part of it; one second, shared the same way, gives each letter a small slice of time.</p></section>
+    <section class="lab-box" aria-label="The meaning"><h3 style="margin-top:0">The meaning, for any curious mind</h3><p style="margin:0">Time and trust are divided by the same number. What makes a moment shorter makes the protection cheaper, and both stop at the same wall: how much a single message can carry. That is the global sense of the divisor: not a formula on paper but a share each proof really holds while it moves through the chain.</p></section>
+
+    <h2 id="not">What this does not claim</h2>
+    <ul>
+      <li>Not deployed, not audited; LiteSVM on one machine, devnet comes after PQ-2.</li>
+      <li>Nothing in WEN changes: there is no key that could change it.</li>
+      <li>No price, no forecast. Energy is counted in E2Ec; people decide what it is worth.</li>
+    </ul>
+
+    <h2 id="check">Check it yourself</h2>
+    <pre style="white-space:pre-wrap;font-size:13px"><code>git clone https://github.com/wen-watt/wen-watt.github.io
+cd wen-watt.github.io/lab/code/qws-rs/qws-pq-verify &amp;&amp; cargo test --release &amp;&amp; cargo build-sbf
+cd ../.. &amp;&amp; npx tsx qws-rs/tests-svm/qws.pq-verify.cu.ts</code></pre>
+    <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html"><strong>Silence: A Pause to Grow Oxygen Where There Is None</strong></a> &middot; <a href="qws-nn-not-now-batching-decoded-and-the-proof.html">QWS NN</a> &middot; <a href="the-human-second-falcon-512-and-the-shor-chain.html">The human second</a> &middot; <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></p></section>
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261212a" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

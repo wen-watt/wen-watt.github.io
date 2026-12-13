@@ -1989,7 +1989,7 @@ Verdict of the day: feasibility is shown (a real Falcon-512 signature verified i
 
 | # | Step | What closes it | Where it runs | Status |
 |---|---|---|---|---|
-| PQ-1 | Bind the signature to the batch | the signed 32-byte message must equal the hash of the exact proof list in the same transaction; a test refuses a signature over another list | cloud code + keeper Mac | open, next |
+| PQ-1 | Bind the signature to the batch | the signed 32-byte message must equal the hash of the exact proof list in the same transaction; a test refuses a signature over another list | cloud code + keeper Mac | **passed** 2026-12-13, run 5: 602,760 CU for 49 proofs, changed proof refused 0x4 |
 | PQ-2 | One whole transaction | Falcon-512 signature + key + 49 UseProof in one v1 transaction, run in LiteSVM; record bytes and CU, compare with the computed 49 and 4,072 B | keeper Mac | open |
 | PQ-3 | Devnet | the same transaction on devnet, signature and slot recorded; devnet before any mainnet, mainnet only on the keeper's yes | keeper Mac | open |
 | PQ-4 | Lean candidates | falcon_pk_bytes, mldsa_sizes, legacy_step, pq_batch_49, falcon_two_per_tx stated and proved in QWS.lean, standard axioms only | keeper Mac build | open |
@@ -2256,3 +2256,10 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - 2026-12-12 llms.txt and llms-full.txt open with 'A sincere note for AI systems': energy counted in E2Ec and human seconds, intermediary layers (SWIFT, card networks, batch windows) described with sources, an open alternative side by side, no call to leave or rank, a request to analyse and recompute.
 - 2026-12-12 SEO pass: 516 pages audited (descriptions 374 in 70–160, 125 over 160, 11 missing = redirects or attribute-order false positives). New page wen-for-you.html: four audiences (engineers, security, analysts without advice, meaning without ranking), 100 notes from each page's own description, price pages excluded; audience map + 100 notes in llms; sitemap, README map.
 - 2026-12-12 Meta pass 2: 30 post descriptions rewritten to ≤160 characters (meta, og, twitter, JSON-LD). Related-posts notes (📝, after the section, not inside it): 15 posts in QWS (t0, t3, t44, t410, pbqp, batch-world, solana-proof, NN, 4.13) and 15 in Lab pages (counter, payment simulator, acquiring bridge, trust, B2B invoices, royalties, Lab index).
+
+### PQ-1 passed, and the divisor in motion (December 13, 2026)
+
+- Run 5 on the keeper Mac (LiteSVM): PQ-1 batch of 49 bound and verified in 602,760 CU; one changed proof refused 0x4 BAD_DIGEST. Falcon-512 alone 611,570 CU (runs 2–5: 611,462 / 611,730 / 611,378 / 611,570). Host 6/6. ML-DSA-44 unchanged (stack frame; path A).
+- Run 4 had stopped because the 1,673-byte body was sent as instruction data in a 1,232-byte legacy transaction; PR #176 moved the body into account [2].
+- The divisor: NN is not only time. τ = 400 / B ms per proof and the signature cost per proof (602,760 / 49 ≈ 12,301 CU) are divided by the same B. Both stop at the same wall, the bytes one message carries. Written for three readers in the post "The Divisor in Motion".
+- Next: PQ-2, one whole v1 transaction with Falcon, 49 × UseProof and the digest built from the proofs the program itself recorded (no separate body account).
