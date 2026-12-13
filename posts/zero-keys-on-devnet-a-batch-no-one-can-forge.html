@@ -121,6 +121,15 @@
       <li><strong>Archive and ratchet</strong> as model tests only, written by us.</li>
     </ol>
 
+    <h2 id="ours">The path that is ours</h2>
+    <p><strong>QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it.</strong> It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else. Falcon on Solana is not new; what is new is how the parts are put together:</p>
+    <ol>
+      <li><strong>One signature, one batch, one transaction.</strong> The signature certifies exactly the proofs that transaction records; a forgery rolls back everything. It does not authorize an action; it attests a specific batch.</li>
+      <li><strong>The rules are theorems.</strong> 16 Lean 4 theorems, standard axioms only: <code>no_replay</code>, <code>never_evict</code>, <code>batch_bound</code>, <code>refuses_23</code>.</li>
+      <li><strong>Constants from bytes.</strong> B = 22 (legacy), 49 (v1, VM), 17 (devnet with the check), each checked against real serialization.</li>
+      <li><strong>Zero keys, open records.</strong> The programs are final, every signature is in the repository, and anyone can repeat the run.</li>
+    </ol>
+
     <h2 id="faq">Questions and answers: the technology, in full</h2>
     <dl>
       <dt><strong>What is a proof here?</strong></dt><dd>A 32-byte value a holder uses once. It is not a zero-knowledge proof. QWS-001 turns it into a nullifier, SHA-256 over a fixed domain, the proof, the signer, the mint and the epoch, so it can be used once and only by its signer.</dd>

@@ -12,6 +12,30 @@ The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk
 > **December 14, 2026: zero keys on Solana devnet.** One transaction recorded 17 one-time proofs and checked a post-quantum Falcon-512 signature over exactly those proofs. Forged batches were refused with nothing written. Both programs were then locked: `solana program show` returns **Authority: none**, so nobody, including us, can change them.
 > QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C` · qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` · record [`pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) · [read the post](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) · devnet only, not audited.
 
+## What QWS is, in one line
+
+QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it. It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else.
+
+What is ours, together in one place:
+1. **One signature, one batch, one transaction.** A Falcon-512 signature certifies exactly the proofs that transaction records; a forgery rolls back everything.
+2. **The rules are theorems.** 16 Lean 4 theorems, standard axioms only: `no_replay`, `never_evict`, `batch_bound`, `refuses_23`.
+3. **Constants from bytes.** B = 22 (legacy), 49 (v1, VM), 17 (devnet with the check), each checked against real serialization.
+4. **Zero keys, open records.** Devnet programs final (Authority: none); every signature in the repository; anyone can repeat the run.
+
+## What we added this week (December 8–14, 2026)
+
+| Area | What was added | Where |
+|---|---|---|
+| Post-quantum binding | PQ-1 (signature over the batch digest), PQ-2 (one transaction, 49 proofs, 740,540 CU), PQ-3 (devnet, 17 proofs) | [`lab/code/qws-rs/qws-pq-verify`](lab/code/qws-rs/qws-pq-verify/) |
+| Zero keys | both devnet programs set `--final`, Authority: none | [`devnet/pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) |
+| Specification | QWS-004: digest, five schemes, limits, every error code | [`QWS-004`](lab/code/qws/specs/QWS-004-pq-batch-binding.md) |
+| Guide | build, deploy, run, lock and check on devnet | [`devnet/README.md`](lab/code/qws-rs/devnet/README.md) |
+| Coverage map | what each part protects and does not | [QWS #qws-coverage](https://wen-watt.github.io/lab/qws.html#qws-coverage) |
+| Posts | The Divisor in Motion; Zero Keys on Devnet (with FAQ); Silence updated | [posts](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) |
+| Translations | zero-keys block in Italian, Chinese, Korean | `it-wen/`, `cn-wen/`, `ko-wen/` |
+| Articles | No. 13, 14, 15 on dev.to and Hashnode | [sources](https://wen-watt.github.io/sources.html#qws-articles-no-15) |
+| Protocol | review of outside drafts, order S1–S4, documentation gaps, weekly status | [`protocol/WEN_PROTOCOL.md`](protocol/WEN_PROTOCOL.md) |
+
 ## Verified provenance, rerunnable
 
 Every Monday an open, read-only job ([`tools/check-wen-mint.mjs`](tools/check-wen-mint.mjs)) reads the WEN mint straight from Solana mainnet and posts the result with the slot it was read at. The first read (finalized slot 468049071, November 11, 2026): owner program **SPL Token** (`Tokenkeg…`, no extensions possible), **no transfer fee**, **mint and freeze authorities revoked**. The badge above shows the latest run; open it to see the summary, or run the job yourself from the Actions tab.

@@ -2376,3 +2376,33 @@ The second export is the same chat's tail: a status list and a "production" Falc
 - D5: zero-keys block on the Italian, Chinese and Korean QWS pages (`#qws-zero-keys`).
 - External: No. 13 and No. 14 on dev.to and Hashnode, in sources.html (`qws-articles-no-13`, `-no-14`), README, llms and the matching posts ("Also on").
 - D6 stays open (builder notes, after S1).
+
+### Weekly status, December 8–14, 2026 (kept once a week)
+
+**Position.** QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it; an open example of use on Solana, not a replacement for anyone.
+
+**Done (with its check)**
+| Item | Check |
+|---|---|
+| B = 22 from bytes; v1 49; devnet 17 | batch-constant test, pq-overlay, devnet run |
+| 16 Lean theorems, standard axioms | `lake build`, axiom print |
+| Falcon-512 in the VM, runs 2–5 within 352 CU | pq-verify-cu-run2…5 records |
+| PQ-1 binding (digest D, BAD_DIGEST 4) | host 9/9, run 5 |
+| PQ-2 one transaction, 49 proofs, 740,540 CU | run 6 |
+| PQ-3 devnet, 17 proofs, two refusals, registry unchanged | pq3-devnet-keeper.json |
+| Zero keys: both devnet programs final | `solana program show`: Authority: none |
+| D1–D5: QWS-004 spec with codes, devnet guide, coverage map, translations | files in repo |
+| Articles No. 13–15 on dev.to and Hashnode | sources.html |
+
+**Not done (next, in order)**
+| Item | Done when |
+|---|---|
+| S1 stress test of every refusal + A2 codes 0x30–0x32 | suite passes host and LiteSVM |
+| S2 PQ-4 binding as a Lean lemma | `lake build`, standard axioms |
+| S3 PQ-5 ML-DSA-44 path A | frames ≤ 4,096 B and CU measured, or refusal recorded |
+| S4 archive and ratchet as model tests | tests pass, no ratio before a real dump |
+| D6 builder notes | after S1 |
+| Cheaper batch read (≈ 49,879 CU) | measured lower |
+| Why Falcon runs although the build reports frames over 4,096 B | explained before any next deployment |
+| Image set "zero keys" (10 cards), two event posts, 10 comment replies | owner sends images |
+| Mainnet | only on the owner's explicit yes |
