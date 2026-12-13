@@ -760,6 +760,11 @@ function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')w
           <dd style="margin:2px 0 0">일반 위치에 있는 대원 n개는 <code>n(n &minus; 1)</code>개의 점에서 만나고 구를 <code>n&sup2; &minus; n + 2</code>개의 영역으로 나눕니다. n = 7이면 42와 44입니다. 맥동은 2 rad/s로 움직이고 확장은 3.2초마다 반복됩니다(2&pi;/3.2 rad/s). 두 값의 비 3.2/&pi;는 무리수이므로 그림은 결코 정확히 반복되지 않습니다. 확장 배율은 <code>1 + 0.72&middot;&phi;</code>이며, &phi;는 각 복사본의 위상입니다.</dd>
         </dl>
       </div>
+      <div class="lab-box" id="qws-zero-keys" style="border-left:6px solid #14f195;margin:18px 0">
+        <h3 style="margin-top:0">devnet의 제로 키 (2026년 12월 14일)</h3>
+        <p>Solana devnet에서 하나의 트랜잭션이 17개의 일회용 증명을 기록하고, 같은 트랜잭션 안에서 바로 그 증명들에 대한 Falcon-512 양자내성 서명을 검증했습니다. 위조된 배치는 아무것도 기록되지 않은 채 거부되었습니다(코드 4). 이후 두 프로그램 모두 잠겼습니다: <code>Authority: none</code>, 우리를 포함해 누구도 변경할 수 없습니다. devnet 전용, 감사받지 않음.</p>
+        <p style="margin:0"><code>2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C</code> · <code>55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG</code> · <a href="../../posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">게시물 읽기 (영어)</a></p>
+      </div>
       <div class="lab-box" id="pbqp2-batch" style="border-left:6px solid #c9a2ff;margin:18px 0;padding-top:14px">
         <p class="dyk-kicker" style="margin:0 0 4px;color:#c9a2ff">탭 4.12 &middot; 배치 상수</p>
         <h3 style="margin-top:0">상수 하나, 서명 하나: 이미 존재하는 배치</h3>
