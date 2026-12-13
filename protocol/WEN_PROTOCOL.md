@@ -2367,3 +2367,12 @@ The second export is the same chat's tail: a status list and a "production" Falc
 | D4 | Coverage map (from QWS-007 draft): what each primitive covers and does not, with its check | protocol and QWS page |
 | D5 | Translations of the zero-keys result for it-wen, cn-wen, ko-wen QWS pages | translated pages |
 | D6 | Integration notes for builders (reading the registry, building the batch transaction) — a guide, not an SDK claim | after S1 |
+
+### Documentation D1–D5 closed (December 14, 2026)
+
+- D1 + D2: `lab/code/qws/specs/QWS-004-pq-batch-binding.md` (guarantee, digest, five schemes, measured limits, every error code of both programs, A2 plan: 0x30–0x32 for the next deployment; the final devnet programs keep their codes).
+- D3: `lab/code/qws-rs/devnet/README.md` (build, deploy, run, lock, check; one-time CLI key only).
+- D4: coverage map on the QWS page (`#qws-coverage`) with what each part protects and does not, and its check.
+- D5: zero-keys block on the Italian, Chinese and Korean QWS pages (`#qws-zero-keys`).
+- External: No. 13 and No. 14 on dev.to and Hashnode, in sources.html (`qws-articles-no-13`, `-no-14`), README, llms and the matching posts ("Also on").
+- D6 stays open (builder notes, after S1).

@@ -760,6 +760,11 @@ function qgDraw(mode,t){ if(mode==='curve')curveDraw(t); else if(mode==='wave')w
           <dd style="margin:2px 0 0">n 个处于一般位置的大圆相交于 <code>n(n &minus; 1)</code> 个点，把球面分成 <code>n&sup2; &minus; n + 2</code> 个区域。n = 7 时是 42 和 44。脉动为 2 rad/s，扩展每 3.2 秒重复一次（2&pi;/3.2 rad/s）。两者之比 3.2/&pi; 是无理数，所以画面永远不会完全重复。扩展的比例是 <code>1 + 0.72&middot;&phi;</code>，&phi; 是每个副本的相位。</dd>
         </dl>
       </div>
+      <div class="lab-box" id="qws-zero-keys" style="border-left:6px solid #14f195;margin:18px 0">
+        <h3 style="margin-top:0">devnet 上零密钥(2026 年 12 月 14 日)</h3>
+        <p>在 Solana devnet 上,一笔交易记录了 17 个一次性证明,并在同一笔交易中验证了覆盖这些证明的 Falcon-512 后量子签名。伪造的批次被拒绝(代码 4),没有写入任何内容。随后两个程序都被锁定:<code>Authority: none</code>,任何人(包括我们)都无法再修改。仅限 devnet,未经审计。</p>
+        <p style="margin:0"><code>2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C</code> · <code>55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG</code> · <a href="../../posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">阅读文章(英文)</a></p>
+      </div>
       <div class="lab-box" id="pbqp2-batch" style="border-left:6px solid #c9a2ff;margin:18px 0;padding-top:14px">
         <p class="dyk-kicker" style="margin:0 0 4px;color:#c9a2ff">标签页 4.12 &middot; 批处理常数</p>
         <h3 style="margin-top:0">一个常数，一个签名：已经存在的批处理</h3>
