@@ -32,11 +32,11 @@ const hex = (h: string) => Uint8Array.from(Buffer.from(h, 'hex'));
 function run(scheme: number, pk: PublicKey, sig: PublicKey, msg: Uint8Array) {
   return runData(pk, sig, Buffer.from([scheme, ...msg]));
 }
-function runData(pk: PublicKey, sig: PublicKey, data: Buffer) {
+function runData(pk: PublicKey, sig: PublicKey, data: Buffer, extra?: PublicKey) {
   const tx = new Transaction().add(
     ComputeBudgetProgram.setComputeUnitLimit({ units: 1_400_000 }),
     ComputeBudgetProgram.requestHeapFrame({ bytes: 256 * 1024 }),
-    new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: pk, isSigner: false, isWritable: false }, { pubkey: sig, isSigner: false, isWritable: false }], data }),
+    new TransactionInstruction({ programId: PROGRAM, keys: [{ pubkey: pk, isSigner: false, isWritable: false }, { pubkey: sig, isSigner: false, isWritable: false }, ...(extra ? [{ pubkey: extra, isSigner: false, isWritable: false }] : [])], data }),
   );
   tx.feePayer = payer.publicKey; tx.recentBlockhash = svm.latestBlockhash(); tx.sign(payer);
   const res = svm.sendTransaction(getTransactionDecoder().decode(tx.serialize()));
@@ -64,9 +64,11 @@ for (const [name, scheme, f] of [['Falcon-512', 1, fx.falcon512], ['ML-DSA-44', 
 if (fx.pq1) {
   const pk = put(n++, hex(fx.pq1.pk)); const sig = put(n++, hex(fx.pq1.sig));
   const body = hex(fx.pq1.body);
-  const good = runData(pk, sig, Buffer.from([3, ...body]));
+  const goodBody = put(n++, body);
   const tampered = Uint8Array.from(body); tampered[105 + 17 * 32] ^= 1;
-  const wrong = runData(pk, sig, Buffer.from([3, ...tampered]));
+  const badBody = put(n++, tampered);
+  const good = runData(pk, sig, Buffer.from([3]), goodBody);
+  const wrong = runData(pk, sig, Buffer.from([3]), badBody);
   rows.push({ scheme: 'PQ-1 Falcon-512 over the digest of 49 proofs', bodyBytes: body.length, verify: good, changedProof: wrong });
   console.log(`PQ-1 batch of 49: ${good.ok ? 'bound and verified' : 'FAILED ' + good.code} in ${good.cu} CU; one changed proof ${wrong.code === '0x4' ? 'refused 0x4 BAD_DIGEST' : wrong.code}`);
   if (!good.ok) console.log('  last log lines:', good.tail.join(' | '));

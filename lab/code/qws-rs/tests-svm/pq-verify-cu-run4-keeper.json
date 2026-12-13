@@ -1,0 +1,11 @@
+{
+  "run": 4,
+  "date": "2026-12-13",
+  "machine": "keeper Mac",
+  "commit": "ebb1a6f4",
+  "falcon512": { "verify": "ok", "cu_total": 611378, "changed_message": "refused 0x12" },
+  "mldsa44": { "verify": "failed", "error": "stack access violation after 6,447 CU", "frames_bytes": { "mldsa_decode_vk": 70080, "mldsa_decode_sig": 23040, "mldsa_check": 35008 } },
+  "pq1": { "status": "not run", "reason": "the 1,673-byte batch body was sent as instruction data and did not fit a 1,232-byte legacy transaction (web3.js RangeError at offset 1232); fixed next commit: the body rides in an account" },
+  "host": "6/6 including the three PQ-1 tests",
+  "note": "Falcon-512 across runs 2-4: 611,462 / 611,730 / 611,378 CU, spread 352 CU (about 0.06 %)"
+}

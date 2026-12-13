@@ -2,7 +2,9 @@
 //! 32-byte message (a batch digest), so LiteSVM can report its compute cost.
 //! Accounts: [0] public key bytes, [1] signature bytes (both as raw account data, so any size fits).
 //! Data: [scheme: 1 = Falcon-512, 2 = ML-DSA-44][message: 32 bytes], or
-//!       [3 = PQ-1 batch binding][program id 32][mint 32][registry 32][epoch u64 LE][k u8][k proofs of 32 bytes]:
+//!       [3 = PQ-1 batch binding] with account [2] holding the batch body
+//!       [program id 32][mint 32][registry 32][epoch u64 LE][k u8][k proofs of 32 bytes] (1,673 bytes for 49 proofs,
+//!       more than a 1,232-byte legacy transaction carries as data, so it rides in an account here):
 //!       the program recomputes D = batch_digest(...) itself and checks the Falcon-512 signature over D.
 //! Errors: 0x4 BAD_DIGEST (the signature does not cover this exact batch), 0x10 bad key,
 //!         0x11 bad signature encoding, 0x12 signature does not verify. 0x10-0x12 are renumbered at merge (protocol A2).
@@ -90,7 +92,8 @@ pub fn process_instruction(_program_id: &Pubkey, accounts: &[AccountInfo], data:
     let pk = pk.try_borrow_data()?;
     let sig = sig.try_borrow_data()?;
     if scheme == 3 {
-        return match check_batch(&pk, &sig, m) {
+        let body = accounts.get(2).ok_or(ProgramError::NotEnoughAccountKeys)?.try_borrow_data()?;
+        return match check_batch(&pk, &sig, &body) {
             Ok(()) => { msg!("QWS PQ-1: Falcon-512 signature covers this exact batch"); Ok(()) }
             Err(c) => Err(ProgramError::Custom(c)),
         };
