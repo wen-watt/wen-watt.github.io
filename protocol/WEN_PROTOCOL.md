@@ -2352,3 +2352,18 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 | S3 | PQ-5: ML-DSA-44 path A, streaming through account memory | frames ≤ 4,096 B, CU measured, or the refusal recorded as is |
 | S4 | Archive (A1) and ratchet (HDM-N7) as model tests only | tests pass; no measured ratio printed before a real dump |
 | — | Publishing: post "Zero Keys on Devnet: A Batch No One Can Forge" (done), dev.to and Hashnode No. 14, an X thread on devnet; URLs added to the site and README once the owner publishes | |
+
+### Strategic read of the Qwen file, part 2 (December 14, 2026)
+
+The second export is the same chat's tail: a status list and a "production" Falcon + ML-DSA Groth16 plan. Verdicts above stand. Two items are useful as a check-list, and become documentation gaps below. Not adopted again: the Anchor rewrite, the Groth16 path (pre-quantum curve, trusted setup, stubs), an audit claim, a mainnet step.
+
+### Documentation gaps (to close, in order)
+
+| # | Gap | Where it goes |
+|---|---|---|
+| D1 | QWS-004 spec: the PQ batch binding (digest D, scheme 4, instructions sysvar, refusal codes, k limits 17 / 49) | `lab/code/qws/specs/QWS-004-pq-batch-binding.md` |
+| D2 | Error code table for both programs after A2, one place | spec D1 and the QWS page |
+| D3 | Devnet guide for anyone: build, deploy, run `pq3.ts`, lock with `--final`, verify with `solana program show` (no wallet export, CLI key only) | `lab/code/qws-rs/devnet/README.md` |
+| D4 | Coverage map (from QWS-007 draft): what each primitive covers and does not, with its check | protocol and QWS page |
+| D5 | Translations of the zero-keys result for it-wen, cn-wen, ko-wen QWS pages | translated pages |
+| D6 | Integration notes for builders (reading the registry, building the batch transaction) — a guide, not an SDK claim | after S1 |

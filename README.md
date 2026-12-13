@@ -8,6 +8,10 @@ Wen began as a poem. Meow, co-founder of Jupiter, wrote "A Love Letter to Wen Br
 
 The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. Names and tickers can be copied; the address cannot.
 
+> [!IMPORTANT]
+> **December 14, 2026: zero keys on Solana devnet.** One transaction recorded 17 one-time proofs and checked a post-quantum Falcon-512 signature over exactly those proofs. Forged batches were refused with nothing written. Both programs were then locked: `solana program show` returns **Authority: none**, so nobody, including us, can change them.
+> QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C` · qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` · record [`pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) · [read the post](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) · devnet only, not audited.
+
 ## Verified provenance, rerunnable
 
 Every Monday an open, read-only job ([`tools/check-wen-mint.mjs`](tools/check-wen-mint.mjs)) reads the WEN mint straight from Solana mainnet and posts the result with the slot it was read at. The first read (finalized slot 468049071, November 11, 2026): owner program **SPL Token** (`Tokenkeg…`, no extensions possible), **no transfer fee**, **mint and freeze authorities revoked**. The badge above shows the latest run; open it to see the summary, or run the job yourself from the Actions tab.
