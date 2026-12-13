@@ -1,6 +1,6 @@
 //! Host checks: real Falcon-512 and ML-DSA-44 signatures over a 32-byte batch digest verify with
 //! the program's functions, fail on a changed message, and are written as fixtures for LiteSVM.
-use qws_pq_verify::{batch_digest, check_batch, verify_falcon512, verify_mldsa44, BAD_DIGEST};
+use qws_pq_verify::{batch_digest, check_batch, collect_batch, check_collected, registry_mint, verify_falcon512, verify_mldsa44, BAD_DIGEST};
 
 fn digest() -> [u8; 32] { let mut d = [0u8; 32]; for (i, b) in d.iter_mut().enumerate() { *b = (i as u8).wrapping_mul(37) ^ 0x22; } d }
 
@@ -51,11 +51,13 @@ fn write_fixtures_for_litesvm() {
     let (mvk, msig) = mldsa();
     let b = batch(49);
     let (bvk, bsig) = falcon_over(&d(&b));
+    let (p2vk, p2sig) = falcon_over(&pq2_d(&pq2_proofs(49)));
     let j = serde_json::json!({
         "message": hex::encode(digest()),
         "falcon512": { "pk": hex::encode(&fvk), "sig": hex::encode(&fsig) },
         "mldsa44": { "pk": hex::encode(&mvk), "sig": hex::encode(&msig) },
-        "pq1": { "pk": hex::encode(&bvk), "sig": hex::encode(&bsig), "body": hex::encode(body(&b)) }
+        "pq1": { "pk": hex::encode(&bvk), "sig": hex::encode(&bsig), "body": hex::encode(body(&b)) },
+        "pq2": { "pk": hex::encode(&p2vk), "sig": hex::encode(&p2sig), "k": 49, "epoch": PQ2_EPOCH }
     });
     std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/target/fixtures.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
 }
@@ -107,4 +109,62 @@ fn pq1_any_change_to_the_batch_is_refused_with_bad_digest() {
 fn pq1_batch_body_for_49_proofs_is_the_size_the_overlay_assumes() {
     // 3 x 32 + 8 + 1 + 49 x 32 = 1,673 bytes of instruction data for the binding itself.
     assert_eq!(body(&batch(49)).len(), 1673);
+}
+
+// ---- PQ-2: the batch is read from the UseProof instructions of the same transaction ----
+// Keys of the LiteSVM run (Keypair.fromSeed of 32 bytes equal to 220, 150, 160): QWS-001 program, mint, registry.
+fn h32(s: &str) -> [u8; 32] { hex::decode(s).unwrap().try_into().unwrap() }
+fn pq2_qws() -> [u8; 32] { h32("e1902ba63dc9495dfc176b80424a63b17e585b6713b583fb2066cc40046a54c4") }
+fn pq2_mint() -> [u8; 32] { h32("7dbebbdfb06cb2aefd5d856b69c37426a7abc2530e7dc876e2d80853c6fe29d6") }
+fn pq2_reg() -> [u8; 32] { h32("b533d8ad9fcfbdde0b481c1b334ddc3c53412fd614564e7e5afd020368d382c3") }
+const PQ2_EPOCH: u64 = 805;
+fn pq2_proofs(k: usize) -> Vec<[u8; 32]> { (0..k).map(|i| [i as u8 + 1; 32]).collect() }
+fn pq2_d(p: &[[u8; 32]]) -> [u8; 32] { batch_digest(&pq2_qws(), &pq2_mint(), &pq2_reg(), PQ2_EPOCH, p) }
+fn use_data(p: &[u8; 32], e: u64) -> Vec<u8> { let mut v = vec![1u8]; v.extend_from_slice(p); v.extend_from_slice(&e.to_le_bytes()); v }
+
+#[test]
+fn pq2_batch_is_collected_from_the_transaction_and_verified() {
+    let proofs = pq2_proofs(49);
+    let (vk, sig) = falcon_over(&pq2_d(&proofs));
+    let datas: Vec<Vec<u8>> = proofs.iter().map(|p| use_data(p, PQ2_EPOCH)).collect();
+    // compute-budget and a foreign instruction around the batch are ignored
+    let mut ixs: Vec<([u8; 32], Option<[u8; 32]>, &[u8])> = vec![([9; 32], None, &[2u8, 0, 0][..])];
+    for d in &datas { ixs.push((pq2_qws(), Some(pq2_reg()), d.as_slice())); }
+    ixs.push(([7; 32], Some(pq2_reg()), &datas[0][..]));          // same bytes, another program: ignored
+    let (e, got) = collect_batch(ixs.clone(), &pq2_qws(), &pq2_reg()).unwrap();
+    assert_eq!((e, got.len()), (PQ2_EPOCH, 49));
+    assert_eq!(check_collected(&vk, &sig, &pq2_qws(), &pq2_mint(), &pq2_reg(), e, &got), Ok(()));
+}
+
+#[test]
+fn pq2_anything_not_signed_is_refused() {
+    let proofs = pq2_proofs(49);
+    let (vk, sig) = falcon_over(&pq2_d(&proofs));
+    let run = |datas: &Vec<Vec<u8>>| {
+        let ixs: Vec<_> = datas.iter().map(|d| (pq2_qws(), Some(pq2_reg()), d.as_slice())).collect();
+        collect_batch(ixs, &pq2_qws(), &pq2_reg()).and_then(|(e, p)| check_collected(&vk, &sig, &pq2_qws(), &pq2_mint(), &pq2_reg(), e, &p))
+    };
+    let base: Vec<Vec<u8>> = proofs.iter().map(|p| use_data(p, PQ2_EPOCH)).collect();
+    let mut x = base.clone(); x.push(use_data(&[200; 32], PQ2_EPOCH));   // a 50th proof slipped in
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+    let mut x = base.clone(); x.pop();                                   // one dropped
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+    let mut x = base.clone(); x.swap(3, 4);                              // order changed
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+    let mut x = base.clone(); x[10][5] ^= 1;                             // one proof changed
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+    let mut x = base.clone(); x[20] = use_data(&proofs[20], PQ2_EPOCH + 1); // mixed epochs
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+    assert_eq!(run(&vec![]), Err(BAD_DIGEST));                           // nothing to sign
+    let mut x = base.clone(); x[0].push(0);                              // malformed UseProof
+    assert_eq!(run(&x), Err(BAD_DIGEST));
+}
+
+#[test]
+fn pq2_mint_is_read_from_the_registry_header() {
+    let mut r = vec![0u8; 44 + 32 * 64];
+    r[0..4].copy_from_slice(b"QWS1"); r[12..44].copy_from_slice(&pq2_mint());
+    assert_eq!(registry_mint(&r), Some(pq2_mint()));
+    r[0] = b'X';
+    assert_eq!(registry_mint(&r), None);
 }

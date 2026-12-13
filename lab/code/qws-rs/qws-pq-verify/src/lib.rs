@@ -6,6 +6,11 @@
 //!       [program id 32][mint 32][registry 32][epoch u64 LE][k u8][k proofs of 32 bytes] (1,673 bytes for 49 proofs,
 //!       more than a 1,232-byte legacy transaction carries as data, so it rides in an account here):
 //!       the program recomputes D = batch_digest(...) itself and checks the Falcon-512 signature over D.
+//!       [4 = PQ-2 whole transaction][QWS-001 program id 32] with accounts [2] the instructions sysvar and
+//!       [3] the QWS-001 registry: the program reads every UseProof (tag 1) of that program on that registry in
+//!       this same transaction, builds D from their proofs in order (one epoch for all), reads the mint from the
+//!       registry, and checks the Falcon-512 signature over D. If it fails, the whole transaction fails, so no
+//!       proof is recorded without the signature.
 //! Errors: 0x4 BAD_DIGEST (the signature does not cover this exact batch), 0x10 bad key,
 //!         0x11 bad signature encoding, 0x12 signature does not verify. 0x10-0x12 are renumbered at merge (protocol A2).
 //! Not audited, devnet only.
@@ -40,6 +45,36 @@ pub fn check_batch(pk: &[u8], sig: &[u8], body: &[u8]) -> Result<(), u32> {
     let proofs: alloc::vec::Vec<[u8; 32]> = (0..k).map(|i| a(HEAD + 32 * i)).collect();
     let d = batch_digest(&pid, &mint, &reg, epoch, &proofs);
     match verify_falcon512(pk, sig, &d)? { true => Ok(()), false => Err(BAD_DIGEST) }
+}
+
+/// PQ-2: collect the batch from the instructions of one transaction. Each item is
+/// (program id, first account, data). A UseProof is tag 1, 32-byte proof, 8-byte epoch; it counts only if it
+/// targets `qws` and its first account is `reg`. All must share one epoch; at least one must exist.
+pub fn collect_batch<'a, I>(ixs: I, qws: &[u8; 32], reg: &[u8; 32]) -> Result<(u64, alloc::vec::Vec<[u8; 32]>), u32>
+where I: IntoIterator<Item = ([u8; 32], Option<[u8; 32]>, &'a [u8])> {
+    let mut epoch: Option<u64> = None;
+    let mut proofs = alloc::vec::Vec::new();
+    for (pid, first, data) in ixs {
+        if &pid != qws || first.as_ref() != Some(reg) || data.first() != Some(&1) { continue; }
+        if data.len() != 41 { return Err(BAD_DIGEST); }
+        let e = u64::from_le_bytes(data[33..41].try_into().unwrap());
+        if *epoch.get_or_insert(e) != e { return Err(BAD_DIGEST); }
+        proofs.push(data[1..33].try_into().unwrap());
+    }
+    if proofs.is_empty() || proofs.len() > u16::MAX as usize { return Err(BAD_DIGEST); }
+    Ok((epoch.unwrap(), proofs))
+}
+
+/// PQ-2 check over a collected batch: Ok(()) if the Falcon-512 signature covers D of exactly these proofs.
+pub fn check_collected(pk: &[u8], sig: &[u8], qws: &[u8; 32], mint: &[u8; 32], reg: &[u8; 32], epoch: u64, proofs: &[[u8; 32]]) -> Result<(), u32> {
+    let d = batch_digest(qws, mint, reg, epoch, proofs);
+    match verify_falcon512(pk, sig, &d)? { true => Ok(()), false => Err(BAD_DIGEST) }
+}
+
+/// QWS-001 registry layout: "QWS1" magic, then 4 + 4 bytes, then the mint (32 bytes) at offset 12.
+pub fn registry_mint(data: &[u8]) -> Option<[u8; 32]> {
+    if data.len() < 44 || &data[0..4] != b"QWS1" { return None; }
+    data[12..44].try_into().ok()
 }
 
 /// Falcon-512 (FN-DSA) verification, raw message, no domain.
@@ -91,6 +126,25 @@ pub fn process_instruction(_program_id: &Pubkey, accounts: &[AccountInfo], data:
     let (&scheme, m) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
     let pk = pk.try_borrow_data()?;
     let sig = sig.try_borrow_data()?;
+    if scheme == 4 {
+        use solana_program::sysvar::instructions as ix;
+        let [_, _, sysvar, registry, ..] = accounts else { return Err(ProgramError::NotEnoughAccountKeys) };
+        let qws: [u8; 32] = m.get(0..32).and_then(|s| s.try_into().ok()).ok_or(ProgramError::InvalidInstructionData)?;
+        if registry.owner.to_bytes() != qws { return Err(ProgramError::Custom(BAD_DIGEST)); }
+        let mint = registry_mint(&registry.try_borrow_data()?).ok_or(ProgramError::Custom(BAD_DIGEST))?;
+        let count = { let d = sysvar.try_borrow_data()?; u16::from_le_bytes(d.get(0..2).ok_or(ProgramError::InvalidAccountData)?.try_into().unwrap()) };
+        let mut all = alloc::vec::Vec::with_capacity(count as usize);
+        for i in 0..count as usize {
+            let x = ix::load_instruction_at_checked(i, sysvar)?;
+            all.push((x.program_id.to_bytes(), x.accounts.first().map(|a| a.pubkey.to_bytes()), x.data));
+        }
+        let reg = registry.key.to_bytes();
+        let (epoch, proofs) = collect_batch(all.iter().map(|(p, f, d)| (*p, *f, d.as_slice())), &qws, &reg).map_err(ProgramError::Custom)?;
+        return match check_collected(&pk, &sig, &qws, &mint, &reg, epoch, &proofs) {
+            Ok(()) => { msg!("QWS PQ-2: Falcon-512 covers the {} proofs this transaction records", proofs.len()); Ok(()) }
+            Err(c) => Err(ProgramError::Custom(c)),
+        };
+    }
     if scheme == 3 {
         let body = accounts.get(2).ok_or(ProgramError::NotEnoughAccountKeys)?.try_borrow_data()?;
         return match check_batch(&pk, &sig, &body) {
