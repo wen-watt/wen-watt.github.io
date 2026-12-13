@@ -1990,7 +1990,7 @@ Verdict of the day: feasibility is shown (a real Falcon-512 signature verified i
 | # | Step | What closes it | Where it runs | Status |
 |---|---|---|---|---|
 | PQ-1 | Bind the signature to the batch | the signed 32-byte message must equal the hash of the exact proof list in the same transaction; a test refuses a signature over another list | cloud code + keeper Mac | **passed** 2026-12-13, run 5: 602,760 CU for 49 proofs, changed proof refused 0x4 |
-| PQ-2 | One whole transaction | Falcon-512 signature + key + 49 UseProof in one v1 transaction, run in LiteSVM; record bytes and CU, compare with the computed 49 and 4,072 B | keeper Mac | open |
+| PQ-2 | One whole transaction | Falcon-512 signature + key + 49 UseProof in one v1 transaction, run in LiteSVM; record bytes and CU, compare with the computed 49 and 4,072 B | keeper Mac | **passed** 2026-12-13, run 6: 740,540 CU for 49 proofs in one transaction, refusals 0x4, registry unchanged |
 | PQ-3 | Devnet | the same transaction on devnet, signature and slot recorded; devnet before any mainnet, mainnet only on the keeper's yes | keeper Mac | open |
 | PQ-4 | Lean candidates | falcon_pk_bytes, mldsa_sizes, legacy_step, pq_batch_49, falcon_two_per_tx stated and proved in QWS.lean, standard axioms only | keeper Mac build | open |
 | PQ-5 | ML-DSA-44, path A | a streaming verifier that keeps the matrix, polynomials and SHAKE state in account memory, one polynomial (1,024 B) at a time, split across instructions if needed; checked against the standard's test vectors before any CU number is quoted | cloud code + keeper Mac | open, path chosen |
@@ -2311,3 +2311,4 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - F, Falcon-512 alone: 599,658 CU. PQ instruction B − A = 649,537; reading the 49 instructions and hashing D ≈ 49,879 CU (≈ 1,018 per proof): the instructions sysvar decode is the next thing to make cheaper.
 - Whole cost per proof ≈ 15,113 CU. The NN divisor holds for the whole transaction: 400 / 49 ≈ 8.16 ms and ≈ 15,113 CU per proof.
 - A changed proof and a 50th unsigned proof both failed the whole transaction and left the registry byte for byte unchanged; the error code was not parsed by the script (shown as "error"), fixed to print it; rerun to confirm 0x4.
+- Rerun 6b (same day): identical CU; one changed proof and a 50th unsigned proof both refused **0x4 BAD_DIGEST**, registry unchanged. **PQ-2 passed.** Next: PQ-3 devnet.

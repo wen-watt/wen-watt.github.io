@@ -23,13 +23,13 @@
   },
   "refusals": {
     "changedProof": {
-      "code": "not captured (script read 'error')",
+      "code": "0x4 BAD_DIGEST",
       "registryUnchanged": true
     },
     "fiftiethProof": {
-      "code": "not captured",
+      "code": "0x4 BAD_DIGEST",
       "registryUnchanged": true
     }
   },
-  "note": "Both refusals failed the whole transaction and left the registry unchanged; the error code was not parsed, script fixed to print it. LiteSVM does not enforce the packet limit; 2,670 bytes is above legacy 1,232 and under v1 4,096."
+  "note": "Rerun 6b with the fixed script: same CU to the unit, both refusals 0x4 BAD_DIGEST, registry unchanged. LiteSVM does not enforce the packet limit; 2,670 bytes is above legacy 1,232 and under v1 4,096."
 }
