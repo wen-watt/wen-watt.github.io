@@ -1,0 +1,25 @@
+{
+  "run": 5,
+  "date": "2026-12-13",
+  "machine": "keeper Mac",
+  "commit": "fd34acc1",
+  "falcon512": {
+    "verify": "ok",
+    "cu_total": 611570,
+    "changed_message": "refused 0x12"
+  },
+  "mldsa44": {
+    "verify": "failed",
+    "error": "stack access violation after 6,452 CU"
+  },
+  "pq1": {
+    "status": "passed",
+    "k": 49,
+    "body_bytes": 1673,
+    "cu_total": 602760,
+    "cu_per_proof": 12301.2,
+    "changed_proof": "refused 0x4 BAD_DIGEST"
+  },
+  "host": "6/6",
+  "note": "Falcon-512 across runs 2-5: 611,462 / 611,730 / 611,378 / 611,570 CU"
+}
