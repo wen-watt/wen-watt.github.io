@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Zero Keys on Devnet: A Batch No One Can Forge</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">
+<meta name="description" content="QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, Lean 4, formal proof, Solana, batch constant, QWS-001, nullifier, Lean kernel, SPL Token, minimum friction, QWS-PMF">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zero Keys on Devnet: A Batch No One Can Forge">
+<meta property="og:description" content="QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg">
+<meta property="og:image:alt" content="Wen in a spacesuit waving beside a gold robot child, elf children and a crowned woman in a forest with lanterns, an eagle and a ship above a waterfall; card: Falcon-512 in the Solana VM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg">
+<meta property="article:published_time" content="2026-12-14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Zero Keys on Devnet: A Batch No One Can Forge", "description": "QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.", "datePublished": "2026-12-14", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; PQ-3 &middot; December 14, 2026</p>
+    <h1>Zero Keys on Devnet: A Batch No One Can Forge</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/pq/01-falcon-in-the-vm.jpg" alt="Wen in a spacesuit waving beside a gold robot child, elf children and a crowned woman in a forest with lanterns, an eagle and a ship above a waterfall; card: Falcon-512 in the Solana VM" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:13px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</figcaption></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">This follows <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html">The Divisor in Motion</a>. The same check now runs on a real Solana network, and the programs that run it have no key left: nobody, including us, can change them.</p>
+
+    <h2 id="what">What happened, in one paragraph</h2>
+    <p>On Solana devnet, one transaction recorded 17 one-time proofs and, in the same transaction, checked a post-quantum Falcon-512 signature over the digest of exactly those proofs. Two forged versions were sent first: one with a single proof changed, one with seventeen proofs the key never signed. Both were refused with code 4 (BAD_DIGEST), and the registry stayed empty. Then the signed batch went through and the registry held 17 proofs. After that, the upgrade key of both programs was removed for good.</p>
+
+    <h2 id="checks">The checks, each one public</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Step</th><th>Result</th><th>Check it</th></tr></thead>
+      <tbody>
+        <tr><td>One changed proof</td><td>refused, Custom 4, 656,830 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-changed">transaction</a></td></tr>
+        <tr><td>17 proofs the key never signed</td><td>refused, Custom 4, 657,815 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-unsigned">transaction</a></td></tr>
+        <tr><td>The signed batch of 17</td><td>ok, 657,980 CU, 1,196 bytes; registry 17 proofs</td><td><a href="../sources.html#sa-pq3">transaction</a></td></tr>
+        <tr><td>QWS-001 program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-qws">program</a></td></tr>
+        <tr><td>qws-pq-verify program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-pqv">program</a></td></tr>
+      </tbody>
+    </table></div>
+    <p>The full record, with every signature: <code>lab/code/qws-rs/devnet/pq3-devnet-keeper.json</code>. The same code passed in the VM first: host 9/9, PQ-1 run 5, PQ-2 run 6 (<a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a>).</p>
+
+    <h2 id="read">Three ways to read it</h2>
+    <section class="lab-box" aria-label="For engineers"><h3 style="margin-top:0">For engineers</h3><p style="margin:0">qws-pq-verify scheme 4 reads every UseProof of QWS-001 on the given registry from the instructions sysvar, requires one epoch, reads the mint from the registry header, builds D = SHA-256("QWS-PQ1/batch/v0", program, mint, registry, epoch, k, proofs) and verifies Falcon-512 over D; a mismatch returns 4 and the runtime rolls back the whole transaction. k = 17 is the most a 1,232-byte packet carries with the check; 49 fits the 4,096-byte v1 format (VM, 740,540 CU). Both programs: <code>set-upgrade-authority --final</code>, upgrade authority none.</p></section>
+    <section class="lab-box" aria-label="For everyone"><h3 style="margin-top:0">For everyone</h3><p style="margin:0">Imagine a ledger where each entry can be written once, and a whole page of entries is accepted only with a seal that future quantum computers are not expected to break. Swap one entry, and the page is thrown back with nothing written. Then the people who built the ledger threw away the only key that could change its rules. You can look at every step yourself in a public explorer.</p></section>
+    <section class="lab-box" aria-label="The meaning"><h3 style="margin-top:0">The meaning, for any curious mind</h3><p style="margin:0">Protection here is not a promise kept by someone; it is a property nobody can switch off. The divisor shows on a real network too: the seal costs the same for the whole page, so each of 17 entries carries about 38,705 CU of it, and each of 49 in the VM about 15,113. More entries per seal, lighter each share, up to the wall of how many bytes one message can carry.</p></section>
+
+    <h2 id="not">What this does not claim</h2>
+    <ul>
+      <li>Devnet only. Mainnet is untouched and comes only with the owner&rsquo;s explicit yes.</li>
+      <li>Not audited. We publish checks, not a seal of approval.</li>
+      <li>ML-DSA-44 is still over the VM stack frame (path A, not written). Falcon-512 is measured, not proved; we rely on the fn-dsa library.</li>
+      <li>Nothing in WEN changes. No price, no forecast. Energy in E2Ec; people decide what it is worth.</li>
+    </ul>
+
+    <h2 id="next">The order from here</h2>
+    <ol>
+      <li><strong>Stress test and A2:</strong> one suite that runs every refusal together, and the PQ error codes renumbered so they cannot collide with QWS-001.</li>
+      <li><strong>PQ-4:</strong> the binding as a Lean lemma.</li>
+      <li><strong>PQ-5:</strong> ML-DSA-44 through account memory (path A).</li>
+      <li><strong>Archive and ratchet</strong> as model tests only, written by us.</li>
+    </ol>
+
+    <h2 id="check">Check it yourself</h2>
+    <pre style="white-space:pre-wrap;font-size:13px"><code>solana program show 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C --url devnet
+solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</code></pre>
+    <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html"><strong>The Divisor in Motion</strong></a> &middot; <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html">Silence</a> &middot; <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></p></section>
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261212a" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

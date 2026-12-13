@@ -2328,3 +2328,27 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - Batch of 17 with the Falcon-512 check in one 1,196-byte transaction: ok, 657,980 CU; registry 17 proofs.
 - The divisor on a real network: Falcon is a fixed cost per batch, so each proof carries ≈ 38,705 CU at k = 17 and ≈ 15,113 at k = 49 (VM). The packet limit (1,232 B) caps k on devnet today; v1 (4,096 B) is what lets k reach 49.
 - Open: make both devnet programs immutable (`--final`) on the owner's yes; PQ-4 Lean; PQ-5 ML-DSA path A; cheaper batch read; why Falcon runs although the build reports frames over 4,096 B.
+
+### Decision closed: zero keys on devnet (December 14, 2026)
+
+- Owner's yes; both devnet programs set `--final`. `solana program show`: QWS-001 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C (programdata 9nJQ9e7VcdrqkCUyLb6HaHSQMykswZwvbBqfmtUwsRZm, slot 532754108) and qws-pq-verify 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG (programdata H7ZD448Kxw8Yz5rWyBgv9qXUwbHGZg4aikuqRWvp3gM9, slot 532754362): **Authority: none**. Nobody, including us, can change them; a fix means a new deployment under a new address (the "next space"). Tied to: PQ-3 record, post "Zero Keys on Devnet: A Batch No One Can Forge", QWS-NN-2 row on the page.
+
+### Review of December 14, 2026: Qwen "main theorem" file
+
+| Item | Verdict |
+|---|---|
+| Status summary after devnet; "stress test before locking" | **kept**: becomes step S1 below |
+| Ratchet HDM-N7, cube-tier, QWS-007 coverage map | **kept as models** with the part-2 corrections (secret entropy, not a public signature); tests written by us |
+| ML-DSA-44 verified through a Groth16 proof over BN254 | **rejected**: BN254 pairings fall to Shor's algorithm, so a post-quantum signature would be guarded by a pre-quantum proof; it needs a trusted setup (a key ceremony, against zero keys); the code is stubs (`unimplemented!`). Replacement: path A, or a hash-based STARK over a small field (research) |
+| Anchor rewrite, fixed 666-byte signature, audit as a step, mainnet deployment | **not adopted** (native program; Falcon signatures vary in length; we publish checks, no audit claim; mainnet only on the owner's yes) |
+| Inverse ZK 500× | already rejected (part 2) |
+
+### Order of work after PQ-3 (owner's choice, December 14)
+
+| # | Task | Done when |
+|---|---|---|
+| S1 | Stress test + A2: one suite runs every refusal together (replay, full, foreign registry, changed / dropped / swapped / extra proof, mixed epoch, wrong key, wrong program, truncated data) on the VM; PQ error codes renumbered away from QWS-001 codes | suite passes on host and LiteSVM; codes listed on the page |
+| S2 | PQ-4: binding as a Lean lemma (any change to the batch changes D's input bytes) plus the five size candidates | `lake build`, standard axioms only |
+| S3 | PQ-5: ML-DSA-44 path A, streaming through account memory | frames ≤ 4,096 B, CU measured, or the refusal recorded as is |
+| S4 | Archive (A1) and ratchet (HDM-N7) as model tests only | tests pass; no measured ratio printed before a real dump |
+| — | Publishing: post "Zero Keys on Devnet: A Batch No One Can Forge" (done), dev.to and Hashnode No. 14, an X thread on devnet; URLs added to the site and README once the owner publishes | |

@@ -80,5 +80,21 @@
     }
   ],
   "cuPerProof": 38704.7,
-  "note": "Falcon-512 is a fixed cost per batch: at k = 17 each proof carries about 38,705 CU, at k = 49 (VM) about 15,113. The divisor at work. Programs remain upgradeable by the devnet key until the owner decides on --final."
+  "note": "Falcon-512 is a fixed cost per batch: at k = 17 each proof carries about 38,705 CU, at k = 49 (VM) about 15,113. The divisor at work. Both programs are final: upgrade authority none.",
+  "lock": {
+    "date": "2026-12-14",
+    "command": "solana program set-upgrade-authority <id> --final",
+    "qwsProgram": {
+      "authority": "none",
+      "programData": "9nJQ9e7VcdrqkCUyLb6HaHSQMykswZwvbBqfmtUwsRZm",
+      "lastDeployedSlot": 532754108,
+      "dataLength": 40000
+    },
+    "pqVerify": {
+      "authority": "none",
+      "programData": "H7ZD448Kxw8Yz5rWyBgv9qXUwbHGZg4aikuqRWvp3gM9",
+      "lastDeployedSlot": 532754362,
+      "dataLength": 130000
+    }
+  }
 }
