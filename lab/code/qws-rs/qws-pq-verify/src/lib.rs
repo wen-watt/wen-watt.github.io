@@ -1,8 +1,11 @@
 //! QWS-NN-2 measurement program. One instruction verifies one post-quantum signature over a
 //! 32-byte message (a batch digest), so LiteSVM can report its compute cost.
 //! Accounts: [0] public key bytes, [1] signature bytes (both as raw account data, so any size fits).
-//! Data: [scheme: 1 = Falcon-512, 2 = ML-DSA-44][message: 32 bytes].
-//! Errors: 0x10 bad key, 0x11 bad signature encoding, 0x12 signature does not verify.
+//! Data: [scheme: 1 = Falcon-512, 2 = ML-DSA-44][message: 32 bytes], or
+//!       [3 = PQ-1 batch binding][program id 32][mint 32][registry 32][epoch u64 LE][k u8][k proofs of 32 bytes]:
+//!       the program recomputes D = batch_digest(...) itself and checks the Falcon-512 signature over D.
+//! Errors: 0x4 BAD_DIGEST (the signature does not cover this exact batch), 0x10 bad key,
+//!         0x11 bad signature encoding, 0x12 signature does not verify. 0x10-0x12 are renumbered at merge (protocol A2).
 //! Not audited, devnet only.
 extern crate alloc;
 use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg, program_error::ProgramError, pubkey::Pubkey};
@@ -10,6 +13,32 @@ use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg, 
 pub const BAD_KEY: u32 = 0x10;
 pub const BAD_SIG: u32 = 0x11;
 pub const NOT_VERIFIED: u32 = 0x12;
+pub const BAD_DIGEST: u32 = 0x4;
+
+/// PQ-1: the digest a post-quantum signature must cover. Domain-separated, every field fixed-size or
+/// counted, so no two different batches can produce the same input bytes.
+pub const PQ1_DOMAIN: &[u8] = b"QWS-PQ1/batch/v0";
+pub fn batch_digest(program_id: &[u8; 32], mint: &[u8; 32], registry: &[u8; 32], epoch: u64, proofs: &[[u8; 32]]) -> [u8; 32] {
+    let e = epoch.to_le_bytes();
+    let k = (proofs.len() as u16).to_le_bytes();
+    let mut parts: alloc::vec::Vec<&[u8]> = alloc::vec![PQ1_DOMAIN, program_id, mint, registry, &e, &k];
+    for p in proofs { parts.push(p); }
+    solana_program::hash::hashv(&parts).to_bytes()
+}
+
+/// PQ-1 check: Ok(()) if the Falcon-512 signature covers exactly this batch, Err(code) otherwise.
+pub fn check_batch(pk: &[u8], sig: &[u8], body: &[u8]) -> Result<(), u32> {
+    const HEAD: usize = 32 * 3 + 8 + 1;
+    if body.len() < HEAD { return Err(BAD_DIGEST); }
+    let a = |o: usize| -> [u8; 32] { body[o..o + 32].try_into().unwrap() };
+    let (pid, mint, reg) = (a(0), a(32), a(64));
+    let epoch = u64::from_le_bytes(body[96..104].try_into().unwrap());
+    let k = body[104] as usize;
+    if body.len() != HEAD + 32 * k { return Err(BAD_DIGEST); }
+    let proofs: alloc::vec::Vec<[u8; 32]> = (0..k).map(|i| a(HEAD + 32 * i)).collect();
+    let d = batch_digest(&pid, &mint, &reg, epoch, &proofs);
+    match verify_falcon512(pk, sig, &d)? { true => Ok(()), false => Err(BAD_DIGEST) }
+}
 
 /// Falcon-512 (FN-DSA) verification, raw message, no domain.
 /// `VerifyingKey512` sizes its scratch buffers for degree 512 only (1 KiB + 2 KiB) instead of the
@@ -58,9 +87,15 @@ solana_program::entrypoint!(process_instruction);
 pub fn process_instruction(_program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
     let [pk, sig, ..] = accounts else { return Err(ProgramError::NotEnoughAccountKeys) };
     let (&scheme, m) = data.split_first().ok_or(ProgramError::InvalidInstructionData)?;
-    if m.len() != 32 { return Err(ProgramError::InvalidInstructionData); }
     let pk = pk.try_borrow_data()?;
     let sig = sig.try_borrow_data()?;
+    if scheme == 3 {
+        return match check_batch(&pk, &sig, m) {
+            Ok(()) => { msg!("QWS PQ-1: Falcon-512 signature covers this exact batch"); Ok(()) }
+            Err(c) => Err(ProgramError::Custom(c)),
+        };
+    }
+    if m.len() != 32 { return Err(ProgramError::InvalidInstructionData); }
     let r = match scheme {
         1 => verify_falcon512(&pk, &sig, m),
         2 => verify_mldsa44(&pk, &sig, m),
