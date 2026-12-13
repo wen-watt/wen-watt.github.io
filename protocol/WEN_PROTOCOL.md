@@ -1991,7 +1991,7 @@ Verdict of the day: feasibility is shown (a real Falcon-512 signature verified i
 |---|---|---|---|---|
 | PQ-1 | Bind the signature to the batch | the signed 32-byte message must equal the hash of the exact proof list in the same transaction; a test refuses a signature over another list | cloud code + keeper Mac | **passed** 2026-12-13, run 5: 602,760 CU for 49 proofs, changed proof refused 0x4 |
 | PQ-2 | One whole transaction | Falcon-512 signature + key + 49 UseProof in one v1 transaction, run in LiteSVM; record bytes and CU, compare with the computed 49 and 4,072 B | keeper Mac | **passed** 2026-12-13, run 6: 740,540 CU for 49 proofs in one transaction, refusals 0x4, registry unchanged |
-| PQ-3 | Devnet | the same transaction on devnet, signature and slot recorded; devnet before any mainnet, mainnet only on the keeper's yes | keeper Mac | open |
+| PQ-3 | Devnet | the same transaction on devnet, signature and slot recorded; devnet before any mainnet, mainnet only on the keeper's yes | keeper Mac | **passed** 2026-12-14 on devnet: 17 proofs + Falcon in one 1,196-byte transaction, 657,980 CU; two refusals 0x4, registry unchanged |
 | PQ-4 | Lean candidates | falcon_pk_bytes, mldsa_sizes, legacy_step, pq_batch_49, falcon_two_per_tx stated and proved in QWS.lean, standard axioms only | keeper Mac build | open |
 | PQ-5 | ML-DSA-44, path A | a streaming verifier that keeps the matrix, polynomials and SHAKE state in account memory, one polynomial (1,024 B) at a time, split across instructions if needed; checked against the standard's test vectors before any CU number is quoted | cloud code + keeper Mac | open, path chosen |
 | PQ-6 | ML-DSA-44, paths B and C | B: zero-knowledge proof of verification checked with the alt_bn128 syscalls (large circuit, trusted setup); C: the Keccak-p1600 syscall when the network offers it (cost, not stack) | later | option |
@@ -2320,3 +2320,11 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - Keeper flow: a one-time devnet CLI key (public address J8eAgRnrBEb5ZuhHiZxKZRTFR8ewJt3CkcpGjkZUj76a), devnet SOL from the faucet; the Falcon secret key is generated on the keeper machine, used once and dropped. No wallet is exported; Jupiter and the main wallet are not used.
 - `devnet/pq3.ts` refuses any RPC that is not devnet, runs two refusals first (one changed proof; 17 proofs the key never signed) and checks the registry is unchanged, then the signed batch of 17; every signature is recorded with an explorer link.
 - After the run: decide whether to make both devnet programs immutable (`--final`).
+
+### PQ-3 passed on devnet (December 14, 2026)
+
+- Programs: QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C`, qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG`, registry `8hGPrL8unQkxbp1YkiHvUBULUx8FsVXdLYEBM6cd5zKT`. Record with every signature: `lab/code/qws-rs/devnet/pq3-devnet-keeper.json`.
+- One changed proof: refused `{"Custom":4}` at instruction 19 (the check), 656,830 CU. Seventeen proofs the key never signed: refused `{"Custom":4}`, 657,815 CU. Registry after both: 0 proofs, unchanged.
+- Batch of 17 with the Falcon-512 check in one 1,196-byte transaction: ok, 657,980 CU; registry 17 proofs.
+- The divisor on a real network: Falcon is a fixed cost per batch, so each proof carries ≈ 38,705 CU at k = 17 and ≈ 15,113 at k = 49 (VM). The packet limit (1,232 B) caps k on devnet today; v1 (4,096 B) is what lets k reach 49.
+- Open: make both devnet programs immutable (`--final`) on the owner's yes; PQ-4 Lean; PQ-5 ML-DSA path A; cheaper batch read; why Falcon runs although the build reports frames over 4,096 B.

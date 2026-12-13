@@ -123,15 +123,16 @@
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
       <thead><tr><th>Solved now</th><th>Not solved yet</th></tr></thead>
       <tbody>
-        <tr><td>PQ-1: one signature bound to 49 proofs, 602,760 CU, a changed proof refused</td><td>PQ-3: the same program on devnet</td></tr>
+        <tr><td>PQ-1: one signature bound to 49 proofs, 602,760 CU, a changed proof refused</td><td>PQ-4: the binding as a Lean lemma</td></tr>
         <tr><td>PQ-2: 49 UseProof and the Falcon check in one transaction, 740,540 CU of 1,400,000 (≈ 15,113 per proof); a changed or extra proof refuses the whole transaction, the registry stays unchanged</td><td>Make reading the batch cheaper (≈ 49,879 CU today)</td></tr>
         <tr><td>Falcon-512 cost stable over four VM runs, within 352 CU</td><td></td></tr>
-        <tr><td>The size wall understood: the batch body rides in an account</td><td>PQ-4: the binding as a Lean lemma</td></tr>
+        <tr><td>PQ-3 on devnet: 17 proofs and the Falcon check in one 1,196-byte transaction, 657,980 CU; a changed proof and an unsigned batch refused 0x4, registry unchanged (<a href="../sources.html#sa-pq3">batch on devnet</a>)</td><td></td></tr>
+        <tr><td>The size wall understood: the batch body rides in an account</td><td>Make both devnet programs immutable, on the owner&rsquo;s yes</td></tr>
         <tr><td>The divisor splits time and cost alike</td><td>PQ-5: ML-DSA-44 through account memory (path A), not written</td></tr>
         <tr><td></td><td>Why Falcon runs although its build reports frames over 4,096 bytes: to explain before devnet</td></tr>
       </tbody>
     </table></div>
-    <p>Update, December 13: PQ-2 passed. The signature check reads the proofs this same transaction records, so the batch is exactly what is written, and a failed signature undoes the whole step. Next, devnet.</p>
+    <p>Update, December 13: PQ-2 passed. The signature check reads the proofs this same transaction records, so the batch is exactly what is written, and a failed signature undoes the whole step. Update, December 14: PQ-3 passed on devnet with 17 proofs, the most a 1,232-byte transaction carries. There each proof carries about 38,705 CU of the signature, against 15,113 at 49 in the VM: the same divisor, seen on a real network.</p>
 
     <h2 id="check">Check it yourself</h2>
     <pre style="white-space:pre-wrap;font-size:13px"><code>git clone https://github.com/wen-watt/wen-watt.github.io

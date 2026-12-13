@@ -1,0 +1,84 @@
+{
+  "run": "PQ-3 devnet",
+  "date": "2026-12-14",
+  "cluster": "devnet",
+  "payer": "J8eAgRnrBEb5ZuhHiZxKZRTFR8ewJt3CkcpGjkZUj76a",
+  "qwsProgram": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+  "pqVerify": "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+  "registry": {
+    "before": 0,
+    "afterRefusals": 0,
+    "afterBatch": 17
+  },
+  "deploy": {
+    "qwsProgram": "jWPGohDEy4xxMb7pDszibuo5zqAQy9GDxEngF4vfRmpUxXiEhtddamhRexsoho5W44xLzBcEmyKxXbmLYMiue7B",
+    "pqVerify": "2gVPumEwD4jxJxgTtnzWSVfpE1T9SuvSJ5DxT5QBjmKFWeuDFpUoM1EASoB4ZB7h9v1dbukmTokZhnh2HRwrTSv"
+  },
+  "k": 17,
+  "txBytes": 1196,
+  "setup": [
+    {
+      "name": "create falcon key account",
+      "signature": "BL5C1WnAk6GLipEyguz7prMwhTBKNarjgAPKLjnPz3ic1wi77mUyrTNwc7UZwZ8khkXEBmiCbx8T3jcw9Cb7fjz",
+      "explorer": "https://explorer.solana.com/tx/BL5C1WnAk6GLipEyguz7prMwhTBKNarjgAPKLjnPz3ic1wi77mUyrTNwc7UZwZ8khkXEBmiCbx8T3jcw9Cb7fjz?cluster=devnet"
+    },
+    {
+      "name": "write falcon key @0",
+      "signature": "5qymGf8G7PjckfNxoFwrvuiwNgFQpJE6zxEqMHz2yD8dN3KVAUc13X5CzeP9kGWcEBpQmtLnREmwNe6U7LYFmvjx",
+      "explorer": "https://explorer.solana.com/tx/5qymGf8G7PjckfNxoFwrvuiwNgFQpJE6zxEqMHz2yD8dN3KVAUc13X5CzeP9kGWcEBpQmtLnREmwNe6U7LYFmvjx?cluster=devnet"
+    },
+    {
+      "name": "write falcon key @800",
+      "signature": "4P5igDys1xLe8XyN4DPRmkwo1N1S1KPwsNz2pKKZf3SoyYWGHiUZk2iUnkDak62kWHgdJ7FBdzwM5BkQuaHmKqC2",
+      "explorer": "https://explorer.solana.com/tx/4P5igDys1xLe8XyN4DPRmkwo1N1S1KPwsNz2pKKZf3SoyYWGHiUZk2iUnkDak62kWHgdJ7FBdzwM5BkQuaHmKqC2?cluster=devnet"
+    },
+    {
+      "name": "create falcon signature account",
+      "signature": "3Cq5Sq41ps39WXD2sjXRrSwkxg8LxHtrhw9jSWdi78qdttTYMHDScr4pnVhqww37NVEvwWKLw4QXgSHDjYHMK6ea",
+      "explorer": "https://explorer.solana.com/tx/3Cq5Sq41ps39WXD2sjXRrSwkxg8LxHtrhw9jSWdi78qdttTYMHDScr4pnVhqww37NVEvwWKLw4QXgSHDjYHMK6ea?cluster=devnet"
+    },
+    {
+      "name": "write falcon signature @0",
+      "signature": "58aytP4KeChrnMJKZrhhH3zepjC3wdT3Gg78coQZPfVeVFXcGrdfApo3NUQPHZd8R9BNVqKSbYjsxDQ9wVLBbFAs",
+      "explorer": "https://explorer.solana.com/tx/58aytP4KeChrnMJKZrhhH3zepjC3wdT3Gg78coQZPfVeVFXcGrdfApo3NUQPHZd8R9BNVqKSbYjsxDQ9wVLBbFAs?cluster=devnet"
+    },
+    {
+      "name": "create registry",
+      "signature": "2LeDaCSNgJMBiYyi64v6DW4MJYNcTzVB5eJSChXvdZvutXXPQx9Hw6ckMuaqf5qMd4Jdmgk9sscFctHHMq6pfqZ1",
+      "explorer": "https://explorer.solana.com/tx/2LeDaCSNgJMBiYyi64v6DW4MJYNcTzVB5eJSChXvdZvutXXPQx9Hw6ckMuaqf5qMd4Jdmgk9sscFctHHMq6pfqZ1?cluster=devnet"
+    },
+    {
+      "name": "init registry",
+      "signature": "cwdj14oZxQsyePZjPykAArUFHfNXxb7A4irzTzyfaUfz7E6DP2qckNugrC8VnDe1PEfowjpqycJYtvzH3n77PqY",
+      "explorer": "https://explorer.solana.com/tx/cwdj14oZxQsyePZjPykAArUFHfNXxb7A4irzTzyfaUfz7E6DP2qckNugrC8VnDe1PEfowjpqycJYtvzH3n77PqY?cluster=devnet"
+    }
+  ],
+  "checks": [
+    {
+      "name": "refusal: one changed proof",
+      "signature": "5vTSeSvxuucoxDNi7LN9yaX1dxj4zcVe7Wr6uHUSW5Y6VNZVzoWGzDZ29jo7qL8RUGiWbd68dptVigV46SfTr4uH",
+      "explorer": "https://explorer.solana.com/tx/5vTSeSvxuucoxDNi7LN9yaX1dxj4zcVe7Wr6uHUSW5Y6VNZVzoWGzDZ29jo7qL8RUGiWbd68dptVigV46SfTr4uH?cluster=devnet",
+      "cu": 656830,
+      "bytes": 1196,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "refusal: 17 proofs the key never signed",
+      "signature": "1Nk2FoJEiQWqza964FXnP8yzhMhY4XBLrDQyrZYCsYga1SPM4gY9SeXWeVK7SWaejoXibQyT2cM1215z1ts6wYT",
+      "explorer": "https://explorer.solana.com/tx/1Nk2FoJEiQWqza964FXnP8yzhMhY4XBLrDQyrZYCsYga1SPM4gY9SeXWeVK7SWaejoXibQyT2cM1215z1ts6wYT?cluster=devnet",
+      "cu": 657815,
+      "bytes": 1196,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "batch of 17 + Falcon check in one transaction",
+      "signature": "2zcdUNuj1XeJSpt3ErtvHxzp8qP5uNCPvyMn2YacqLjMxfSJLZZ7AzvHEnqmx8Yx1TPLqCpbuGpWdJVEsHjfK5Ta",
+      "explorer": "https://explorer.solana.com/tx/2zcdUNuj1XeJSpt3ErtvHxzp8qP5uNCPvyMn2YacqLjMxfSJLZZ7AzvHEnqmx8Yx1TPLqCpbuGpWdJVEsHjfK5Ta?cluster=devnet",
+      "cu": 657980,
+      "bytes": 1196,
+      "err": null
+    }
+  ],
+  "cuPerProof": 38704.7,
+  "note": "Falcon-512 is a fixed cost per batch: at k = 17 each proof carries about 38,705 CU, at k = 49 (VM) about 15,113. The divisor at work. Programs remain upgradeable by the devnet key until the owner decides on --final."
+}
