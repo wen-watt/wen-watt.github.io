@@ -2263,3 +2263,37 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - Run 4 had stopped because the 1,673-byte body was sent as instruction data in a 1,232-byte legacy transaction; PR #176 moved the body into account [2].
 - The divisor: NN is not only time. τ = 400 / B ms per proof and the signature cost per proof (602,760 / 49 ≈ 12,301 CU) are divided by the same B. Both stop at the same wall, the bytes one message carries. Written for three readers in the post "The Divisor in Motion".
 - Next: PQ-2, one whole v1 transaction with Falcon, 49 × UseProof and the digest built from the proofs the program itself recorded (no separate body account).
+
+### Review of December 13, 2026, part 3: Qwen PQ-2 draft (big-3)
+
+| # | Qwen proposal | Verdict and reason |
+|---|---|---|
+| 1 | PQ-1 summary: host 6/6, Falcon 611,570 CU, PQ-1 602,760 CU, 0x4 | **kept**, matches run 5 |
+| 2 | PQ-2 cost estimate: Falcon ≈ 611k + 49 × UseProof + digest ≈ 700k CU, under 1.4M | **kept as a hypothesis** to measure; our measured UseProof is ≤ 1,839 CU, so 49 × 1,839 = 90,111 CU; 611,570 + 90,111 = 701,681 CU before the digest |
+| 3 | Anchor program with `Vec` registry and `contains()` | **not adopted**: QWS-001 is a native program with fixed slots; `contains()` over a `Vec` grows with the registry and the account size (1,000 bytes of padding) silently caps it |
+| 4 | Digest over the whole registry (`registry.nullifiers`) | **rejected**: it signs every proof ever recorded in the epoch, not the batch in this transaction; a second batch in the same epoch would need a signature over the first. Replacement below |
+| 5 | Falcon verified in a separate transaction after the 49 UseProof | **rejected for PQ-2**: two transactions are not one atomic step; the proofs would be recorded before the signature is checked. PQ-2 means one v1 transaction |
+| 6 | Domain `QWS_DIGEST_V1`, count as u32/u64, no program id | **not adopted**: PQ-1 already fixed D = SHA-256("QWS-PQ1/batch/v0", program_id, mint, registry, epoch u64 LE, k u16 LE, proofs); the client and the program must share one format |
+| 7 | Fixed Falcon signature length 666 bytes | **corrected**: Falcon-512 signatures vary in length (padded form 666); the host test reads the real length from the fixture |
+| 8 | `fake_signature` zeros in the Falcon test | **not adopted**: our tests use real signatures (PQ-1 fixtures) |
+| 9 | "Audit" as a next step in the README | **not adopted** as written: we do not plan or claim an audit; we publish the checks |
+
+**Replacement for 4 and 5 (PQ-2 design).** One v1 transaction: 49 × UseProof, then one PQ instruction at the end. The PQ instruction reads the instructions sysvar, takes the 32-byte proof from each UseProof of this program in this same transaction in order, builds D from them, and checks Falcon over D. The batch is what this transaction records, nothing more and nothing less. If the signature fails, the whole transaction fails, so no proof is recorded without it. Size: 50 instructions ≤ 64; Falcon key 897 B and signature ride in accounts as in PQ-1.
+
+### Where the plan stands (December 13, 2026)
+
+**Solved now**
+- PQ-1: the signature is bound to the batch; 602,760 CU for 49 proofs in the VM; a changed proof refused 0x4.
+- Falcon-512 cost is stable: four VM runs within 352 CU.
+- The size wall is understood: a 1,673-byte batch body does not fit 1,232-byte legacy data; the body rides in an account.
+- The NN divisor is shown to split time (400 / B ms) and signature cost (≈ 12,301 CU per proof at B = 49) alike.
+
+**Not solved yet**
+- PQ-2: one whole v1 transaction (49 × UseProof + Falcon over D from the instructions sysvar), three CU parts measured.
+- PQ-3: devnet run with the same program.
+- PQ-4: Lean candidates and the binding lemma.
+- PQ-5: ML-DSA-44 path A (stack frames 70,080 / 23,040 / 35,008 B against 4,096); code not written.
+- A2: renumber pq-verify errors 0x10–0x12 (collide with BAD_STATE 16) before merging.
+- A3: sources for account compression and the confidential transfer status.
+- A1: archive track, after PQ-1…PQ-3.
+- The `fn-dsa-vrfy` decode and verify frames (4,288 and 6,272 B) are reported over 4,096 B at build time, yet Falcon verifies in the VM; why it runs must be explained before devnet.

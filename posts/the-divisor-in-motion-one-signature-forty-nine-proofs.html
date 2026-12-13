@@ -119,6 +119,19 @@
       <li>No price, no forecast. Energy is counted in E2Ec; people decide what it is worth.</li>
     </ul>
 
+    <h2 id="status">Where the plan stands</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Solved now</th><th>Not solved yet</th></tr></thead>
+      <tbody>
+        <tr><td>PQ-1: one signature bound to 49 proofs, 602,760 CU, a changed proof refused</td><td>PQ-2: one whole transaction with 49 UseProof and the signature check, three costs measured</td></tr>
+        <tr><td>Falcon-512 cost stable over four VM runs, within 352 CU</td><td>PQ-3: the same program on devnet</td></tr>
+        <tr><td>The size wall understood: the batch body rides in an account</td><td>PQ-4: the binding as a Lean lemma</td></tr>
+        <tr><td>The divisor splits time and cost alike</td><td>PQ-5: ML-DSA-44 through account memory (path A), not written</td></tr>
+        <tr><td></td><td>Why Falcon runs although its build reports frames over 4,096 bytes: to explain before devnet</td></tr>
+      </tbody>
+    </table></div>
+    <p>Next, PQ-2: the signature check reads the proofs this same transaction records, so the batch is exactly what is written, and a failed signature undoes the whole step.</p>
+
     <h2 id="check">Check it yourself</h2>
     <pre style="white-space:pre-wrap;font-size:13px"><code>git clone https://github.com/wen-watt/wen-watt.github.io
 cd wen-watt.github.io/lab/code/qws-rs/qws-pq-verify &amp;&amp; cargo test --release &amp;&amp; cargo build-sbf
