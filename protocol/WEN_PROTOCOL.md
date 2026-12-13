@@ -2297,3 +2297,9 @@ Material: a working session with an outside model (Qwen) on six inputs and one u
 - A3: sources for account compression and the confidential transfer status.
 - A1: archive track, after PQ-1…PQ-3.
 - The `fn-dsa-vrfy` decode and verify frames (4,288 and 6,272 B) are reported over 4,096 B at build time, yet Falcon verifies in the VM; why it runs must be explained before devnet.
+
+### PQ-2 coded (December 13, 2026)
+
+- `qws-pq-verify` scheme 4: accounts [pk, sig, instructions sysvar, QWS-001 registry], data [4][QWS-001 program id]. It reads every UseProof (tag 1) of that program on that registry in the same transaction, requires one epoch, reads the mint from the registry header, builds the PQ-1 digest D and checks Falcon-512 over D; any mismatch is 0x4 BAD_DIGEST and fails the whole transaction.
+- Host 9/9: three new tests (collected and verified; a 50th, a dropped, a swapped, a changed proof, mixed epochs, an empty batch and a malformed UseProof all refused; mint read from the registry header).
+- LiteSVM script `qws.pq2.cu.ts` measures A (49 × UseProof), B (A + PQ-2 in one transaction), F (Falcon alone) and checks that a refused transaction leaves the registry unchanged. LiteSVM does not enforce the packet limit; the v1 size model stays the reference. Waiting for the keeper run.
