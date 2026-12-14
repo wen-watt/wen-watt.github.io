@@ -146,6 +146,21 @@
       <li><strong>Zero keys, open records.</strong> The programs are final, every signature is in the repository, and anyone can repeat the run.</li>
     </ol>
 
+    <h2 id="review">Our review: how far we have come</h2>
+    <p>A week ago an earlier post said two things. The first still holds: the reader of the 82-byte WEN mint and the proof registry are fuzzed with thousands of corrupt inputs, never panic and refuse by exact code. The second went too far: that the design &ldquo;meets ML-DSA, Falcon and SLH-DSA on its own, with no migration&rdquo;. What needs no migration are WEN&rsquo;s fixed facts: the mint has no key, so there is nothing to break. Holders&rsquo; wallets still sign with Ed25519 and follow Solana&rsquo;s path. We have narrowed that sentence where it appeared.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>A week ago</th><th>December 14, 2026</th></tr></thead>
+      <tbody>
+        <tr><td>Falcon-512</td><td>&ldquo;meets the standard&rdquo;</td><td>verified in the VM, bound to the batch, run on devnet</td></tr>
+        <tr><td>ML-DSA-44</td><td>&ldquo;meets the standard&rdquo;</td><td>measured: over the 4,096-byte VM stack frame; path A chosen, not written</td></tr>
+        <tr><td>SLH-DSA</td><td>&ldquo;meets the standard&rdquo;</td><td>sized in the model only; no run</td></tr>
+        <tr><td>Keys</td><td>the mint has no key</td><td>the mint has no key, and neither do the programs that check the seal: Authority: none</td></tr>
+      </tbody>
+    </table></div>
+    <p>So the road went from &ldquo;the design is ready for post-quantum standards&rdquo; to &ldquo;one of the three schemes actually runs on a network, with no key behind it&rdquo;. The other two are marked open, by name.</p>
+    <p><strong>Where it is linked.</strong> The QWS page now carries this run in its key tabs: <a href="../lab/qws.html#qws-devnet">the devnet run</a> (in both menus), Tab 0 (<a href="../lab/qws.html#t0">the date path</a>), Tab 3 (<a href="../lab/qws.html#t3">safe and fixed points</a>), <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a> (the overlay, end to end), Tab 8 (<a href="../lab/qws.html#t8">road map</a>), and beside every &ldquo;Solana and the proof&rdquo; note. The chain from Shor is <a href="#shor">above</a>; <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html">The Divisor in Motion</a> bridges to it from the other side.</p>
+    <p style="text-align:center;font-style:italic;margin:16px 0">Let us repeat it, and go deeper.</p>
+
     <h2 id="faq">Questions and answers: the technology, in full</h2>
     <dl>
       <dt><strong>What is a proof here?</strong></dt><dd>A 32-byte value a holder uses once. It is not a zero-knowledge proof. QWS-001 turns it into a nullifier, SHA-256 over a fixed domain, the proof, the signer, the mint and the epoch, so it can be used once and only by its signer.</dd>
