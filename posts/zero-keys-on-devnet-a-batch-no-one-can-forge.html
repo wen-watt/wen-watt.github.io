@@ -146,6 +146,19 @@
       <li><strong>Zero keys, open records.</strong> The programs are final, every signature is in the repository, and anyone can repeat the run.</li>
     </ol>
 
+    <h2 id="beside">Beside us: Squads and Blueshift</h2>
+    <p>On the same day as our devnet run, December 14, 2026, Squads approved a multisig transaction on Solana mainnet with two post-quantum signers, ML-DSA-44 and Falcon-512 (<a href="../sources.html#sq-1">their post</a>). The verifiers come from Blueshift, open source: <a href="../sources.html#bs-1">solana-ml-dsa</a> and <a href="../sources.html#bs-2">Vector</a>. They solved what we had not: ML-DSA-44 inside a Solana program, by preparing the key once in an account instead of on the stack. Congratulations to both teams.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>Squads + Blueshift</th><th>WEN / QWS</th></tr></thead>
+      <tbody>
+        <tr><td>Protects</td><td><strong>who acts</strong>: a vote, an account</td><td><strong>what is written</strong>: a batch of one-time records</td></tr>
+        <tr><td>The signature</td><td>authorizes an action</td><td>certifies exactly the batch its own transaction writes</td></tr>
+        <tr><td>Rules held by</td><td>a product a team can improve</td><td>code with no upgrade key, and Lean theorems</td></tr>
+        <tr><td>Useful to</td><td>anyone who holds funds and decides</td><td>anyone who needs a receipt, warranty or right that cannot be forged, reused or rewritten</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Together.</strong> Their verifiers would make our seal cheaper and add ML-DSA-44; our binding would let the same post-quantum key also lock a whole batch of records. The owner protected by their key, the records by our seal, and no key anywhere in the chain to steal or misuse. We are studying their open code for our next step (PQ-5), with credit.</p>
+
     <h2 id="review">Our review: how far we have come</h2>
     <p>A week ago an earlier post said two things. The first still holds: the reader of the 82-byte WEN mint and the proof registry are fuzzed with thousands of corrupt inputs, never panic and refuse by exact code. The second went too far: that the design &ldquo;meets ML-DSA, Falcon and SLH-DSA on its own, with no migration&rdquo;. What needs no migration are WEN&rsquo;s fixed facts: the mint has no key, so there is nothing to break. Holders&rsquo; wallets still sign with Ed25519 and follow Solana&rsquo;s path. We have narrowed that sentence where it appeared.</p>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
