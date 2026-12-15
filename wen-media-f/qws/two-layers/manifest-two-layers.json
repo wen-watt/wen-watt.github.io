@@ -1,0 +1,233 @@
+[
+ {
+  "nn": "01",
+  "slug": "two-layers",
+  "file": "01-two-layers.jpg",
+  "title": "Two layers of one future",
+  "subtitle": "who acts · what is written",
+  "body": "",
+  "frame": "keyswide",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit leaps beside a girl in green with a glowing staff, a boy in gold and a pink robot cat, golden keys floating, a bright sun on the right; card: Two layers of one future"
+ },
+ {
+  "nn": "02",
+  "slug": "who-acts",
+  "file": "02-who-acts.jpg",
+  "title": "A post-quantum key protects who acts",
+  "subtitle": "Squads + Blueshift · mainnet, Dec 14, 2026",
+  "body": "",
+  "frame": "castle",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "A girl in green with a glowing staff opens the golden door of a white castle on a floating island, Wen and a boy beside her, a pink robot cat in the air; card: A post-quantum key protects who acts"
+ },
+ {
+  "nn": "03",
+  "slug": "what-is-written",
+  "file": "03-what-is-written.jpg",
+  "title": "One seal protects what is written",
+  "subtitle": "WEN / QWS · devnet, Dec 14, 2026",
+  "body": "",
+  "frame": "aeth1",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit waves beside a giant glowing eye and floating jellyfish in a starry violet sky; card: One seal protects what is written"
+ },
+ {
+  "nn": "04",
+  "slug": "two-algorithms",
+  "file": "04-two-algorithms.jpg",
+  "title": "ML-DSA-44 and Falcon-512",
+  "subtitle": "two schemes, one approval",
+  "body": "",
+  "frame": "qsun",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen leaps under a blazing sun with a girl in green holding a staff, a boy in gold and a pink robot cat; card: ML-DSA-44 and Falcon-512"
+ },
+ {
+  "nn": "05",
+  "slug": "prepared-key",
+  "file": "05-prepared-key.jpg",
+  "title": "The key, prepared once",
+  "subtitle": "account, not stack",
+  "body": "",
+  "frame": "aeth3",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit waves beside a glowing sun marked with an eye, crystal spires and a moon, children looking up; card: The key, prepared once"
+ },
+ {
+  "nn": "06",
+  "slug": "batch-sealed",
+  "file": "06-batch-sealed.jpg",
+  "title": "A batch sealed in its own transaction",
+  "subtitle": "any change → code 4, nothing written",
+  "body": "",
+  "frame": "aeris2",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit waves before a swirling purple galaxy with a giant eye at its edge, children below; card: A batch sealed in its own transaction"
+ },
+ {
+  "nn": "07",
+  "slug": "no-key-left",
+  "file": "07-no-key-left.jpg",
+  "title": "No key left behind the rules",
+  "subtitle": "Authority: none",
+  "body": "",
+  "frame": "aeris1",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit waves beside a golden key and a constellation in a purple starry sky; card: No key left behind the rules"
+ },
+ {
+  "nn": "08",
+  "slug": "together",
+  "file": "08-together.jpg",
+  "title": "Better together",
+  "subtitle": "owner by their key · records by our seal",
+  "body": "",
+  "frame": "verdant",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen leaps with a girl in green, a boy in gold and a pink robot cat across a sky of planets and a bright sun; card: Better together"
+ },
+ {
+  "nn": "T01",
+  "slug": "shor",
+  "file": "T01-shor.jpg",
+  "title": "Shor's algorithm",
+  "subtitle": "the threat",
+  "body": "A large enough quantum computer solves the discrete logarithm. That breaks Ed25519, the signature every Solana wallet uses today.",
+  "frame": "aeris3",
+  "post": "the-human-second-falcon-512-and-the-shor-chain",
+  "alt": "Wen in a spacesuit waves beside a fiery orange sun with a golden key, a moon in the sky; card: Shor's algorithm"
+ },
+ {
+  "nn": "T02",
+  "slug": "ed25519",
+  "file": "T02-ed25519.jpg",
+  "title": "Ed25519",
+  "subtitle": "today's signature",
+  "body": "Safe against known attacks today. Solana plans post-quantum recovery keys by March 31, 2027.",
+  "frame": "aeth2",
+  "post": "outside-the-curve-group-wen-fuzzing-and-the-independent-path",
+  "alt": "Wen in a spacesuit waves in a forest of glowing blue and purple mushrooms beneath a waterfall; card: Ed25519"
+ },
+ {
+  "nn": "T03",
+  "slug": "falcon-512",
+  "file": "T03-falcon-512.jpg",
+  "title": "Falcon-512 (FN-DSA)",
+  "subtitle": "the smallest PQ signature",
+  "body": "A lattice signature of 666 bytes, padded. Squads uses it to vote; QWS uses it to seal a batch.",
+  "frame": "keyssq",
+  "post": "the-divisor-in-motion-one-signature-forty-nine-proofs",
+  "alt": "Wen floats among golden keys in a pink sky with a rainbow, a pink robot cat nearby; card: Falcon-512 (FN-DSA)"
+ },
+ {
+  "nn": "T04",
+  "slug": "ml-dsa-44",
+  "file": "T04-ml-dsa-44.jpg",
+  "title": "ML-DSA-44 (FIPS 204)",
+  "subtitle": "NIST's main PQ signature",
+  "body": "Key 1,312 B, signature 2,420 B. Runs in a Solana program with a prepared key. QWS: next step.",
+  "frame": "qsun",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen leaps under a blazing sun with a girl in green holding a staff, a boy in gold and a pink robot cat; card: ML-DSA-44 (FIPS 204)"
+ },
+ {
+  "nn": "T05",
+  "slug": "prepared-key",
+  "file": "T05-prepared-key.jpg",
+  "title": "Prepared key",
+  "subtitle": "account, not stack",
+  "body": "The public key is expanded once and stored in an account. Each check reads it in place, under the 4,096-byte stack limit.",
+  "frame": "aeth3",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen in a spacesuit waves beside a glowing sun marked with an eye, crystal spires and a moon, children looking up; card: Prepared key"
+ },
+ {
+  "nn": "T06",
+  "slug": "multisig",
+  "file": "T06-multisig.jpg",
+  "title": "Multisig 2-of-3",
+  "subtitle": "two of three approve",
+  "body": "Squads' test: each approval came from a different post-quantum scheme.",
+  "frame": "castle",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "A girl in green with a glowing staff opens the golden door of a white castle on a floating island, Wen and a boy beside her, a pink robot cat in the air; card: Multisig 2-of-3"
+ },
+ {
+  "nn": "T07",
+  "slug": "sysvar",
+  "file": "T07-sysvar.jpg",
+  "title": "Instructions sysvar",
+  "subtitle": "the transaction reads itself",
+  "body": "A program can read the other instructions of its own transaction. QWS uses it to seal exactly what is written.",
+  "frame": "aeth1",
+  "post": "zero-keys-on-devnet-a-batch-no-one-can-forge",
+  "alt": "Wen in a spacesuit waves beside a giant glowing eye and floating jellyfish in a starry violet sky; card: Instructions sysvar"
+ },
+ {
+  "nn": "T08",
+  "slug": "digest-d",
+  "file": "T08-digest-d.jpg",
+  "title": "Digest D",
+  "subtitle": "one hash, every field",
+  "body": "SHA-256 over program, mint, registry, epoch, count and every proof. Change one thing, and code 4 refuses it all.",
+  "frame": "aeris2",
+  "post": "the-divisor-in-motion-one-signature-forty-nine-proofs",
+  "alt": "Wen in a spacesuit waves before a swirling purple galaxy with a giant eye at its edge, children below; card: Digest D"
+ },
+ {
+  "nn": "T09",
+  "slug": "nullifier",
+  "file": "T09-nullifier.jpg",
+  "title": "Nullifier and registry",
+  "subtitle": "used once, never twice",
+  "body": "A second use is REPLAY 1. A full registry evicts nothing: FULL 2. Proved in Lean.",
+  "frame": "keyssm",
+  "post": "lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys",
+  "alt": "Wen floats among golden keys in a pink sky with a rainbow, a pink robot cat nearby; card: Nullifier and registry"
+ },
+ {
+  "nn": "T10",
+  "slug": "batch-constant",
+  "file": "T10-batch-constant.jpg",
+  "title": "Batch constant",
+  "subtitle": "numbers from bytes",
+  "body": "22 per signature (legacy) · 49 in v1 (VM) · 17 on devnet with the check. v1 grows to 8,192 B: recompute.",
+  "frame": "keyswide",
+  "post": "please-look-qws-on-one-page-an-open-dish-of-constants-and-proofs",
+  "alt": "Wen in a spacesuit leaps beside a girl in green with a glowing staff, a boy in gold and a pink robot cat, golden keys floating, a bright sun on the right; card: Batch constant"
+ },
+ {
+  "nn": "T11",
+  "slug": "simd-0759",
+  "file": "T11-simd-0759.jpg",
+  "title": "SIMD-0759 (draft)",
+  "subtitle": "typed transaction signers",
+  "body": "A version 2 transaction could carry non-Ed25519 signers, ML-DSA-44 among them. Still under review.",
+  "frame": "verdant",
+  "post": "two-layers-of-one-future-who-acts-and-what-is-written",
+  "alt": "Wen leaps with a girl in green, a boy in gold and a pink robot cat across a sky of planets and a bright sun; card: SIMD-0759 (draft)"
+ },
+ {
+  "nn": "T12",
+  "slug": "zero-keys",
+  "file": "T12-zero-keys.jpg",
+  "title": "Zero keys",
+  "subtitle": "Authority: none",
+  "body": "--final: nobody can change the program, its authors included. Both QWS devnet programs.",
+  "frame": "aeris1",
+  "post": "zero-keys-on-devnet-a-batch-no-one-can-forge",
+  "alt": "Wen in a spacesuit waves beside a golden key and a constellation in a purple starry sky; card: Zero keys"
+ },
+ {
+  "nn": "T13",
+  "slug": "lean-4",
+  "file": "T13-lean-4.jpg",
+  "title": "Lean 4",
+  "subtitle": "rules as theorems",
+  "body": "16 theorems on the batch and the registry, using standard axioms only. A small kernel checks them, not trust.",
+  "frame": "aeth2",
+  "post": "lean-solana-and-the-proof-one-signature-twenty-two-proofs-zero-keys",
+  "alt": "Wen in a spacesuit waves in a forest of glowing blue and purple mushrooms beneath a waterfall; card: Lean 4"
+ }
+]
