@@ -1475,7 +1475,7 @@ const B = Math.floor((TX_LIMIT - FIXED) / PROOF); // = 22</code></pre>
             <tr><td>Nullifier, QWS-001</td><td>one-time use (REPLAY 1); nobody pre-registers another's proof; a full registry evicts nothing</td><td>privacy of amounts; signature strength</td><td>proved in Lean, LiteSVM 30/30</td></tr>
             <tr><td>Batch binding, QWS-004</td><td>a Falcon-512 signature covers exactly the proofs a transaction records; any change refuses the whole transaction (4)</td><td>the holder&rsquo;s own key; anything outside the transaction</td><td>VM run 6 (49 proofs), devnet PQ-3 (17 proofs)</td></tr>
             <tr><td>Falcon-512</td><td>post-quantum authentication of the batch</td><td>a proof that the library is correct</td><td>measured (≈ 600,000&ndash;612,000 CU), not proved</td></tr>
-            <tr><td>ML-DSA-44</td><td>target: a second, independent scheme</td><td>anything on chain today: over the 4,096-byte stack frame</td><td>measured refusal; path A chosen, not written</td></tr>
+            <tr><td>ML-DSA-44</td><td>target: a second, independent scheme</td><td>anything on chain in QWS today: over the 4,096-byte stack frame</td><td>measured refusal; path A chosen, not written. Elsewhere on Solana it already runs with a prepared key (<a href="../sources.html#bs-1">Blueshift</a>, <a href="../sources.html#sq-1">Squads, Dec 14</a>)</td></tr>
             <tr><td>Zero keys</td><td>nobody can change the deployed rules</td><td>bugs already in the code: a fix is a new deployment</td><td>devnet programs, Authority: none</td></tr>
             <tr><td>NN and E2Ec</td><td>time and energy per proof, counted</td><td>any price; people decide value</td><td>model over measured inputs</td></tr>
           </tbody>
