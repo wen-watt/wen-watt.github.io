@@ -101,7 +101,7 @@
 
     <h2 id="run">Run it yourself</h2>
     <p>Nothing is sent and nothing is asked: no PIN, no login, no wallet. <a href="../lab/live/qws-proof-live.html">Open full screen</a>.</p>
-    <iframe src="../lab/live/qws-proof-live.html" title="QWS proof, live" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px;display:block;background:#0d1117"></iframe>
+    <iframe scrolling="no" src="../lab/live/qws-proof-live.html" title="QWS proof, live" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px;display:block;background:#0d1117"></iframe>
 
     <h2 id="how">How to use it, what it means, and how it ties to Solana</h2>
     
@@ -151,5 +151,6 @@
 <script src="../assets/js/nav.js?v=20261219a" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
+<script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
 </body>
 </html>

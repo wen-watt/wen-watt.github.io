@@ -89,7 +89,7 @@
 
     <h2 id="live">See it, digit by digit</h2>
     <p>The same digest, computed in your browser: the signed batch against a changed one. <a href="../lab/live/qws-proof-live.html">Open full screen</a>.</p>
-    <iframe src="../lab/live/qws-proof-live.html" title="QWS proof, live: the digest D and the batch constant, digit by digit" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px;display:block;background:#0b0e17"></iframe>
+    <iframe scrolling="no" src="../lab/live/qws-proof-live.html" title="QWS proof, live: the digest D and the batch constant, digit by digit" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px;display:block;background:#0b0e17"></iframe>
 
     <h2 id="checks">The checks, each one public</h2>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
@@ -211,5 +211,6 @@ solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</c
 <script src="../assets/js/nav.js?v=20261219a" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
+<script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
 </body>
 </html>
