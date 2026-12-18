@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QWS proof, live: the digest and the batch constant, digit by digit</title>
+<meta name="description" content="Live proof for QWS: the batch digest D computed in your browser, compared digit by digit, and the batch constant 22 checked against 1,232 bytes.">
+<link rel="canonical" href="https://wen-watt.github.io/lab/qws-proof-live.html">
+<style>
+:root{--bg:#0b0e17;--panel:#121726;--line:#263047;--ink:#e8ecf6;--dim:#93a0bd;--ok:#14f195;--bad:#ff5d73;--amb:#f0be5a;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.kick{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--amb);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.1;margin:10px 0 4px}
+.sub{color:var(--dim);margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.tabs button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--amb);color:var(--amb)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);color:var(--dim);letter-spacing:.08em;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.badge{padding:3px 9px;border-radius:999px;font:700 11px var(--mono)}
+.badge.ok{background:rgba(20,241,149,.12);color:var(--ok)}.badge.bad{background:rgba(255,93,115,.14);color:var(--bad)}.badge.run{background:rgba(240,190,90,.12);color:var(--amb)}
+.lbl{text-align:center;font:700 10px var(--mono);letter-spacing:.2em;color:var(--dim);margin:4px 0}
+.row{display:grid;gap:3px;justify-content:center}
+.d{font:700 clamp(11px,2.3vw,20px)/1 var(--mono);text-align:center;padding:5px 0;border-radius:5px;background:#0d1220;color:#4a5677;transition:background .15s,color .15s,transform .15s;min-width:0}
+.d.on{color:var(--ink);background:#17203a}
+.d.eq{color:var(--ok);background:rgba(20,241,149,.10)}
+.d.ne{color:var(--bad);background:rgba(255,93,115,.16);transform:translateY(-1px)}
+.sig{display:grid;gap:3px;justify-content:center;margin:2px 0}
+.sig span{font:700 12px var(--mono);text-align:center;color:#3a4563}
+.sig span.eq{color:var(--ok)}.sig span.ne{color:var(--bad)}
+.count{font:800 clamp(18px,3.2vw,26px)/1.2 Inter,sans-serif;margin:12px 0 6px}
+.count b{color:var(--ok)}.count.badc b{color:var(--bad)}
+.dots{display:grid;grid-template-columns:repeat(64,1fr);gap:2px;margin:6px 0}
+.dots i{height:8px;border-radius:2px;background:#1c2438}
+.dots i.eq{background:var(--ok)}.dots i.ne{background:var(--bad)}
+.verdict{font:800 18px Inter,sans-serif;margin:8px 0 2px;min-height:26px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.note{color:var(--dim);font-size:13px;margin:6px 0 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.case{border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.35 var(--mono);color:var(--dim);background:#0e1322}
+.case b{display:block;color:var(--ink);font:700 12px Inter,sans-serif;margin-bottom:3px}
+.case.cur{border-color:var(--amb)}.case .r{float:right;font-weight:700}.case .r.ok{color:var(--ok)}.case .r.bad{color:var(--bad)}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ctrl button{background:#1a2238;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:600 12px Inter,sans-serif}
+.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:11px;margin-top:12px}
+.foot a{color:var(--ok)}
+.big{font:800 clamp(34px,8vw,64px)/1 var(--mono);text-align:center;letter-spacing:.04em}
+.bar{height:14px;border-radius:7px;background:#1c2438;position:relative;overflow:hidden;margin:10px 0}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);transition:width .25s}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--amb)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.d{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick"><span>QWS · PROOF, LIVE · COMPUTED IN YOUR BROWSER</span><span>QWS-004 · LEAN batch_bound</span></div>
+  <h1 id="h">Signed batch. Sent batch.<br>Same digest?</h1>
+  <p class="sub" id="s">The seal covers the SHA-256 digest D of the batch. Your browser computes D for the signed batch and for the batch that arrives, and compares all 64 hex digits.</p>
+  <div class="tabs" role="group" aria-label="Proof"><button id="t1" aria-pressed="true">Digest D · code 4</button><button id="t2" aria-pressed="false">Batch constant · 22</button></div>
+
+  <section id="p1" class="card" aria-live="polite">
+    <div class="top"><span id="caseLbl">CASE 1 · THE SIGNED BATCH, AS SENT</span><span class="badge run" id="badge">COMPUTING</span></div>
+    <div class="lbl">SIGNED · D</div>
+    <div class="row" id="rA"></div>
+    <div class="sig" id="sg"></div>
+    <div class="row" id="rB"></div>
+    <div class="lbl">ARRIVED · D′</div>
+    <div class="count" id="cnt">IDENTICAL: <b>0</b> of 64</div>
+    <div class="dots" id="dots"></div>
+    <div class="verdict" id="vd"></div>
+    <p class="note" id="nt"></p>
+    <div class="cases" id="cases"></div>
+    <div class="ctrl"><button id="pp">Pause</button><button id="nx">Next case →</button></div>
+  </section>
+
+  <section id="p2" class="card" hidden aria-live="polite">
+    <div class="top"><span>size(k) = 102 + 96 + 46·k bytes · limit 1,232</span><span class="badge run" id="b2">k = 1</span></div>
+    <div class="big" id="sz">0 B</div>
+    <div class="bar"><i id="fill"></i><s style="left:100%"></s></div>
+    <div class="count" id="c2">k = <b>1</b> · fits</div>
+    <div class="dots" id="d2" style="grid-template-columns:repeat(23,1fr)"></div>
+    <div class="verdict" id="v2"></div>
+    <p class="note">size(22) = 1,210 ≤ 1,232 &lt; 1,256 = size(23). Lean: <code>batch_bound</code>, <code>refuses_23</code>. Real serialization: <code>batch-constant.test.mjs</code>.</p>
+  </section>
+
+  <div class="foot"><span>Not audited · devnet only · no prices</span><span><a href="qws.html#qws-devnet" target="_top">The devnet run</a> · <a href="code/qws/specs/QWS-004-pq-batch-binding.md" target="_top">QWS-004</a> · Art of Wen, made by a biological mind and a digital mind</span></div>
+</div>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const te=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function d58(s){let n=0n;for(const c of s)n=n*58n+BigInt(b58.indexOf(c));const o=[];while(n>0n){o.unshift(Number(n&255n));n>>=8n}while(o.length<32)o.unshift(0);return o}
+const PROG=d58('2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C'), REG=d58('8hGPrL8unQkxbp1YkiHvUBULUx8FsVXdLYEBM6cd5zKT');
+const MINT=[0x7d,0xbe,0xbb,0xdf,0xb0,0x6c,0xb2,0xae,0xfd,0x5d,0x85,0x6b,0x69,0xc3,0x74,0x26,0xa7,0xab,0xc2,0x53,0x0e,0x7d,0xc8,0x76,0xe2,0xd8,0x08,0x53,0xc6,0xfe,0x29,0xd6];
+function body(o){const k=o.proofs.length,a=[...te.encode('QWS-PQ1/batch/v0'),...o.prog,...MINT,...REG];
+ const e=new DataView(new ArrayBuffer(8));e.setBigUint64(0,BigInt(o.epoch),true);a.push(...new Uint8Array(e.buffer));a.push(k&255,k>>8);o.proofs.forEach(p=>a.push(...p));return new Uint8Array(a)}
+const P=i=>new Array(32).fill(i+1), base=()=>({prog:PROG,epoch:805,proofs:Array.from({length:17},(_,i)=>P(i))});
+const CASES=[
+ ['The signed batch, as sent',o=>o,'17 proofs, epoch 805, devnet program and registry: every field as signed.'],
+ ['One proof changed',o=>{o.proofs[5]=P(5).map((v,j)=>j?v:v^1);return o},'One bit of one proof. The devnet run refused this: Custom 4.'],
+ ['Two proofs swapped',o=>{[o.proofs[3],o.proofs[4]]=[o.proofs[4],o.proofs[3]];return o},'Same proofs, other order. The order is part of D.'],
+ ['An 18th proof slipped in',o=>{o.proofs.push(new Array(32).fill(200));return o},'The count k is in D, so an extra proof changes everything.'],
+ ['Another epoch',o=>{o.epoch=806;return o},'Same proofs, next epoch: a different digest.'],
+];
+const $=id=>document.getElementById(id);
+let cur=0,paused=false,timer=null,run=0;
+function grid(el,n){el.innerHTML='';el.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;for(let i=0;i<n;i++){const s=document.createElement(el.id==='sg'?'span':'div');if(el.id!=='sg')s.className='d';el.appendChild(s)}}
+['rA','rB','sg'].forEach(id=>grid($(id),32));
+for(let i=0;i<64;i++)$('dots').appendChild(document.createElement('i'));
+$('cases').innerHTML=CASES.map((c,i)=>`<div class="case" id="cs${i}"><b>${i+1} · ${c[0]}</b><span class="r" id="cr${i}">…</span><span id="ch${i}">D′ …</span></div>`).join('');
+let half=0; // show 2 rows of 32 digits each pass: first half then second half
+async function play(i){
+ const my=++run;cur=i;CASES.forEach((_,j)=>$('cs'+j).classList.toggle('cur',j===i));
+ const A=hex(await crypto.subtle.digest('SHA-256',body(base()))), B=hex(await crypto.subtle.digest('SHA-256',body(CASES[i][1](base()))));
+ $('caseLbl').textContent=`CASE ${i+1} · ${CASES[i][0].toUpperCase()}`;$('nt').textContent=CASES[i][2];
+ $('badge').className='badge run';$('badge').textContent='COMPARING';$('vd').textContent='';$('vd').className='verdict';
+ const dots=[...$('dots').children];dots.forEach(d=>d.className='');let same=0;$('cnt').className='count';
+ for(half=0;half<2;half++){
+  const a=[...$('rA').children],b=[...$('rB').children],s=[...$('sg').children];
+  a.forEach((x,j)=>{x.textContent=A[half*32+j];x.className='d'});b.forEach((x,j)=>{x.textContent=B[half*32+j];x.className='d'});s.forEach(x=>{x.textContent='';x.className=''});
+  for(let j=0;j<32;j++){
+   if(my!==run)return;const k=half*32+j,eq=A[k]===B[k];if(eq)same++;
+   a[j].className='d '+(eq?'eq':'ne');b[j].className='d '+(eq?'eq':'ne');s[j].textContent=eq?'=':'≠';s[j].className=eq?'eq':'ne';dots[k].className=eq?'eq':'ne';
+   $('cnt').innerHTML=`IDENTICAL: <b>${same}</b> of 64`;if(!eq)$('cnt').className='count badc';
+   if(!RM)await new Promise(r=>setTimeout(r,45));while(paused&&my===run)await new Promise(r=>setTimeout(r,120));
+  }
+  if(half===0&&!RM)await new Promise(r=>setTimeout(r,500));
+ }
+ const ok=same===64;$('badge').className='badge '+(ok?'ok':'bad');$('badge').textContent=ok?'ALL 64 DIGITS IDENTICAL':`${64-same} DIGITS DIFFER`;
+ $('vd').className='verdict '+(ok?'ok':'bad');$('vd').textContent=ok?'✓ ACCEPTED · the seal fits · 17 proofs written':'✕ REFUSED · code 4 BAD_DIGEST · nothing written';
+ $('cr'+i).textContent=ok?'ACCEPT':'CODE 4';$('cr'+i).className='r '+(ok?'ok':'bad');$('ch'+i).textContent=`${same}/64 same`;
+ timer=setTimeout(()=>{if(my===run&&!paused)play((i+1)%CASES.length)},RM?4000:2600);
+}
+$('pp').onclick=()=>{paused=!paused;$('pp').textContent=paused?'Play':'Pause';if(!paused&&!timer)play(cur)};
+$('nx').onclick=()=>{clearTimeout(timer);paused=false;$('pp').textContent='Pause';play((cur+1)%CASES.length)};
+document.querySelectorAll('.case').forEach((c,i)=>c.onclick=()=>{clearTimeout(timer);play(i)});
+// tab 2
+for(let i=0;i<23;i++)$('d2').appendChild(document.createElement('i'));
+let k2=0,t2=null;
+function step2(){k2=k2>=23?1:k2+1;const sz=102+96+46*k2,ok=sz<=1232;
+ $('sz').textContent=sz.toLocaleString('en-US')+' B';$('sz').style.color=ok?'var(--ink)':'var(--bad)';
+ $('fill').style.width=Math.min(100,sz/1232*100)+'%';$('fill').style.background=ok?'var(--ok)':'var(--bad)';
+ $('b2').textContent='k = '+k2;$('b2').className='badge '+(ok?'ok':'bad');
+ [...$('d2').children].forEach((d,i)=>d.className=i<k2?(i<22?'eq':'ne'):'');
+ $('c2').className='count'+(ok?'':' badc');$('c2').innerHTML=`k = <b>${k2}</b> · ${ok?'fits':'does not fit'}`;
+ $('v2').className='verdict '+(ok?'ok':'bad');$('v2').textContent=k2===22?'✓ 22 proofs · 1,210 B · the batch constant B = 22':(k2===23?'✕ the 23rd proof needs 1,256 B · refused':'');
+ t2=setTimeout(step2,k2===22||k2===23?2200:(RM?600:260));}
+function tab(n){$('t1').setAttribute('aria-pressed',n===1);$('t2').setAttribute('aria-pressed',n===2);$('p1').hidden=n!==1;$('p2').hidden=n!==2;
+ $('h').innerHTML=n===1?'Signed batch. Sent batch.<br>Same digest?':'One signature. How many proofs?<br>The bytes decide.';
+ $('s').textContent=n===1?'The seal covers the SHA-256 digest D of the batch. Your browser computes D for the signed batch and for the batch that arrives, and compares all 64 hex digits.':'A legacy Solana transaction carries 1,232 bytes. Each proof costs 46. Watch k grow until the wall.';
+ if(n===2){clearTimeout(t2);k2=0;step2()}else clearTimeout(t2)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+play(0);
+})();
+</script>
+</body>
+</html>
