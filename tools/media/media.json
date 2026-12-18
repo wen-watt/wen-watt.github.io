@@ -1,5 +1,205 @@
 [
  {
+  "file": "wen-media-f/qws/proof-live/01-nothing-to-trust.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen the astronaut cat points at three glowing holographic screens above a sky city; an enchantress, the boy in the yellow helmet, the pink companion and a crowd of children look on.",
+  "note": "the WEN proof, in your browser",
+  "caption": "Proof, live · Nothing to trust, everything to check",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/01-nothing-to-trust.jpg",
+  "detail": "the WEN proof, in your browser.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/01-nothing-to-trust-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/02-sixty-four.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A dark monitor showing the live proof page: two rows of 64 green hex digits joined by equals signs, and IDENTICAL: 64 of 64.",
+  "note": "the only way in",
+  "caption": "Proof, live · 64 of 64",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/02-sixty-four.jpg",
+  "detail": "the only way in.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/02-sixty-four-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/03-three-of-sixty-four.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A monitor showing the live proof page with the digest rows and the case strip; a second screen with a big WEN at its left edge.",
+  "note": "one bit changed → code 4, nothing written",
+  "caption": "Proof, live · 3 of 64",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/03-three-of-sixty-four.jpg",
+  "detail": "one bit changed → code 4, nothing written.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/03-three-of-sixty-four-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/04-four-times-code-4.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "An enchantress, Wen, children and the pink companion watch two monitors on a city terrace, one with a big WEN, one with the digest rows.",
+  "note": "code 4, every time",
+  "caption": "Proof, live · Swap · add · change the epoch",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/04-four-times-code-4.jpg",
+  "detail": "code 4, every time.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/04-four-times-code-4-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/05-the-wall.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A monitor with the help panel: Why 22? 1,210 bytes fit 1,232; the 23rd proof needs 1,256. Why 49 and 17? and The divisor.",
+  "note": "the batch constant 22, from bytes",
+  "caption": "Proof, live · 1,210 B fits · 1,256 B does not",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/05-the-wall.jpg",
+  "detail": "the batch constant 22, from bytes.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/05-the-wall-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/06-trust-to-trust.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen, the enchantress, the boy and the pink companion stand among children on a terrace, facing two monitors with the proof page.",
+  "note": "no key · used once · 400/B · Authority: none",
+  "caption": "Proof, live · Trust to trust",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/06-trust-to-trust.jpg",
+  "detail": "no key · used once · 400/B · Authority: none.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/06-trust-to-trust-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/07-by-chance.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A figurative city scene: a huge panel reads that since 2007 we have entered the infinity of the zero divisor; Wen points up among children.",
+  "note": "only 64 of 64 passes",
+  "caption": "Proof, live · About 4 of 64 match by chance",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/07-by-chance.jpg",
+  "detail": "only 64 of 64 passes. Figurative image: it shows infinity and time, not a record.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/07-by-chance-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proof-live/08-wen-contract.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A big gradient WEN on a dark monitor beside the official WEN contract panel: mint authority none, freeze authority none.",
+  "note": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk · authority none",
+  "caption": "Proof, live · WEN",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proof-live/08-wen-contract.jpg",
+  "detail": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk · authority none.",
+  "notes": [
+   "square: wen-media-f/qws/proof-live/08-wen-contract-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
   "file": "wen-media-f/qws/two-layers/01-two-layers.jpg",
   "link": "posts/two-layers-of-one-future-who-acts-and-what-is-written.html",
   "series": "Quantum Wen Save",
