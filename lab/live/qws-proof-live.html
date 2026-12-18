@@ -95,6 +95,12 @@ footer{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .lic b{color:var(--ink)}.lic code{font:12px var(--mono);color:var(--ok);word-break:break-all}
 .fine{text-align:center;color:var(--soft);font-size:11px;margin-top:10px;opacity:.8}
 .intro{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:7px;background:var(--panel);padding:10px 12px;margin:8px 0 10px}.intro .slog{font:900 clamp(18px,3.4vw,26px)/1.15 -apple-system,Inter,sans-serif;background:linear-gradient(120deg,#58a6ff,#3fb950 55%,#d29922);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 4px}.intro p{margin:4px 0;color:var(--soft);font-size:13.5px}.intro b{color:var(--ink)}.intro .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.intro .tags span{font:700 11px var(--mono);border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--blue2)}
+.d{position:relative}
+.d.pop{animation:pop .42s ease-out}
+.d.pop::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 30%,transparent 70%);box-shadow:0 0 10px 3px var(--glowc,rgba(88,166,255,.8));animation:star .42s ease-out forwards;pointer-events:none}
+.d.eq{--glowc:rgba(63,185,80,.9)}.d.ne{--glowc:rgba(248,81,73,.9)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.18);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
+@keyframes star{0%{opacity:0;transform:scale(.2)}30%{opacity:1;transform:scale(2.4)}100%{opacity:0;transform:scale(5)}}
 [hidden]{display:none!important}
 @media (max-width:560px){.faqbody{flex-direction:column}.tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.tab.on{box-shadow:inset 0 -2px 0 var(--blue2)}.sign{grid-template-columns:1fr}.tr{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -202,7 +208,7 @@ async function play(i){const my=++run;cur=i;clearTimeout(timer);timer=null;
  for(let half=0;half<2;half++){const a=[...$('rA').children],b=[...$('rB').children],s=[...$('sg').children];
   a.forEach((x,j)=>{x.textContent=A[half*32+j];x.className='d'});b.forEach((x,j)=>{x.textContent=B[half*32+j];x.className='d'});s.forEach(x=>{x.textContent='';x.className=''});
   for(let j=0;j<32;j++){if(my!==run)return;const k=half*32+j,eq=A[k]===B[k];if(eq)same++;
-   a[j].className=b[j].className='d '+(eq?'eq':'ne');s[j].textContent=eq?'=':'≠';s[j].className=eq?'eq':'ne';dots[k].className=eq?'eq':'ne';
+   a[j].className=b[j].className='d '+(eq?'eq':'ne')+(RM?'':' pop');s[j].textContent=eq?'=':'≠';s[j].className=eq?'eq':'ne';dots[k].className=eq?'eq':'ne';
    $('cnt').innerHTML=`IDENTICAL: <b>${same}</b> of ${k+1}`;if(!eq)$('cnt').className='count badc';
    if(!RM)await wait(40);while(paused&&my===run)await wait(120)}
   if(half===0&&!RM)await wait(450)}
@@ -218,7 +224,7 @@ CASES.forEach((_,i)=>{const c=$('cs'+i);c.onclick=()=>play(i);c.onkeydown=e=>{if
 for(let i=0;i<23;i++)$('d2').appendChild(document.createElement('i'));
 let k2=0,t2=null;
 function step2(){k2=k2>=23?1:k2+1;const sz=102+96+46*k2,ok=sz<=1232;
- $('sz').textContent=sz.toLocaleString('en-US')+' B';$('sz').style.color=ok?'var(--ink)':'var(--bad)';
+ $('sz').textContent=sz.toLocaleString('en-US')+' B';if(!RM){$('sz').style.textShadow='0 0 18px '+(ok?'rgba(63,185,80,.75)':'rgba(248,81,73,.75)');setTimeout(()=>$('sz').style.textShadow='',220)}$('sz').style.color=ok?'var(--ink)':'var(--bad)';
  $('fill').style.width=Math.min(100,sz/1232*100)+'%';$('fill').style.background=ok?'var(--ok)':'var(--bad)';
  $('b2').textContent='k = '+k2;$('b2').className='badge '+(ok?'ok':'bad');
  [...$('d2').children].forEach((d,i)=>d.className=i<k2?(i<22?'eq':'ne'):'');
