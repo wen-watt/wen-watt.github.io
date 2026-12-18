@@ -2,11 +2,12 @@
 
 - Post (2026-12-19): Nothing to Trust, Everything to Check: The Proof in Your Browser. WEN · nothing to trust, everything to check. Digest D compared digit by digit: 64/64 accepted; one bit changed 3/64, swap, extra proof and other epoch 4/64, all code 4. Live page: https://wen-watt.github.io/lab/live/qws-proof-live.html · https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html
 ## Image map: Proof, live (2026-12-19)
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/01-nothing-to-trust.jpg · Nothing to trust, everything to check · the WEN proof, in your browser
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/02-sixty-four.jpg · 64 of 64 · the only way in
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/03-three-of-sixty-four.jpg · 3 of 64 · one bit changed → code 4, nothing written
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/04-four-times-code-4.jpg · Swap · add · change the epoch · code 4, every time
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/05-the-wall.jpg · 1,210 B fits · 1,256 B does not · the batch constant 22, from bytes
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/06-trust-to-trust.jpg · Trust to trust · no key · used once · 400/B · Authority: none
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/07-by-chance.jpg · About 4 of 64 match by chance · only 64 of 64 passes · Figurative image: it shows infinity and time, not a record.
-- https://wen-watt.github.io/wen-media-f/qws/proof-live/08-wen-contract.jpg · WEN · WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk · authority none
+- https://wen-watt.github.io/wen-media-f/silence/01-silence.jpg · Silence · A pause to grow oxygen where there is none · everything that keeps moving is listed here
+- https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg · 64 of 64 · the only way in
+- https://wen-watt.github.io/wen-media-f/qws/cuts/02a-three-of-sixty-four.jpg · 3 of 64 · one bit → code 4
+- https://wen-watt.github.io/wen-media-f/qws/cuts/03a-twenty-two.jpg · 22 fit · the 23rd does not
+- https://wen-watt.github.io/wen-media-f/qws/cuts/04a-trust-to-trust.jpg · Trust to trust · what never changes, and how to check it
+- https://wen-watt.github.io/wen-media-f/qws/cuts/05a-solana-checks.jpg · Solana checks it, not us · the devnet program returns 4 on any mismatch
+- https://wen-watt.github.io/wen-media-f/qws/cuts/06a-coverage.jpg · What each part protects, and what it does not · coverage map · devnet · not audited
+- https://wen-watt.github.io/wen-media-f/qws/cuts/07a-shor-chain.jpg · From Shor to no key · 7 links, from the threat to Authority: none
+- https://wen-watt.github.io/wen-media-f/qws/cuts/08a-wen-contract.jpg · WEN · Authority: none · mint authority none · freeze authority none
