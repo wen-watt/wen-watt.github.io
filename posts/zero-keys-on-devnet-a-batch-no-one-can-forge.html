@@ -89,7 +89,7 @@
 
     <h2 id="live">See it, digit by digit</h2>
     <p>The same digest, computed in your browser: the signed batch against a changed one. <a href="../lab/live/qws-proof-live.html">Open full screen</a>.</p>
-    <iframe src="../lab/live/qws-proof-live.html" title="QWS proof, live: the digest D and the batch constant, digit by digit" loading="lazy" style="width:100%;height:880px;border:0;border-radius:12px;display:block;background:#0b0e17"></iframe>
+    <iframe src="../lab/live/qws-proof-live.html" title="QWS proof, live: the digest D and the batch constant, digit by digit" loading="lazy" style="width:100%;height:1420px;border:0;border-radius:12px;display:block;background:#0b0e17"></iframe>
 
     <h2 id="checks">The checks, each one public</h2>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
@@ -140,6 +140,8 @@
       </tbody>
     </table></div>
     <p><strong>What the chain does not yet cover.</strong> Holders&rsquo; own wallets still sign with Ed25519 and follow Solana&rsquo;s migration (recovery keys by March 31, 2027). ML-DSA-44 does not fit the VM stack yet; SLH-DSA is sized in the model, not run. So the honest line is: WEN&rsquo;s fixed facts need no migration, and one-time rights can already carry a post-quantum seal on devnet. Not more.</p>
+
+    <p style="border-left:3px solid #3fb950;padding-left:12px"><strong>Trust to trust.</strong> Nothing here asks to be trusted: no key rules the token, a used proof stays used, one slot is shared by the batch (400 / B), and nobody can change the rules. <a href="../lab/qws.html#qws-trust">The four constants &rarr;</a></p>
 
     <h2 id="ours">The path that is ours</h2>
     <p><strong>QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it.</strong> It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else. Falcon on Solana is not new; what is new is how the parts are put together:</p>
@@ -206,7 +208,7 @@ solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</c
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261218a" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261218b" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 </body>
