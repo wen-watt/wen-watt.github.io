@@ -229,4 +229,5 @@ A map for the reader: open any line, read it, and check it yourself.
 - **Lab code** (`lab/code`): Apache-2.0.
 - **Images** in `wen-media/` belong to their creators and the Wen community and are not covered by CC BY.
 - Community request (not a license condition): keep Wen in the description when reusing texts about Wen, do not relabel them as another token, keep the WEN address `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk` unchanged. Details: https://wen-watt.github.io/ai-access-map.html#license
+- AI policy, learn from WEN, do not clone it: reuse ideas and code with credit; a copy may not pass for WEN, and no price or pump talk. [AI-POLICY.md](AI-POLICY.md)
 - Quantum Wen Save, rights of use: build on it freely, name WEN and QWS in your code, architecture and documents, and do not present a copy as the original. https://wen-watt.github.io/lab/qws.html#qws-rights
