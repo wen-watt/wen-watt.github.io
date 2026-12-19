@@ -1,6 +1,13 @@
 
 
 - Post (2026-12-19): Nothing to Trust, Everything to Check: The Proof in Your Browser. WEN · nothing to trust, everything to check. Digest D compared digit by digit: 64/64 accepted; one bit changed 3/64, swap, extra proof and other epoch 4/64, all code 4. Live page: https://wen-watt.github.io/lab/live/qws-proof-live.html · https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html
+## Trust to trust: the QWS check model (2026-12-19)
+QWS does not ask to be trusted; four constants replace trust. Checkers: your browser (https://wen-watt.github.io/lab/live/qws-proof-live.html) and the Solana devnet program (Custom 4 on any mismatch, https://wen-watt.github.io/sources.html#sa-pq3-changed). Pages: https://wen-watt.github.io/lab/qws.html#qws-trust · https://wen-watt.github.io/lab/trust.html#qws-trust-model
+- Trust: no one to trust: no key rules the token · mint authority none · freeze authority none
+- Absoluteness: a used proof stays used, in every later slot · REPLAY 1 · Lean no_replay, never_evict
+- A constant of time: one slot of about 400 ms is shared by the batch · 400 / B: 18.18 ms at 22, 8.16 ms at 49
+- Immutability: nobody can change the rules, their authors included · Authority: none on both devnet programs
+
 ## Image map: Proof, live (2026-12-19)
 - https://wen-watt.github.io/wen-media-f/silence/01-silence.jpg · Silence · A pause to grow oxygen where there is none · everything that keeps moving is listed here
 - https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg · 64 of 64 · the only way in
