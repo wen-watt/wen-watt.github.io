@@ -25,6 +25,19 @@ What is ours, together in one place:
 3. **Constants from bytes.** B = 22 (legacy), 49 (v1, VM), 17 (devnet with the check), each checked against real serialization.
 4. **Zero keys, open records.** Devnet programs final (Authority: none); every signature in the repository; anyone can repeat the run.
 
+## Trust to trust: the check model
+
+QWS does not ask to be trusted. Four constants replace trust; each can be read by anyone. Two checkers, neither of them us: your browser ([live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html)) and the Solana devnet program, which returns Custom 4 on any mismatch ([record](https://wen-watt.github.io/sources.html#sa-pq3-changed)).
+
+| Under the heading | What it means | The constant |
+|---|---|---|
+| Trust | no one to trust: no key rules the token | `mint authority none · freeze authority none` |
+| Absoluteness | a used proof stays used, in every later slot | `REPLAY 1 · Lean no_replay, never_evict` |
+| A constant of time | one slot of about 400 ms is shared by the batch | `400 / B: 18.18 ms at 22, 8.16 ms at 49` |
+| Immutability | nobody can change the rules, their authors included | `Authority: none on both devnet programs` |
+
+More: [QWS · Trust to trust](https://wen-watt.github.io/lab/qws.html#qws-trust) · [Trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model) · devnet only, not audited.
+
 ## What we added this week (December 8–14, 2026)
 
 | Area | What was added | Where |
