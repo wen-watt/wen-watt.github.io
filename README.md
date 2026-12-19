@@ -9,6 +9,9 @@ Wen began as a poem. Meow, co-founder of Jupiter, wrote "A Love Letter to Wen Br
 The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. Names and tickers can be copied; the address cannot.
 
 > [!IMPORTANT]
+> **December 19, 2026: the proof runs in your browser, and Solana checks it.** The [live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html) recomputes the batch digest D digit by digit: 64 of 64 identical is the only way in; one changed bit gives 3 of 64 and code 4, nothing written. The same rule ran on Solana devnet in public: the program rebuilds D, verifies the Falcon-512 seal and returns Custom 4 on any mismatch ([records](https://wen-watt.github.io/sources.html#sa-pq3-changed)). No PIN, no login, no wallet. [Read the post](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html) · [proof cards](https://wen-watt.github.io/lab/qws.html#qws-proof-cards) · devnet only, not audited.
+
+> [!IMPORTANT]
 > **December 14, 2026: zero keys on Solana devnet.** One transaction recorded 17 one-time proofs and checked a post-quantum Falcon-512 signature over exactly those proofs. Forged batches were refused with nothing written. Both programs were then locked: `solana program show` returns **Authority: none**, so nobody, including us, can change them.
 > QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C` · qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` · record [`pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) · [read the post](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) · devnet only, not audited.
 
