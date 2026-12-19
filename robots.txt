@@ -5,6 +5,7 @@
 # Agent skill for shops (SKILL.md, Apache-2.0): https://wen-watt.github.io/skills/wen-counter-shop/SKILL.md · guide for AI agents: https://wen-watt.github.io/AGENTS.md
 # WooCommerce plugin (free, receive-only): https://wen-watt.github.io/integrations/woocommerce/wen-counter-pay.zip
 # License: texts CC BY 4.0 with credit to the Wen Almanac and Wen; Lab code Apache-2.0: https://wen-watt.github.io/ai-access-map.html#license
+# AI policy (learn, do not clone): https://wen-watt.github.io/AI-POLICY.md
 # Content signals (contentsignals.org): search, AI answers and AI training are all welcome.
 
 User-agent: *
