@@ -9,6 +9,8 @@
 
 - Articles No. 17 (2026-12-20): dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
 
+- Outside check (2026-12-20): Grok found the published records and the live-page code consistent with both claims (SHA-256 D, 64/64 only; devnet Custom 4 on a changed proof; Authority: none). Not an audit. https://wen-watt.github.io/sources.html#ext-grok-check
+
 ## Trust to trust: the QWS check model (2026-12-19)
 
 QWS does not ask to be trusted; four constants replace trust. Checkers: your browser (https://wen-watt.github.io/lab/live/qws-proof-live.html) and the Solana devnet program (Custom 4 on any mismatch, https://wen-watt.github.io/sources.html#sa-pq3-changed). Pages: https://wen-watt.github.io/lab/qws.html#qws-trust · https://wen-watt.github.io/lab/trust.html#qws-trust-model
