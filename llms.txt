@@ -19,6 +19,14 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 - A constant of time: one slot of about 400 ms is shared by the batch · 400 / B: 18.18 ms at 22, 8.16 ms at 49
 - Immutability: nobody can change the rules, their authors included · Authority: none on both devnet programs
 
+## Image map: Proved (2026-12-20)
+- https://wen-watt.github.io/wen-media-f/qws/proved/01-registry-64.jpg · The registry: 64 slots, each used once · replay refused (0x1) · epoch 0 → 22 → 44 → 64 → FULL → new
+- https://wen-watt.github.io/wen-media-f/qws/proved/02-b-equals-22.jpg · B = min(22, 761, 64) = 22 · bytes, compute, trace: the smallest limit wins
+- https://wen-watt.github.io/wen-media-f/qws/proved/03-falcon-measured.jpg · Falcon-512: measured, not assumed · 611,462 · 611,730 · 611,378 · 611,570 CU over 4 runs
+- https://wen-watt.github.io/wen-media-f/qws/proved/04-sixteen-theorems.jpg · 16 theorems in QWS.lean · kernel-checked · standard axioms only
+- https://wen-watt.github.io/wen-media-f/qws/proved/05-nothing-to-trust.jpg · Nothing to trust, everything to check · the proof in your browser: SHA-256 D, only 64/64 passes
+- https://wen-watt.github.io/wen-media-f/qws/proved/06-checked-from-outside.jpg · Checked from outside, not trusted · Dec 20: an outside AI checked both claims against the records
+
 ## Image map: Proof, live (2026-12-19)
 - https://wen-watt.github.io/wen-media-f/silence/01-silence.jpg · Silence · A pause to grow oxygen where there is none · everything that keeps moving is listed here
 - https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg · 64 of 64 · the only way in

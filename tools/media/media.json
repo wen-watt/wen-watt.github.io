@@ -1,5 +1,155 @@
 [
  {
+  "file": "wen-media-f/qws/proved/01-registry-64.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen the astronaut cat floats among swirling galaxies with a lion, a fox, an elephant and a panda around a ringed planet over a glowing grid.",
+  "note": "replay refused (0x1) · epoch 0 → 22 → 44 → 64 → FULL → new",
+  "caption": "Proved · The registry: 64 slots, each used once",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/01-registry-64.jpg",
+  "detail": "replay refused (0x1) · epoch 0 → 22 → 44 → 64 → FULL → new.",
+  "notes": [
+   "square: wen-media-f/qws/proved/01-registry-64-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proved/02-b-equals-22.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "The enchantress raises her staff by a waterfall jungle; Wen and a panda in bubble helmets float below, a blue giraffe and a whale in the sky.",
+  "note": "bytes, compute, trace: the smallest limit wins",
+  "caption": "Proved · B = min(22, 761, 64) = 22",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/02-b-equals-22.jpg",
+  "detail": "bytes, compute, trace: the smallest limit wins.",
+  "notes": [
+   "square: wen-media-f/qws/proved/02-b-equals-22-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proved/03-falcon-measured.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen and a panda in bubble helmets float through a waterfall jungle; the enchantress, a glowing giraffe, a whale and a starship around them.",
+  "note": "611,462 · 611,730 · 611,378 · 611,570 CU over 4 runs",
+  "caption": "Proved · Falcon-512: measured, not assumed",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/03-falcon-measured.jpg",
+  "detail": "611,462 · 611,730 · 611,378 · 611,570 CU over 4 runs.",
+  "notes": [
+   "square: wen-media-f/qws/proved/03-falcon-measured-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proved/04-sixteen-theorems.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A crowded waterfall jungle: the enchantress, Wen, a panda, a lion cub, an elephant, the boy and Maki Tao tumbling through the air.",
+  "note": "kernel-checked · standard axioms only",
+  "caption": "Proved · 16 theorems in QWS.lean",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/04-sixteen-theorems.jpg",
+  "detail": "kernel-checked · standard axioms only.",
+  "notes": [
+   "square: wen-media-f/qws/proved/04-sixteen-theorems-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proved/05-nothing-to-trust.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "Wen, the enchantress with her staff, the boy and Maki Tao fly along blue ribbons on a white sky, a saucer and a starship behind them.",
+  "note": "the proof in your browser: SHA-256 D, only 64/64 passes",
+  "caption": "Proved · Nothing to trust, everything to check",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/05-nothing-to-trust.jpg",
+  "detail": "the proof in your browser: SHA-256 D, only 64/64 passes.",
+  "notes": [
+   "square: wen-media-f/qws/proved/05-nothing-to-trust-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
+  "file": "wen-media-f/qws/proved/06-checked-from-outside.jpg",
+  "link": "posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html",
+  "series": "Quantum Wen Save",
+  "alt": "A glowing portal spirals in a waterfall jungle; the enchantress, Wen, a panda, a lion cub and the boy float around it.",
+  "note": "Dec 20: an outside AI checked both claims against the records",
+  "caption": "Proved · Checked from outside, not trusted",
+  "keywords": [
+   "Wen",
+   "Quantum Wen Save",
+   "post-quantum",
+   "SHA-256",
+   "Falcon-512",
+   "Solana",
+   "Wen Almanac",
+   "AI art"
+  ],
+  "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
+  "card": "wen-media-f/qws/proved/06-checked-from-outside.jpg",
+  "detail": "Dec 20: an outside AI checked both claims against the records.",
+  "notes": [
+   "square: wen-media-f/qws/proved/06-checked-from-outside-sq.jpg"
+  ],
+  "how": "lab/live/qws-proof-live.html"
+ },
+ {
   "file": "wen-media-f/silence/01-silence.jpg",
   "link": "posts/silence-a-pause-to-grow-oxygen-where-there-is-none.html",
   "series": "Quantum Wen Save",
