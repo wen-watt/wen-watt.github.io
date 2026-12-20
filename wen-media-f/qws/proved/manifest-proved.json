@@ -1,0 +1,83 @@
+[
+ {
+  "nn": "01",
+  "file": "wen-media-f/qws/proved/01-registry-64.jpg",
+  "square": "wen-media-f/qws/proved/01-registry-64-sq.jpg",
+  "title": "The registry: 64 slots, each used once",
+  "subtitle": "replay refused (0x1) · epoch 0 → 22 → 44 → 64 → FULL → new",
+  "body": "Devnet program 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+  "chips": [
+   "Nullifier: SHA-256 · deterministic",
+   "Second use: 0x1 · REFUSED"
+  ],
+  "base_image": "b_making_next_world_wi.webp",
+  "alt": "Wen the astronaut cat floats among swirling galaxies with a lion, a fox, an elephant and a panda around a ringed planet over a glowing grid."
+ },
+ {
+  "nn": "02",
+  "file": "wen-media-f/qws/proved/02-b-equals-22.jpg",
+  "square": "wen-media-f/qws/proved/02-b-equals-22-sq.jpg",
+  "title": "B = min(22, 761, 64) = 22",
+  "subtitle": "bytes, compute, trace: the smallest limit wins",
+  "body": "Lean: batch_bound · size_22 · refuses_23",
+  "chips": [
+   "Bytes: 198 + 46·22 = 1,210 ≤ 1,232",
+   "Time per proof: 400 / 22 ≈ 18.18 ms"
+  ],
+  "base_image": "a_making_next_with_gro.webp",
+  "alt": "The enchantress raises her staff by a waterfall jungle; Wen and a panda in bubble helmets float below, a blue giraffe and a whale in the sky."
+ },
+ {
+  "nn": "03",
+  "file": "wen-media-f/qws/proved/03-falcon-measured.jpg",
+  "square": "wen-media-f/qws/proved/03-falcon-measured-sq.jpg",
+  "title": "Falcon-512: measured, not assumed",
+  "subtitle": "611,462 · 611,730 · 611,378 · 611,570 CU over 4 runs",
+  "body": "Devnet program 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+  "chips": [
+   "Signature: 666 B",
+   "Public key: 897 B"
+  ],
+  "base_image": "a_next_world_with_craz.webp",
+  "alt": "Wen and a panda in bubble helmets float through a waterfall jungle; the enchantress, a glowing giraffe, a whale and a starship around them."
+ },
+ {
+  "nn": "04",
+  "file": "wen-media-f/qws/proved/04-sixteen-theorems.jpg",
+  "square": "wen-media-f/qws/proved/04-sixteen-theorems-sq.jpg",
+  "title": "16 theorems in QWS.lean",
+  "subtitle": "kernel-checked · standard axioms only",
+  "body": "Nullifier: no_replay · never_evict · capture · fill_cycle",
+  "chips": [
+   "NN theorems: 3 · no axioms",
+   "Batch: batch_bound · size_22 · refuses_23"
+  ],
+  "base_image": "a_making_next_world_wi.webp",
+  "alt": "A crowded waterfall jungle: the enchantress, Wen, a panda, a lion cub, an elephant, the boy and Maki Tao tumbling through the air."
+ },
+ {
+  "nn": "05",
+  "file": "wen-media-f/qws/proved/05-nothing-to-trust.jpg",
+  "square": "wen-media-f/qws/proved/05-nothing-to-trust-sq.jpg",
+  "title": "Nothing to trust, everything to check",
+  "subtitle": "the proof in your browser: SHA-256 D, only 64/64 passes",
+  "body": "",
+  "chips": [
+   "Signed = arrived: 64/64 · ACCEPTED",
+   "One bit changed: code 4 · REFUSED"
+  ],
+  "base_image": "a_Everything_turned_wh.webp",
+  "alt": "Wen, the enchantress with her staff, the boy and Maki Tao fly along blue ribbons on a white sky, a saucer and a starship behind them."
+ },
+ {
+  "nn": "06",
+  "file": "wen-media-f/qws/proved/06-checked-from-outside.jpg",
+  "square": "wen-media-f/qws/proved/06-checked-from-outside-sq.jpg",
+  "title": "Checked from outside, not trusted",
+  "subtitle": "Dec 20: an outside AI checked both claims against the records",
+  "body": "Its answer: “Yes to both points.” A checkable public log, not an audited mainnet guarantee.",
+  "chips": [],
+  "base_image": "b_next_world_with_craz.webp",
+  "alt": "A glowing portal spirals in a waterfall jungle; the enchantress, Wen, a panda, a lion cub and the boy float around it."
+ }
+]
