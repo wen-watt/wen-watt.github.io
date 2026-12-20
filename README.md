@@ -41,6 +41,20 @@ QWS does not ask to be trusted. Four constants replace trust; each can be read b
 
 More: [QWS · Trust to trust](https://wen-watt.github.io/lab/qws.html#qws-trust) · [Trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model) · devnet only, not audited.
 
+## What we added this week (December 15–20, 2026)
+
+| Area | What was added | Where |
+|---|---|---|
+| Live proof | SHA-256 D recomputed in the browser: 64/64 in, 3/64 code 4; batch constant 22; trust to trust; FAQ "Solana check" | [qws-proof-live](https://wen-watt.github.io/lab/live/qws-proof-live.html) |
+| Post | Nothing to Trust, Everything to Check, with a conclusion on AI and cyber debt | [post](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html) |
+| Proved, six marks | registry 64 · B = 22 · Falcon-512 measured · 16 theorems · 64/64 · outside check; five new FAQ entries | [cards](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html#proved) · `wen-media-f/qws/proved/` |
+| Outside check | Grok asked to check, not trust: records and page code match both claims; verbatim text kept; RPC command to check without an explorer | [answers](https://wen-watt.github.io/sources.html#ext-grok-check) · `lab/code/qws/reviews/` |
+| Trust to trust | four constants replace trust, on QWS, Trust chain, README and llms | [trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model) |
+| Media | key-screen cuts (post / X / Behance), Silence has its own image | `wen-media-f/qws/cuts/` · `wen-media-f/silence/` |
+| Articles | No. 16 and No. 17 on dev.to and Hashnode | [sources](https://wen-watt.github.io/sources.html#pub16) |
+| Policy | AI policy: learn from WEN, do not clone it | [AI-POLICY.md](AI-POLICY.md) |
+| Site | footer: seven key sections, QWS first | [home](https://wen-watt.github.io/) |
+
 ## What we added this week (December 8–14, 2026)
 
 | Area | What was added | Where |
