@@ -5,6 +5,8 @@
 - Post (2026-12-19): Nothing to Trust, Everything to Check: The Proof in Your Browser. WEN · nothing to trust, everything to check. Digest D compared digit by digit: 64/64 accepted; one bit changed 3/64, swap, extra proof and other epoch 4/64, all code 4. Live page: https://wen-watt.github.io/lab/live/qws-proof-live.html · https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html
 - Articles No. 16 (2026-12-20): dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 
+- Conclusion (2026-12-20): AI, cyber debt and a right that keeps itself. Cyber debt is key debt; no key (Authority: none), refusal before the write, rights that keep themselves, zero as ground. https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html#ai-cyber-debt
+
 ## Trust to trust: the QWS check model (2026-12-19)
 
 QWS does not ask to be trusted; four constants replace trust. Checkers: your browser (https://wen-watt.github.io/lab/live/qws-proof-live.html) and the Solana devnet program (Custom 4 on any mismatch, https://wen-watt.github.io/sources.html#sa-pq3-changed). Pages: https://wen-watt.github.io/lab/qws.html#qws-trust · https://wen-watt.github.io/lab/trust.html#qws-trust-model
