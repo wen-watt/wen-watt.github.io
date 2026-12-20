@@ -1,0 +1,20 @@
+[
+ {
+  "file": "01-grok-check-question-and-answer.jpg",
+  "alt": "Grok Conversation, Verify SHA-256 Proof and Devnet Custom 4: our two questions, the short answer that the published records and page source are consistent with both claims, and point 1: yes, the live page recomputes SHA-256 D in the browser and only 64 of 64 passes.",
+  "width": 1766,
+  "height": 1588
+ },
+ {
+  "file": "02-grok-check-devnet-records.jpg",
+  "alt": "Grok Conversation, point 2: yes, according to the published run record; a table of three devnet signatures (one changed proof, 17 unsigned proofs, signed batch of 17), and both programs recorded with authority: none.",
+  "width": 1928,
+  "height": 1560
+ },
+ {
+  "file": "03-grok-check-caveats-and-bottom-line.jpg",
+  "alt": "Grok Conversation, caveats and bottom line: devnet only, not audited, educational; the solana program show commands to re-check; the records and live-page code match the two claims; 48 sources.",
+  "width": 1874,
+  "height": 1338
+ }
+]
