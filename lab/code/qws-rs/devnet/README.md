@@ -30,3 +30,32 @@ solana program show <id>     # Authority: none
 ```
 
 Our run: QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C`, qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG`, both `Authority: none`; every signature in [`pq3-devnet-keeper.json`](pq3-devnet-keeper.json). Spec: [`QWS-004`](../../qws/specs/QWS-004-pq-batch-binding.md).
+
+## PQ-5: ML-DSA-44 with a prepared key (path A)
+
+Same batch rule as PQ-3, but the seal is ML-DSA-44. Its public key is prepared once into a 20,544-byte account (Blueshift `solana-ml-dsa`, MIT), so the VM never expands the matrix on its stack. QWS-001 is the program already locked on devnet; the run uses a new registry and a new verifier program, `qws-pq-mldsa`.
+
+```bash
+# 0. free devnet SOL for the one-time key (about 1.5 SOL for deploy + accounts)
+solana config set --url https://api.devnet.solana.com --keypair ~/.config/solana/qws-devnet.json
+solana airdrop 2
+
+# 1. build and test (the verifier crate uses Rust edition 2024: if build-sbf refuses it, update the Solana tools first)
+cd lab/code/qws-rs/qws-pq-mldsa && cargo test --release && cargo build-sbf && cd ..
+
+# 2. deploy the new verifier (QWS-001 stays as it is)
+solana program deploy qws-pq-mldsa/target/deploy/qws_pq_mldsa.so --program-id qws-pq-mldsa/target/deploy/qws_pq_mldsa-keypair.json
+
+# 3. local account keys, then a fresh ML-DSA-44 key signs D once (its secret is dropped)
+cd .. && npx tsx qws-rs/devnet/pq5.ts prepare
+#    run the printed line in qws-rs/qws-pq-mldsa: QWS_PROGRAM=.. QWS_MINT=.. QWS_REG=.. cargo test --release devnet_fixture -- --ignored
+
+# 4. run: write key and signature, prepare the key (4 tx), three refusals (Custom 4, registry unchanged), the signed batch of 17
+npx tsx qws-rs/devnet/pq5.ts run
+
+# 5. lock it
+solana program set-upgrade-authority <qws-pq-mldsa id> --final
+solana program show <qws-pq-mldsa id>     # Authority: none
+```
+
+Send back `pq5-devnet.json` and the `program show` output; they are kept as `pq5-devnet-keeper.json`. Spec: [`QWS-005`](../../qws/specs/QWS-005-mldsa44-path-a.md).
