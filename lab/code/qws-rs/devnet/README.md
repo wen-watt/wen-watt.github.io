@@ -1,4 +1,85 @@
-# QWS on devnet: build, deploy, run, lock, check
+# QWS on devnet: the result, what each part means, and how to repeat it
+
+**Quantum Wen Save (QWS) is WEN's open specification for one-time records on Solana.** A receipt, a warranty or a pass is written once, sealed by a post-quantum key, and nobody holds a key that could change the rule.
+
+**Why WEN.** WEN has had no mint key and no freeze key since its launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record. The runs below use a test mint. The WEN token on mainnet (`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`) is not changed by them.
+
+Devnet only, not audited. **WEN · nothing to trust, everything to check.**
+
+## The result at a glance
+
+A multisig app such as Squads shows an approval: who signed, and how many of the signers. QWS shows a record: what was written, which key sealed it, and what was refused. A parallel of form only; Squads' result is on mainnet and is theirs, ours is on devnet.
+
+| QWS batch, December 21, 2026 | Falcon-512 | ML-DSA-44 |
+|---|---|---|
+| Status | ✅ recorded | ✅ recorded |
+| Records written | 17 of 17 | 17 of 17 |
+| Key | ✅ pinned to its registry | ✅ pinned to its registry |
+| Cost of the whole transaction | **223,143 CU**, 1,230 bytes | **319,121 CU**, 1,230 bytes |
+| Bad attempts refused | **11 of 11** | **11 of 11** |
+| Registry before → after refusals → after the batch → at the end | 0 → 0 → 17 → 17 | 0 → 0 → 17 → 17 |
+| Who can change the rule | nobody (Authority: none) | nobody (Authority: none) |
+
+Every transaction is in [`pq6-devnet-keeper.json`](pq6-devnet-keeper.json).
+
+## The technologies, decoded
+
+| Term | In plain words | What it does in QWS | What we recorded |
+|---|---|---|---|
+| **QWS-001** (nullifier registry) | a list of used tickets | writes each record once; a second use is refused | locked on devnet since Dec 14 |
+| **UseProof** | punching one ticket | one instruction writes one record | 17 in one transaction |
+| **Digest D** (SHA-256) | a fingerprint of the whole box | covers program, mint, registry, epoch, count and every record in order | one changed bit gives another D |
+| **Falcon-512** (FN-DSA) | a compact post-quantum signature | seals D | 666-byte signature, 223,143 CU for the batch |
+| **ML-DSA-44** (FIPS 204) | the NIST standard post-quantum signature | seals the same D under the same rule | 2,420-byte signature, 319,121 CU for the batch |
+| **Prepared key** | heavy work done once | the key is expanded into an account, and later checks only read it | Falcon 1,024 bytes; ML-DSA 20,544 bytes, 4 transactions, 1,086,898 CU in PQ-5 |
+| **Key pin** | one stamp registered to one box | ties one key to one registry, once, with the registry's own signature | 14,316 CU and 22,502 CU |
+| **CU** (compute units) | the work Solana counts | shows what a check costs in work, not in money | limit 1,400,000 per transaction |
+| **Batch constant B** | how many records fit | set by transaction size and instruction count, not by our choice | 17 here; 22 without a seal; 61 at 8,192 bytes |
+| **Lean 4** | a proof checked by a machine | proves the batch binding and the pin in a model, with named assumptions | 30 theorems, standard axioms only |
+| **Verifiable build** | a recipe anyone can repeat | the bytes on chain equal the bytes of the public build | `1d9f6df9…b396` |
+| **Authority: none** | no master key | nobody can change a program after it is locked, including us | every QWS program here |
+
+The Falcon-512 and ML-DSA-44 verifiers in PQ-5 and PQ-6 are Blueshift's open work (MIT). The binding, the pin and the registry are QWS.
+
+## The checks, decoded
+
+Each was sent to devnet once per seal. The program refused all 22, and the registry did not change.
+
+| What was tried | Code | Meaning | What it protects |
+|---|---|---|---|
+| one record changed | 4 | the seal does not cover this batch | the text of a record |
+| two records swapped | 4 | same | the order |
+| one record dropped | 4 | same | the count |
+| another epoch | 4 | same | the time frame |
+| 17 records the key never signed | 4 | same | the origin |
+| no key pinned yet | 0x40 | the registry has no key | a registry before setup |
+| a valid seal by another key | 0x40 | not the registry's key | who may seal |
+| the pinned key account rewritten | 0x40 | the key bytes changed | the key itself |
+| a pin without the registry's signature | 0x45 | the registry did not agree | who may set the key |
+| a second pin | 0x44 | a pin is never replaced | the key for good |
+| the same batch again | 1 | REPLAY: already used | "used once, used forever" |
+
+## Who checked what
+
+| Check | Result | Limit |
+|---|---|---|
+| Record tests (`node --test`) | pages and records say the same numbers | they compare, they do not attack |
+| Host stress test | ML-DSA-44: 1 accepted, 9,180 refused; Falcon-512: 1 accepted, 5,153 refused | off chain |
+| Solana VM in CI, three runs | ML-DSA-44 at 49 records: 401,775 CU each time | a local VM |
+| Verifiable build | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`: hash on chain = hash of the build | same code, not safe code |
+| Outside AI, record check (Dec 22) | 17 of 17 claims matched the records | not an audit |
+
+**Still open:** whether QWS-001 itself requires the seal ([REVIEW.md](../../REVIEW.md)); the 22 refusals repeated on `6nit2t…`; a review by people outside the project. Mainnet waits for all three.
+
+---
+
+# How to repeat it
+
+Paths are written for `wen-watt/wen-watt.github.io`. In [`wen-watt/qws`](https://github.com/wen-watt/qws) leave out `lab/code/`.
+
+## PQ-3: Falcon-512 over one batch (December 14)
+
+**For QWS:** the first post-quantum seal over a batch on devnet: 17 records, 657,980 CU. **For WEN:** the first two programs of the specification locked with no key, like the mint itself.
 
 Anyone can repeat the PQ-3 run. Devnet only; `pq3.ts` refuses any other network. Use a one-time CLI key: never import a wallet you use for real value, never share a seed phrase.
 
@@ -32,6 +113,8 @@ solana program show <id>     # Authority: none
 Our run: QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C`, qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG`, both `Authority: none`; every signature in [`pq3-devnet-keeper.json`](pq3-devnet-keeper.json). Spec: [`QWS-004`](../../qws/specs/QWS-004-pq-batch-binding.md).
 
 ## PQ-5: ML-DSA-44 with a prepared key (path A)
+
+**For QWS:** the second lattice under the same rule. **For WEN:** the seal can be replaced, the rule stays.
 
 Same batch rule as PQ-3, but the seal is ML-DSA-44. Its public key is prepared once into a 20,544-byte account (Blueshift `solana-ml-dsa`, MIT), so the VM never expands the matrix on its stack. QWS-001 is the program already locked on devnet; the run uses a new registry and a new verifier program, `qws-pq-mldsa`.
 
@@ -73,6 +156,8 @@ Program `qws-pq-mldsa` `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k`: Authority
 
 ## PQ-6: one program, two prepared seals, the key pinned, S1 on chain (QWS-006)
 
+**For QWS:** both seals like for like, and each registry with its own key. **For WEN:** the full set in one place: written once, sealed, pinned, refused by name, no key behind it. ("S1" is our name for the set of refusals decoded above.)
+
 `qws-pq-seal` checks a prepared Falcon-512 (Blueshift `solana-falcon512`) or a prepared ML-DSA-44 (Blueshift `solana-ml-dsa`) over D. Each key is pinned to its own registry, once, with the registry's signature. QWS-001 stays the locked program. Two new registries are used: one per seal.
 
 ```bash
@@ -99,3 +184,17 @@ solana program show <qws-pq-seal id>
 | registry | 0 → 0 → 17 → 17 | 0 → 0 → 17 → 17 |
 
 S1 on devnet: 22 of 22 refusals with the expected code. Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`; registries Falcon `AV7ek3YAq7J47xuu87rj518eEU9ZBipzi2UPATBmFRY5`, ML-DSA `Dh8VFWEKhrEgWZqwWeJJdLigjoFDsK5neQEcrBeXrPVx`. Check: `node --test lab/code/qws/pq6-record.test.mjs`.
+
+### The same suite on the program from the verifiable build
+
+`6nit2t…` is already deployed and locked, so nothing is built or deployed. `QWS_SEAL` makes fresh registries and accounts and writes its own file.
+
+```bash
+cd lab/code && npm install
+export QWS_SEAL=6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni
+npx tsx qws-rs/devnet/pq6.ts prepare
+#    run the printed line in qws-rs/qws-pq-seal
+npx tsx qws-rs/devnet/pq6.ts run      # writes qws-rs/devnet/pq6-devnet-6nit2t.json
+```
+
+Not recorded yet.
