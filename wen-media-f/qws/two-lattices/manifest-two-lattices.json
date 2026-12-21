@@ -4,44 +4,89 @@
   "file": "wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg",
   "square": "wen-media-f/qws/two-lattices/01-one-rule-two-lattices-sq.jpg",
   "title": "One rule, two lattices, one batch of 17",
-  "alt": "A dark card with four horizontal bars: naive ML-DSA-44 fails at 1,400,000 CU in red, Falcon-512 signed batch 657,980 CU in blue, ML-DSA-44 with a prepared key 306,660 CU in green, one-time key preparation 1,086,898 CU in grey.",
+  "alt": "The chart \"One rule, two lattices, one batch of 17\" on a glowing glass screen; to its left the enchantress raises her staff and Wen in his spacesuit floats through a swirl of violet and teal light.",
   "width": 1600,
-  "height": 900
+  "height": 900,
+  "art": "Art of Wen background by the keeper; chart by QWS"
  },
  {
   "nn": "02",
   "file": "wen-media-f/qws/two-lattices/02-code-4-nothing-written.jpg",
   "square": "wen-media-f/qws/two-lattices/02-code-4-nothing-written-sq.jpg",
   "title": "Code 4. Nothing written.",
-  "alt": "A dark card with four rows: one proof changed, two proofs swapped and 17 unsigned proofs each refused with Custom 4 in red at about 306,000 CU; the signed batch of 17 ok at 306,660 CU in green; below, registry 0 to 0, then 0 to 17.",
+  "alt": "The table \"Code 4. Nothing written.\" on a glowing glass screen; Wen floats on the left beneath a neon WEN title, small green creatures riding beams of light below.",
   "width": 1600,
-  "height": 900
+  "height": 900,
+  "art": "Art of Wen background by the keeper; chart by QWS"
  },
  {
   "nn": "03",
   "file": "wen-media-f/qws/two-lattices/03-the-shor-chain.jpg",
   "square": "wen-media-f/qws/two-lattices/03-the-shor-chain-sq.jpg",
   "title": "What Shor divides: protection, not price",
-  "alt": "A dark timeline card with six dated points: 1994 Shor, 2013 Android SecureRandom, January 2024 WEN with no mint or freeze key, August 2024 NIST FIPS 204, December 14 2026 Falcon-512 on devnet, December 21 2026 ML-DSA-44 on devnet; on the right: Breaks, Stands, No date.",
+  "alt": "The timeline \"What Shor divides: protection, not price\" on a glowing glass screen; the enchantress with her staff and Wen fly through crystals and rainbow light on the left.",
   "width": 1600,
-  "height": 900
+  "height": 900,
+  "art": "Art of Wen background by the keeper; chart by QWS"
  },
  {
   "nn": "04",
   "file": "wen-media-f/qws/two-lattices/04-the-binding-proved.jpg",
   "square": "wen-media-f/qws/two-lattices/04-the-binding-proved-sq.jpg",
   "title": "The binding, proved",
-  "alt": "A dark card listing Lean theorem names in green monospace beside plain-English meanings: binding, other_refused, code4, nothing_written, swap and change differ, batch_never_evict, devnet 0 to 17 and replay, pin_binds and unpinned_refused; a gold line names the two assumptions.",
+  "alt": "The theorem list \"The binding, proved\" on a glowing glass screen; Maki Tao the pink robot cat flies beside a large starship among floating crystals. The list now ends with pin_binds and unpinned_refused, 14 theorems.",
   "width": 1600,
-  "height": 900
+  "height": 900,
+  "art": "Art of Wen background by the keeper; chart by QWS"
  },
  {
   "nn": "05",
   "file": "wen-media-f/qws/two-lattices/05-one-accepted.jpg",
   "square": "wen-media-f/qws/two-lattices/05-one-accepted-sq.jpg",
   "title": "1 accepted. 9,180 refused.",
-  "alt": "A dark card with seven red bars of forged inputs, from 4,352 single-bit changes to 21 prepared-key changes, all refused; a gold line adds 64 other keys refused and the command to run the test.",
+  "alt": "The chart \"1 accepted. 9,180 refused.\" on a glowing glass screen; Wen floats with two small green creatures under a neon WEN title and violet lightning.",
   "width": 1600,
-  "height": 900
+  "height": 900,
+  "art": "Art of Wen background by the keeper; chart by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/two-lattices/06-two-prepared-seals.jpg",
+  "square": "wen-media-f/qws/two-lattices/06-two-prepared-seals-sq.jpg",
+  "title": "Two prepared seals, one rule",
+  "alt": "Wen in his spacesuit, the enchantress with her staff, the boy in golden armour and Maki Tao the pink robot cat run along a glowing road under Jupiter, a galaxy, a blazing sun and a starship; the words NEXT WORLD in the sky. Caption band: Two prepared seals, one rule; Falcon-512 223,143 CU, ML-DSA-44 319,121 CU, 22 of 22 refusals.",
+  "width": 1600,
+  "height": 900,
+  "nn": "06",
+  "art": "Art of Wen by the keeper; caption band by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/two-lattices/07-falcon-prepared.jpg",
+  "square": "wen-media-f/qws/two-lattices/07-falcon-prepared-sq.jpg",
+  "title": "Falcon-512, prepared key",
+  "alt": "A neon WEN title glows over a burst of white and violet light; the enchantress with her staff, Wen in his spacesuit, the boy in golden armour and Maki Tao fly toward a starship marked SOLANA beside a dark vortex. Caption band: Falcon-512, prepared key; Blueshift solana-falcon512, 1,024-byte key, 17 proofs sealed in 223,143 CU.",
+  "width": 1600,
+  "height": 900,
+  "nn": "07",
+  "art": "Art of Wen by the keeper; caption band by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/two-lattices/08-key-pin.jpg",
+  "square": "wen-media-f/qws/two-lattices/08-key-pin-sq.jpg",
+  "title": "One key per registry",
+  "alt": "A wide panorama: the enchantress raises her staff, Wen, the boy in golden armour and Maki Tao race forward under Jupiter, a bright sun and a small starship. Caption band: One key per registry; a second pin 0x44, any other key 0x40.",
+  "width": 1600,
+  "height": 686,
+  "nn": "08",
+  "art": "Art of Wen by the keeper; caption band by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/two-lattices/09-s1-on-devnet.jpg",
+  "square": "wen-media-f/qws/two-lattices/09-s1-on-devnet-sq.jpg",
+  "title": "22 of 22 refused by code",
+  "alt": "A wide burst of white and violet light; the enchantress, Wen, the boy and Maki Tao fly toward it beside a starship. Caption band: 22 of 22 refused by code; registries 0 to 0 to 17 to 17.",
+  "width": 1600,
+  "height": 686,
+  "nn": "09",
+  "art": "Art of Wen by the keeper; caption band by QWS"
  }
 ]

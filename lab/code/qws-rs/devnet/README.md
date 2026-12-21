@@ -86,3 +86,16 @@ solana program show <qws-pq-seal id>
 ```
 
 `run` makes the accounts, prepares both ML-DSA keys (4 transactions each) and pins each key to its registry. For each seal it then sends 11 refusals, each with its expected code, and the signed batch of 17. It writes `pq6-devnet.json`, which is kept as `pq6-devnet-keeper.json`. The run is one-shot: a pin cannot be made twice, so a second run needs new registries (delete `local/pq6-registry-*.json`).
+
+### Result, December 21, 2026 (recorded in [`pq6-devnet-keeper.json`](pq6-devnet-keeper.json))
+
+| | Falcon-512, prepared | ML-DSA-44, prepared |
+|---|---|---|
+| batch of 17 + seal, 1,230 bytes | **223,143 CU** | **319,121 CU** |
+| pin, once per registry | 14,316 CU | 22,502 CU |
+| forged batches (5 kinds) | code 4, 209,792–222,428 CU | code 4, 315,705–318,451 CU |
+| no pin · unpinned key · rewritten key | 0x40 ×3 | 0x40 ×3 |
+| pin unsigned · second pin · replay | 0x45 · 0x44 · 1 | 0x45 · 0x44 · 1 |
+| registry | 0 → 0 → 17 → 17 | 0 → 0 → 17 → 17 |
+
+S1 on devnet: 22 of 22 refusals with the expected code. Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`; registries Falcon `AV7ek3YAq7J47xuu87rj518eEU9ZBipzi2UPATBmFRY5`, ML-DSA `Dh8VFWEKhrEgWZqwWeJJdLigjoFDsK5neQEcrBeXrPVx`. Check: `node --test lab/code/qws/pq6-record.test.mjs`.
