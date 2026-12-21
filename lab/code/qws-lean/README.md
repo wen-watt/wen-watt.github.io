@@ -43,16 +43,18 @@ Built with Lean 4.36.0 on 2026-12-21 (Linux); `bash check.sh` passes: standard a
 The model mirrors `qws/batch-constant.mjs` and `qws/nullifier.mjs`; the program itself is tested in LiteSVM (30/30).
 Code Apache-2.0. Not audited.
 
-## For reviewers: where this leads (updated 2026-12-11)
+## For reviewers: where this leads (updated 2026-12-21)
 
-The links sent in our applications still land on the same sections; from there the chain continues:
+The links in our three applications (December 11) still land on the same places: this folder, [QWS · Solana and the proof](https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof) and [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq). Each place now opens with this update, so nothing has to be sent again. `QWS.lean` is unchanged and builds as it was sent.
 
-1. **Proved here:** the 16 theorems above, and 14 more in `Binding.lean` (the batch binding and the pinned key).
-2. **NN, the moment of use:** [QWS NN](https://wen-watt.github.io/lab/qws.html#qws-nn), τ = 400 / 22 ≈ 18.18 ms.
-3. **Post-quantum in the Solana VM (measured):** [QWS-NN-2](https://wen-watt.github.io/lab/qws.html#qws-nn-2), Falcon-512 verified in 611,462 and 611,730 CU (records in `../qws-rs/tests-svm/`).
-4. **Roots behind every number:** [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq), code `../qws/self-quantization.mjs`.
-5. **The human second:** [4.13](https://wen-watt.github.io/lab/qws.html#qws-hs), 55 proofs per lane-second, 122.5 with Falcon-512 on every batch.
-6. **The whole model on one page:** [the silence post](https://wen-watt.github.io/posts/silence-a-pause-to-grow-oxygen-where-there-is-none.html#model).
+1. **Proved here:** 30 theorems. The 16 in `QWS.lean` are unchanged. `Binding.lean` adds 14: the batch binding (`binding`, `code4`, `nothing_written`) and the pinned key (`pin_binds`, `unpinned_refused`, `pin_once`). Standard axioms only; every pull request rebuilds them (`.github/workflows/qws-lean.yml`).
+2. **On a real network, Falcon-512 (PQ-3, Dec 14):** 17 proofs and one seal in one transaction, 657,980 CU, forgeries refused with code 4; both programs locked. [Zero keys on devnet](https://wen-watt.github.io/lab/qws.html#qws-devnet).
+3. **On a real network, ML-DSA-44 (PQ-5, Dec 21):** the naive path fails at 1,400,000 CU; with a prepared key, 306,660 CU; refusals code 4; locked. [PQ-5](https://wen-watt.github.io/lab/qws.html#qws-pq5) · record `../qws-rs/devnet/pq5-devnet-keeper.json`.
+4. **Stress (S1):** 1 accepted, 9,180 refused (ML-DSA) and 5,153 refused (Falcon) on the host.
+5. **PQ-6, one program for what was left:** prepared Falcon-512 next to prepared ML-DSA-44, a key pinned to its registry, error codes in their own range, B = 61 at 8,192 bytes. [PQ-6](https://wen-watt.github.io/lab/qws.html#qws-pq6) · spec `../qws/specs/QWS-006-pq-seal.md`. The devnet run is in progress.
+6. **NN, the moment of use:** [QWS NN](https://wen-watt.github.io/lab/qws.html#qws-nn), τ = 400 / 22 ≈ 18.18 ms.
+7. **Roots behind every number:** [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq), code `../qws/self-quantization.mjs`.
+8. **The whole road in one post:** [One Seal, Two Lattices](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html).
 
 ### Candidate theorems (not yet in `QWS.lean`)
 
