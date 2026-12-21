@@ -81,6 +81,18 @@ const regInfo = await conn.getAccountInfo(reg.publicKey);
 if (regInfo && regInfo.data.subarray(0, 4).toString() !== 'QWS1')
   await send('init registry', [new TransactionInstruction({ programId: QWS, keys: [{ pubkey: reg.publicKey, isSigner: false, isWritable: true }, { pubkey: MINT, isSigner: false, isWritable: false }], data: Buffer.concat([Buffer.from([0]), u32(64)]) })], []);
 
+// 1b. the NAIVE path, for the record: the same ML-DSA-44 key and signature checked by scheme 2 of the locked
+// qws-pq-verify (RustCrypto ml-dsa, compact key expanded on the VM stack). Expected to FAIL on chain; the error is the evidence.
+const PQV = new PublicKey('55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG');
+const nKey = local('pq5-naive-key'), nSig = local('pq5-naive-sig');
+const writeTo = async (name: string, kp: Keypair, bytes: Buffer) => {
+  for (let o = 0; o < bytes.length; o += 800)
+    await send(`write ${name} @${o}`, [new TransactionInstruction({ programId: PQV, keys: [{ pubkey: kp.publicKey, isSigner: true, isWritable: true }], data: Buffer.concat([Buffer.from([5]), u32(o), bytes.subarray(o, o + 800)]) })], [kp]);
+};
+await create('naive key account (qws-pq-verify)', nKey, pk.length, PQV); await writeTo('naive key', nKey, pk);
+await create('naive signature account (qws-pq-verify)', nSig, sig.length, PQV); await writeTo('naive signature', nSig, sig);
+const naive = await send('naive ML-DSA-44 (compact key, scheme 2, locked qws-pq-verify)', [...budget(1_400_000), new TransactionInstruction({ programId: PQV, keys: [{ pubkey: nKey.publicKey, isSigner: false, isWritable: false }, { pubkey: nSig.publicKey, isSigner: false, isWritable: false }], data: Buffer.concat([Buffer.from([2]), Buffer.from(fx.digest, 'hex')]) })], [], true);
+
 // 2. prepare the key once: four transactions of five polynomials (≈57K CU each, Blueshift's figure)
 const prepIx = (a: number, b: number) => new TransactionInstruction({ programId: PQ, keys: [{ pubkey: prepAcc.publicKey, isSigner: true, isWritable: true }, { pubkey: rawAcc.publicKey, isSigner: false, isWritable: false }], data: Buffer.from([6, a, b]) });
 for (const [a, b] of [[0, 4], [5, 9], [10, 14], [15, 19]]) await send(`prepare polynomials ${a}..${b}`, [...budget(1_400_000), prepIx(a, b)], [prepAcc]);
@@ -104,7 +116,7 @@ console.log(`registry after refusals: ${c1} proofs (was ${c0}) -> ${c1 === c0 ? 
 const ok = c0 === 0 ? await send(`batch of ${fx.k} + ML-DSA-44 check in one transaction`, [...budget(1_400_000), ...batch, check], []) : (console.log('batch already recorded earlier: skipped'), null);
 const c2 = await count();
 console.log(`registry after the batch: ${c2} proofs`);
-Object.assign(out, { registryBefore: c0, registryAfterRefusals: c1, registryAfterBatch: c2, refusalCodes: [t1.err, t2.err, t3.err], batch: ok });
+Object.assign(out, { registryBefore: c0, registryAfterRefusals: c1, registryAfterBatch: c2, refusalCodes: [t1.err, t2.err, t3.err], naive, batch: ok });
 writeFileSync(here('./pq5-devnet.json'), JSON.stringify(out, null, 2));
 console.log('wrote qws-rs/devnet/pq5-devnet.json');
 console.log(`\nLock it (no upgrade key left): solana program set-upgrade-authority ${PQ.toBase58()} --final\nThen: solana program show ${PQ.toBase58()}   # Authority: none`);
