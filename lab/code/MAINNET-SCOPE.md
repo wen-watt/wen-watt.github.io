@@ -21,6 +21,8 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] The binding and the pin proved in Lean (30 theorems, standard axioms only).
 - [x] Devnet program locked (Authority: none).
 - [x] Verifiable build, and a deployment from it (Dec 21): qws-pq-seal `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet; the on-chain hash equals the build hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396` (solana-verify, `--arch v3`; the same bytes from cargo-build-sbf in CI); locked, Authority: none. Record `qws-rs/devnet/pq6-verified-deploy.json`. The first build (`a6050681…`, SBPFv0) was refused by devnet at deploy and never deployed.
+- [ ] Settle the open question on invariant 1: does QWS-001 itself require the seal? ([REVIEW.md](REVIEW.md), December 22, 2026.) Until then, "exactly what was sealed" is a statement about transactions that include the check.
+- [ ] The recorded PQ-6 suite repeated on `6nit2t…`, the program from the verifiable build.
 - [ ] Outside review of the programs ([REVIEW.md](REVIEW.md)).
 - [x] This page.
 - [x] ⟂ The owner's explicit yes: given on 2026-12-21, on one condition: the mainnet deployment comes only after the outside review above.
