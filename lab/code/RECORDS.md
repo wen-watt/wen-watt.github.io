@@ -784,6 +784,53 @@ Source: `qws-rs/devnet/pq6-devnet-keeper.json` · raw: https://raw.githubusercon
 }
 ```
 
+## PQ-6 · deployed from the verifiable build (Dec 21)
+Source: `qws-rs/devnet/pq6-verified-deploy.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/devnet/pq6-verified-deploy.json
+```json
+{
+ "what": "qws-pq-seal redeployed on Solana devnet from the CI verifiable build; the on-chain executable hash equals the build hash; then locked.",
+ "date": "2026-12-21",
+ "cluster": "devnet",
+ "program": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+ "programdata": "E2FTMg8rzureMw8EDo2ox9C2JceY7w44ymNUXNvZVeZ9",
+ "deploy_signature": "4eTxB2NjrEbe34eJQ3tvcMbcZpKJFuoeh9qbwEBv3a5rBMxr1YUnx4dAoRX5hViN3UJhtMmZ2pXSFSriheprnddM",
+ "last_deployed_slot": 535618904,
+ "data_length": 375856,
+ "authority": "none",
+ "buffers_left": 0,
+ "sbpf_e_flags": "03000000",
+ "hash": {
+  "verifiable_build": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396",
+  "ci_cargo_build_sbf": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396",
+  "keeper_file_before_deploy": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396",
+  "on_chain": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396"
+ },
+ "build": {
+  "repo": "wen-watt/qws",
+  "workflow": ".github/workflows/measure.yml, job verifiable",
+  "run": 50880090662,
+  "tool": "solana-verify build --library-name qws_pq_seal --arch v3 (image pinned by [workspace.metadata.cli] solana = 4.3.0)"
+ },
+ "earlier_attempt": {
+  "hash": "a6050681fa6414fdce21b4fda1e964ab76c501a2f5ad7d231c010cd62c3947f3",
+  "sbpf_e_flags": "00000000",
+  "result": "refused at deploy: InvalidAccountData (devnet no longer takes SBPFv0); buffer closed, nothing deployed",
+  "fix": "build for SBPFv3 (--arch v3); CI now fails unless e_flags = 03000000"
+ },
+ "older_program": {
+  "program": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+  "hash": "8d99733f0b3b6b52062c313c6eca2add45f48d8da9eaffb3c2bd110be735b7c7",
+  "note": "keeper build (cargo-build-sbf 4.5.0); it ran the recorded PQ-6 suite (22 of 22) and stays locked"
+ },
+ "commands": [
+  "solana-verify get-executable-hash qws_pq_seal.so",
+  "solana program deploy qws_pq_seal.so --program-id seal-v2-id.json",
+  "solana-verify get-program-hash -u devnet 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+  "solana program set-upgrade-authority 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni --final -u devnet"
+ ]
+}
+```
+
 ## PQ-6 · Solana VM · 17, 49, 61 proofs, three CI runs; verifiable build
 Source: `qws-rs/tests-svm/pq6-vm-ci.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/tests-svm/pq6-vm-ci.json
 ```json
