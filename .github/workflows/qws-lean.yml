@@ -1,0 +1,21 @@
+name: qws-lean
+on:
+  pull_request:
+    paths: ["lab/code/qws-lean/**", ".github/workflows/qws-lean.yml"]
+  push:
+    branches: [main]
+    paths: ["lab/code/qws-lean/**"]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lean 4.36.0 (the version in lean-toolchain)
+        run: |
+          curl -sSL -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Build every theorem, standard axioms only, no sorry
+        run: bash lab/code/qws-lean/check.sh

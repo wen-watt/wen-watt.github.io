@@ -1,5 +1,8 @@
 name = "qws"
-defaultTargets = ["QWS"]
+defaultTargets = ["QWS", "Binding"]
 
 [[lean_lib]]
 name = "QWS"
+
+[[lean_lib]]
+name = "Binding"

@@ -2,6 +2,7 @@
 
 
 
+- Post (2026-12-21): One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet. The same QWS rule on devnet under two post-quantum seals: Falcon-512 657,980 CU (PQ-3) and ML-DSA-44 with a prepared key 306,660 CU (PQ-5, Blueshift solana-ml-dsa, MIT); naive ML-DSA-44 failed with all 1,400,000 CU; refusals (one changed, two swapped, 17 unsigned) Custom 4, registry 0 -> 0 -> 17; program qws-pq-mldsa BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k, Authority: none. Binding proved in Lean (Binding.lean, 11 theorems, standard axioms only); S1 stress: 1 accepted, 9,180 refused. Shor 1994, NIST FIPS 204 (2024), FIPS 206 in development; protection, not price. Devnet only, not audited. https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html
 - Post (2026-12-19): Nothing to Trust, Everything to Check: The Proof in Your Browser. WEN · nothing to trust, everything to check. Digest D compared digit by digit: 64/64 accepted; one bit changed 3/64, swap, extra proof and other epoch 4/64, all code 4. Live page: https://wen-watt.github.io/lab/live/qws-proof-live.html · https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html
 - Articles No. 16 (2026-12-20): dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 
