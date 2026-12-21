@@ -15,6 +15,8 @@
 
 - PQ-5 ML-DSA-44 path A (2026-12-21): prepared key (20,544 B, Blueshift solana-ml-dsa, MIT) replaces on-stack matrix expansion; host test 4/4 over the QWS digest D; VM run next. https://wen-watt.github.io/lab/qws.html#qws-pq5
 
+- Sent for review (2026-12-21): Lean Directory, an open registry of kernel-checked Solana proofs: three applications received on 2026-12-11; update 4 (16 theorems, Falcon-512 measured, commit 2f8bc76) waits until the beta intake opens. https://wen-watt.github.io/posts/silence-a-pause-to-grow-oxygen-where-there-is-none.html#during
+
 ## Trust to trust: the QWS check model (2026-12-19)
 
 QWS does not ask to be trusted; four constants replace trust. Checkers: your browser (https://wen-watt.github.io/lab/live/qws-proof-live.html) and the Solana devnet program (Custom 4 on any mismatch, https://wen-watt.github.io/sources.html#sa-pq3-changed). Pages: https://wen-watt.github.io/lab/qws.html#qws-trust · https://wen-watt.github.io/lab/trust.html#qws-trust-model
