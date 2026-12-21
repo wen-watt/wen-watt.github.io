@@ -880,6 +880,7 @@ dependencies = [
  "ml-dsa",
  "rand_core 0.6.4",
  "serde_json",
+ "solana-ml-dsa",
  "solana-program",
 ]
 
@@ -1484,6 +1485,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "solana-ml-dsa"
+version = "0.2.0"
+source = "git+https://github.com/blueshift-gg/solana-ml-dsa?rev=ffbadd4c42d4f22def26374c0854a7f72a514dc1#ffbadd4c42d4f22def26374c0854a7f72a514dc1"
+dependencies = [
+ "solana-shake",
+]
+
+[[package]]
 name = "solana-msg"
 version = "2.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1751,6 +1760,12 @@ dependencies = [
  "solana-define-syscall",
  "solana-hash",
 ]
+
+[[package]]
+name = "solana-shake"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01afca2d63fff9bb19b61ee09ecc0a7a570b949aee24544d4dc4301a78887d06"
 
 [[package]]
 name = "solana-short-vec"
