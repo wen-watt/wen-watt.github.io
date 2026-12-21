@@ -117,4 +117,35 @@ theorem divisor_17 : 657980 / 17 = 38704 ∧ 306660 / 17 = 18038 := by decide
 /-- The PQ-5 preparation total from the four devnet transactions. -/
 theorem prepare_total : 246425 + 246446 + 246452 + 347575 = 1086898 := by decide
 
+/-! PQ-6: the key pinned to its registry (QWS-006). The hash of the key bytes is checked before any signature. -/
+
+/-- The pin is made once: with a pin in place, a second pin is refused (0x44, PIN_EXISTS). -/
+inductive PinErr where
+  | exists
+  | badKey
+  deriving DecidableEq, Repr
+
+def pinOnce {β : Type} (pin : Option β) (v : β) : Except PinErr β :=
+  match pin with
+  | some _ => .error .exists
+  | none => .ok v
+
+theorem pin_once {β : Type} (x v : β) : pinOnce (some x) v = .error .exists := rfl
+
+/-- Pin binding: if the key's hash equals the pinned hash and the hash has no collision for these keys,
+    the key is the pinned key. -/
+theorem pin_binds {α β : Type} (h : α → β) (k₀ k : α)
+    (hinj : h k = h k₀ → k = k₀) (hc : h k = h k₀) : k = k₀ := hinj hc
+
+/-- A key other than the pinned key is refused (0x40) before the seal is even checked. -/
+def checkPin {α β : Type} [DecidableEq β] (h : α → β) (pinned : β) (k : α) : Except PinErr Unit :=
+  if h k = pinned then .ok () else .error .badKey
+
+theorem unpinned_refused {α β : Type} [DecidableEq β] (h : α → β) (k₀ k : α)
+    (hinj : h k = h k₀ → k = k₀) (hne : k ≠ k₀) : checkPin h (h k₀) k = .error .badKey := by
+  unfold checkPin
+  split
+  · next heq => exact absurd (hinj heq) hne
+  · rfl
+
 end QWS.Binding

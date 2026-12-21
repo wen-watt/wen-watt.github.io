@@ -70,3 +70,19 @@ Send back `pq5-devnet.json` and the `program show` output; they are kept as `pq5
 | signed batch of 17 + ML-DSA-44 check, 1,196 bytes | ok, registry 0 → 17 | **306,660** |
 
 Program `qws-pq-mldsa` `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k`: Authority: none (program data `4dvJUGbrhDniPmq8kD3LTaYWdny41CMtSb6iFMnJaXK6`, slot 535,477,960). Registry `CdMwfJYs5c6vDTkHHKPj5aNTPPBU4L5YpmiUNRkSAH5k`. Check: `node --test lab/code/qws/pq5-record.test.mjs`.
+
+## PQ-6: one program, two prepared seals, the key pinned, S1 on chain (QWS-006)
+
+`qws-pq-seal` checks a prepared Falcon-512 (Blueshift `solana-falcon512`) or a prepared ML-DSA-44 (Blueshift `solana-ml-dsa`) over D. Each key is pinned to its own registry, once, with the registry's signature. QWS-001 stays the locked program. Two new registries are used: one per seal.
+
+```bash
+cd lab/code/qws-rs/qws-pq-seal && cargo test --release && cargo build-sbf && cd ..
+solana program deploy qws-pq-seal/target/deploy/qws_pq_seal.so --program-id qws-pq-seal/target/deploy/qws_pq_seal-keypair.json
+cd .. && npx tsx qws-rs/devnet/pq6.ts prepare
+#    run the printed line in qws-rs/qws-pq-seal (cargo test ... devnet_fixture -- --ignored)
+npx tsx qws-rs/devnet/pq6.ts run
+solana program set-upgrade-authority <qws-pq-seal id> --final
+solana program show <qws-pq-seal id>
+```
+
+`run` makes the accounts, prepares both ML-DSA keys (4 transactions each) and pins each key to its registry. For each seal it then sends 11 refusals, each with its expected code, and the signed batch of 17. It writes `pq6-devnet.json`, which is kept as `pq6-devnet-keeper.json`. The run is one-shot: a pin cannot be made twice, so a second run needs new registries (delete `local/pq6-registry-*.json`).

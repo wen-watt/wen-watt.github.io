@@ -31,7 +31,7 @@
   "file": "wen-media-f/qws/two-lattices/04-the-binding-proved.jpg",
   "square": "wen-media-f/qws/two-lattices/04-the-binding-proved-sq.jpg",
   "title": "The binding, proved",
-  "alt": "A dark card listing Lean theorem names in green monospace beside plain-English meanings: binding, other_refused, code4, nothing_written, swap and change differ, batch_never_evict, devnet 0 to 17 and replay; a gold line names the two assumptions.",
+  "alt": "A dark card listing Lean theorem names in green monospace beside plain-English meanings: binding, other_refused, code4, nothing_written, swap and change differ, batch_never_evict, devnet 0 to 17 and replay, pin_binds and unpinned_refused; a gold line names the two assumptions.",
   "width": 1600,
   "height": 900
  },
