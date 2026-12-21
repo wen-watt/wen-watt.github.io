@@ -23,6 +23,22 @@ lake env lean Axioms.lean   # only propext, Classical.choice, Quot.sound may app
 | `nn_bytes_per_proof`, `nn_lane`, `nn_epoch_between` | NN computed core: 55 bytes per proof, 55 proofs per second on one lane at a 400 ms slot, 2·22 < 64 ≤ 3·22 (added 2026-12-11; proved in the keeper's second build, no axioms needed) |
 | `exposure` | a shorter exposure can only lower a risk that grows with exposure |
 
+### Binding.lean: the PQ-4 batch binding (added 2026-12-21)
+
+Built with Lean 4.36.0 on 2026-12-21 (Linux); `bash check.sh` passes: standard axioms only, no `sorry`, no new axiom. Every pull request rebuilds it (`.github/workflows/qws-lean.yml`). Collision resistance of D and unforgeability of the seal are **named hypotheses** of the theorems, never axioms.
+
+| Theorem | What it says |
+|---|---|
+| `binding` | if the seal accepts a batch, that batch is the one the key holder signed |
+| `other_refused`, `code4` | any other batch is refused by the seal; the transaction fails with BAD_DIGEST |
+| `nothing_written` | after a refused batch the registry is exactly what it was |
+| `swap_differs`, `change_differs` | a swap or a changed proof makes a different batch |
+| `batch_never_evict` | a written batch keeps every earlier entry |
+| `devnet_0_to_17`, `devnet_replay` | 17 fresh proofs: 0 → 17; the same 17 again: REPLAY |
+| `divisor_17`, `prepare_total` | 657,980 / 17 = 38,704 and 306,660 / 17 = 18,038 (rounded down); 1,086,898 CU of preparation |
+
+`QWS.lean` is unchanged, so the commit sent to Lean Directory still builds as sent.
+
 The model mirrors `qws/batch-constant.mjs` and `qws/nullifier.mjs`; the program itself is tested in LiteSVM (30/30).
 Code Apache-2.0. Not audited.
 
@@ -30,7 +46,7 @@ Code Apache-2.0. Not audited.
 
 The links sent in our applications still land on the same sections; from there the chain continues:
 
-1. **Proved here:** the 16 theorems above.
+1. **Proved here:** the 16 theorems above, and 11 more in `Binding.lean` (the batch binding).
 2. **NN, the moment of use:** [QWS NN](https://wen-watt.github.io/lab/qws.html#qws-nn), τ = 400 / 22 ≈ 18.18 ms.
 3. **Post-quantum in the Solana VM (measured):** [QWS-NN-2](https://wen-watt.github.io/lab/qws.html#qws-nn-2), Falcon-512 verified in 611,462 and 611,730 CU (records in `../qws-rs/tests-svm/`).
 4. **Roots behind every number:** [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq), code `../qws/self-quantization.mjs`.

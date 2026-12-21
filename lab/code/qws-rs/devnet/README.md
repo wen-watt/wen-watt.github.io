@@ -59,3 +59,14 @@ solana program show <qws-pq-mldsa id>     # Authority: none
 ```
 
 Send back `pq5-devnet.json` and the `program show` output; they are kept as `pq5-devnet-keeper.json`. Spec: [`QWS-005`](../../qws/specs/QWS-005-mldsa44-path-a.md).
+
+### Result, December 21, 2026 (recorded in [`pq5-devnet-keeper.json`](pq5-devnet-keeper.json))
+
+| Step | Result | CU |
+|---|---|---|
+| naive ML-DSA-44 on the locked qws-pq-verify (scheme 2) | failed, ProgramFailedToComplete | 1,400,000 |
+| prepare polynomials 0..4 · 5..9 · 10..14 · 15..19 + hash | ok | 246,425 · 246,446 · 246,452 · 347,575 |
+| one changed proof · two swapped · 17 unsigned | Custom 4, registry 0 → 0 | 306,177 · 306,177 · 306,147 |
+| signed batch of 17 + ML-DSA-44 check, 1,196 bytes | ok, registry 0 → 17 | **306,660** |
+
+Program `qws-pq-mldsa` `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k`: Authority: none (program data `4dvJUGbrhDniPmq8kD3LTaYWdny41CMtSb6iFMnJaXK6`, slot 535,477,960). Registry `CdMwfJYs5c6vDTkHHKPj5aNTPPBU4L5YpmiUNRkSAH5k`. Check: `node --test lab/code/qws/pq5-record.test.mjs`.

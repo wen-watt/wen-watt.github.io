@@ -1,0 +1,47 @@
+[
+ {
+  "nn": "01",
+  "file": "wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg",
+  "square": "wen-media-f/qws/two-lattices/01-one-rule-two-lattices-sq.jpg",
+  "title": "One rule, two lattices, one batch of 17",
+  "alt": "A dark card with four horizontal bars: naive ML-DSA-44 fails at 1,400,000 CU in red, Falcon-512 signed batch 657,980 CU in blue, ML-DSA-44 with a prepared key 306,660 CU in green, one-time key preparation 1,086,898 CU in grey.",
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "nn": "02",
+  "file": "wen-media-f/qws/two-lattices/02-code-4-nothing-written.jpg",
+  "square": "wen-media-f/qws/two-lattices/02-code-4-nothing-written-sq.jpg",
+  "title": "Code 4. Nothing written.",
+  "alt": "A dark card with four rows: one proof changed, two proofs swapped and 17 unsigned proofs each refused with Custom 4 in red at about 306,000 CU; the signed batch of 17 ok at 306,660 CU in green; below, registry 0 to 0, then 0 to 17.",
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "nn": "03",
+  "file": "wen-media-f/qws/two-lattices/03-the-shor-chain.jpg",
+  "square": "wen-media-f/qws/two-lattices/03-the-shor-chain-sq.jpg",
+  "title": "What Shor divides: protection, not price",
+  "alt": "A dark timeline card with six dated points: 1994 Shor, 2013 Android SecureRandom, January 2024 WEN with no mint or freeze key, August 2024 NIST FIPS 204, December 14 2026 Falcon-512 on devnet, December 21 2026 ML-DSA-44 on devnet; on the right: Breaks, Stands, No date.",
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "nn": "04",
+  "file": "wen-media-f/qws/two-lattices/04-the-binding-proved.jpg",
+  "square": "wen-media-f/qws/two-lattices/04-the-binding-proved-sq.jpg",
+  "title": "The binding, proved",
+  "alt": "A dark card listing Lean theorem names in green monospace beside plain-English meanings: binding, other_refused, code4, nothing_written, swap and change differ, batch_never_evict, devnet 0 to 17 and replay; a gold line names the two assumptions.",
+  "width": 1600,
+  "height": 900
+ },
+ {
+  "nn": "05",
+  "file": "wen-media-f/qws/two-lattices/05-one-accepted.jpg",
+  "square": "wen-media-f/qws/two-lattices/05-one-accepted-sq.jpg",
+  "title": "1 accepted. 9,180 refused.",
+  "alt": "A dark card with seven red bars of forged inputs, from 4,352 single-bit changes to 21 prepared-key changes, all refused; a gold line adds 64 other keys refused and the command to run the test.",
+  "width": 1600,
+  "height": 900
+ }
+]

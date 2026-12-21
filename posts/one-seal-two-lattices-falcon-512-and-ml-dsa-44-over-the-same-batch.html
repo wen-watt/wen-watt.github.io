@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html">
+<meta name="description" content="The same QWS rule on Solana devnet under two post-quantum seals: Falcon-512 at 657,980 CU and ML-DSA-44 with a prepared key at 306,660 CU; forgeries refused with code 4, the binding proved in Lean, 9,180 forged inputs refused.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Quantum Wen Save, QWS, Solana devnet, Falcon-512, ML-DSA-44, FIPS 204, FN-DSA, prepared key, Shor, post-quantum, Lean 4, batch binding, Authority none">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet">
+<meta property="og:description" content="The same QWS rule on Solana devnet under two post-quantum seals: Falcon-512 at 657,980 CU and ML-DSA-44 with a prepared key at 306,660 CU; forgeries refused with code 4, the binding proved in Lean, 9,180 forged inputs refused.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg">
+<meta property="og:image:alt" content="A dark card with four horizontal bars: naive ML-DSA-44 fails at 1,400,000 CU in red, Falcon-512 signed batch 657,980 CU in blue, ML-DSA-44 with a prepared key 306,660 CU in green, one-time key preparation 1,086,898 CU in grey.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet", "description": "The same QWS rule on Solana devnet under two post-quantum seals: Falcon-512 at 657,980 CU and ML-DSA-44 with a prepared key at 306,660 CU; forgeries refused with code 4, the binding proved in Lean, 9,180 forged inputs refused.", "datePublished": "2026-12-21", "image": "https://wen-watt.github.io/wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Posts", "item": "https://wen-watt.github.io/index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none"}, {"@type": "ListItem", "position": 3, "name": "One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet", "item": "https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a proof here?", "acceptedAnswer": {"@type": "Answer", "text": "A 32-byte value a holder uses once: a receipt, a warranty, a pass. It is not a zero-knowledge proof. QWS-001 turns it into a nullifier, a SHA-256 of the signer, the mint, the epoch and the proof."}}, {"@type": "Question", "name": "Why can it be used only once?", "acceptedAnswer": {"@type": "Answer", "text": "The registry keeps every nullifier. A second use is refused as REPLAY (1). A full registry is refused as FULL (2) and evicts nothing. Lean proves both (no_replay, never_evict), and now batch_never_evict for a whole batch."}}, {"@type": "Question", "name": "What is D?", "acceptedAnswer": {"@type": "Answer", "text": "SHA-256 over a fixed domain, the program, the mint, the registry, the epoch, the count and every proof in order. Change anything and D changes."}}, {"@type": "Question", "name": "What is code 4?", "acceptedAnswer": {"@type": "Answer", "text": "BAD_DIGEST: the seal does not cover this exact batch. The transaction fails and nothing is written. Lean: code4 and nothing_written."}}, {"@type": "Question", "name": "Why is 64 of 64 the only way in?", "acceptedAnswer": {"@type": "Answer", "text": "The program compares the whole hash, all 64 hex digits. A forged batch matches only a few digits, by chance; the live proof shows it in your browser."}}, {"@type": "Question", "name": "Why 22, and why 17 on devnet?", "acceptedAnswer": {"@type": "Answer", "text": "Bytes. A legacy transaction is 198 + 46 per proof: 22 proofs fit in 1,210 bytes, 23 do not fit in 1,232. With the post-quantum check in the same transaction, 17 fit in 1,196 bytes."}}, {"@type": "Question", "name": "What is the divisor?", "acceptedAnswer": {"@type": "Answer", "text": "One number divides time and cost: 400 / B ms per proof, and batch CU / B per proof. It is a lens on the structure, not a price and not a law."}}, {"@type": "Question", "name": "What does Authority: none mean?", "acceptedAnswer": {"@type": "Answer", "text": "The upgrade key was removed with --final. Nobody can change the program, including us. A fix would be a new program under a new address."}}, {"@type": "Question", "name": "Falcon or ML-DSA?", "acceptedAnswer": {"@type": "Answer", "text": "Both work under the same rule (this post). Falcon is smaller to carry. ML-DSA with a prepared key was cheaper to check than our Falcon build. The builds differ, so we make no speed claim."}}, {"@type": "Question", "name": "What is a prepared key?", "acceptedAnswer": {"@type": "Answer", "text": "The public matrix of ML-DSA-44 expanded once into an account of 20,544 bytes, so the VM never expands it on its 4,096-byte stack. On devnet it took four transactions, 1,086,898 CU in all."}}, {"@type": "Question", "name": "Why did the naive ML-DSA run fail?", "acceptedAnswer": {"@type": "Answer", "text": "It expands the compact key inside the VM. It spent all 1,400,000 CU and stopped with ProgramFailedToComplete. The same signature passed once the key was prepared."}}, {"@type": "Question", "name": "What did Squads and Blueshift do?", "acceptedAnswer": {"@type": "Answer", "text": "Squads approved a mainnet multisig with ML-DSA-44 and Falcon-512 signers on December 14, 2026; Blueshift wrote the open verifiers, and our ML-DSA run uses theirs. Their key protects who acts; our seal protects what is written. A parallel of use; no claimed connection."}}, {"@type": "Question", "name": "Who checked it from outside?", "acceptedAnswer": {"@type": "Answer", "text": "Grok, asked to check rather than trust, found the published records and the live page consistent with both claims (December 20, 2026). It is an outside reading, not an audit."}}, {"@type": "Question", "name": "Does QWS protect my wallet?", "acceptedAnswer": {"@type": "Answer", "text": "No. Wallets sign with Ed25519 until Solana's migration. QWS protects one-time records."}}, {"@type": "Question", "name": "Is WEN safe from Shor?", "acceptedAnswer": {"@type": "Answer", "text": "WEN's facts (supply, no mint key, no freeze key) depend on no key, so there is nothing to derive. Holders' wallets do depend on a key, and are exposed until they migrate."}}, {"@type": "Question", "name": "Did WEN change to become post-quantum ready?", "acceptedAnswer": {"@type": "Answer", "text": "No. WEN had no mint or freeze key from its launch in January 2024. QWS measured and proved that structure; it did not create it."}}, {"@type": "Question", "name": "When will a quantum computer break Ed25519?", "acceptedAnswer": {"@type": "Answer", "text": "Nobody knows. Quantum computers exist; none is shown to run Shor at that size. We give no date."}}, {"@type": "Question", "name": "What is the human second?", "acceptedAnswer": {"@type": "Answer", "text": "The time a person notices: one slot of 400 ms shared by a whole batch. At 22 proofs, each proof's share is about 18 ms."}}, {"@type": "Question", "name": "Is this mainnet? Audited?", "acceptedAnswer": {"@type": "Answer", "text": "Devnet only. Not audited. No prices, no forecasts."}}, {"@type": "Question", "name": "Can I repeat it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The scripts (devnet/pq3.ts, devnet/pq5.ts), the records with every signature, the Lean files and the tests are in the repository. The live proof runs in your browser."}}]}</script>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; PQ-5 &middot; December 21, 2026</p>
+    <h1>One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg" alt="A dark card with four horizontal bars: naive ML-DSA-44 fails at 1,400,000 CU in red, Falcon-512 signed batch 657,980 CU in blue, ML-DSA-44 with a prepared key 306,660 CU in green, one-time key preparation 1,086,898 CU in grey." width="1600" height="900" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">This continues <a href="zero-keys-on-devnet-a-batch-no-one-can-forge.html">Zero Keys on Devnet</a>. On December 14 one Falcon-512 signature sealed a batch of 17 one-time proofs on Solana devnet. Seven days later, the same rule took a second post-quantum lattice. ML-DSA-44 failed when we ran it the naive way and passed once its key was prepared. Every forgery was refused with code 4 and nothing was written. The binding behind it is now a Lean theorem, and 9,180 forged inputs were refused in the stress test.</p>
+    <p style="font-weight:600">WEN &middot; nothing to trust, everything to check.</p>
+
+    <section class="lab-box" aria-label="Three ways to read" style="border-left:4px solid #14f195"><h2 style="margin-top:0" id="how">Read it three ways</h2>
+    <p style="margin:0 0 6px"><strong>The engineer:</strong> the tables, the compute units (CU), the bytes, the error codes and the transactions. Every number below is a recorded run, linked on <a href="../sources.html#sa-pq5">sources</a>.</p>
+    <p style="margin:0 0 6px"><strong>Plain words (IQ 100):</strong> a box of 17 receipts gets one seal. We tried two kinds of seal that a quantum computer is not known to break. Both refused every forged box. One was cheaper to check, and the other is smaller to carry.</p>
+    <p style="margin:0"><strong>Deep reading (IQ 200):</strong> why a seal with no key behind its rules changes what &ldquo;trust&rdquo; means. And why Shor&rsquo;s algorithm splits the world into what is guarded by a key and what is not.</p></section>
+
+    <h2 id="result">1 &middot; The result in one table</h2>
+    <p>Both runs used Solana devnet and the same QWS-001 program, locked since December 14 with Authority: none. Each sent 17 proofs in one 1,196-byte transaction, with one post-quantum seal over the digest D of exactly those proofs.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>Falcon-512 (PQ-3, Dec 14)</th><th>ML-DSA-44, prepared key (PQ-5, Dec 21)</th></tr></thead>
+      <tbody>
+        <tr><td>Signed batch of 17, written</td><td><strong>657,980 CU</strong> (<a href="../sources.html#sa-pq3">tx</a>)</td><td><strong>306,660 CU</strong> (<a href="../sources.html#sa-pq5">tx</a>)</td></tr>
+        <tr><td>One proof changed</td><td>Custom 4, 656,830 CU (<a href="../sources.html#sa-pq3-changed">tx</a>)</td><td>Custom 4, 306,177 CU (<a href="../sources.html#sa-pq5-changed">tx</a>)</td></tr>
+        <tr><td>Two proofs swapped</td><td>not run</td><td>Custom 4, 306,177 CU (<a href="../sources.html#sa-pq5-swapped">tx</a>)</td></tr>
+        <tr><td>17 proofs the key never signed</td><td>Custom 4, 657,815 CU (<a href="../sources.html#sa-pq3-unsigned">tx</a>)</td><td>Custom 4, 306,147 CU (<a href="../sources.html#sa-pq5-unsigned">tx</a>)</td></tr>
+        <tr><td>Registry</td><td>0 &rarr; 0 &rarr; 17</td><td>0 &rarr; 0 &rarr; 17</td></tr>
+        <tr><td>Signature</td><td>&le; 666 B, one write</td><td>2,420 B, four writes</td></tr>
+        <tr><td>Public key</td><td>897 B</td><td>1,312 B raw, <strong>20,544 B prepared</strong></td></tr>
+        <tr><td>One-time key setup</td><td>2 writes</td><td>2 writes + <strong>4 prepare transactions, 1,086,898 CU</strong></td></tr>
+        <tr><td>Verifier</td><td>fn-dsa, our general build</td><td>Blueshift solana-ml-dsa (MIT, <a href="../sources.html#bs-1">#bs-1</a>)</td></tr>
+        <tr><td>Program that checks the seal</td><td>qws-pq-verify, Authority: none</td><td>qws-pq-mldsa, Authority: none (<a href="../sources.html#sa-pq5-program">program</a>)</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>The naive path, for the record.</strong> We sent the same ML-DSA-44 key and signature to the locked qws-pq-verify (scheme 2), which expands the compact key inside the VM. It used <strong>all 1,400,000 CU</strong> and stopped with <code>ProgramFailedToComplete</code> (<a href="../sources.html#sa-pq5-naive">tx</a>). The same key and signature passed through the prepared path. The difference is not the signature; it is the form of the key.</p>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/02-code-4-nothing-written.jpg" alt="A dark card with four rows: one proof changed, two proofs swapped and 17 unsigned proofs each refused with Custom 4 in red at about 306,000 CU; the signed batch of 17 ok at 306,660 CU in green; below, registry 0 to 0, then 0 to 17." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+
+    <h2 id="proved">2 &middot; What exactly was proved on devnet</h2>
+    <ol>
+      <li><strong>The prepared key works on chain.</strong> It was prepared in four transactions of five polynomials each: 246,425 &middot; 246,446 &middot; 246,452 &middot; 347,575 CU, <strong>1,086,898 CU</strong> in all (<a href="../sources.html#sa-pq5-prep1">1</a>, <a href="../sources.html#sa-pq5-prep2">2</a>, <a href="../sources.html#sa-pq5-prep3">3</a>, <a href="../sources.html#sa-pq5-prep4">4</a>). Blueshift publishes about 1,086,923 CU for a whole prepare. We split the same work into four pieces and landed within 25 CU of their figure.</li>
+      <li><strong>The binding is ours.</strong> The checking program reads the UseProof instructions of its own transaction, builds D and checks ML-DSA-44 over D. A change, a swap or a foreign batch returns <strong>code 4</strong>, and the runtime writes nothing.</li>
+      <li><strong>The rule did not move.</strong> The same QWS-001, locked a week earlier, accepted both seals. The seal lives in a separate program, so the registry&rsquo;s rules never changed, and nobody could have changed them.</li>
+    </ol>
+
+    <h2 id="engineering">3 &middot; The engineering conclusion: measured, not claimed</h2>
+    <ol>
+      <li><strong>ML-DSA-44 &ldquo;in a straight line&rdquo; does not fit the Solana VM. ML-DSA-44 with a prepared key does.</strong> Our first build showed a 92,800-byte stack frame against a 4,096-byte limit. On devnet the naive path spent every CU and failed; the prepared path passed at 306,660 CU for the whole batch.</li>
+      <li><strong>In CU, the prepared ML-DSA batch cost less than our Falcon batch: 306,660 against 657,980.</strong> That does not mean &ldquo;ML-DSA beats Falcon&rdquo;. Our Falcon verifier is a general build, while Blueshift publishes a Falcon verifier at about 182,764 CU. A prepared Falcon is our next measurement.</li>
+      <li><strong>In bytes and transactions, Falcon is lighter.</strong> Falcon needs one write for a 666-byte signature and an 897-byte key, with no preparation. ML-DSA needs four writes for each new signature, a 20,544-byte prepared account and 1.09 million CU of one-time work.</li>
+      <li><strong>The rule&rsquo;s own cost is the same under both seals.</strong> Take away the published verify cost and about 46,000 CU remain in both runs: Falcon about 611,500 of 657,980, ML-DSA about 261,320 of 306,660 (Blueshift&rsquo;s figure). That remainder is reading the 17 instructions, building D and writing 17 entries. It is not split by part yet; we report it as consistent, not as proved.</li>
+      <li><strong>For a batch, the right choice depends on what repeats.</strong> The prepared key is paid once; the signature is paid on every batch. Many batches under one key favour a cheap check. Few batches, or a tight transaction, favour a small signature. Both are now measured side by side, under the same rule.</li>
+      <li><strong>The rule is independent of the seal.</strong> D, code 4, &ldquo;nothing written&rdquo; and Authority: none held under both lattices. The seal is a part you can replace; the rule is not.</li>
+    </ol>
+    <p><strong>Plan B is closed, not dropped.</strong> A future scheme that cannot pass through a prepared key gets a named refusal and the status &ldquo;not on chain&rdquo;. Zero-knowledge proofs do not come back as a fallback.</p>
+
+    <h2 id="lean">4 &middot; The binding, proved in Lean</h2>
+    <p>On December 14 the binding was checked by tests and runs. Now it is a theorem. <a href="../lab/code/qws-lean/Binding.lean"><code>Binding.lean</code></a> adds 11 theorems to the 16 already in <code>QWS.lean</code>. It uses core Lean 4.36.0, standard axioms only, no <code>sorry</code> and no new axiom. Every pull request now rebuilds it (<code>qws-lean</code> check).</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Theorem</th><th>What it says</th></tr></thead>
+      <tbody>
+        <tr><td><code>binding</code></td><td>if the seal accepts a batch, that batch is the one the key holder signed</td></tr>
+        <tr><td><code>other_refused</code>, <code>code4</code></td><td>any other batch is refused by the seal, and the transaction fails with BAD_DIGEST</td></tr>
+        <tr><td><code>nothing_written</code></td><td>after a refused batch the registry is exactly what it was</td></tr>
+        <tr><td><code>swap_differs</code>, <code>change_differs</code></td><td>a swap or a changed proof makes a different batch, so it falls under <code>code4</code></td></tr>
+        <tr><td><code>batch_never_evict</code></td><td>a written batch keeps every earlier entry</td></tr>
+        <tr><td><code>devnet_0_to_17</code>, <code>devnet_replay</code></td><td>17 fresh proofs move an empty registry from 0 to 17; the same 17 again are refused as REPLAY</td></tr>
+        <tr><td><code>divisor_17</code>, <code>prepare_total</code></td><td>the devnet arithmetic: 38,704 and 18,038 CU per proof; 1,086,898 CU of preparation</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>What is assumed, by name.</strong> Two things are hypotheses of the theorems, never axioms of the file: the digest has no collision for the batches in question, and the signature cannot be forged. These are the standard assumptions about SHA-256 and ML-DSA/Falcon; Lean does not prove them, and nobody can today. What Lean proves is that nothing <em>else</em> is needed.</p>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/04-the-binding-proved.jpg" alt="A dark card listing Lean theorem names in green monospace beside plain-English meanings: binding, other_refused, code4, nothing_written, swap and change differ, batch_never_evict, devnet 0 to 17 and replay; a gold line names the two assumptions." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+
+    <h2 id="stress">5 &middot; S1: one accepted, 9,180 refused</h2>
+    <p>One ML-DSA-44 seal over 17 proofs, then every forgery we could write, checked against the same prepared key (<a href="../lab/code/qws-rs/qws-pq-mldsa/tests/stress.rs"><code>tests/stress.rs</code></a>, deterministic, runs in under a second):</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>Forged input</th><th>Count</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>every bit of every proof flipped, one at a time</td><td>4,352</td><td>code 4</td></tr>
+        <tr><td>every pair of proofs swapped</td><td>136</td><td>code 4</td></tr>
+        <tr><td>each proof dropped, doubled, or a foreign one added</td><td>51</td><td>code 4</td></tr>
+        <tr><td>the same 17 under 200 other epochs</td><td>200</td><td>code 4</td></tr>
+        <tr><td>random batches of 1 to 22 proofs</td><td>2,000</td><td>code 4</td></tr>
+        <tr><td>the signature with one bit changed, at every byte</td><td>2,420</td><td>refused</td></tr>
+        <tr><td>the prepared key with one bit changed, in each polynomial and the hash</td><td>21</td><td>refused</td></tr>
+        <tr><td>64 other keys signing the very same D</td><td>64</td><td>code 4</td></tr>
+        <tr><td><strong>the signed batch</strong></td><td><strong>1</strong></td><td><strong>accepted</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>Run it: <code>cd lab/code/qws-rs/qws-pq-mldsa &amp;&amp; cargo test --release --test stress -- --nocapture</code>. This is S1 on the host, over the verifier and the digest. The on-chain half of S1, with every refusal in one deployed suite and the error codes renumbered (A2), comes with the next deployment space.</p>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/05-one-accepted.jpg" alt="A dark card with seven red bars of forged inputs, from 4,352 single-bit changes to 21 prepared-key changes, all refused; a gold line adds 64 other keys refused and the command to run the test." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+
+    <h2 id="divisor">6 &middot; The divisor, a lens (not a law)</h2>
+    <p>One number divides both time and cost: &tau; = 400 / B ms per proof, and CU per proof = batch CU / B. B is computed from bytes, not chosen.</p>
+    <ul>
+      <li>At B = 17 on devnet: Falcon 657,980 / 17 &asymp; <strong>38,705 CU per proof</strong>; prepared ML-DSA 306,660 / 17 &asymp; <strong>18,039 CU per proof</strong>.</li>
+      <li>At B = 49 in the VM (v1 format): Falcon &asymp; 15,113 CU per proof (run 6). ML-DSA at 49 is <strong>not measured</strong>, so we give no number for it.</li>
+    </ul>
+    <p>The lens shows how the system is built. It is not a promise, not a price and not a ranking. &ldquo;B is always 22&rdquo; would be wrong; &ldquo;B divides time and cost alike&rdquo; is a property of the structure.</p>
+
+    <h2 id="shor">7 &middot; The Shor chain, with dates</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/03-the-shor-chain.jpg" alt="A dark timeline card with six dated points: 1994 Shor, 2013 Android SecureRandom, January 2024 WEN with no mint or freeze key, August 2024 NIST FIPS 204, December 14 2026 Falcon-512 on devnet, December 21 2026 ML-DSA-44 on devnet; on the right: Breaks, Stands, No date." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>When</th><th>What happened</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>1994</td><td>Peter Shor gives quantum algorithms for factoring and discrete logarithms in polynomial time (FOCS, Santa Fe; journal version 1997). Ed25519, secp256k1 and P-256 all rest on the discrete logarithm.</td><td><a href="../sources.html#shor-1994">arXiv</a></td></tr>
+        <tr><td>2013</td><td>A flaw in Android&rsquo;s random numbers makes some Bitcoin wallets reuse ECDSA nonces. The private keys are recovered from public signatures and the wallets are drained. No quantum computer was involved.</td><td><a href="../sources.html#android-2013">Android blog</a></td></tr>
+        <tr><td>January 2024</td><td>WEN launches on Solana with mint authority none and freeze authority none. Nobody holds a key to print supply or freeze a holder.</td><td><a href="../sources.html#v3-2">the mint</a></td></tr>
+        <tr><td>August 13, 2024</td><td>NIST publishes FIPS 203, 204 (ML-DSA) and 205 (SLH-DSA). Falcon is selected and will be FIPS 206 (FN-DSA), still in development.</td><td><a href="../sources.html#nist-fips-2024">NIST</a>, <a href="../sources.html#nist-fips-206">FIPS 206</a></td></tr>
+        <tr><td>December 14, 2026</td><td>Squads approves a mainnet multisig 2-of-3 with ML-DSA-44 and Falcon-512 signers (Blueshift verifiers). The same day on devnet, QWS seals a batch of 17 with Falcon-512 and locks both programs.</td><td><a href="../sources.html#sq-1">Squads</a>, <a href="../sources.html#sa-pq3">PQ-3</a></td></tr>
+        <tr><td>December 21, 2026</td><td>QWS seals the same rule with ML-DSA-44 through a prepared key on devnet. The binding becomes a Lean theorem.</td><td><a href="../sources.html#sa-pq5">PQ-5</a></td></tr>
+      </tbody>
+    </table></div>
+    <h3 id="four-facts">Four hard statements, and the exact limit of each</h3>
+    <ul>
+      <li><strong>Mathematics.</strong> Shor&rsquo;s algorithm (1994) is a proved result: on a large enough quantum computer, the discrete logarithm falls in polynomial time. <em>Limit:</em> it says how, not when.</li>
+      <li><strong>Physics.</strong> Quantum computers exist and are being built (<a href="../sources.html#qc-ibm">IBM</a>, <a href="../sources.html#qc-google">Google</a>, <a href="../sources.html#qc-ionq">IonQ</a>). <em>Limit:</em> no public machine has been shown to run Shor at the size that breaks Ed25519, and we give no date.</li>
+      <li><strong>Engineering.</strong> NIST standardized post-quantum signatures in 2024: ML-DSA in FIPS 204, SLH-DSA in FIPS 205, with Falcon to follow as FIPS 206. <em>Limit:</em> NIST standardized the defences, not Shor.</li>
+      <li><strong>Economics, as history.</strong> When a signature fails, control moves to whoever can sign: 2013 showed it with no quantum computer at all. <em>Limit:</em> this is about protection, not price. We forecast nothing.</li>
+    </ul>
+
+    <h2 id="divides">8 &middot; What Shor divides: protection, not price</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>What it is</th><th>Under Shor</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Breaks</strong></td><td>anything whose authority is a key on an elliptic curve: a wallet, an admin key, an upgrade key</td><td>whoever derives the key acts as its owner</td></tr>
+        <tr><td><strong>Stands</strong></td><td>facts with no key behind them: WEN&rsquo;s supply with no mint key and no freeze key; programs with Authority: none; a registry where a used proof stays used</td><td>there is no key to derive</td></tr>
+        <tr><td><strong>Exposed</strong></td><td>holders&rsquo; wallets, which still sign with Ed25519</td><td>their migration is Solana&rsquo;s work (<a href="two-layers-of-one-future-who-acts-and-what-is-written.html">typed signers, recovery keys</a>), not QWS&rsquo;s</td></tr>
+        <tr><td><strong>Added by QWS</strong></td><td>one-time records (a receipt, a warranty, a pass) under a post-quantum seal that covers exactly the batch it writes</td><td>a forged record is refused, and nothing is written</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>WEN did not tune itself for this; it was built this way from the start.</strong> WEN had no mint key and no freeze key in January 2024, long before QWS and long before this post. QWS did not give WEN its keyless structure. It measured that structure, proved it and built a seal next to it. Even if Ed25519 fell tomorrow, WEN&rsquo;s facts would stay true. Holders&rsquo; wallets would not be safe until they migrate, and we say that just as plainly.</p>
+    <p><strong>QWS-001 binds to a registry over a mint; WEN is the worked example, not a requirement.</strong> A post-quantum seal over a batch is migration at the level of the transaction, not the token: the token does not have to change for the record to be sealed.</p>
+    <p style="border-left:3px solid #f0be5a;padding-left:12px"><strong>Post-quantum migration is not optional for anything guarded by a key.</strong> Systems that move to stronger signatures keep their protection, and systems that do not, lose it. We do not say &ldquo;everyone falls except us&rdquo;. We say the mathematics does not negotiate, and we show our part on chain.</p>
+
+    <h2 id="readers">9 &middot; For three readers</h2>
+    <section class="lab-box" aria-label="For the economist"><h3 style="margin-top:0">For the economist</h3><p style="margin:0">A forgery that costs nothing to refuse leaves no room for a trust fee. &ldquo;Nothing written&rdquo; means no reversal, no dispute and no clawback, because there is nothing to undo. Value is not predicted here; it is protected from one named failure: a signature that stops meaning who signed. E2Ec counts the energy per proof; people decide what it is worth.</p></section>
+    <section class="lab-box" aria-label="For the engineer"><h3 style="margin-top:0">For the engineer</h3><p style="margin:0">The seal is a replaceable verifier, and the rule is a locked program. Measure the check, the bytes and the one-time setup, then choose by what repeats. Keep the binding in your own code: the verifier tells you a signature is valid, and only your digest tells you what it is valid <em>for</em>.</p></section>
+    <section class="lab-box" aria-label="For the student"><h3 style="margin-top:0">For the student</h3><p style="margin:0">The whole chain fits in a browser and a block explorer: Shor, a lattice, the batch digest, code 4, Authority: none. Open the <a href="../lab/live/qws-proof-live.html">live proof</a>, change one digit and watch it refused. Then open one devnet transaction from the table and find the same &ldquo;Custom 4&rdquo;.</p></section>
+
+    <h2 id="again">10 &middot; Once more, closer to the end</h2>
+    <p style="text-align:center;font-style:italic;margin:16px 0">Let us repeat it, and go deeper.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th>The idea</th><th>Engineer</th><th>IQ 100</th><th>IQ 200</th></tr></thead>
+      <tbody>
+        <tr><td>One seal, one batch</td><td>a signature over D, read from the transaction&rsquo;s own instructions</td><td>one stamp for a whole box of receipts</td><td>the signature certifies a set, not an act: the record cannot outlive its seal</td></tr>
+        <tr><td>Code 4</td><td>BAD_DIGEST rolls back the transaction</td><td>a wrong box is sent back, nothing is kept</td><td>a forgery costs the forger and leaves the world unchanged: refusal is a state, not an event</td></tr>
+        <tr><td>Two lattices</td><td>Falcon 657,980 CU, prepared ML-DSA 306,660 CU, same rule</td><td>two kinds of lock fit the same door</td><td>the rule outlives the seal: cryptography is a replaceable part, the invariant is not</td></tr>
+        <tr><td>Zero keys</td><td>Authority: none on every program</td><td>nobody can change the rules, not even us</td><td>trust moves from people to properties that can be checked</td></tr>
+        <tr><td>Shor</td><td>discrete logarithm in polynomial time</td><td>a future machine could copy today&rsquo;s keys</td><td>what has no key cannot be stolen; what has one must move before the day nobody can date</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="faq">11 &middot; One FAQ for the last eight posts</h2>
+    <p style="font-size:14px;color:var(--ink-dim)">Merged from <a href="nothing-to-trust-everything-to-check-the-proof-in-your-browser.html">Nothing to Trust</a>, <a href="two-layers-of-one-future-who-acts-and-what-is-written.html">Two Layers</a>, <a href="zero-keys-on-devnet-a-batch-no-one-can-forge.html">Zero Keys</a>, <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html">The Divisor in Motion</a>, <a href="the-human-second-falcon-512-and-the-shor-chain.html">The Human Second</a>, <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html">Silence</a>, <a href="qws-nn-not-now-batching-decoded-and-the-proof.html">QWS NN</a> and <a href="please-look-qws-on-one-page-an-open-dish-of-constants-and-proofs.html">Please Look</a>, and brought up to date.</p>
+    <dl>
+      <dt><strong>What is a proof here?</strong></dt><dd>A 32-byte value a holder uses once: a receipt, a warranty, a pass. It is not a zero-knowledge proof. QWS-001 turns it into a nullifier, a SHA-256 of the signer, the mint, the epoch and the proof.</dd>
+      <dt><strong>Why can it be used only once?</strong></dt><dd>The registry keeps every nullifier. A second use is refused as REPLAY (1). A full registry is refused as FULL (2) and evicts nothing. Lean proves both (no_replay, never_evict), and now batch_never_evict for a whole batch.</dd>
+      <dt><strong>What is D?</strong></dt><dd>SHA-256 over a fixed domain, the program, the mint, the registry, the epoch, the count and every proof in order. Change anything and D changes.</dd>
+      <dt><strong>What is code 4?</strong></dt><dd>BAD_DIGEST: the seal does not cover this exact batch. The transaction fails and nothing is written. Lean: code4 and nothing_written.</dd>
+      <dt><strong>Why is 64 of 64 the only way in?</strong></dt><dd>The program compares the whole hash, all 64 hex digits. A forged batch matches only a few digits, by chance; the live proof shows it in your browser.</dd>
+      <dt><strong>Why 22, and why 17 on devnet?</strong></dt><dd>Bytes. A legacy transaction is 198 + 46 per proof: 22 proofs fit in 1,210 bytes, 23 do not fit in 1,232. With the post-quantum check in the same transaction, 17 fit in 1,196 bytes.</dd>
+      <dt><strong>What is the divisor?</strong></dt><dd>One number divides time and cost: 400 / B ms per proof, and batch CU / B per proof. It is a lens on the structure, not a price and not a law.</dd>
+      <dt><strong>What does Authority: none mean?</strong></dt><dd>The upgrade key was removed with --final. Nobody can change the program, including us. A fix would be a new program under a new address.</dd>
+      <dt><strong>Falcon or ML-DSA?</strong></dt><dd>Both work under the same rule (this post). Falcon is smaller to carry. ML-DSA with a prepared key was cheaper to check than our Falcon build. The builds differ, so we make no speed claim.</dd>
+      <dt><strong>What is a prepared key?</strong></dt><dd>The public matrix of ML-DSA-44 expanded once into an account of 20,544 bytes, so the VM never expands it on its 4,096-byte stack. On devnet it took four transactions, 1,086,898 CU in all.</dd>
+      <dt><strong>Why did the naive ML-DSA run fail?</strong></dt><dd>It expands the compact key inside the VM. It spent all 1,400,000 CU and stopped with ProgramFailedToComplete. The same signature passed once the key was prepared.</dd>
+      <dt><strong>What did Squads and Blueshift do?</strong></dt><dd>Squads approved a mainnet multisig with ML-DSA-44 and Falcon-512 signers on December 14, 2026; Blueshift wrote the open verifiers, and our ML-DSA run uses theirs. Their key protects who acts; our seal protects what is written. A parallel of use; no claimed connection.</dd>
+      <dt><strong>Who checked it from outside?</strong></dt><dd>Grok, asked to check rather than trust, found the published records and the live page consistent with both claims (December 20, 2026). It is an outside reading, not an audit.</dd>
+      <dt><strong>Does QWS protect my wallet?</strong></dt><dd>No. Wallets sign with Ed25519 until Solana&#x27;s migration. QWS protects one-time records.</dd>
+      <dt><strong>Is WEN safe from Shor?</strong></dt><dd>WEN&#x27;s facts (supply, no mint key, no freeze key) depend on no key, so there is nothing to derive. Holders&#x27; wallets do depend on a key, and are exposed until they migrate.</dd>
+      <dt><strong>Did WEN change to become post-quantum ready?</strong></dt><dd>No. WEN had no mint or freeze key from its launch in January 2024. QWS measured and proved that structure; it did not create it.</dd>
+      <dt><strong>When will a quantum computer break Ed25519?</strong></dt><dd>Nobody knows. Quantum computers exist; none is shown to run Shor at that size. We give no date.</dd>
+      <dt><strong>What is the human second?</strong></dt><dd>The time a person notices: one slot of 400 ms shared by a whole batch. At 22 proofs, each proof&#x27;s share is about 18 ms.</dd>
+      <dt><strong>Is this mainnet? Audited?</strong></dt><dd>Devnet only. Not audited. No prices, no forecasts.</dd>
+      <dt><strong>Can I repeat it?</strong></dt><dd>Yes. The scripts (devnet/pq3.ts, devnet/pq5.ts), the records with every signature, the Lean files and the tests are in the repository. The live proof runs in your browser.</dd>
+    </dl>
+
+    <h2 id="not">12 &middot; What we do not claim</h2>
+    <ul>
+      <li>Not &ldquo;the first&rdquo;, not &ldquo;the only path&rdquo;, not &ldquo;faster than everyone&rdquo;. Our two runs used different verifier builds.</li>
+      <li>Devnet only. Mainnet only with the owner&rsquo;s explicit yes. Not audited.</li>
+      <li>The Lean binding rests on two named assumptions (no digest collision, no signature forgery); it does not prove the cryptography.</li>
+      <li>FIPS 206 (Falcon) is not final.</li>
+      <li>No prices, no forecasts, no value claims. We do not say a system without migration &ldquo;goes to zero&rdquo;; we say it loses its cryptographic protection.</li>
+      <li>Rejected, with its reason: &ldquo;inverse quantization&rdquo; (proving that something is absent). Proving absence costs no less than knowing; the nullifier registry stays.</li>
+    </ul>
+
+    <h2 id="remains">13 &middot; What remains, by name</h2>
+    <ol>
+      <li><strong>A prepared Falcon:</strong> measure Falcon-512 through Blueshift&rsquo;s open verifier under the same rule, so the comparison is like for like.</li>
+      <li><strong>Bind the prepared key to a registered key:</strong> today the prepared account is checked by its program owner and its hash. The next step is to tie that hash to a key named in the registry.</li>
+      <li><strong>S1 on chain and A2:</strong> every refusal in one deployed suite; the post-quantum error codes renumbered in a new deployment space, then locked with <code>--final</code>.</li>
+      <li><strong>The divisor at 8,192 bytes:</strong> recompute B for the larger transaction (SIMD-0742) and measure ML-DSA at 49 proofs before giving any number.</li>
+      <li><strong>Mainnet:</strong> only on the owner&rsquo;s yes, after all of the above.</li>
+    </ol>
+
+    <h2 id="credit">Credit</h2>
+    <p>The ML-DSA-44 verifier and the prepared-key design are Blueshift&rsquo;s open work, <a href="../sources.html#bs-1">solana-ml-dsa</a> (MIT), revision <code>ffbadd4c</code>. Squads showed both lattices signing on mainnet on December 14, 2026 (<a href="../sources.html#sq-1">their post</a>). Their keys protect who acts; our seal protects what is written. This is a parallel of use, and we claim no connection.</p>
+
+    <h2 id="check">Check it yourself</h2>
+    <pre style="white-space:pre-wrap;font-size:13px"><code>solana program show BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k --url devnet
+solana program show 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C --url devnet
+cd lab/code/qws-lean &amp;&amp; bash check.sh
+cd lab/code/qws-rs/qws-pq-mldsa &amp;&amp; cargo test --release
+node --test lab/code/qws/pq5-record.test.mjs</code></pre>
+    <p>The record, with every signature: <a href="../lab/code/qws-rs/devnet/pq5-devnet-keeper.json"><code>pq5-devnet-keeper.json</code></a>. The spec: <a href="../lab/code/qws/specs/QWS-005-mldsa44-path-a.md">QWS-005</a>. On the QWS page: <a href="../lab/qws.html#qws-pq5">PQ-5</a>.</p>
+    <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="zero-keys-on-devnet-a-batch-no-one-can-forge.html"><strong>Zero Keys on Devnet: A Batch No One Can Forge</strong></a>, the first seal on a real network. Then <a href="nothing-to-trust-everything-to-check-the-proof-in-your-browser.html">Nothing to Trust, Everything to Check</a>, the same digest in your browser.</p></section>
+    <p style="font-size:14px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</p>
+    <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261220a" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+<script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # QWS-005 · ML-DSA-44, path A: a prepared key in account memory
 
-Status: **draft**. The host test passes (P5.2). The on-chain steps (P5.3–P5.6) are open. Devnet only, not audited.
+Status: **run on devnet (December 21, 2026)**. The naive path failed with all 1,400,000 CU; the prepared key passed: 17 proofs at 306,660 CU, three refusals Custom 4, registry 0 → 0 → 17, program `qws-pq-mldsa` `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k` locked (Authority: none). Record: [`pq5-devnet-keeper.json`](../../qws-rs/devnet/pq5-devnet-keeper.json). The binding is proved in Lean ([`Binding.lean`](../../qws-lean/Binding.lean)); S1 host stress: 1 accepted, 9,180 refused. Devnet only, not audited.
 
 ## The blocker we had
 
@@ -49,13 +49,15 @@ The program builds D from the UseProof instructions of its own transaction, read
 | P5.1 | read solana-ml-dsa: layout, prepared key, stack use | ✓ |
 | P5.2 | host test `qws-pq-verify/tests/pq5_mldsa_prepared.rs`: our key and signature over D are accepted by both verifiers; changed D or signature refused; the key prepared polynomial by polynomial equals the whole | ✓ 4/4 |
 | P5.3 | program `qws-pq-mldsa` (schemes 5 write, 6 prepare a range of polynomials, 7 verify over D; codes 4, 0x30–0x32) with host tests 3/3: prepared in four steps it accepts D and refuses a changed proof, a swap, an 18th proof, another epoch, another registry and another key | ✓ code; VM run by the keeper |
-| P5.4 | refusals in the VM: changed proof, swapped order, other key → 4 / A2 code | ○ |
+| P5.4 | refusals: changed proof, swapped order, foreign batch → 4 (devnet); S1 host stress `tests/stress.rs`: 9,180 forged inputs and 64 other keys refused; A2 renumbering with the next deployment space | ✓ devnet and host; A2 ○ |
 | P5.5 | recompute B for v1 8,192 B (SIMD-0742) with real serialization | ○ |
-| P5.6 | devnet run `devnet/pq5.ts`: new verifier program, new registry under the locked QWS-001, 4 prepare transactions, three refusals and the signed batch of 17, then `--final` | ○ keeper runs it |
+| P5.6 | devnet run `devnet/pq5.ts`: new verifier program, new registry under the locked QWS-001, 4 prepare transactions (1,086,898 CU), three refusals and the signed batch of 17 (306,660 CU), then `--final` | ✓ Dec 21, 2026 |
+| P5.7 | the binding as a Lean theorem (`binding`, `code4`, `nothing_written`, 11 in all) | ✓ |
+| P5.8 | bind the prepared key hash to a key named in the registry | ○ |
 
-## Expected cost (hypothesis until P5.3)
+## Measured cost
 
-For 49 proofs: UseProof ≈ 91,003 + read and hash ≈ 49,879 + verify ≈ 261,320 ≈ **402,000 CU**, well under 1,400,000. Not a claim until measured in the VM.
+Devnet, 17 proofs, one transaction: **306,660 CU** (Falcon-512 under the same rule, PQ-3: 657,980 CU, a different verifier build). Preparation, once per key: 246,425 + 246,446 + 246,452 + 347,575 = **1,086,898 CU**. The earlier 49-proof estimate (≈ 402,000 CU) is retired: no 49-proof ML-DSA number is published until it is measured.
 
 ## What we still do not do
 
