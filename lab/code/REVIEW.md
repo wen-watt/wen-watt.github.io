@@ -22,7 +22,7 @@ Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solan
 ## Known limits (not findings)
 - The digest D and the seals rest on SHA-256, Falcon-512 and ML-DSA-44 as published.
 - The pin hashes the whole key account, so ML-DSA pays about 12,000 CU more per batch for it.
-- The devnet program was built on the keeper's machine; the verifiable build is a separate gate item.
+- Review this program: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet, deployed from the verifiable build (hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396`, same as the build anyone can repeat). The older Grau9… was built on the keeper's machine; it ran the recorded suite.
 
 ## How to start
 ```bash
