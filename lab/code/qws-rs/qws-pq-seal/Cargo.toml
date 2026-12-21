@@ -30,11 +30,13 @@ rand_core = { version = "0.6", features = ["getrandom"] }
 serde_json = "1"
 hex = "0.4"
 
-[profile.release]
-overflow-checks = true
-
-# Checked upstream, and the checks cost compute units (as Blueshift builds it).
+# Release keeps the default (no overflow checks) for every crate: with checks on, solana-ml-dsa grows past
+# the SBF branch range ("Branch target out of insn range", Dec 21, 2026). Our own arithmetic uses checked
+# slicing (get / ok_or) and fixed sizes; the verifiers are checked upstream (Blueshift builds them the same way).
 [profile.release.package.solana-falcon512]
+overflow-checks = false
+
+[profile.release.package.solana-ml-dsa]
 overflow-checks = false
 
 [lints.rust]

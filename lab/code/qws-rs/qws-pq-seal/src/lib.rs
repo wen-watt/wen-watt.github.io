@@ -27,7 +27,9 @@ extern crate alloc;
 use solana_falcon512::{Falcon512PreparedPubkey, Falcon512Signature, FALCON_512_PREPARED_PUBKEY_LEN, FALCON_512_SIGNATURE_LEN};
 use solana_ml_dsa::ml_dsa_44::{PreparedPoly, PreparedVerifyingKey, Signature as MlDsaSignature, VerifyingKey};
 use solana_program::{account_info::AccountInfo, entrypoint::ProgramResult, msg, program::{invoke, invoke_signed},
-    program_error::ProgramError, pubkey::Pubkey, rent::Rent, system_instruction, sysvar::Sysvar};
+    program_error::ProgramError, pubkey::Pubkey, rent::Rent, sysvar::Sysvar};
+#[allow(deprecated)]
+use solana_program::system_instruction;
 
 /// The seal does not cover D of exactly this batch (the same code as QWS-004 and PQ-5).
 pub const BAD_DIGEST: u32 = 0x4;
