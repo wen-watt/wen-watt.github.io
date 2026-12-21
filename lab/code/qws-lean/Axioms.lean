@@ -19,3 +19,6 @@ import Binding
 #print axioms QWS.Binding.devnet_replay
 #print axioms QWS.Binding.divisor_17
 #print axioms QWS.Binding.prepare_total
+#print axioms QWS.Binding.pin_once
+#print axioms QWS.Binding.pin_binds
+#print axioms QWS.Binding.unpinned_refused
