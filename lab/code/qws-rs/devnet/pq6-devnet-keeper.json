@@ -9,7 +9,19 @@
  "deploy": {
   "pqSeal": "5SDhS4vM7dYUAmFBJQeetpDJwb41VDtkqprZQmHd34md1CAvVZH21ktkL2FxtR87RnKunxRB13SmhTWBFxmxH61k"
  },
- "lock": "pending: solana program set-upgrade-authority --final, then program show",
+ "lock": {
+  "authority": "none",
+  "programShow": {
+   "programId": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+   "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+   "programData": "EYGEc7kRhip4Y8VHPVUD2eswZxrh7SUxuSLmNRAbD9tZ",
+   "authority": "none",
+   "lastDeployedSlot": 535500428,
+   "dataLength": 375856
+  },
+  "buffersAfterClose": 0,
+  "source": "keeper terminal output: set-upgrade-authority --final, program show, program close --buffers"
+ },
  "verifiers": {
   "falcon": "solana-falcon512 0.2.1 (Blueshift, MIT), prepared key 1,024 B, signature 666 B",
   "mldsa": "solana-ml-dsa rev ffbadd4c (Blueshift, MIT), prepared key 20,544 B, signature 2,420 B"

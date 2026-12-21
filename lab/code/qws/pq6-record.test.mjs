@@ -44,3 +44,10 @@ test('the like-for-like numbers', () => {
   assert.equal(Math.floor(m / 17), 18771);
   assert.equal(r.prepareMldsaTotalCU, 1086825);
 });
+
+test('the program is locked: Authority: none, no buffer left', () => {
+  assert.equal(r.lock.authority, 'none');
+  assert.equal(r.lock.programShow.programId, r.pqSeal);
+  assert.equal(r.lock.programShow.authority, 'none');
+  assert.equal(r.lock.buffersAfterClose, 0);
+});

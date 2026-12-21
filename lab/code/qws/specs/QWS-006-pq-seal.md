@@ -82,7 +82,7 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 ## The mainnet gate (item 6): all of these, then the owner's explicit yes
 
 - [x] PQ-6 devnet run: 22 refusals with their expected codes, both batches written (December 21, 2026).
-- [ ] The program locked (`--final`, Authority: none).
+- [x] The program locked (`--final`): `program show` gives Authority: none (December 21, 2026; program data `EYGEc7kRhip4Y8VHPVUD2eswZxrh7SUxuSLmNRAbD9tZ`, 375,856 bytes).
 - [x] The record kept unchanged in `pq6-devnet-keeper.json`, checked by `pq6-record.test.mjs`.
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
 - [ ] A verifiable build: anyone can rebuild the program and get the same bytes as the one deployed.
