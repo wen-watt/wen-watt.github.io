@@ -307,7 +307,7 @@
       <li>The PQ-6 devnet run: 22 refusals with their expected codes and both batches written; the program locked with <code>--final</code>, Authority: none (done, Dec 21).</li>
       <li>The record kept unchanged and checked by a test: done (<code>pq6-record.test.mjs</code>).</li>
       <li>The pin in Lean: done (<code>pin_binds</code>, <code>unpinned_refused</code>, <code>pin_once</code>).</li>
-      <li>A verifiable build: it exists in CI now (hash <code>a6050681&hellip;</code>). The locked devnet program was built before it on the keeper&rsquo;s machine, so the next deployment comes from the verifiable build.</li>
+      <li>A verifiable build, and a deployment from it: done (Dec 21). qws-pq-seal <code>6nit2t&hellip;</code> on devnet has the same hash as the build anyone can repeat, <code>1d9f6df9&hellip;</code>, and is locked (<a href="../lab/qws.html#qws-verified">the record</a>).</li>
       <li>An outside review: the call is published (<a href="../lab/code/REVIEW.md">REVIEW.md</a>). Until a review is done: not audited.</li>
       <li>One page on what mainnet would and would not protect: done (<a href="../lab/code/MAINNET-SCOPE.md">MAINNET-SCOPE.md</a>).</li>
       <li><strong>The owner&rsquo;s explicit yes.</strong> Without it, nothing goes to mainnet.</li>
@@ -325,7 +325,7 @@
 
     <h2 id="remains">14 &middot; What remains, by name</h2>
     <ol>
-      <li><strong>Deploy from the verifiable build</strong> (it exists in CI now), so anyone can rebuild the deployed bytes.</li>
+      <li><strong>Deploy from the verifiable build</strong>: done on Dec 21, hash on chain = build (<code>1d9f6df9&hellip;</code>).</li>
       <li><strong>An outside review</strong> of the program.</li>
       <li><strong>Mainnet:</strong> only on the owner&rsquo;s explicit yes, after the gate above.</li>
     </ol>
@@ -353,7 +353,7 @@ node --test lab/code/qws/pq5-record.test.mjs</code></pre>
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261221b" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261221c" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 <script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
