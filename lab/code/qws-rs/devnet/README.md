@@ -50,7 +50,7 @@ solana program deploy qws-pq-mldsa/target/deploy/qws_pq_mldsa.so --program-id qw
 cd .. && npx tsx qws-rs/devnet/pq5.ts prepare
 #    run the printed line in qws-rs/qws-pq-mldsa: QWS_PROGRAM=.. QWS_MINT=.. QWS_REG=.. cargo test --release devnet_fixture -- --ignored
 
-# 4. run: write key and signature, prepare the key (4 tx), three refusals (Custom 4, registry unchanged), the signed batch of 17
+# 4. run: write key and signature, the naive ML-DSA path on the locked qws-pq-verify (expected to fail: the evidence), prepare the key (4 tx), three refusals (Custom 4, registry unchanged), the signed batch of 17
 npx tsx qws-rs/devnet/pq5.ts run
 
 # 5. lock it
