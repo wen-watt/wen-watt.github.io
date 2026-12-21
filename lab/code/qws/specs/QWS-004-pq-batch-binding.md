@@ -6,6 +6,8 @@
 ## 1. What it guarantees
 No QWS-001 proof is recorded in a transaction unless one Falcon-512 signature in the same transaction covers exactly the proofs that transaction records: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged.
 
+**Open question (December 22, 2026).** The seal is checked by a separate instruction of another program. Whether QWS-001 itself refuses records sent without that check is not settled: it came up when we re-read the code, and no run has confirmed it either way. Until it is settled, read this as a statement about transactions that include the check. Mainnet waits for the answer.
+
 ## 2. The digest
 ```
 D = SHA-256( "QWS-PQ1/batch/v0" ‖ program_id[32] ‖ mint[32] ‖ registry[32] ‖ epoch u64 LE ‖ k u16 LE ‖ proof_1[32] ‖ … ‖ proof_k[32] )

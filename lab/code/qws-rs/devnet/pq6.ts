@@ -15,9 +15,12 @@ const RPC = 'https://api.devnet.solana.com';
 const here = (p: string) => new URL(p, import.meta.url);
 const kpFile = (f: string) => Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(f, 'utf8'))));
 const QWS = new PublicKey('2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C');
-const SEAL = kpFile(here('../qws-pq-seal/target/deploy/qws_pq_seal-keypair.json').pathname).publicKey;
+// QWS_SEAL=<address> runs the same suite on a program that is already deployed (fresh registries and accounts, own output file).
+const SEAL = process.env.QWS_SEAL ? new PublicKey(process.env.QWS_SEAL) : kpFile(here('../qws-pq-seal/target/deploy/qws_pq_seal-keypair.json').pathname).publicKey;
+const TAG = process.env.QWS_SEAL ? SEAL.toBase58().slice(0, 6) : '';
+const OUT = TAG ? `pq6-devnet-${TAG}.json` : 'pq6-devnet.json';
 const MINT = Keypair.fromSeed(new Uint8Array(32).fill(150)).publicKey;
-const LOCAL = here('./local/').pathname;
+const LOCAL = here(TAG ? `./local/${TAG}/` : './local/').pathname;
 const hexOf = (k: PublicKey) => Buffer.from(k.toBytes()).toString('hex');
 const local = (n: string) => {
   const f = LOCAL + n + '.json';
@@ -151,7 +154,7 @@ for (const s of seals) {
 }
 const allOk = s1.every((r) => r.ok);
 Object.assign(out, { seals: results, s1, s1AllAsExpected: allOk });
-writeFileSync(here('./pq6-devnet.json'), JSON.stringify(out, null, 2));
+writeFileSync(here(`./${OUT}`), JSON.stringify(out, null, 2));
 console.log(`\nS1 on devnet: ${s1.length} refusals, ${s1.filter((r) => r.ok).length} with the expected code${allOk ? '' : '  <- CHECK'}`);
-console.log('wrote qws-rs/devnet/pq6-devnet.json');
-console.log(`\nLock it (no upgrade key left): solana program set-upgrade-authority ${SEAL.toBase58()} --final\nThen: solana program show ${SEAL.toBase58()}`);
+console.log(`wrote qws-rs/devnet/${OUT}`);
+if (!TAG) console.log(`\nLock it (no upgrade key left): solana program set-upgrade-authority ${SEAL.toBase58()} --final\nThen: solana program show ${SEAL.toBase58()}`);

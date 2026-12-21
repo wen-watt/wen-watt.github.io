@@ -19,6 +19,10 @@ Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solan
 4. `collect_batch` reads only UseProof instructions of QWS-001 on this registry, all in one epoch.
 5. Error codes are unique across the four programs.
 
+## Open questions (please look here first)
+- **Invariant 1.** The seal is checked by a separate instruction of another program. Whether QWS-001 itself refuses records sent without that check is not settled: it came up when we re-read the code, and no run has confirmed it either way. Until it is settled, read this as a statement about transactions that include the check. Mainnet waits for the answer.
+- **The recorded suite.** The 22 of 22 refusals were run on `Grau9…`. The same suite has not been recorded on `6nit2t…` yet.
+
 ## Known limits (not findings)
 - The digest D and the seals rest on SHA-256, Falcon-512 and ML-DSA-44 as published.
 - The pin hashes the whole key account, so ML-DSA pays about 12,000 CU more per batch for it.
