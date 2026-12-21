@@ -37,7 +37,7 @@ The program builds D from the UseProof instructions of its own transaction, read
 
 | Scheme | Instruction | Accounts | Notes |
 |---|---|---|---|
-| 6 | register: prepare one polynomial | [prepared-key account (writable, 20,544 B), key-holder account] | 20 calls (16 × ~57k + 4 × ~17k CU), or the whole key at once if it fits; stores the public-key hash at the offset |
+| 6 | prepare polynomials from..to | [prepared-key account (writable, 20,544 B), key-holder account] | 20 calls (16 × ~57k + 4 × ~17k CU), or the whole key at once if it fits; stores the public-key hash at the offset |
 | 7 | verify over D | [prepared-key account, signature account, instructions sysvar, registry] | signature 2,420 B does not fit a 1,232-byte legacy tx → written first to an account (scheme-5 pattern), or carried in v1 when SIMD-0742 (8,192 B) is live |
 
 **Binding the key.** The prepared account carries the 64-byte hash of the public key it was built from. Scheme 7 compares that hash with the batch's registered key hash. A different key returns a new code (A2 range, `0x30–0x32` at the next deployment).
@@ -48,10 +48,10 @@ The program builds D from the UseProof instructions of its own transaction, read
 |---|---|---|
 | P5.1 | read solana-ml-dsa: layout, prepared key, stack use | ✓ |
 | P5.2 | host test `qws-pq-verify/tests/pq5_mldsa_prepared.rs`: our key and signature over D are accepted by both verifiers; changed D or signature refused; the key prepared polynomial by polynomial equals the whole | ✓ 4/4 |
-| P5.3 | LiteSVM: scheme 6 + 7 inside the VM, CU for 17, 22 and 49 proofs | ○ needs `cargo-build-sbf` (keeper) |
+| P5.3 | program `qws-pq-mldsa` (schemes 5 write, 6 prepare a range of polynomials, 7 verify over D; codes 4, 0x30–0x32) with host tests 3/3: prepared in four steps it accepts D and refuses a changed proof, a swap, an 18th proof, another epoch, another registry and another key | ✓ code; VM run by the keeper |
 | P5.4 | refusals in the VM: changed proof, swapped order, other key → 4 / A2 code | ○ |
 | P5.5 | recompute B for v1 8,192 B (SIMD-0742) with real serialization | ○ |
-| P5.6 | new devnet space with A2 codes, run, then `--final` (Authority: none) | ○ owner's yes for every deploy |
+| P5.6 | devnet run `devnet/pq5.ts`: new verifier program, new registry under the locked QWS-001, 4 prepare transactions, three refusals and the signed batch of 17, then `--final` | ○ keeper runs it |
 
 ## Expected cost (hypothesis until P5.3)
 
