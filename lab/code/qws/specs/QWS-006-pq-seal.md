@@ -1,14 +1,14 @@
 # QWS-006 · One program, two prepared seals, the key pinned to its registry
 
-Status: **code and host tests done (December 21, 2026); the devnet run is the keeper's step.** Devnet only, not audited.
+Status: **run on devnet (December 21, 2026): 22 of 22 refusals with their expected codes, both batches written.** Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`. Prepared Falcon-512 sealed 17 proofs in **223,143 CU** and prepared ML-DSA-44 in **319,121 CU** (1,230 bytes each). Record: [`pq6-devnet-keeper.json`](../../qws-rs/devnet/pq6-devnet-keeper.json). Devnet only, not audited.
 
 It closes in one deployment the four open items left by PQ-5 (QWS-005):
 
 | # | Open item | What closes it | Status |
 |---|---|---|---|
-| 2 | a like-for-like seal comparison | Falcon-512 with a **prepared** key (Blueshift `solana-falcon512` 0.2.1, MIT) next to ML-DSA-44 with a prepared key (Blueshift `solana-ml-dsa`, MIT), in one program, under the same rule | host ✓ · devnet ○ |
-| 3 | the prepared key bound to the registry | a **pin**: one account per registry holds the algorithm and a hash of the exact key bytes; made once, only with the registry's signature; never replaced | host ✓ · devnet ○ |
-| 4 | S1 on chain and A2 | every refusal in one devnet script with its expected code; codes of this program in their own range 0x40..0x46 | host ✓ · devnet ○ |
+| 2 | a like-for-like seal comparison | Falcon-512 with a **prepared** key (Blueshift `solana-falcon512` 0.2.1, MIT) next to ML-DSA-44 with a prepared key (Blueshift `solana-ml-dsa`, MIT), in one program, under the same rule | devnet ✓ (223,143 / 319,121 CU) |
+| 3 | the prepared key bound to the registry | a **pin**: one account per registry holds the algorithm and a hash of the exact key bytes; made once, only with the registry's signature; never replaced | devnet ✓ (pins 14,316 / 22,502 CU; 0x40, 0x44, 0x45 seen) |
+| 4 | S1 on chain and A2 | every refusal in one devnet script with its expected code; codes of this program in their own range 0x40..0x46 | devnet ✓ 22 of 22 |
 | 5 | B for 8,192 bytes (SIMD-0742) | real serialization of this exact layout: B = 61, bound by the 64-instruction trace | ✓ |
 | 6 | mainnet | the gate below; nothing is deployed to mainnet without the owner's explicit yes | ⟂ owner |
 
@@ -81,8 +81,9 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 
 ## The mainnet gate (item 6): all of these, then the owner's explicit yes
 
-- [ ] PQ-6 devnet run complete: 22 refusals with their expected codes, both batches written, program locked (`--final`, Authority: none).
-- [ ] The record kept unchanged in `pq6-devnet-keeper.json`, checked by a test.
+- [x] PQ-6 devnet run: 22 refusals with their expected codes, both batches written (December 21, 2026).
+- [ ] The program locked (`--final`, Authority: none).
+- [x] The record kept unchanged in `pq6-devnet-keeper.json`, checked by `pq6-record.test.mjs`.
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
 - [ ] A verifiable build: anyone can rebuild the program and get the same bytes as the one deployed.
 - [ ] An outside review of the program. Until then: "not audited", in every place it is named.
