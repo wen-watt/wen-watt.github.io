@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>The Weight of Every Line: Ten Technologies That Seal What Is Written</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html">
+<meta name="description" content="Part 1: ten technologies from Shor to Authority: none, each with the weight people fight for, what we measured on Solana devnet, and the record, given openly.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, QWS, Shor, Ed25519, Falcon-512, ML-DSA-44, prepared key, digest, key pin, nullifier, Authority none">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Weight of Every Line: Ten Technologies That Seal What Is Written">
+<meta property="og:description" content="Part 1: ten technologies from Shor to Authority: none, each with the weight people fight for, what we measured on Solana devnet, and the record, given openly.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/11-ten-technologies.jpg">
+<meta property="og:image:alt" content="Under the words THE NEXT GREATEST WORLD, Wen in his spacesuit flies through golden sparkles above floating islands and a white castle with waterfalls; the boy in golden armour, Maki Tao and the enchantress with her staff fly with him in a bright sky. Caption band: The weight of every line, open to all; ten technologies from Shor to Authority: none.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/11-ten-technologies.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "The Weight of Every Line: Ten Technologies That Seal What Is Written", "description": "Part 1: ten technologies from Shor to Authority: none, each with the weight people fight for, what we measured on Solana devnet, and the record, given openly.", "datePublished": "2026-12-21", "image": "https://wen-watt.github.io/wen-media-f/qws/two-lattices/11-ten-technologies.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Posts", "item": "https://wen-watt.github.io/index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none"}, {"@type": "ListItem", "position": 3, "name": "The Weight of Every Line: Ten Technologies That Seal What Is Written", "item": "https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html"}]}</script>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; Part 1 of 2 &middot; December 21, 2026</p>
+    <h1>The Weight of Every Line: Ten Technologies That Seal What Is Written</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/11-ten-technologies.jpg" alt="Under the words THE NEXT GREATEST WORLD, Wen in his spacesuit flies through golden sparkles above floating islands and a white castle with waterfalls; the boy in golden armour, Maki Tao and the enchantress with her staff fly with him in a bright sky. Caption band: The weight of every line, open to all; ten technologies from Shor to Authority: none." width="1600" height="900" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">Ten technologies, from Shor&rsquo;s algorithm to a rule nobody can change. Each one carries something people work and fight for. Each one is measured here on Solana devnet, and each one is given openly to everyone.</p>
+    <p style="font-weight:600">WEN &middot; nothing to trust, everything to check.</p>
+    <p>This is Part 1 of what we just completed (<a href="we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html">the summary</a>). Every entry reads the same way: <strong>the weight</strong>, <strong>what we did</strong>, <strong>in plain words</strong>, and <strong>given openly</strong>.</p>
+    <h2 id="compare">Theirs and ours, side by side</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>Squads + Blueshift, Dec 14, 2026</th><th>WEN / QWS, Dec 14&ndash;21, 2026</th></tr></thead>
+      <tbody>
+        <tr><td>Network</td><td><strong>mainnet</strong></td><td>devnet</td></tr>
+        <tr><td>Protects</td><td><strong>who acts</strong>: one multisig approval</td><td><strong>what is written</strong>: a batch of one-time records</td></tr>
+        <tr><td>Lattices</td><td>ML-DSA-44 + Falcon-512</td><td>the same two: Falcon-512 + ML-DSA-44</td></tr>
+        <tr><td>What was run</td><td>one 2-of-3 approval</td><td>each seal over 17 records in one transaction: Falcon-512 223,143 CU, ML-DSA-44 319,121 CU</td></tr>
+        <tr><td>Keys</td><td>signers of a multisig</td><td>each key <strong>pinned to its registry</strong>, once, with the registry&rsquo;s signature</td></tr>
+        <tr><td>Forgeries on chain</td><td>&mdash;</td><td><strong>22 of 22 refused</strong>, each with its own code, nothing written</td></tr>
+        <tr><td>Proof</td><td>a working transaction</td><td>the binding <strong>proved in Lean 4</strong> (30 theorems)</td></tr>
+        <tr><td>Keys behind the rules</td><td>a product a team can improve</td><td><strong>none</strong>: every program Authority: none</td></tr>
+        <tr><td>Verifiers</td><td>Blueshift (MIT)</td><td>Blueshift&rsquo;s solana-falcon512 and solana-ml-dsa (MIT), our binding and pin</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Two layers of one future.</strong> Their result is on mainnet, and that is theirs. Ours is wider in what it checks: what is written, who may seal it, every forgery refused on chain, and the rule proved. A parallel of use, with no claimed connection (<a href="../sources.html#sq-1">their post</a>).</p>
+    <section class="lab-box" id="shor" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">1 &middot; Shor&rsquo;s algorithm (1994): the reason</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Almost every signature that guards money, messages and identity today rests on problems that Shor&rsquo;s algorithm makes easy for a large enough quantum computer. Replacing those locks across the whole world is one of the biggest migrations people have ever had to plan, and nobody can give its date.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> We mapped what Shor breaks and what stands for WEN, link by link: keys on a curve break; facts with no key behind them stand.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> A future machine could copy today&rsquo;s keys. What has no key cannot be copied.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#shor-1994">the paper</a> &middot; <a href="../lab/qws.html#qws-coverage">coverage map</a></p></section>
+    <section class="lab-box" id="ed25519" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">2 &middot; Ed25519: the lock on every Solana wallet</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Billions of keys on every major network sign with elliptic curves. Moving them to post-quantum signatures is planetary work, and each wallet has to do it.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> We say it plainly: holders&rsquo; wallets stay exposed until Solana&rsquo;s migration. QWS does not pretend to protect them; it protects records.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Your wallet key is a curve key today. QWS does not change that; Solana&rsquo;s migration will.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="two-layers-of-one-future-who-acts-and-what-is-written.html">Two Layers</a> &middot; <a href="../lab/qws.html#qws-coverage">what is exposed</a></p></section>
+    <section class="lab-box" id="falcon" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">3 &middot; Falcon-512 (FN-DSA): the compact lattice</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/07-falcon-prepared.jpg" alt="A neon WEN title glows over a burst of white and violet light; the enchantress with her staff, Wen in his spacesuit, the boy in golden armour and Maki Tao fly toward a starship marked SOLANA beside a dark vortex. Caption band: Falcon-512 + ML-DSA-44, two prepared keys; Falcon 1,024-byte key 223,143 CU, ML-DSA 20,544-byte key 319,121 CU, one rule, 17 proofs." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Years of lattice research went into a signature small enough to travel: 666 bytes, a 897-byte key. Making it run inside a blockchain&rsquo;s small virtual machine is hard engineering.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Measured three ways on chain: our general build (657,980 CU, PQ-3), and with a prepared key through Blueshift&rsquo;s verifier, <strong>223,143 CU</strong> for 17 proofs and the seal (PQ-6).</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> A small, strong stamp that a quantum computer is not known to break, now cheap enough to seal a box of 17 receipts.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-falcon">devnet tx</a> &middot; <a href="../sources.html#bs-3">solana-falcon512 (MIT)</a></p></section>
+    <section class="lab-box" id="mldsa" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">4 &middot; ML-DSA-44 (FIPS 204): the standard</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> NIST&rsquo;s primary post-quantum signature, the result of an eight-year public process. Its key expands into a matrix that does not fit a 4,096-byte VM stack frame.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> The naive path on chain spent all 1,400,000 CU and failed. With a prepared key it passed at 306,660 CU (PQ-5) and, pinned, at <strong>319,121 CU</strong> (PQ-6).</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> The official standard did not fit. Prepared once, it fits and works.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#nist-fips-2024">NIST</a> &middot; <a href="../sources.html#sa-pq5-naive">naive tx</a> &middot; <a href="../sources.html#sa-pq6-mldsa">pinned tx</a></p></section>
+    <section class="lab-box" id="prepared" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">5 &middot; The prepared key: what makes it possible at all</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Turning a standard into something a tiny VM can run decides whether post-quantum works on chain at all. The prepared key is Blueshift&rsquo;s open design, and we credit it fully.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> ML-DSA-44 key prepared on chain in four transactions, 20,544 bytes, 1,086,825 CU once; Falcon-512 key prepared off chain, 1,024 bytes.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Do the heavy work once and keep the result, so every check after it is light.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#bs-1">solana-ml-dsa (MIT)</a> &middot; <a href="../lab/qws.html#qws-pq5">PQ-5</a></p></section>
+    <section class="lab-box" id="digest" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">6 &middot; Digest D: say exactly what you sign</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Ambiguity is where fraud lives. A signature is worth what it says it covers.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> D is SHA-256 of a fixed domain, the program, the mint, the registry, the epoch, the count and every proof in order. Change one bit and D changes; only 64 of 64 hex digits match.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> The stamp is not on the box. It is on a fingerprint of everything inside, in order.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/live/qws-proof-live.html">the live proof</a></p></section>
+    <section class="lab-box" id="code4" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">7 &middot; Code 4: refuse before writing</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/02-code-4-nothing-written.jpg" alt="The table &quot;Code 4. Nothing written.&quot; on a glowing glass screen; Wen floats on the left beneath a neon WEN title, small green creatures riding beams of light below." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Undoing a forged record costs disputes, clawbacks and lost trust. Refusing it before it exists costs nothing.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Every forged batch on devnet returned code 4 and the runtime wrote nothing: changed, swapped, dropped, another epoch, unsigned.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> A wrong box is sent back at the door. Nothing to clean up afterwards.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-changed">tx</a></p></section>
+    <section class="lab-box" id="pin" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">8 &middot; The key pin: who may seal</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/08-key-pin.jpg" alt="A wide panorama: the enchantress raises her staff, Wen, the boy in golden armour and Maki Tao race forward under Jupiter, a bright sun and a small starship. Caption band: One key per registry; Falcon-512 and ML-DSA-44 keys each pinned once, second pin 0x44, any other key 0x40." width="1600" height="686" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Institutions spend most of their effort on one question: who is allowed to sign. Notaries, registries and identity checks all exist for it.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Each key is pinned to its registry once, only with the registry&rsquo;s own signature. A second pin is 0x44, a pin without that signature 0x45, any other key 0x40, before any lattice work. Proved in Lean (<code>pin_binds</code>).</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Only the stamp registered to this box counts, and the registration cannot be changed.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-pin-falcon">pin tx</a> &middot; <a href="../sources.html#sa-pq6-unpinned">0x40 tx</a></p></section>
+    <section class="lab-box" id="registry" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">9 &middot; The nullifier and the registry: used once, used forever</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Double use is the oldest fraud of money, tickets and coupons.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> A second use is REPLAY (code 1), stopped at 1,357 CU before the seal is even read; a full registry evicts nothing. Both proved in Lean (<code>no_replay</code>, <code>never_evict</code>).</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> A ticket punched once stays punched.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-replay">replay tx</a></p></section>
+    <section class="lab-box" id="authority" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">10 &middot; Authority: none: no key behind the rules</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Most failures start with whoever holds the admin key. Trusting a key holder is the single most common weak point.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> All four programs are locked with <code>--final</code>: QWS-001, qws-pq-verify, qws-pq-mldsa, qws-pq-seal. WEN&rsquo;s mint has had no mint or freeze key since its launch.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Nobody can change the rules, not even us.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-program">program</a> &middot; <a href="../sources.html#v3-2">the WEN mint</a></p></section>
+
+    <h2 id="next">Next</h2>
+    <p><a href="ten-proofs-anyone-can-check-the-weight-given-openly.html"><strong>Part 2 &middot; Ten Proofs Anyone Can Check</strong></a>. The theorems, the stress tests and the records behind these ten lines.</p>
+    <p style="font-size:14px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</p>
+    <p><em>No prices, no forecasts, no ranking. Devnet only, not audited. Texts CC BY 4.0, code Apache-2.0. Learn from WEN, do not clone it. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261221b" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+<script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
+</body>
+</html>

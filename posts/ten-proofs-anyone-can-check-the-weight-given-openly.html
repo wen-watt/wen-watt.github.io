@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Ten Proofs Anyone Can Check: The Weight, Given Openly</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html">
+<meta name="description" content="Part 2: Lean theorems, constants from bytes, B at 8,192, the divisor, S1 on the host and 22 of 22 on devnet, the live proof and every record, open to check.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, QWS, Lean 4, proof, batch constant, SIMD-0742, stress test, devnet, live proof, records">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ten Proofs Anyone Can Check: The Weight, Given Openly">
+<meta property="og:description" content="Part 2: Lean theorems, constants from bytes, B at 8,192, the divisor, S1 on the host and 22 of 22 on devnet, the live proof and every record, open to check.">
+<meta property="og:url" content="https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/12-ten-proofs.jpg">
+<meta property="og:image:alt" content="The enchantress with her staff, Wen in his spacesuit, the boy in golden armour and Maki Tao fly toward a starship marked SOLANA beside a dark vortex, among violet streams and floating crystals. Caption band: Ten proofs, anyone can check; Lean 30 theorems, S1 on the host and 22 of 22 on devnet, B 22, 17, 61.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/two-lattices/12-ten-proofs.jpg">
+<meta property="article:published_time" content="2026-12-21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Ten Proofs Anyone Can Check: The Weight, Given Openly", "description": "Part 2: Lean theorems, constants from bytes, B at 8,192, the divisor, S1 on the host and 22 of 22 on devnet, the live proof and every record, open to check.", "datePublished": "2026-12-21", "image": "https://wen-watt.github.io/wen-media-f/qws/two-lattices/12-ten-proofs.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html", "inLanguage": "en"}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>
+/* QWS section 0 diagrams: plain HTML5 + CSS, no libraries. Order lives in the markup (ordered lists), so screen readers, translators and the page test read the same sequence. */
+.qd{list-style:none;margin:14px 0 8px;padding:0;display:grid;gap:26px 24px;counter-reset:qd}
+.qd>li{position:relative;border:1px solid var(--panel-line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);counter-increment:qd}
+.qd>li b{display:block;font-size:.95em;margin-bottom:4px}
+.qd>li span.t{display:block;font-size:.84em;color:var(--ink-dim);line-height:1.4}
+.qd>li a{font-size:.8em}
+.qd .k{display:inline-block;font-size:.7em;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 8px;margin-bottom:6px;border:1px solid}
+.qd .k::before{content:counter(qd) " \00b7  "}
+.qd .fact{border-color:#7fb8ff;color:#7fb8ff}.qd .tested{border-color:var(--teal);color:var(--teal)}.qd .rule{border-color:#f0be5a;color:#f0be5a}.qd .lens{border-color:#c9a2ff;color:#c9a2ff}.qd .open{border-color:var(--ink-dim);color:var(--ink-dim)}
+.qd>li:not(:last-child)::after{content:"\2192";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:var(--teal);font-size:18px}
+.qd>li.hot{box-shadow:0 0 0 1px var(--teal) inset}
+.qd-flow{grid-template-columns:repeat(3,1fr)}
+.qd-flow>li:nth-child(3)::after{content:"\21b5";right:50%;top:auto;bottom:-25px;transform:translateX(50%)}
+.qd-road{grid-template-columns:repeat(4,1fr)}
+.qd-road>li{border-top-width:3px}
+.qd-road>li.s-fact{border-top-color:#7fb8ff}.qd-road>li.s-rule{border-top-color:#f0be5a}.qd-road>li.s-tested{border-top-color:var(--teal)}.qd-road>li.s-target{border-top-color:#f0be5a;border-top-style:dashed}
+.qd-road time{display:block;font-weight:700;font-size:.9em;margin-bottom:2px}
+.qd-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8em;color:var(--ink-dim);margin:6px 0 0}
+.qd-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media (max-width:820px){.qd-flow,.qd-road{grid-template-columns:1fr}.qd>li:not(:last-child)::after,.qd-flow>li:nth-child(3)::after{content:"\2193";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Posts", "item": "https://wen-watt.github.io/index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none"}, {"@type": "ListItem", "position": 3, "name": "Ten Proofs Anyone Can Check: The Weight, Given Openly", "item": "https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html"}]}</script>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; Part 2 of 2 &middot; December 21, 2026</p>
+    <h1>Ten Proofs Anyone Can Check: The Weight, Given Openly</h1>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/12-ten-proofs.jpg" alt="The enchantress with her staff, Wen in his spacesuit, the boy in golden armour and Maki Tao fly toward a starship marked SOLANA beside a dark vortex, among violet streams and floating crystals. Caption band: Ten proofs, anyone can check; Lean 30 theorems, S1 on the host and 22 of 22 on devnet, B 22, 17, 61." width="1600" height="900" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">Part 1 named the technologies; Part 2 is the proof behind them: theorems, stress tests, constants from bytes, and records anyone can open. Ten entries, each with its weight, and all of it free to check.</p>
+    <p style="font-weight:600">WEN &middot; nothing to trust, everything to check.</p>
+    <h2 id="compare">Theirs and ours, side by side</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
+      <thead><tr><th></th><th>Squads + Blueshift, Dec 14, 2026</th><th>WEN / QWS, Dec 14&ndash;21, 2026</th></tr></thead>
+      <tbody>
+        <tr><td>Network</td><td><strong>mainnet</strong></td><td>devnet</td></tr>
+        <tr><td>Protects</td><td><strong>who acts</strong>: one multisig approval</td><td><strong>what is written</strong>: a batch of one-time records</td></tr>
+        <tr><td>Lattices</td><td>ML-DSA-44 + Falcon-512</td><td>the same two: Falcon-512 + ML-DSA-44</td></tr>
+        <tr><td>What was run</td><td>one 2-of-3 approval</td><td>each seal over 17 records in one transaction: Falcon-512 223,143 CU, ML-DSA-44 319,121 CU</td></tr>
+        <tr><td>Keys</td><td>signers of a multisig</td><td>each key <strong>pinned to its registry</strong>, once, with the registry&rsquo;s signature</td></tr>
+        <tr><td>Forgeries on chain</td><td>&mdash;</td><td><strong>22 of 22 refused</strong>, each with its own code, nothing written</td></tr>
+        <tr><td>Proof</td><td>a working transaction</td><td>the binding <strong>proved in Lean 4</strong> (30 theorems)</td></tr>
+        <tr><td>Keys behind the rules</td><td>a product a team can improve</td><td><strong>none</strong>: every program Authority: none</td></tr>
+        <tr><td>Verifiers</td><td>Blueshift (MIT)</td><td>Blueshift&rsquo;s solana-falcon512 and solana-ml-dsa (MIT), our binding and pin</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Two layers of one future.</strong> Their result is on mainnet, and that is theirs. Ours is wider in what it checks: what is written, who may seal it, every forgery refused on chain, and the rule proved. A parallel of use, with no claimed connection (<a href="../sources.html#sq-1">their post</a>).</p>
+    <section class="lab-box" id="lean-binding" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">1 &middot; The binding, proved in Lean 4</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/04-the-binding-proved.jpg" alt="The theorem list &quot;The binding, proved&quot; on a glowing glass screen; Maki Tao the pink robot cat flies beside a large starship among floating crystals. The list now ends with pin_binds and unpinned_refused, 14 theorems." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Certainty. A test shows the cases you tried; a theorem covers every case.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> <code>binding</code>: if the seal accepts a batch, it is the signed batch. <code>code4</code>, <code>nothing_written</code>: any other batch fails and the registry stays exactly as it was. Standard axioms only, rebuilt on every pull request.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Not &ldquo;we tried and it held&rdquo;: &ldquo;it cannot go any other way&rdquo;, under two named assumptions.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws-lean/Binding.lean">Binding.lean</a></p></section>
+    <section class="lab-box" id="lean-pin" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">2 &middot; The pin, proved in Lean 4</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Identity you can rely on without asking anyone.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> <code>pin_binds</code>, <code>unpinned_refused</code>, <code>pin_once</code>: one key per registry, any other refused, no second pin. 30 theorems in all.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> The rule about who may seal is not a promise; it is a theorem.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws-lean/README.md">the Lean README</a></p></section>
+    <section class="lab-box" id="b22" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">3 &middot; B = 22: a constant from bytes</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Numbers nobody chose are numbers nobody can bend.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> 102 + 96 + 46 &middot; 22 = 1,210 &le; 1,232 &lt; 1,256 = 23 proofs. Proved in Lean (<code>fits_22</code>, <code>refuses_23</code>) and checked against real serialization.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> The box holds 22 receipts because of its size, not because we said so.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/qws.html#pbqp2-batch">the batch constant</a></p></section>
+    <section class="lab-box" id="b17" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">4 &middot; 17 with the seal: 1,230 of 1,232 bytes</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Fitting a post-quantum seal and a whole batch into one transaction is what makes it one act, not many.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Serialized for real, the PQ-6 transaction with the pin is 1,230 bytes for 17 proofs; an 18th does not fit.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Seventeen receipts and their stamp fit through one door at once.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws/pq6-sizes.json">pq6-sizes.json</a></p></section>
+    <section class="lab-box" id="b61" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">5 &middot; 61 at 8,192 bytes: the bytes stop binding</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Knowing your real limit before the network changes is how you avoid promising what cannot be done.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> In v1 the size is 455 + 47k bytes; the encoder refuses a 62nd proof because that would be 65 instructions. B = 61, bound by the 64-instruction limit, and 61 proofs already fit in 4,096 bytes.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> A bigger door does not help if only 64 people can pass at a time.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/qws.html#qws-pq6">PQ-6</a></p></section>
+    <section class="lab-box" id="divisor" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">6 &middot; The divisor: one seal shared by many</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Cost per record decides whether a protection is used or skipped.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> At 17 proofs: Falcon-512 prepared 13,126 CU per proof, ML-DSA-44 prepared 18,771. One slot of 400 ms shared by the batch. A lens on the structure, not a price.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> One stamp for 17 receipts costs each receipt a seventeenth.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws/pq6-record.test.mjs">the test</a></p></section>
+    <section class="lab-box" id="s1-host" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">7 &middot; S1 on the host: thousands of forgeries</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/05-one-accepted.jpg" alt="The chart &quot;1 accepted. 9,180 refused.&quot; on a glowing glass screen; Wen floats with two small green creatures under a neon WEN title and violet lightning." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Confidence comes from trying to break your own work, on purpose.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> ML-DSA-44: 1 accepted, 9,180 refused (every bit, every swap, every signature byte), plus 64 other keys. Falcon-512: 1 accepted, 5,153 refused.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> We attacked our own lock more than fourteen thousand ways. One key opened it: the right one.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws-rs/qws-pq-mldsa/tests/stress.rs">stress.rs</a></p></section>
+    <section class="lab-box" id="s1-chain" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">8 &middot; S1 on chain: 22 of 22</h2>
+    <figure style="margin:14px 0"><img src="../wen-media-f/qws/two-lattices/09-s1-on-devnet.jpg" alt="A wide burst of white and violet light; the enchantress, Wen, the boy and Maki Tao fly toward it beside a starship. Caption band: 22 of 22 refused by code; registries 0 to 0 to 17 to 17." width="1600" height="686" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></figure>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> A refusal that only works on your laptop is not a refusal.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> On devnet, per seal: no pin 0x40, unsigned pin 0x45, second pin 0x44, five forged batches code 4, another key 0x40, replay 1, rewritten key 0x40. 22 of 22 with the expected code; registries 0 &rarr; 0 &rarr; 17 &rarr; 17.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Every wrong move was stopped on the real network, by name.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws-rs/devnet/pq6-devnet-keeper.json">record</a></p></section>
+    <section class="lab-box" id="live" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">9 &middot; 64 of 64, in your browser</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Checking should not need permission, a wallet or a login.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> The live page recomputes D digit by digit. 64 of 64 identical is the only way in, and one changed bit gives code 4.</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Open the page, change one digit, and watch it refused.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/live/qws-proof-live.html">the live proof</a></p></section>
+    <section class="lab-box" id="records" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">10 &middot; Every record, every program, your own explorer</h2>
+    <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> The right to check for yourself, instead of trusting someone.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Three keeper records with every signature (PQ-3, PQ-5, PQ-6), four programs with Authority: none, and tests that read the records. An outside AI checked the claims against them (an outside reading, not an audit).</p>
+    <p style="margin:0 0 6px"><strong>In plain words.</strong> Nothing to trust. Everything to check.</p>
+    <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-program">programs</a> &middot; <a href="../sources.html#ext-grok-check">outside check</a></p></section>
+
+    <h2 id="check">Check it yourself</h2>
+    <pre style="white-space:pre-wrap;font-size:13px"><code>solana program show Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu --url devnet
+solana program show BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k --url devnet
+cd lab/code/qws-lean &amp;&amp; bash check.sh
+node --test lab/code/qws/pq6-record.test.mjs</code></pre>
+    <p>Before this: <a href="the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html">Part 1 &middot; The Weight of Every Line</a> &middot; <a href="we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html">We Just Completed</a> &middot; <a href="one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html">One Seal, Two Lattices</a>.</p>
+    <p style="font-size:14px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</p>
+    <p><em>No prices, no forecasts, no ranking. Devnet only, not audited. Texts CC BY 4.0, code Apache-2.0. Learn from WEN, do not clone it. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261221b" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+<script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>
+</body>
+</html>
