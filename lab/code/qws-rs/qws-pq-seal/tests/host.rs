@@ -165,3 +165,30 @@ fn devnet_fixture() {
     std::fs::create_dir_all(concat!(env!("CARGO_MANIFEST_DIR"), "/target")).unwrap();
     std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/target/devnet-fixture.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
 }
+
+/// VM fixture (LiteSVM): one Falcon-512 key and one ML-DSA-44 key sign D for batches of each size in QWS_KS
+/// (for example 17,49,61) on the given program, mint and registry; also an unpinned Falcon key for the 0x40 check.
+/// QWS_PROGRAM=.. QWS_MINT=.. QWS_REG=.. QWS_KS=17,49,61 cargo test --release --test host vm_fixture -- --ignored
+#[test]
+#[ignore]
+fn vm_fixture() {
+    let g = |k: &str| -> [u8; 32] { hex::decode(std::env::var(k).expect(k)).unwrap().try_into().unwrap() };
+    let (qws, mint, reg) = (g("QWS_PROGRAM"), g("QWS_MINT"), g("QWS_REG"));
+    let ks: Vec<usize> = std::env::var("QWS_KS").unwrap_or("17,49,61".into()).split(',').map(|x| x.trim().parse().unwrap()).collect();
+    let f = falcon(); let other = falcon();
+    let d0 = batch_digest(&qws, &mint, &reg, EPOCH, &proofs(1));
+    let (m_raw, m_prep, _) = mldsa([77; 32], &d0);
+    let mut rows = Vec::new();
+    for k in ks {
+        let d = batch_digest(&qws, &mint, &reg, EPOCH, &proofs(k));
+        let fs = falcon_sign(&f, &d);
+        let (_, _, ms) = mldsa([77; 32], &d);
+        assert_eq!(verify_seal(ALG_FALCON, Aligned::from(&f.prepared).view(FALCON_KEY_LEN), &fs, &d), Ok(()));
+        assert_eq!(verify_seal(ALG_MLDSA, Aligned::from(&m_prep).view(MLDSA_KEY_LEN), &ms, &d), Ok(()));
+        rows.push(serde_json::json!({ "k": k, "digest": hex::encode(d), "falconSig": hex::encode(fs), "mldsaSig": hex::encode(ms), "otherFalconSig": hex::encode(falcon_sign(&other, &d)) }));
+    }
+    let j = serde_json::json!({ "epoch": EPOCH, "falconPrepared": hex::encode(&f.prepared), "otherFalconPrepared": hex::encode(&other.prepared),
+        "mldsaRaw": hex::encode(&m_raw), "mldsaPrepared": hex::encode(&m_prep), "batches": rows });
+    std::fs::create_dir_all(concat!(env!("CARGO_MANIFEST_DIR"), "/target")).unwrap();
+    std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/target/vm-fixture.json"), serde_json::to_string_pretty(&j).unwrap()).unwrap();
+}

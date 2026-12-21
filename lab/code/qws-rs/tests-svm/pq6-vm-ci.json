@@ -1,0 +1,178 @@
+{
+ "run": "PQ-6 in the Solana VM (LiteSVM), three CI runs",
+ "date": "2026-12-21",
+ "tool": "GitHub Actions in wen-watt/qws, workflow measure.yml: Agave 4.4.2 cargo-build-sbf, litesvm 1.6.0; fresh Falcon key per run, fixed ML-DSA seed",
+ "source": "job logs of the runs below, recorded unchanged",
+ "runs": [
+  {
+   "run": "https://github.com/wen-watt/qws/actions/runs/50813388309",
+   "rows": [
+    {
+     "seal": "Falcon-512",
+     "k": 17,
+     "cu": 223592
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 17,
+     "cu": 319098
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 49,
+     "cu": 296290
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 49,
+     "cu": 401775
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 61,
+     "cu": 337318
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 61,
+     "cu": 433195
+    }
+   ],
+   "refusalsAt49": {
+    "Falcon-512": {
+     "changedProof": 4,
+     "unpinnedKey": 64
+    },
+    "ML-DSA-44": {
+     "changedProof": 4,
+     "unpinnedKey": null
+    }
+   },
+   "ciBuildSha256": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396"
+  },
+  {
+   "run": "https://github.com/wen-watt/qws/actions/runs/50814180113",
+   "rows": [
+    {
+     "seal": "Falcon-512",
+     "k": 17,
+     "cu": 213588
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 17,
+     "cu": 319098
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 49,
+     "cu": 306150
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 49,
+     "cu": 401775
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 61,
+     "cu": 327283
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 61,
+     "cu": 433195
+    }
+   ],
+   "refusalsAt49": {
+    "Falcon-512": {
+     "changedProof": 4,
+     "unpinnedKey": 64
+    },
+    "ML-DSA-44": {
+     "changedProof": 4,
+     "unpinnedKey": null
+    }
+   },
+   "ciBuildSha256": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396"
+  },
+  {
+   "run": "https://github.com/wen-watt/qws/actions/runs/50815479999",
+   "rows": [
+    {
+     "seal": "Falcon-512",
+     "k": 17,
+     "cu": 213487
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 17,
+     "cu": 319098
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 49,
+     "cu": 296113
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 49,
+     "cu": 401775
+    },
+    {
+     "seal": "Falcon-512",
+     "k": 61,
+     "cu": 336829
+    },
+    {
+     "seal": "ML-DSA-44",
+     "k": 61,
+     "cu": 433195
+    }
+   ],
+   "refusalsAt49": {
+    "Falcon-512": {
+     "changedProof": 4,
+     "unpinnedKey": 64
+    },
+    "ML-DSA-44": {
+     "changedProof": 4,
+     "unpinnedKey": null
+    }
+   },
+   "ciBuildSha256": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396"
+  }
+ ],
+ "summary": {
+  "mldsa": {
+   "17": 319098,
+   "49": 401775,
+   "61": 433195
+  },
+  "falconRange": {
+   "17": [
+    213487,
+    223592
+   ],
+   "49": [
+    296113,
+    306150
+   ],
+   "61": [
+    327283,
+    337318
+   ]
+  },
+  "budget": 1400000,
+  "note": "ML-DSA-44 is the same in all three runs (fixed key seed); Falcon-512 varies with each signature. All within the 1,400,000 CU budget: at 8,192 bytes the batch is bound by the 64-instruction trace (61), not by compute."
+ },
+ "verifiableBuild": {
+  "solanaVerify": "solana-verify build, image solanafoundation/solana-verifiable-build (Solana 4.3.0)",
+  "hash": "a6050681fa6414fdce21b4fda1e964ab76c501a2f5ad7d231c010cd62c3947f3",
+  "devnetProgramHash": "8d99733f0b3b6b52062c313c6eca2add45f48d8da9eaffb3c2bd110be735b7c7",
+  "match": false,
+  "why": "the devnet program Grau9\u2026 was built on the keeper machine before the verifiable build existed; it is locked, so the next deployment comes from the verifiable build"
+ },
+ "devnet": false,
+ "notAudited": true
+}

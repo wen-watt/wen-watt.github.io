@@ -72,12 +72,22 @@ Expected codes, in order:
 
 The registry must read 0 → 0 → 17 → 17. That makes 11 refusals per seal and 22 in all. The script records which code each one returned.
 
+## Measured in the Solana VM at 17, 49 and 61 proofs (three CI runs, `qws-rs/tests-svm/pq6-vm-ci.json`)
+
+| Proofs | Falcon-512, prepared | ML-DSA-44, prepared | v1 bytes |
+|---|---|---|---|
+| 17 | 213,487–223,592 CU | 319,098 CU | 1,254 |
+| 49 | 296,113–306,150 CU | **401,775 CU** | 2,758 |
+| 61 | 327,283–337,318 CU | 433,195 CU | 3,322 |
+
+ML-DSA-44 at 49 proofs is now measured: **401,775 CU** (8,199 per proof). It is the same in all three runs, because the key is fixed. Falcon-512 varies with each signature. At 49, a changed proof is refused with 4 and an unpinned key with 0x40; the registry stays unchanged. Every figure is under the 1,400,000 CU budget. The CI build repeats byte for byte.
+
 ## B at 8,192 bytes (`qws/pq6-sizes.mjs`, `pq6-sizes.json`)
 
 The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, and one check with 5 accounts and 34 data bytes.
 - **legacy:** 17 proofs take 1,230 of 1,232 bytes (PQ-5's layout took 1,196), and 18 do not fit.
 - **v1:** 455 + 47k bytes. The encoder refuses k = 62, because that would be 65 instructions.
-- **B at 8,192** = min(bytes 164, trace 61, capacity 64, compute model ≈ 426–459) = **61, bound by the trace**. 61 proofs take 3,322 bytes, so they already fit in 4,096. For this batch the larger transaction does not raise B; the instruction limit does the binding. The compute figure is a model (PQ-5 per-proof cost, Blueshift's verify figures), not a measurement at that size.
+- **B at 8,192** = min(bytes 164, trace 61, capacity 64, compute model ≈ 426–459) = **61, bound by the trace**. 61 proofs take 3,322 bytes, so they already fit in 4,096. For this batch the larger transaction does not raise B; the instruction limit does the binding. The compute side is now measured in the VM at 61 proofs: Falcon-512 327,283–337,318 CU, ML-DSA-44 433,195 CU, both far under 1,400,000.
 
 ## The mainnet gate (item 6): all of these, then the owner's explicit yes
 
@@ -85,9 +95,9 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 - [x] The program locked (`--final`): `program show` gives Authority: none (December 21, 2026; program data `EYGEc7kRhip4Y8VHPVUD2eswZxrh7SUxuSLmNRAbD9tZ`, 375,856 bytes).
 - [x] The record kept unchanged in `pq6-devnet-keeper.json`, checked by `pq6-record.test.mjs`.
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
-- [ ] A verifiable build: anyone can rebuild the program and get the same bytes as the one deployed.
-- [ ] An outside review of the program. Until then: "not audited", in every place it is named.
-- [ ] A one-page statement of what a mainnet deployment would and would not protect (records, not wallets; no price).
+- [~] A verifiable build: it now exists in CI (`wen-watt/qws`, workflow `measure`, `solana-verify`, Solana 4.3.0), hash `a6050681fa6414fdce21b4fda1e964ab76c501a2f5ad7d231c010cd62c3947f3`. The locked devnet program was built on the keeper machine before it (hash `8d99733f…`), so the two do not match. **The next deployment comes from the verifiable build.**
+- [ ] An outside review of the program: the call is published ([REVIEW.md](../../REVIEW.md)). Until a review is done: "not audited", in every place it is named.
+- [x] A one-page statement of what a mainnet deployment would and would not protect: [MAINNET-SCOPE.md](../../MAINNET-SCOPE.md).
 - [ ] ⟂ **The owner's explicit yes.** Without it, nothing goes to mainnet.
 
 ## Credit

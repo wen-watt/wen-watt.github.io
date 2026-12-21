@@ -2,15 +2,56 @@
  "tool": "lab/code/qws/pq6-sizes.mjs: legacy with @solana/web3.js 1.99.0, v1 with @solana/kit 8.7.0 (compileTransaction + getTransactionEncoder)",
  "date": "2026-12-21",
  "layout": "2 compute-budget instructions + k UseProofs of QWS-001 (2 accounts, 41 data bytes) + one qws-pq-seal check (5 accounts: key, signature, instructions sysvar, registry, pin; 34 data bytes); one fee-payer signer",
- "legacy": { "limit": 1232, "pq5Layout17": 1196, "pq6Layout17": 1230, "maxKpq5": 17, "maxKpq6": 17 },
- "v1": { "sizes": { "1": 502, "2": 549, "17": 1254, "61": 3322 }, "perProof": 47, "fixed": 455, "k62": "refused by the encoder: 65 instructions, the maximum is 64" },
+ "legacy": {
+  "limit": 1232,
+  "pq5Layout17": 1196,
+  "pq6Layout17": 1230,
+  "maxKpq5": 17,
+  "maxKpq6": 17
+ },
+ "v1": {
+  "sizes": {
+   "1": 502,
+   "2": 549,
+   "17": 1254,
+   "61": 3322
+  },
+  "perProof": 47,
+  "fixed": 455,
+  "k62": "refused by the encoder: 65 instructions, the maximum is 64"
+ },
  "b8192": {
   "bytes": 164,
   "trace": 61,
   "capacity": 64,
-  "computeModel": { "perProofCU": 2667, "falconVerifyCU": 175000, "mldsaVerifyCU": 261320, "falcon": 459, "mldsa": 426, "note": "model: per-proof CU = (306,660 - 261,320) / 17 from PQ-5; verify figures published by Blueshift; not measured at this size" },
+  "computeModel": {
+   "perProofCU": 2667,
+   "falconVerifyCU": 175000,
+   "mldsaVerifyCU": 261320,
+   "falcon": 459,
+   "mldsa": 426,
+   "note": "model: per-proof CU = (306,660 - 261,320) / 17 from PQ-5; verify figures published by Blueshift; not measured at this size"
+  },
   "B": 61,
   "binds": "trace (64 instructions: 2 budget + 61 UseProofs + 1 check)",
-  "sameAt4096": true
+  "sameAt4096": true,
+  "computeMeasured": {
+   "source": "lab/code/qws-rs/tests-svm/pq6-vm-ci.json (LiteSVM, three CI runs)",
+   "at61": {
+    "falcon": [
+     327283,
+     337318
+    ],
+    "mldsa": 433195
+   },
+   "at49": {
+    "falcon": [
+     296113,
+     306150
+    ],
+    "mldsa": 401775
+   },
+   "note": "both far under 1,400,000 CU: the trace binds"
+  }
  }
 }

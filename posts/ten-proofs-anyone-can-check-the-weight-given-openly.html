@@ -124,7 +124,7 @@
     <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/code/qws/pq6-sizes.json">pq6-sizes.json</a></p></section>
     <section class="lab-box" id="b61" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">5 &middot; 61 at 8,192 bytes: the bytes stop binding</h2>
     <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Knowing your real limit before the network changes is how you avoid promising what cannot be done.</p>
-    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> In v1 the size is 455 + 47k bytes; the encoder refuses a 62nd proof because that would be 65 instructions. B = 61, bound by the 64-instruction limit, and 61 proofs already fit in 4,096 bytes.</p>
+    <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> In v1 the size is 455 + 47k bytes; the encoder refuses a 62nd proof because that would be 65 instructions. B = 61, bound by the 64-instruction limit, and 61 proofs already fit in 4,096 bytes. Measured in the VM at 61 proofs: ML-DSA-44 433,195 CU and Falcon-512 about 330,000 CU, far under the 1,400,000 budget.</p>
     <p style="margin:0 0 6px"><strong>In plain words.</strong> A bigger door does not help if only 64 people can pass at a time.</p>
     <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../lab/qws.html#qws-pq6">PQ-6</a></p></section>
     <section class="lab-box" id="divisor" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">6 &middot; The divisor: one seal shared by many</h2>

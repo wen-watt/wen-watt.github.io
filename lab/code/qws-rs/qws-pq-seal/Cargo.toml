@@ -9,6 +9,10 @@ description = "QWS PQ-6: one program, two prepared post-quantum seals (Falcon-51
 # A separate workspace, so the main QWS program never depends on these crates.
 [workspace]
 
+# What `solana-verify build` builds with (the pinned Docker image of the verifiable build).
+[workspace.metadata.cli]
+solana = "4.3.0"
+
 [lib]
 crate-type = ["cdylib", "lib"]
 
