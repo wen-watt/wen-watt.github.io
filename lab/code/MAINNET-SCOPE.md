@@ -1,0 +1,28 @@
+# What a mainnet deployment of QWS would protect, and what it would not
+
+One page, written before any mainnet deployment and kept as part of the gate in [QWS-006](qws/specs/QWS-006-pq-seal.md). Nothing is on mainnet today. Mainnet happens only after this gate and the owner's explicit yes.
+
+## It would protect
+- **One-time records.** A receipt, a warranty or a pass, written once into a QWS-001 registry. A second use is refused (`REPLAY 1`). A full registry evicts nothing (`FULL 2`).
+- **Exactly what was sealed.** A post-quantum seal (Falcon-512 or ML-DSA-44) covers the digest D of exactly the batch its own transaction writes. A changed, swapped, dropped or foreign record fails the whole transaction (`4`), and nothing is written.
+- **Who may seal.** Each registry has one key, pinned once with the registry's own signature. Any other key is refused (`0x40`) before any signature work. The pin cannot be replaced (`0x44`).
+- **The rules themselves.** Programs are deployed with no upgrade key (`--final`, Authority: none). Nobody, including the authors, can change them. A fix would be a new program at a new address.
+
+## It would not protect
+- **Wallets.** Holders' wallets sign with Ed25519 until Solana's own migration. QWS does not change that.
+- **Prices, balances or value.** QWS moves no funds and promises no price. It protects a record from forgery, nothing more.
+- **Keys you lose or leak.** The key that signs a batch is the issuer's responsibility. A leaked signing key can seal false batches for its own registry; the pin cannot know intent.
+- **The cryptography itself.** QWS relies on SHA-256, Falcon-512 and ML-DSA-44 as published; the Lean binding names these assumptions instead of proving them. FIPS 206 (Falcon) is not final.
+- **Bugs that are already in the code.** Locked programs cannot be patched in place. This is why the review and the verifiable build come first.
+
+## Before mainnet (the gate, QWS-006)
+- [x] Devnet run: 22 of 22 refusals with their expected codes; both seals written.
+- [x] Records kept unchanged and checked by tests.
+- [x] The binding and the pin proved in Lean (30 theorems, standard axioms only).
+- [x] Devnet program locked (Authority: none).
+- [ ] Verifiable build: deployed bytes equal a build anyone can repeat (`.github/workflows/measure.yml`, job `verifiable`).
+- [ ] Outside review of the programs ([REVIEW.md](REVIEW.md)).
+- [x] This page.
+- [ ] ⟂ The owner's explicit yes.
+
+**WEN · nothing to trust, everything to check.** Devnet only, not audited.
