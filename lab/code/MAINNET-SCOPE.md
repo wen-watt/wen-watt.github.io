@@ -20,7 +20,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] Records kept unchanged and checked by tests.
 - [x] The binding and the pin proved in Lean (30 theorems, standard axioms only).
 - [x] Devnet program locked (Authority: none).
-- [ ] Verifiable build: deployed bytes equal a build anyone can repeat (`.github/workflows/measure.yml`, job `verifiable`).
+- [~] Verifiable build: it runs in CI (`.github/workflows/measure.yml`, job `verifiable`, hash `a6050681…`). The locked devnet program predates it, so the next deployment comes from the verifiable build.
 - [ ] Outside review of the programs ([REVIEW.md](REVIEW.md)).
 - [x] This page.
 - [ ] ⟂ The owner's explicit yes.
