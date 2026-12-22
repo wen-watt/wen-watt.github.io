@@ -178,3 +178,20 @@ test('version 2 on devnet: the whole record, what devnet says and the live page 
   const page = readFileSync(live, 'utf8');
   for (const s of rec.seals) { assert.ok(page.includes(`data-registry="${s.registry}" data-sha="${s.registrySha256}"`)); for (const a of s.accepted) if (a.k !== 25) assert.ok(page.includes(`${n(a.cu)} CU &middot; ${n(a.bytes)} bytes`), `${s.seal} ${a.k}`); }
 });
+test('the two prices of Falcon-512 show on devnet: 8 or 9 permutations, counted from the signature and the digest', async () => {
+  const { readTx, base58 } = await import('../qws-rs/devnet/sealed-check.mjs'), { digest } = await import('./qws007.mjs');
+  const rec = j('../qws-rs/devnet/sealed-devnet-keeper.json'), note = raw('./notes/keccak-share.md'), sigs = {}, cu = { 8: [], 9: [] }, h = (b) => b.toString('hex');
+  for (const s of rec.steps) for (const t of [readTx(s.tx)]) for (const i of t.instructions.filter((x) => x.program === rec.program.address)) {
+    const k = i.accounts.map((a) => t.keys[a]), to = base58(k[0]);
+    if (i.data[0] === 2 && s.code === null) i.data.subarray(5).copy(sigs[to] ??= Buffer.alloc(2500), i.data.readUInt32LE(1));
+    if (i.data[0] !== 4 || s.code !== '0x50' || !s.name.startsWith('Falcon') || i.data.readUInt16LE(1) !== 28) continue;
+    const proofs = Array.from({ length: 28 }, (_, x) => h(i.data.subarray(3 + 32 * x, 35 + 32 * x))), id = readTx(s.tx).keys.find((x) => base58(x) === rec.program.address), mint = Buffer.from(rec.seals[0].registryBefore, 'hex').subarray(16, 48);
+    const d = digest({ program: h(id), mint: h(mint), registry: h(k[0]), algorithm: 1, sender: h(k[1]), epoch: BigInt(rec.epoch), proofs });
+    const out = createHash('shake256', { outputLength: 136 * 12 }).update(sigs[base58(k[3])].subarray(1, 41)).update(Buffer.from(d, 'hex')).digest();
+    let kept = 0, at = 0; for (; ; at += 2) if (out.readUInt16BE(at) < 5 * 12289 && ++kept === 512) break;
+    cu[Math.floor(at / 136) + 1].push(s.cu);
+  }
+  assert.deepEqual(cu[8].concat(cu[9]).length, 6);
+  for (const p of [8, 9]) assert.ok(note.includes(`| ${cu[p].sort((a, b) => a - b).map((x) => x.toLocaleString('en-US')).join(' · ')} |`), `${p}: ${cu[p]}`);
+  assert.ok(Math.min(...cu[9]) - Math.max(...cu[8]) > 9500);
+});
