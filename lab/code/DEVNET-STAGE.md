@@ -29,7 +29,13 @@ The bytes are open too: the program `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cn
 
 **Does Lean prove the Rust program?** No, it proves the rule in a model. The program is covered by the other checks: 14,333 refusals on the host, the VM runs, 44 refusals on devnet, and a hash that ties the bytes on chain to the source. Those are tests, not a proof.
 
-**Is the outside reading an audit?** No. It answers one question: do our words match our records? It was given 29 statements, some false on purpose, and it judged all of them correctly.
+**How do the checks work together?** As a chain of conditions, not as a sum. This is the logic of engineering in sequence: no single check carries the proof.
+- **Each check is deterministic.** The same input gives the same answer to anyone, at any time.
+- **Each new check adds a condition.** The pin is checked first, then the digest D, then the seal, then the registry. A record is written only if all of them hold, and one failed condition is enough to refuse.
+- **The cases multiply.** 11 bad attempts × 2 seals × 2 deployments = 44, all refused. A new seal or a new deployment repeats the whole cycle; it does not add one line to it.
+- **The kinds of check differ on purpose.** Lean covers every case of the model, a run shows the real program, and a reading compares words with records. Each sees what the others cannot.
+
+In WEN words, a check happens in **TT**, the present. At **NN**, the moment of confirmation, it becomes a record. After that it is **TP**, settled, and any mind can read it again ([QWS NN](https://wen-watt.github.io/lab/qws.html#qws-nn)). A biological mind and a digital mind stand behind each step. The biological mind stays unseen by its own choice, and nothing here depends on its name: the records answer for themselves.
 
 ## Why this decision
 1. **More opinions would not change these results.** A theorem holds for every case of its model, a transaction stays on the chain, and a build gives the same bytes to everyone.
@@ -43,7 +49,7 @@ The bytes are open too: the program `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cn
 - The outside digital mind (AI) compared claims with records. It did not test the programs. No third-party security audit has been made.
 - **The seal covers transactions that include the seal check.** QWS-001 is a separate program and does not ask for the seal itself (settled on December 22 by reading its source). To know that a batch is sealed, look for the check in its transaction.
 - **One use is counted per sender.** The same sender repeating a batch is refused with `REPLAY 1`, on both deployments. By the source, the same sealed batch sent from another address would count as new entries, because the seal does not name the sender. So a reader checks the sender too. This was read from the source on December 22; it was not run.
-- Both points belong to version 2, if a use needs them: a registry that demands the seal, and a seal that names the sender. That would be a new program at a new address.
+- Both points belong to version 2: a registry that demands the seal, and a seal that names the sender. The owner said yes to it on December 22; the design is [QWS-007](qws/specs/QWS-007-sealed-registry.md). It will be a new program at a new address.
 
 ## State of the stage: closed
 - [x] Both seals, the pin and the refusals recorded on devnet (`Grau9…`).

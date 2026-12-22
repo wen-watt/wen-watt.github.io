@@ -9,7 +9,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - **The rules themselves.** Programs are deployed with no upgrade key (`--final`, Authority: none). Nobody, including the authors, can change them. A fix would be a new program at a new address.
 
 ## It would not protect
-- **Against a second sender.** One use is counted per sender. The seal does not name the sender, so the same sealed batch sent from another address would count as new entries. A use that needs one-time for everyone checks the sender, or waits for a version 2 whose seal names it ([DEVNET-STAGE.md](DEVNET-STAGE.md)).
+- **Against a second sender.** One use is counted per sender. The seal does not name the sender, so the same sealed batch sent from another address would count as new entries. A use that needs one-time for everyone checks the sender, or waits for version 2, whose seal names it ([QWS-007](qws/specs/QWS-007-sealed-registry.md)) ([DEVNET-STAGE.md](DEVNET-STAGE.md)).
 - **Wallets.** Holders' wallets sign with Ed25519 until Solana's own migration. QWS does not change that.
 - **Prices, balances or value.** QWS moves no funds and promises no price. It protects a record from forgery, nothing more.
 - **Keys you lose or leak.** The key that signs a batch is the issuer's responsibility. A leaked signing key can seal false batches for its own registry; the pin cannot know intent.
@@ -25,6 +25,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] The seal question settled (December 22): the seal covers transactions that include the check; QWS-001 does not ask for it itself. [DEVNET-STAGE.md](DEVNET-STAGE.md).
 - [x] The recorded PQ-6 suite repeated on `6nit2t…`, the program from the verifiable build: 22 of 22, December 22. Record `qws-rs/devnet/pq6-devnet-6nit2t-keeper.json`.
 - Outside review by people: welcome, and no longer a condition (owner's decision, December 22; the reasons are in [DEVNET-STAGE.md](DEVNET-STAGE.md)). No third-party security audit has been made.
+- [ ] Version 2 of the registry, which demands the seal and names the sender: designed in [QWS-007](qws/specs/QWS-007-sealed-registry.md), not written yet.
 - [x] This page.
 - [x] ⟂ The owner's explicit yes: given on 2026-12-21. The deployment itself is a separate decision, and nothing is on mainnet today.
 
