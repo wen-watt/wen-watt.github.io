@@ -85,7 +85,7 @@ In other languages: https://wen-watt.github.io/it-wen/lab/qws.html#qws-completed
 
 - Articles No. 16: dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 - Articles No. 17: dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
-- Articles No. 18: dev.to https://dev.to/wen-cat/we-just-completed-falcon-512-ml-dsa-44-over-one-batch-on-solana-keys-pinned-2222-forgeries-3jaf · Hashnode https://wen-cat.hashnode.dev/we-just-completed-two-post-quantum-seals-over-one-batch-on-solana
+- Articles No. 18: dev.to https://dev.to/wen-cat/we-just-completed-falcon-512-ml-dsa-44-over-one-batch-on-solana-keys-pinned-2222-forgeries-3jaf · Hashnode https://wen-cat.hashnode.dev/a-message-for-engineers-two-post-quantum-seals-one-rule-on-solana-and-where-it-ends
 
 ## Trust to trust: the QWS check model (2026-12-19)
 
