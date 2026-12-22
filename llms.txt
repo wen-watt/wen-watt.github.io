@@ -9,6 +9,8 @@ In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 
 - Version 2 on devnet, read from devnet itself: https://wen-watt.github.io/lab/code/qws-rs/devnet/sealed-on-chain.json
 - P = BQP and QWS in one interactive graph: https://wen-watt.github.io/lab/live/qws-graph.html
 - Where an engineer should begin, three places: https://wen-watt.github.io/qws/key/#start
+- Notes for integrators of version 2: the cost of one entry, which transaction to build, what a key is, what a bad call gets back: https://wen-watt.github.io/lab/code/qws-rs/qws-sealed/README.md
+- What is theirs, what is ours: QWS next to SIMD-0759, 0742, 0579, 0788, the key registry and Vector, with dates anyone can check: https://wen-watt.github.io/lab/code/qws/notes/ours-and-theirs.md
 - Measured: Falcon-512 has two prices in the Solana VM, 8 or 9 Keccak permutations, 9,805 CU each: https://wen-watt.github.io/lab/code/qws/notes/keccak-share.md
 - The same as data: https://wen-watt.github.io/lab/code/qws/result.json · as one text file: https://wen-watt.github.io/lab/code/RESULT.md
 - Read devnet live from a browser, no wallet: https://wen-watt.github.io/qws/
