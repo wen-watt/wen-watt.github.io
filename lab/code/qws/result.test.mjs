@@ -123,3 +123,18 @@ test('W3, W10: the hash of the registries and the axioms of all 30 theorems', ()
   for (const m of raw('../qws-lean/QWS.lean').matchAll(/^theorem (\w+)/gm)) assert.ok(ax.includes(`QWS.${m[1]}\n`), m[1]);
   for (const m of raw('../qws-lean/Binding.lean').matchAll(/^theorem (\w+)/gm)) assert.ok(ax.includes(`QWS.Binding.${m[1]}\n`), m[1]);
 });
+test('K14: version 2 says what its record, its code and its theorems say', () => {
+  const v = K.K14.value, vm = j('../qws-rs/tests-svm/qws007-vm.json').rows;
+  assert.deepEqual(vm.map((r) => r.cuNearFull), v.vm_cu);
+  assert.deepEqual(vm.map((r) => [r.k, r.bytes, r.entriesBeforeLast, r.entries]), [[28, 1221, 1008, 1061], [28, 1221, 1008, 1061]]);
+  assert.deepEqual(vm.map((r) => [r.separatePayer.k, r.separatePayer.bytes]), [[25, 1221], [25, 1221]]);
+  for (const r of vm) assert.deepEqual(r.refusals.map((x) => x.code), ['0x50', '0x50', '0x50', '0x56', '0x5f', '0x5a', '0x5b']);
+  for (const n of [...v.vm_cu, v.v2[1]]) assert.ok(K.K14.text.includes(n.toLocaleString('en-US')), String(n));
+  const s = raw('../qws-lean/Sealed.lean'), names = [...s.matchAll(/^theorem (\w+)/gm)].map((m) => m[1]);
+  assert.equal(names.length, v.theorems);
+  assert.deepEqual([...raw('../qws-lean/AxiomsSealed.lean').matchAll(/^#print axioms QWS\.Sealed\.(\w+)$/gm)].map((m) => m[1]), names);
+  const spec = raw('./specs/QWS-007-sealed-registry.md'), rs = raw('../qws-rs/qws-sealed/src/lib.rs');
+  for (const [, name, n] of rs.matchAll(/pub const (\w+): u32 = 0x([0-9A-F]+);/g)) assert.ok(spec.includes(`| 0x${n} | \`${name}\` |`), name);
+  for (const r of vm) for (const n of [r.cuFirst, r.cuNearFull, r.cuAt100000]) assert.ok(spec.includes(n.toLocaleString('en-US')), String(n));
+  assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
+});

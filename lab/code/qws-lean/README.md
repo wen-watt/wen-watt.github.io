@@ -7,7 +7,7 @@ Status: proved. On 2026-12-11 the keeper's machine (macOS, Apple Silicon, Lean 4
 ```sh
 cd lab/code/qws-lean
 lake build                  # every theorem must pass the Lean kernel
-lake env lean Axioms.lean   # only propext, Classical.choice, Quot.sound may appear
+lake env lean Axioms.lean   # and AxiomsSealed.lean; only propext, Classical.choice, Quot.sound may appear
 ```
 
 | Theorem | What it says |
@@ -38,6 +38,21 @@ Built with Lean 4.36.0 on 2026-12-21 (Linux); `bash check.sh` passes: standard a
 | `pin_once`, `pin_binds`, `unpinned_refused` | PQ-6 (QWS-006): a registry is pinned once; a key whose hash matches the pin is the pinned key; any other key is refused (0x40) |
 | `divisor_17`, `prepare_total` | 657,980 / 17 = 38,704 and 306,660 / 17 = 18,038 (rounded down); 1,086,898 CU of preparation |
 
+### Sealed.lean: version 2, the sealed registry (added 2026-12-22, 15 theorems)
+
+QWS-007 over all five instructions and every state they can reach from new accounts. `AxiomsSealed.lean` prints the axioms; `check.sh` covers this file too.
+
+| Theorem | What it says |
+|---|---|
+| `sealed_only`, `every_record_sealed` | every entry came from a recorded step whose seal was accepted over exactly its batch and its sender |
+| `once_for_all` | in one registry no proof is recorded twice, over all senders and all batches |
+| `exact_content` | a registry holds exactly the entries of what was recorded in it, within its capacity |
+| `never_evict` | the header stays and every earlier entry stays, after any instruction |
+| `replay_refused`, `full_refuses` | a repeated proof or a batch without room is refused whole |
+| `binding_many`, `every_entry_was_signed` | for a key that signs any number of batches, every entry belongs to a batch the holder signed. These two need `hKey`, `hUnforge` and `hD`, and only for the messages of the run |
+| `two_batches_accepted`, `third_sender_refused`, `write_does_not_make_a_registry` | small runs, computed: the model accepts what it should and refuses what it should |
+| `step_cases`, `set_same`, `set_other` | helpers |
+
 `QWS.lean` is unchanged, so the commit sent to Lean Directory still builds as sent.
 
 The model mirrors `qws/batch-constant.mjs` and `qws/nullifier.mjs`; the program itself is tested in LiteSVM (30/30).
@@ -47,7 +62,7 @@ Code Apache-2.0. Not audited.
 
 The links in our three applications (December 11) still land on the same places: this folder, [QWS · Solana and the proof](https://wen-watt.github.io/lab/qws.html#pbqp2-solana-proof) and [QWS-SQ](https://wen-watt.github.io/lab/qws.html#qws-sq). Each place now opens with this update, so nothing has to be sent again. `QWS.lean` is unchanged and builds as it was sent.
 
-1. **Proved here:** 30 theorems. The 16 in `QWS.lean` are unchanged. `Binding.lean` adds 14: the batch binding (`binding`, `code4`, `nothing_written`) and the pinned key (`pin_binds`, `unpinned_refused`, `pin_once`). No added axioms; the assumptions are named hypotheses: D has no collision (`hD`), the key hash has no collision (`hinj`), and the seal accepts one digest, the signed one (`hUnforge`). The last one describes a key that signed one batch; a version for a set of signed digests is the next theorem to write. In the model the seal is checked before the entries are added; on chain the entries go first and roll back if the seal fails. The final state is the same. Every pull request rebuilds them (`.github/workflows/qws-lean.yml`).
+1. **Proved here:** 30 theorems. The 16 in `QWS.lean` are unchanged. `Binding.lean` adds 14: the batch binding (`binding`, `code4`, `nothing_written`) and the pinned key (`pin_binds`, `unpinned_refused`, `pin_once`). No added axioms; the assumptions are named hypotheses: D has no collision (`hD`), the key hash has no collision (`hinj`), and the seal accepts one digest, the signed one (`hUnforge`). The last one describes a key that signed one batch; the version for a set of signed messages is `binding_many` in `Sealed.lean`, for version 2. In the model the seal is checked before the entries are added; on chain the entries go first and roll back if the seal fails. The final state is the same. Every pull request rebuilds them (`.github/workflows/qws-lean.yml`).
 2. **On a real network, Falcon-512 (PQ-3, Dec 14):** 17 proofs and one seal in one transaction, 657,980 CU, forgeries refused with code 4; both programs locked. [Zero keys on devnet](https://wen-watt.github.io/lab/qws.html#qws-devnet).
 3. **On a real network, ML-DSA-44 (PQ-5, Dec 21):** the naive path fails at 1,400,000 CU; with a prepared key, 306,660 CU; refusals code 4; locked. [PQ-5](https://wen-watt.github.io/lab/qws.html#qws-pq5) · record `../qws-rs/devnet/pq5-devnet-keeper.json`.
 4. **Stress (S1):** 1 accepted, 9,180 refused (ML-DSA) and 5,153 refused (Falcon) on the host.

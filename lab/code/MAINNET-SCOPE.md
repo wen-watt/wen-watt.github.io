@@ -26,7 +26,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] The seal question settled (December 22): the seal covers transactions that include the check; QWS-001 does not ask for it itself. The exact conditions are S1 to S5 in [RESULT.md](RESULT.md#when-an-entry-is-sealed).
 - [x] The recorded PQ-6 suite repeated on `6nit2t…`, the program from the verifiable build: 22 of 22, December 22. Record `qws-rs/devnet/pq6-devnet-6nit2t-keeper.json`.
 - Review by people is welcome at any time; for the devnet stage it is not a condition ([DEVNET-STAGE.md](DEVNET-STAGE.md)). No third-party security audit has been made.
-- [ ] Version 2 of the registry, which demands the seal and names the sender: designed, revision 2, in [QWS-007](qws/specs/QWS-007-sealed-registry.md), not written yet.
+- [ ] Version 2 of the registry, which demands the seal and names the sender: written and tested on the host and in the Solana VM, revision 3 of [QWS-007](qws/specs/QWS-007-sealed-registry.md). Still open: the verifiable build and devnet.
 - [x] This page.
 - [x] ⟂ The owner's explicit yes: given on 2026-12-21. The deployment itself is a separate decision, and nothing is on mainnet today.
 

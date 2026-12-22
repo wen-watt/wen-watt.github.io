@@ -9,6 +9,7 @@ Anyone is invited to review the QWS programs. Start with [RESULT.md](RESULT.md):
 | qws-pq-seal, two prepared seals and the pin | `qws-rs/qws-pq-seal` | `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu` |
 | qws-pq-mldsa (PQ-5) | `qws-rs/qws-pq-mldsa` | `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k` |
 | qws-pq-verify (PQ-3) | `qws-rs/qws-pq-verify` | `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` |
+| qws-sealed, version 2 ([QWS-007](qws/specs/QWS-007-sealed-registry.md)) | `qws-rs/qws-sealed` | not deployed |
 
 Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solana itself, wallets.
 
@@ -33,5 +34,6 @@ Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solan
 npm install && npm test
 bash qws-lean/check.sh
 (cd qws-rs/qws-pq-seal && cargo test --release)
+(cd qws-rs/qws-sealed && cargo test --release)
 ```
 Records with every transaction: `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json`, `pq6-devnet-keeper.json`, `pq6-devnet-6nit2t-keeper.json`.

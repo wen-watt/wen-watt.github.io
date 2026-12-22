@@ -22,6 +22,16 @@ cd .. && npx tsx qws-rs/scripts/read-mints.ts             # read-only: program, 
 # cd .. && npm run snapshot:refresh -- --pin
 ```
 
+`qws-sealed` — version 2, one program for the registry and the seal ([QWS-007](../qws/specs/QWS-007-sealed-registry.md)). A workspace of its own. Not deployed.
+
+```bash
+cd qws-sealed && cargo test --release          # 12 host tests
+# in the Solana VM, from the folder that holds qws/ and qws-rs/:
+node qws-rs/tests-svm/qws.sealed-vm.env.mjs                                              # the digests to sign
+(cd qws-rs/qws-sealed && cargo test --release --test host vm_fixture -- --ignored)       # fresh one-time keys sign them
+(cd qws-rs/qws-sealed && cargo build-sbf) && npx tsx qws-rs/tests-svm/qws.sealed-vm.cu.ts
+```
+
 ## Build warning: link-time optimisation (LTO), explained
 
 `cargo build-sbf` may say that link-time optimisation is not applied because `qws-program`

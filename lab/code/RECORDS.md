@@ -1302,8 +1302,145 @@ Source: `qws/pq6-sizes.json` · raw: https://raw.githubusercontent.com/wen-watt/
 }
 ```
 
+## QWS-007 · version 2 in the Solana VM · 37 × 28 + 25 records for each seal (Dec 22, not deployed)
+Source: `qws-rs/tests-svm/qws007-vm.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/tests-svm/qws007-vm.json
+```json
+{
+ "run": "QWS-007 in LiteSVM",
+ "date": "2026-12-22",
+ "litesvm": "1.6.0",
+ "programSha256": "96372dd52e79930f25478b76073796d7bf6f9ed2f2003c9434aafbd7eefea7de",
+ "programBytes": 343984,
+ "note": "Fresh one-time keys for each run. Falcon-512 verification does not cost the same for every signature.",
+ "rows": [
+  {
+   "seal": "Falcon-512",
+   "k": 28,
+   "bytes": 1221,
+   "cuFirst": 181369,
+   "cuNearFull": 192272,
+   "cuMax": 202621,
+   "entriesBeforeLast": 1008,
+   "cuAt100000": 211902,
+   "separatePayer": {
+    "k": 25,
+    "bytes": 1221,
+    "cu": 199570
+   },
+   "prepareCu": [
+    3920
+   ],
+   "entries": 1061,
+   "registrySha256": "bc0756e2cc524cb96620a5f8e636f64bdaf396f34c4a1b0b6c8b0b6d8e2c861a",
+   "refusals": [
+    {
+     "case": "one changed proof",
+     "code": "0x50",
+     "cu": 188452
+    },
+    {
+     "case": "two swapped",
+     "code": "0x50",
+     "cu": 178605
+    },
+    {
+     "case": "the same seal, another sender",
+     "code": "0x50",
+     "cu": 188426
+    },
+    {
+     "case": "write to the registry",
+     "code": "0x56",
+     "cu": 831
+    },
+    {
+     "case": "accepted, then a later instruction fails",
+     "code": "0x5f",
+     "cu": 181469
+    },
+    {
+     "case": "a recorded proof, sealed again for another sender",
+     "code": "0x5a",
+     "cu": 2657
+    },
+    {
+     "case": "one proof more than the registry holds",
+     "code": "0x5b",
+     "cu": 2653
+    }
+   ]
+  },
+  {
+   "seal": "ML-DSA-44",
+   "k": 28,
+   "bytes": 1221,
+   "cuFirst": 287116,
+   "cuNearFull": 298036,
+   "cuMax": 298326,
+   "entriesBeforeLast": 1008,
+   "cuAt100000": 317649,
+   "separatePayer": {
+    "k": 25,
+    "bytes": 1221,
+    "cu": 295625
+   },
+   "prepareCu": [
+    246845,
+    246868,
+    246853,
+    348108
+   ],
+   "entries": 1061,
+   "registrySha256": "ece201dfde6a52645d95e2210f50c145a4375cf03a5f4e8b52f5844f670c1fdd",
+   "refusals": [
+    {
+     "case": "one changed proof",
+     "code": "0x50",
+     "cu": 284324
+    },
+    {
+     "case": "two swapped",
+     "code": "0x50",
+     "cu": 284331
+    },
+    {
+     "case": "the same seal, another sender",
+     "code": "0x50",
+     "cu": 284310
+    },
+    {
+     "case": "write to the registry",
+     "code": "0x56",
+     "cu": 831
+    },
+    {
+     "case": "accepted, then a later instruction fails",
+     "code": "0x5f",
+     "cu": 287216
+    },
+    {
+     "case": "a recorded proof, sealed again for another sender",
+     "code": "0x5a",
+     "cu": 12417
+    },
+    {
+     "case": "one proof more than the registry holds",
+     "code": "0x5b",
+     "cu": 12413
+    }
+   ]
+  }
+ ]
+}
+```
+
 ## Lean 4 (names only; the file is the proof)
 Source: `qws-lean/Binding.lean` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-lean/Binding.lean
 ```
 30 theorems: fits_22, size_22, refuses_23, batch_bound, holders_bound, holders_table, fill_cycle, tau_3, no_replay, full_refuses, never_evict, capture, exposure, nn_bytes_per_proof, nn_lane, nn_epoch_between, binding, other_refused, code4, nothing_written, swap_differs, change_differs, batch_never_evict, devnet_0_to_17, devnet_replay, divisor_17, prepare_total, pin_once, pin_binds, unpinned_refused
+```
+
+Source: `qws-lean/Sealed.lean` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-lean/Sealed.lean
+```
+15 theorems of version 2: set_same, set_other, step_cases, exact_content, once_for_all, every_record_sealed, sealed_only, never_evict, replay_refused, full_refuses, binding_many, every_entry_was_signed, two_batches_accepted, third_sender_refused, write_does_not_make_a_registry
 ```
