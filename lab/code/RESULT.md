@@ -4,7 +4,7 @@
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
-Codes: **K** a constant, **S** a condition of a sealed entry, **L** a limit. The same codes in machine form: [`qws/result.json`](qws/result.json). The key to the signs and the message for engineers: [wen-watt.github.io/qws/key](https://wen-watt.github.io/qws/key/).
+Codes: **K** a constant, **S** a condition of a sealed entry, **L** a limit, **W** where to look. The same codes in machine form: [`qws/result.json`](qws/result.json). The key to the signs and the message for engineers: [wen-watt.github.io/qws/key](https://wen-watt.github.io/qws/key/).
 
 ## When an entry is sealed
 
@@ -127,6 +127,24 @@ Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md)
 - **L7.** The chain does not say which registry is the official one, or which comes next. The issuer says it.
 - **L8.** SHA-256, Falcon-512 and ML-DSA-44 are taken as published. Runs are tests, Lean proves a model. L2, L3 and S4 were read from the source, not run. No third-party security audit has been made.
 
+## Where to look
+
+A reader of a few files cannot see everything. These are the questions readers could not answer from what they had, and the place of each answer.
+
+- **W1. Were the 17 records the same for both seals?** Yes. Record i is the byte i+1 repeated 32 times, for both seals and in both runs. They are test values, not real receipts. Source: [`pq6.ts`](qws-rs/devnet/pq6.ts)
+- **W2. What are the digests D themselves?** Four batches, four digests. They are computed from public inputs, and a test computes them again. Source: [`digests.json`](qws/digests.json), [`digests.test.mjs`](qws/digests.test.mjs)
+- **W3. What exactly do the registries hold?** By computation, the same 2,092 bytes in five registries: SHA-256 5afc08b5..d3b0. The live page compares the accounts on devnet with this value. Source: [`digests.json`](qws/digests.json)
+- **W4. Where are the setup steps?** In the two JSON records, every transaction with its signature. RECORDS.md is shorter and leaves them out. Source: [`pq6-devnet-keeper.json`](qws-rs/devnet/pq6-devnet-keeper.json), [`pq6-devnet-6nit2t-keeper.json`](qws-rs/devnet/pq6-devnet-6nit2t-keeper.json)
+- **W5. Where is the capacity of 64?** In the script that creates the registry, 44 + 32 x 64 bytes, and in the header of the account. Source: [`pq6.ts`](qws-rs/devnet/pq6.ts), [`nullifier.rs`](qws-rs/qws-core/src/nullifier.rs)
+- **W6. Can another command of QWS-001 change a registry?** No. See K10; the length is checked in threshold.rs. Source: [`threshold.rs`](qws-rs/qws-core/src/threshold.rs), [`result.test.mjs`](qws/result.test.mjs)
+- **W7. Who makes the signatures?** Two libraries that are not the verifiers: pqcrypto-falcon and ml-dsa, off chain, in a test. The keys are random, used once and not kept. Source: [`host.rs`](qws-rs/qws-pq-seal/tests/host.rs), [`Cargo.toml`](qws-rs/qws-pq-seal/Cargo.toml)
+- **W8. Where are the 14,333 host refusals?** 9,180 in stress.rs for ML-DSA-44 and 5,153 in host.rs for Falcon-512. Both print their count. Source: [`stress.rs`](qws-rs/qws-pq-mldsa/tests/stress.rs), [`host.rs`](qws-rs/qws-pq-seal/tests/host.rs)
+- **W9. Do the earlier seal programs use the same D?** Yes. Their sources and their key and signature lengths are in the repository. Source: [`lib.rs`](qws-rs/qws-pq-verify/src/lib.rs), [`lib.rs`](qws-rs/qws-pq-mldsa/src/lib.rs)
+- **W10. Which axioms do the theorems use?** Axioms.lean prints them for all 30, and check.sh fails on any axiom beyond the three standard ones. Source: [`Axioms.lean`](qws-lean/Axioms.lean), [`check.sh`](qws-lean/check.sh)
+- **W11. Can the scripts reach another network or show a key?** They compare the genesis hash and stop outside devnet. They read a one-time key file locally and never print it. Source: [`pq6.ts`](qws-rs/devnet/pq6.ts), [`README.md`](qws-rs/devnet/README.md)
+- **W12. Where is the WEN mint without keys?** In a snapshot of the mainnet account, bytes and slot included. A weekly job on the main site reads it again. Source: [`wen-mint-snapshot.json`](qws-rs/tests-svm/wen-mint-snapshot.json), [`wen_custody.rs`](qws-rs/qws-core/src/wen_custody.rs)
+- **W13. Where are the questions of the record check?** The 17 claims, the 12 test statements and their key are published. Source: [`record-check-2026-12-22.md`](qws/reviews/record-check-2026-12-22.md)
+
 ## Signs
 
 | Sign | Meaning |
@@ -170,7 +188,7 @@ The last two lines print the same hash, K11. The first one compares every consta
 
 ## Who read it
 
-This version is a collaboration of minds, biological and digital. Four digital minds (AI) from four makers read the same twelve files in separate chats: the specifications, the code and the records. None of them found a wrong number. What they corrected in our words is already in this page. They read; they did not run the programs. One of the four is the same kind of model that helped to write the code.
+This version is a collaboration of minds, biological and digital. Four digital minds (AI) from four makers read the same twelve files in separate chats: the specifications, the code and the records. None of them found a wrong number. What they corrected in our words is already in this page. They read; they did not run the programs. Minds of the same kinds also helped to write it, so this is a reading among participants, and no mind is placed above another.
 
 How the checks fit together: [DEVNET-STAGE.md](DEVNET-STAGE.md). What mainnet would protect: [MAINNET-SCOPE.md](MAINNET-SCOPE.md). Mainnet is a separate decision; nothing is deployed there.
 

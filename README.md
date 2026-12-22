@@ -37,6 +37,8 @@ The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk
 
 **The limits**, in the same breath: L1: QWS-001 does not ask for the seal. An entry without S1 to S5 is an entry, not a sealed one. L2: A version 1 registry is open: any signer may enter any 32 bytes, so its places are shared. L3: The seal does not name the sender. The same sealed batch sent from another address counts as new entries. L4: The entry keeps no trace of the seal. The proof of sealing is the transaction, and devnet history may be reset; the records in this repository stay. L5: The epoch is a number in the instruction. It is not compared with the clock. L6: What a proof stands for is decided by the application. The program sees 32 bytes. The runs used test values and a test mint. L7: The chain does not say which registry is the official one, or which comes next. The issuer says it. L8: SHA-256, Falcon-512 and ML-DSA-44 are taken as published. Runs are tests, Lean proves a model. L2, L3 and S4 were read from the source, not run. No third-party security audit has been made.
 
+**Where to look.** What a reader of a few files cannot see, from the digests D to the axioms of every theorem, has its place listed as [W1 to W13](https://wen-watt.github.io/qws/key/#where).
+
 Mainnet is a separate decision, and nothing is deployed there. The code and the records are mirrored in [wen-watt/qws](https://github.com/wen-watt/qws).
 
 ### Trust to trust: the check model

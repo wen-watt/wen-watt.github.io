@@ -5,7 +5,7 @@
  "network": "solana:devnet",
  "page": "https://wen-watt.github.io/qws/key/",
  "source_commit": "3a6b119884f58a0e6476af0d06729f0ebfe7ad9d",
- "source_base": "https://raw.githubusercontent.com/wen-watt/qws/3a6b119884f58a0e6476af0d06729f0ebfe7ad9d/",
+ "source_base": "https://raw.githubusercontent.com/wen-watt/qws/main/",
  "guarantee": "In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.",
  "S": [
   {
@@ -286,6 +286,122 @@
   {
    "id": "L8",
    "text": "SHA-256, Falcon-512 and ML-DSA-44 are taken as published. Runs are tests, Lean proves a model. L2, L3 and S4 were read from the source, not run. No third-party security audit has been made."
+  }
+ ],
+ "W": [
+  {
+   "id": "W1",
+   "ask": "Were the 17 records the same for both seals?",
+   "text": "Yes. Record i is the byte i+1 repeated 32 times, for both seals and in both runs. They are test values, not real receipts.",
+   "src": [
+    "qws-rs/devnet/pq6.ts"
+   ]
+  },
+  {
+   "id": "W2",
+   "ask": "What are the digests D themselves?",
+   "text": "Four batches, four digests. They are computed from public inputs, and a test computes them again.",
+   "src": [
+    "qws/digests.json",
+    "qws/digests.test.mjs"
+   ]
+  },
+  {
+   "id": "W3",
+   "ask": "What exactly do the registries hold?",
+   "text": "By computation, the same 2,092 bytes in five registries: SHA-256 5afc08b5..d3b0. The live page compares the accounts on devnet with this value.",
+   "src": [
+    "qws/digests.json"
+   ]
+  },
+  {
+   "id": "W4",
+   "ask": "Where are the setup steps?",
+   "text": "In the two JSON records, every transaction with its signature. RECORDS.md is shorter and leaves them out.",
+   "src": [
+    "qws-rs/devnet/pq6-devnet-keeper.json",
+    "qws-rs/devnet/pq6-devnet-6nit2t-keeper.json"
+   ]
+  },
+  {
+   "id": "W5",
+   "ask": "Where is the capacity of 64?",
+   "text": "In the script that creates the registry, 44 + 32 x 64 bytes, and in the header of the account.",
+   "src": [
+    "qws-rs/devnet/pq6.ts",
+    "qws-rs/qws-core/src/nullifier.rs"
+   ]
+  },
+  {
+   "id": "W6",
+   "ask": "Can another command of QWS-001 change a registry?",
+   "text": "No. See K10; the length is checked in threshold.rs.",
+   "src": [
+    "qws-rs/qws-core/src/threshold.rs",
+    "qws/result.test.mjs"
+   ]
+  },
+  {
+   "id": "W7",
+   "ask": "Who makes the signatures?",
+   "text": "Two libraries that are not the verifiers: pqcrypto-falcon and ml-dsa, off chain, in a test. The keys are random, used once and not kept.",
+   "src": [
+    "qws-rs/qws-pq-seal/tests/host.rs",
+    "qws-rs/qws-pq-seal/Cargo.toml"
+   ]
+  },
+  {
+   "id": "W8",
+   "ask": "Where are the 14,333 host refusals?",
+   "text": "9,180 in stress.rs for ML-DSA-44 and 5,153 in host.rs for Falcon-512. Both print their count.",
+   "src": [
+    "qws-rs/qws-pq-mldsa/tests/stress.rs",
+    "qws-rs/qws-pq-seal/tests/host.rs"
+   ]
+  },
+  {
+   "id": "W9",
+   "ask": "Do the earlier seal programs use the same D?",
+   "text": "Yes. Their sources and their key and signature lengths are in the repository.",
+   "src": [
+    "qws-rs/qws-pq-verify/src/lib.rs",
+    "qws-rs/qws-pq-mldsa/src/lib.rs"
+   ]
+  },
+  {
+   "id": "W10",
+   "ask": "Which axioms do the theorems use?",
+   "text": "Axioms.lean prints them for all 30, and check.sh fails on any axiom beyond the three standard ones.",
+   "src": [
+    "qws-lean/Axioms.lean",
+    "qws-lean/check.sh"
+   ]
+  },
+  {
+   "id": "W11",
+   "ask": "Can the scripts reach another network or show a key?",
+   "text": "They compare the genesis hash and stop outside devnet. They read a one-time key file locally and never print it.",
+   "src": [
+    "qws-rs/devnet/pq6.ts",
+    "qws-rs/devnet/README.md"
+   ]
+  },
+  {
+   "id": "W12",
+   "ask": "Where is the WEN mint without keys?",
+   "text": "In a snapshot of the mainnet account, bytes and slot included. A weekly job on the main site reads it again.",
+   "src": [
+    "qws-rs/tests-svm/wen-mint-snapshot.json",
+    "qws-rs/qws-core/src/wen_custody.rs"
+   ]
+  },
+  {
+   "id": "W13",
+   "ask": "Where are the questions of the record check?",
+   "text": "The 17 claims, the 12 test statements and their key are published.",
+   "src": [
+    "qws/reviews/record-check-2026-12-22.md"
+   ]
   }
  ],
  "signs": {

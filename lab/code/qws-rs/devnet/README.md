@@ -67,7 +67,7 @@ Each was sent to devnet once per seal. The program refused all 22, and the regis
 | Host stress test | ML-DSA-44: 1 accepted, 9,180 refused; Falcon-512: 1 accepted, 5,153 refused | off chain |
 | Solana VM in CI, three runs | ML-DSA-44 at 49 records: 401,775 CU each time | a local VM |
 | Verifiable build | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`: hash on chain = hash of the build | same code, not safe code |
-| Outside digital mind (AI), record check (Dec 22) | 17 of 17 claims matched the records, 12 of 12 test statements judged correctly | compares words with records; it does not run the programs |
+| Outside digital mind (AI), [record check](../../qws/reviews/record-check-2026-12-22.md) (Dec 22) | 17 of 17 claims matched the records, 12 of 12 test statements judged correctly | compares words with records; it does not run the programs |
 
 **When an entry is sealed:** conditions S1 to S5 in [RESULT.md](../../RESULT.md#when-an-entry-is-sealed); the limits are L1 to L8 there. The same 22 of 22 are recorded on `6nit2t…`, the program from the verifiable build. To repeat that build: `solana-verify build qws-rs/qws-pq-seal --library-name qws_pq_seal --arch v3`. How the stage was checked: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
