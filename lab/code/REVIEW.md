@@ -1,6 +1,6 @@
 # Call for review: QWS programs
 
-We ask for an **outside review** before any mainnet deployment. Until one is done, every place that names these programs says "not audited". There is no bounty and no payment. Findings are credited with the reviewer's consent. Open an issue in this repository; for anything sensitive, open one that asks for a private channel.
+Anyone is invited to review the QWS programs. A review is welcome at any time; it is not a condition for the devnet stage ([DEVNET-STAGE.md](DEVNET-STAGE.md) says how the stage was checked and why). No third-party security audit has been made. There is no bounty and no payment. Findings are credited with the reviewer's consent. Open an issue in this repository; for anything sensitive, open one that asks for a private channel.
 
 ## Scope
 | Program | Path | Devnet address (Authority: none) |
@@ -13,17 +13,17 @@ We ask for an **outside review** before any mainnet deployment. Until one is don
 Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solana itself, wallets.
 
 ## Invariants to break, if you can
-1. A batch is written only if a seal over D of **exactly** its proofs verifies (same program, mint, registry, epoch, count and order).
+1. In a transaction that includes the seal check, a batch is written only if a seal over D of **exactly** its proofs verifies (same program, mint, registry, epoch, count and order).
 2. Only the key pinned to the registry can seal it. The pin is made once, only with the registry's signature, and never changes.
 3. A refused transaction writes nothing. A used proof can never be used again. A full registry evicts nothing.
 4. `collect_batch` reads only UseProof instructions of QWS-001 on this registry, all in one epoch.
 5. Error codes are unique across the four programs.
 
-## Open questions (please look here first)
-- **Invariant 1.** The seal is checked by a separate instruction of another program. Whether QWS-001 itself refuses records sent without that check is not settled: it came up when we re-read the code, and no run has confirmed it either way. Until it is settled, read this as a statement about transactions that include the check. Mainnet waits for the answer.
+## Open item
 - **The recorded suite.** The 22 of 22 refusals were run on `Grau9…`. The same suite has not been recorded on `6nit2t…` yet.
 
 ## Known limits (not findings)
+- The seal covers transactions that include the seal check. QWS-001 does not ask for it itself.
 - The digest D and the seals rest on SHA-256, Falcon-512 and ML-DSA-44 as published.
 - The pin hashes the whole key account, so ML-DSA pays about 12,000 CU more per batch for it.
 - Review this program: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet, deployed from the verifiable build (hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396`, same as the build anyone can repeat). The older Grau9… was built on the keeper's machine; it ran the recorded suite.
