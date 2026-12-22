@@ -5,7 +5,7 @@
 **Rule.** `nullifier = SHA-256(len‖"QWS-001/nullifier/v0" ‖ len‖proof ‖ len‖sender ‖ len‖mint ‖ len‖epoch)`.
 The program that verifies the proof consumes its nullifier in the same step. There is no separate register instruction.
 
-`proof` is the commitment of one transfer: it binds the destination and the amount. So the same sender gets a fresh nullifier for every new transfer, and a replay of the same transfer is refused.
+`proof` is the commitment of one transfer: it binds the destination and the amount. So the same sender gets a fresh nullifier for every new transfer, and a replay of the same transfer is refused. Two different senders get two different nullifiers for the same proof: one use is counted per sender.
 
 **Why exact, not a Bloom filter.** A false positive would refuse an honest payment.
 

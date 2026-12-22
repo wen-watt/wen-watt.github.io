@@ -1,0 +1,798 @@
+{
+  "run": "PQ-6 devnet (qws-pq-seal: prepared Falcon-512 and ML-DSA-44, pinned keys, S1)",
+  "date": "2026-12-21T22:30:03.066Z",
+  "rpc": "https://api.devnet.solana.com",
+  "payer": "J8eAgRnrBEb5ZuhHiZxKZRTFR8ewJt3CkcpGjkZUj76a",
+  "qwsProgram": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+  "pqSeal": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+  "mint": "9TrebetynnVZWoLS3BzZVPEgsrRGyTy6Fj7GuQY4ReRb",
+  "k": 17,
+  "epoch": 2027,
+  "steps": [
+    {
+      "name": "create registry Falcon",
+      "signature": "oqc3Pj78XLKm4DakdQeJEep6EWfi9d2iQNU3dTD5WD6f3Seudc54tRMxPczCFamLt5am8szsup7tpNed63eX9iP",
+      "explorer": "https://explorer.solana.com/tx/oqc3Pj78XLKm4DakdQeJEep6EWfi9d2iQNU3dTD5WD6f3Seudc54tRMxPczCFamLt5am8szsup7tpNed63eX9iP?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "init registry Falcon",
+      "signature": "3ShqbGtMneQTTmJiWWu5NkF5Djm9Bh4mqWp5TCM8aA5ZtRNJjJYdAigsNfz9RiHKBtz2jHBDh2QyQX7ntZ8jRQxK",
+      "explorer": "https://explorer.solana.com/tx/3ShqbGtMneQTTmJiWWu5NkF5Djm9Bh4mqWp5TCM8aA5ZtRNJjJYdAigsNfz9RiHKBtz2jHBDh2QyQX7ntZ8jRQxK?cluster=devnet",
+      "bytes": 240,
+      "cu": 533,
+      "err": null
+    },
+    {
+      "name": "create registry ML-DSA",
+      "signature": "3SYj24mwg4MNCDAWiwnNGXKoSeZwQpowvNA1z8TqUKUm63epL7U9mCdXuvom492aQr44mnK6KGDPeG1gU2PDLzHo",
+      "explorer": "https://explorer.solana.com/tx/3SYj24mwg4MNCDAWiwnNGXKoSeZwQpowvNA1z8TqUKUm63epL7U9mCdXuvom492aQr44mnK6KGDPeG1gU2PDLzHo?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "init registry ML-DSA",
+      "signature": "2gsmRrzjwoR6UL3FcjzAV88JxZGEqGb9YYbBc2NAoHZSnz5ARwDVmUvdst7Pf6c6EatsPchopguJo3JK2GoJkVwH",
+      "explorer": "https://explorer.solana.com/tx/2gsmRrzjwoR6UL3FcjzAV88JxZGEqGb9YYbBc2NAoHZSnz5ARwDVmUvdst7Pf6c6EatsPchopguJo3JK2GoJkVwH?cluster=devnet",
+      "bytes": 240,
+      "cu": 533,
+      "err": null
+    },
+    {
+      "name": "create Falcon key (prepared)",
+      "signature": "TrB55XnQeU22cYWLC8mpsnECDHqhMAdwjmGKxXEvJiaHuxmqkV15YnupjaQ5oNUQHywCWJE9XoPzi4EdEbZXH3i",
+      "explorer": "https://explorer.solana.com/tx/TrB55XnQeU22cYWLC8mpsnECDHqhMAdwjmGKxXEvJiaHuxmqkV15YnupjaQ5oNUQHywCWJE9XoPzi4EdEbZXH3i?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write Falcon key (prepared) @0",
+      "signature": "5jj3YBqdR3SJzKwdC2dDnGMRCykYt4Lv8JCqd6TdLcFRkDBZpQ5eR4VAa6BTHqLvv6whTKabyFZARTgdf5ypryMC",
+      "explorer": "https://explorer.solana.com/tx/5jj3YBqdR3SJzKwdC2dDnGMRCykYt4Lv8JCqd6TdLcFRkDBZpQ5eR4VAa6BTHqLvv6whTKabyFZARTgdf5ypryMC?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write Falcon key (prepared) @800",
+      "signature": "2uWykyRd4ERpqe6EGNgzZsNLq1mYJYgrc2kj5eEcCv5ysovPESAdYyCg5nJDP2ai9CBqmTpRoBK1iQ55LkFvHx31",
+      "explorer": "https://explorer.solana.com/tx/2uWykyRd4ERpqe6EGNgzZsNLq1mYJYgrc2kj5eEcCv5ysovPESAdYyCg5nJDP2ai9CBqmTpRoBK1iQ55LkFvHx31?cluster=devnet",
+      "bytes": 496,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create Falcon signature",
+      "signature": "rEEvtUwLcHQjX3kox1JCQkcuEyBwV9aEDpXQou8iKpiCKi2A7Sjpbd9GW1X6b7nUtH72i1yA25874NYSyDUTxaM",
+      "explorer": "https://explorer.solana.com/tx/rEEvtUwLcHQjX3kox1JCQkcuEyBwV9aEDpXQou8iKpiCKi2A7Sjpbd9GW1X6b7nUtH72i1yA25874NYSyDUTxaM?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write Falcon signature @0",
+      "signature": "JaSpR5418MJvKdUtFtcxFJmZBRyA8FxqqtWifjyEL7GPV2e3exZX3N4GUYU4U6f1VWPDVP76F8e2QJpCCyyUV1Z",
+      "explorer": "https://explorer.solana.com/tx/JaSpR5418MJvKdUtFtcxFJmZBRyA8FxqqtWifjyEL7GPV2e3exZX3N4GUYU4U6f1VWPDVP76F8e2QJpCCyyUV1Z?cluster=devnet",
+      "bytes": 938,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create other Falcon key",
+      "signature": "4JeKzVLJCovMehhYLnWX66GaEAKQHoTgRdmXcdxHZXDUuUQjMAvous5eMk2SRAek13QSY1EF9fLgFfdgwCSmwL94",
+      "explorer": "https://explorer.solana.com/tx/4JeKzVLJCovMehhYLnWX66GaEAKQHoTgRdmXcdxHZXDUuUQjMAvous5eMk2SRAek13QSY1EF9fLgFfdgwCSmwL94?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write other Falcon key @0",
+      "signature": "4UEfbr9MFujAQfXXtTc7wAxuqoFthuh1tf3s62gDmnrqkSP7me7H7J1w2bKTCfjRhgYSU8hPSVmZA3moe4mEP8Ti",
+      "explorer": "https://explorer.solana.com/tx/4UEfbr9MFujAQfXXtTc7wAxuqoFthuh1tf3s62gDmnrqkSP7me7H7J1w2bKTCfjRhgYSU8hPSVmZA3moe4mEP8Ti?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write other Falcon key @800",
+      "signature": "2WmdUz4YtrTELCX4jv1bjtWqUxFRf7fUTrdhSbbetLBTimBKT4Mdks1PqcqehN7CYYCCZNG5yZtMH2Mf4Jjv9r3Y",
+      "explorer": "https://explorer.solana.com/tx/2WmdUz4YtrTELCX4jv1bjtWqUxFRf7fUTrdhSbbetLBTimBKT4Mdks1PqcqehN7CYYCCZNG5yZtMH2Mf4Jjv9r3Y?cluster=devnet",
+      "bytes": 496,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create other Falcon signature",
+      "signature": "4FtpwaQmLMDM6c4djD7CZ4CC8u6ijzoutWie3Mrq2GC4p7rY7ctwDCjSpDY4EgacrLKQ5GKEukAdf7Zmg3yLtdHq",
+      "explorer": "https://explorer.solana.com/tx/4FtpwaQmLMDM6c4djD7CZ4CC8u6ijzoutWie3Mrq2GC4p7rY7ctwDCjSpDY4EgacrLKQ5GKEukAdf7Zmg3yLtdHq?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write other Falcon signature @0",
+      "signature": "rxDzR5DwPmME7L2wY1JHBfzbBkdQqT6USkpoeXCTryDLxyyZZf48gN873AXo9b3xKoH31rD9CTDPPoiRo9HJtWd",
+      "explorer": "https://explorer.solana.com/tx/rxDzR5DwPmME7L2wY1JHBfzbBkdQqT6USkpoeXCTryDLxyyZZf48gN873AXo9b3xKoH31rD9CTDPPoiRo9HJtWd?cluster=devnet",
+      "bytes": 938,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create ML-DSA raw key",
+      "signature": "61sroD2YokMannXKJJRhEpjksMboSak92teqerC4apSvQkcoHPLKU82we8gxiCYGe1ddq1WZZjY6voE3bcZkxuMZ",
+      "explorer": "https://explorer.solana.com/tx/61sroD2YokMannXKJJRhEpjksMboSak92teqerC4apSvQkcoHPLKU82we8gxiCYGe1ddq1WZZjY6voE3bcZkxuMZ?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA raw key @0",
+      "signature": "67kac9avusH66fXUDcXacna2sFSNtG9NpK1ft5DCgP5fJABMY3LMjhcgbkRJ4xWvYaCM9G7Bx8nwTAURMYLU8RAv",
+      "explorer": "https://explorer.solana.com/tx/67kac9avusH66fXUDcXacna2sFSNtG9NpK1ft5DCgP5fJABMY3LMjhcgbkRJ4xWvYaCM9G7Bx8nwTAURMYLU8RAv?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA raw key @800",
+      "signature": "mxcgeH1d4PfEEd6GwbGzYQoZpwMTgyMtQa1GQRDoBjV24Gb7wxWaFhgPinfE8dmsaEUfcCiE5bA4UFmytHgC9zS",
+      "explorer": "https://explorer.solana.com/tx/mxcgeH1d4PfEEd6GwbGzYQoZpwMTgyMtQa1GQRDoBjV24Gb7wxWaFhgPinfE8dmsaEUfcCiE5bA4UFmytHgC9zS?cluster=devnet",
+      "bytes": 784,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create ML-DSA signature",
+      "signature": "3uPFvZmwGZznAAd9zNT7vkkfP3fAKoffbFsUiriajMTFL1yY84fDJcqLQSEp7u6gWH1b2nBAc94X28mSEQoBasrP",
+      "explorer": "https://explorer.solana.com/tx/3uPFvZmwGZznAAd9zNT7vkkfP3fAKoffbFsUiriajMTFL1yY84fDJcqLQSEp7u6gWH1b2nBAc94X28mSEQoBasrP?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA signature @0",
+      "signature": "3U9F3PqBbycryHxZ3YmKt9stQmJSACkPwEABnSSC4Ny6GBaBnfW4PEBdH6ACnduWtuRTvab8ouVbv2ZQvWQP8T4W",
+      "explorer": "https://explorer.solana.com/tx/3U9F3PqBbycryHxZ3YmKt9stQmJSACkPwEABnSSC4Ny6GBaBnfW4PEBdH6ACnduWtuRTvab8ouVbv2ZQvWQP8T4W?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA signature @800",
+      "signature": "2ew3CE8micJehmz3hKbnCqFaS9mqs62KidywCdScHtgv49Evy23w6QyJ1qKufJk6LviVXZVAfmSHQcZ5aDFejJaB",
+      "explorer": "https://explorer.solana.com/tx/2ew3CE8micJehmz3hKbnCqFaS9mqs62KidywCdScHtgv49Evy23w6QyJ1qKufJk6LviVXZVAfmSHQcZ5aDFejJaB?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA signature @1600",
+      "signature": "3MHrgd47ZURg376WR7ckcHWZx3mGjvcsMJPAcn51p58zBc7WZPPjVw2PUxZpS7rsizosoPaigVB6uuaWwy4DcaBD",
+      "explorer": "https://explorer.solana.com/tx/3MHrgd47ZURg376WR7ckcHWZx3mGjvcsMJPAcn51p58zBc7WZPPjVw2PUxZpS7rsizosoPaigVB6uuaWwy4DcaBD?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write ML-DSA signature @2400",
+      "signature": "5KTvDWb2gJHjC2cSARueLHzBkMoMxmsAF8pdKc8LpGrBcmiQFeRYjx1zL6yxMVKfE1GGCkVYM3KPTz9ysNFcrGzm",
+      "explorer": "https://explorer.solana.com/tx/5KTvDWb2gJHjC2cSARueLHzBkMoMxmsAF8pdKc8LpGrBcmiQFeRYjx1zL6yxMVKfE1GGCkVYM3KPTz9ysNFcrGzm?cluster=devnet",
+      "bytes": 291,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create other ML-DSA raw key",
+      "signature": "2J5v8zdA3ouoZq6UYtTaTxsCsmtyxS8vckMVaW3vyW9o3bCFRZDZcGgHiEJMgBJd3ER4YTt8sUjrBMqWHTCXFJKU",
+      "explorer": "https://explorer.solana.com/tx/2J5v8zdA3ouoZq6UYtTaTxsCsmtyxS8vckMVaW3vyW9o3bCFRZDZcGgHiEJMgBJd3ER4YTt8sUjrBMqWHTCXFJKU?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA raw key @0",
+      "signature": "5j1DtymTGVfbS84qbpefukoRATvaWgHKuUhKxT12p7RtCKWfFgLTGkyzqC6wUGv7JtiAZLWpRF8UFRxXUXDXNC4c",
+      "explorer": "https://explorer.solana.com/tx/5j1DtymTGVfbS84qbpefukoRATvaWgHKuUhKxT12p7RtCKWfFgLTGkyzqC6wUGv7JtiAZLWpRF8UFRxXUXDXNC4c?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA raw key @800",
+      "signature": "4TxTQEUHuXWtdw7Ev3b9yevPfeGC3NPdd55xK7yh4bBoduRSL7t3PLxPtpQ5ZEWzxxsNAg3xdFim2NpjB9ULTY7k",
+      "explorer": "https://explorer.solana.com/tx/4TxTQEUHuXWtdw7Ev3b9yevPfeGC3NPdd55xK7yh4bBoduRSL7t3PLxPtpQ5ZEWzxxsNAg3xdFim2NpjB9ULTY7k?cluster=devnet",
+      "bytes": 784,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create other ML-DSA signature",
+      "signature": "36wMCsPSLEsomUg6upRoJQXKRgWHsE55oWaR9825snTQFpSFyhSvtnHSExkCQ9rR9zsZoM5LGhwyQ5wAADVbDMhn",
+      "explorer": "https://explorer.solana.com/tx/36wMCsPSLEsomUg6upRoJQXKRgWHsE55oWaR9825snTQFpSFyhSvtnHSExkCQ9rR9zsZoM5LGhwyQ5wAADVbDMhn?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA signature @0",
+      "signature": "3jWPZjQo8RPj4677QpCVG9upTbAXaZwzkh9FYWKHc31FbtP8PVA8dhFxNSgJoHk5NBt6gFXAvThmzuph8tDG9ntu",
+      "explorer": "https://explorer.solana.com/tx/3jWPZjQo8RPj4677QpCVG9upTbAXaZwzkh9FYWKHc31FbtP8PVA8dhFxNSgJoHk5NBt6gFXAvThmzuph8tDG9ntu?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA signature @800",
+      "signature": "4SSEPhnse96Qef6kP5kFdAxXtcSjsgeuF27BBn9ETrsinVY31NmqQuN1afhxZpiejVjfUhNF73s88USbSuiQArPh",
+      "explorer": "https://explorer.solana.com/tx/4SSEPhnse96Qef6kP5kFdAxXtcSjsgeuF27BBn9ETrsinVY31NmqQuN1afhxZpiejVjfUhNF73s88USbSuiQArPh?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA signature @1600",
+      "signature": "geKFtHZN1qjDCMkgNomBddUzATyA3ziDenMPPcF1qhMfdc1Xibmot8KPXNYjXmEbEZ8wn1bstPhTGLApn9bPk8G",
+      "explorer": "https://explorer.solana.com/tx/geKFtHZN1qjDCMkgNomBddUzATyA3ziDenMPPcF1qhMfdc1Xibmot8KPXNYjXmEbEZ8wn1bstPhTGLApn9bPk8G?cluster=devnet",
+      "bytes": 1072,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "write other ML-DSA signature @2400",
+      "signature": "2sxkMfMCoqoyff2TiqisBY4QHkWVRpE8WPf5Zdx1Pryr6ybBa7sCcbKGyo8ZLQCJQozSEiLD9oiYzkZXiY6B8D6X",
+      "explorer": "https://explorer.solana.com/tx/2sxkMfMCoqoyff2TiqisBY4QHkWVRpE8WPf5Zdx1Pryr6ybBa7sCcbKGyo8ZLQCJQozSEiLD9oiYzkZXiY6B8D6X?cluster=devnet",
+      "bytes": 291,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "create ML-DSA prepared key",
+      "signature": "2UFWc4QzCyWzFb7Gww1ZUyK7pgo8cyQ4ZtwD17aKkZaPn6HWs3Dy9Kgdd6VeBd7c8JUyKEMCKYW4FMtXyApkXLdw",
+      "explorer": "https://explorer.solana.com/tx/2UFWc4QzCyWzFb7Gww1ZUyK7pgo8cyQ4ZtwD17aKkZaPn6HWs3Dy9Kgdd6VeBd7c8JUyKEMCKYW4FMtXyApkXLdw?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "create other ML-DSA prepared key",
+      "signature": "4J3SSCSVjcp7M1ZyEZk5gXDCp2V7BkPoPYqyEhKududT1xEpkVDJSzxcyjea839goM5pgRqDVs96Pm55njg8azgo",
+      "explorer": "https://explorer.solana.com/tx/4J3SSCSVjcp7M1ZyEZk5gXDCp2V7BkPoPYqyEhKududT1xEpkVDJSzxcyjea839goM5pgRqDVs96Pm55njg8azgo?cluster=devnet",
+      "bytes": 319,
+      "cu": 150,
+      "err": null
+    },
+    {
+      "name": "prepare ML-DSA polynomials 0..4",
+      "signature": "5wMs8tQFnkERAGYWLDCFrPcPDVyb3E15NvpS9HghjYzFbPjDZtQBkmSJTuvEAVpVn1mtA3VDsUZ1FgWzVmAuWQQv",
+      "explorer": "https://explorer.solana.com/tx/5wMs8tQFnkERAGYWLDCFrPcPDVyb3E15NvpS9HghjYzFbPjDZtQBkmSJTuvEAVpVn1mtA3VDsUZ1FgWzVmAuWQQv?cluster=devnet",
+      "bytes": 350,
+      "cu": 246415,
+      "err": null
+    },
+    {
+      "name": "prepare ML-DSA polynomials 5..9",
+      "signature": "L7dfzQXkccauKXU69A84SWph7f6ZDLLpY1cLmVDfbN2gUfQ8eg1wsZVghni59Y3WGVAGGBScHkVkZrEyDWzcrXx",
+      "explorer": "https://explorer.solana.com/tx/L7dfzQXkccauKXU69A84SWph7f6ZDLLpY1cLmVDfbN2gUfQ8eg1wsZVghni59Y3WGVAGGBScHkVkZrEyDWzcrXx?cluster=devnet",
+      "bytes": 350,
+      "cu": 246396,
+      "err": null
+    },
+    {
+      "name": "prepare ML-DSA polynomials 10..14",
+      "signature": "wG3TDvCpJiQAnRmK3woigz8J6T1PMmDSPgNc94W5WZHc2WtjoFQCPe1srinCT1mSUwQsmTQjNaqZdb7o5ysLyYB",
+      "explorer": "https://explorer.solana.com/tx/wG3TDvCpJiQAnRmK3woigz8J6T1PMmDSPgNc94W5WZHc2WtjoFQCPe1srinCT1mSUwQsmTQjNaqZdb7o5ysLyYB?cluster=devnet",
+      "bytes": 350,
+      "cu": 246428,
+      "err": null
+    },
+    {
+      "name": "prepare ML-DSA polynomials 15..19",
+      "signature": "3NVssDcVvKu4Jj8FpWzu4EGwZHc3TuZhcCEduFhvFsgAb2rqidcC5xsTiKtq4yPYC2k5AH8PV2CzXSgdjqSHGheB",
+      "explorer": "https://explorer.solana.com/tx/3NVssDcVvKu4Jj8FpWzu4EGwZHc3TuZhcCEduFhvFsgAb2rqidcC5xsTiKtq4yPYC2k5AH8PV2CzXSgdjqSHGheB?cluster=devnet",
+      "bytes": 350,
+      "cu": 347618,
+      "err": null
+    },
+    {
+      "name": "prepare other ML-DSA polynomials 0..4",
+      "signature": "3owQxb53RnvCzzrRvcy8uGAFxMkA1ptBMqUd1hnNpK6oVBkNm3WV7XYshbz9iPhidpjdRaexm195LM2evcDAThJp",
+      "explorer": "https://explorer.solana.com/tx/3owQxb53RnvCzzrRvcy8uGAFxMkA1ptBMqUd1hnNpK6oVBkNm3WV7XYshbz9iPhidpjdRaexm195LM2evcDAThJp?cluster=devnet",
+      "bytes": 350,
+      "cu": 246406,
+      "err": null
+    },
+    {
+      "name": "prepare other ML-DSA polynomials 5..9",
+      "signature": "2pj8kVGW7H3mKhyzdjeUbdD5vmHNbTvUeZbrxujRYogXeQpR4F6DUQg5C9GA2BrdMnKfEPVqXCv6ED2z5UWVefht",
+      "explorer": "https://explorer.solana.com/tx/2pj8kVGW7H3mKhyzdjeUbdD5vmHNbTvUeZbrxujRYogXeQpR4F6DUQg5C9GA2BrdMnKfEPVqXCv6ED2z5UWVefht?cluster=devnet",
+      "bytes": 350,
+      "cu": 246440,
+      "err": null
+    },
+    {
+      "name": "prepare other ML-DSA polynomials 10..14",
+      "signature": "nvSk2X1GYFw4EwntCrqcJv3SHNc8VnojGAqVWoPecAve84q7vNMGuFurX2EfY4FV1u6UbfdJQ525TAMedqu2FYh",
+      "explorer": "https://explorer.solana.com/tx/nvSk2X1GYFw4EwntCrqcJv3SHNc8VnojGAqVWoPecAve84q7vNMGuFurX2EfY4FV1u6UbfdJQ525TAMedqu2FYh?cluster=devnet",
+      "bytes": 350,
+      "cu": 246453,
+      "err": null
+    },
+    {
+      "name": "prepare other ML-DSA polynomials 15..19",
+      "signature": "51eruq1ghXUGqaaMrDQTKKeggpKiK3h9qreDRj8ZLngctDvmkwg9L9mYysBA8djvLB8aV5TcZeVofrXq7k4S6Wqa",
+      "explorer": "https://explorer.solana.com/tx/51eruq1ghXUGqaaMrDQTKKeggpKiK3h9qreDRj8ZLngctDvmkwg9L9mYysBA8djvLB8aV5TcZeVofrXq7k4S6Wqa?cluster=devnet",
+      "bytes": 350,
+      "cu": 347579,
+      "err": null
+    },
+    {
+      "name": "Falcon-512 refusal: no key pinned yet",
+      "signature": "23fSmcBCpqgTeo9o86vwLDdgq8iUnxYXCbjf8TRe4AvRR6xTKJYXQAis6tVgqUrpUrbo8nTeT2gKSiX3ZZHBLq3w",
+      "explorer": "https://explorer.solana.com/tx/23fSmcBCpqgTeo9o86vwLDdgq8iUnxYXCbjf8TRe4AvRR6xTKJYXQAis6tVgqUrpUrbo8nTeT2gKSiX3ZZHBLq3w?cluster=devnet",
+      "bytes": 1230,
+      "cu": 32301,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: pin without the registry signature",
+      "signature": "2Hx5N62MbpMa5Z2T1m4UT2Am4vFXPyppYzZnc3NvDJuhJkVAHGcPAjjAcKSgURFdfh2kHi9vA8ZY4DAw76sjUCYW",
+      "explorer": "https://explorer.solana.com/tx/2Hx5N62MbpMa5Z2T1m4UT2Am4vFXPyppYzZnc3NvDJuhJkVAHGcPAjjAcKSgURFdfh2kHi9vA8ZY4DAw76sjUCYW?cluster=devnet",
+      "bytes": 336,
+      "cu": 1034,
+      "err": "{\"InstructionError\":[0,{\"Custom\":69}]}"
+    },
+    {
+      "name": "Falcon-512: pin the key to its registry",
+      "signature": "5m98AsKDTGNibYmf8y7YTi8NCVNkfV8AUpdjwtcwJtyH7bdGMy4EnhSjX2yGFAh9pHPrqMWDEFKkCbWfM79kuGah",
+      "explorer": "https://explorer.solana.com/tx/5m98AsKDTGNibYmf8y7YTi8NCVNkfV8AUpdjwtcwJtyH7bdGMy4EnhSjX2yGFAh9pHPrqMWDEFKkCbWfM79kuGah?cluster=devnet",
+      "bytes": 400,
+      "cu": 20302,
+      "err": null
+    },
+    {
+      "name": "Falcon-512 refusal: pin a second key",
+      "signature": "2wcvhsdb9VQX2xcVqQQp9xFGMK18Mzepr3EH2hTD4RmLSkgqNRUYVYJnWpCuxKJz7MDLVq3du7qnU3CzDjBqnJbe",
+      "explorer": "https://explorer.solana.com/tx/2wcvhsdb9VQX2xcVqQQp9xFGMK18Mzepr3EH2hTD4RmLSkgqNRUYVYJnWpCuxKJz7MDLVq3du7qnU3CzDjBqnJbe?cluster=devnet",
+      "bytes": 400,
+      "cu": 11772,
+      "err": "{\"InstructionError\":[0,{\"Custom\":68}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: one changed proof",
+      "signature": "3xxrofd2SN251eipUFJkMHJMAmywHUZXdmrSs1wuGxdExd2VmUgPNgfqy1qan9oR7EFP8s5XTqo5fk8K81JGMKFd",
+      "explorer": "https://explorer.solana.com/tx/3xxrofd2SN251eipUFJkMHJMAmywHUZXdmrSs1wuGxdExd2VmUgPNgfqy1qan9oR7EFP8s5XTqo5fk8K81JGMKFd?cluster=devnet",
+      "bytes": 1230,
+      "cu": 212737,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: two proofs swapped",
+      "signature": "5Q76ci7qi2nimNjxUiLuN43YNHHwaRwvXpjw23EPVsNdS2P3YreV57SnAtu5adpWyrzAsumkuWoJhs7g7urAHSbe",
+      "explorer": "https://explorer.solana.com/tx/5Q76ci7qi2nimNjxUiLuN43YNHHwaRwvXpjw23EPVsNdS2P3YreV57SnAtu5adpWyrzAsumkuWoJhs7g7urAHSbe?cluster=devnet",
+      "bytes": 1230,
+      "cu": 212745,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: one proof dropped",
+      "signature": "61pPnQNZmaVrh3rSXTGU3MY4nJdvN4xfKHdGB3FLrh8CFSQycyXxru5YpUTnTJfeDo2kuW9zEWEoJNJy62admk7U",
+      "explorer": "https://explorer.solana.com/tx/61pPnQNZmaVrh3rSXTGU3MY4nJdvN4xfKHdGB3FLrh8CFSQycyXxru5YpUTnTJfeDo2kuW9zEWEoJNJy62admk7U?cluster=devnet",
+      "bytes": 1184,
+      "cu": 210065,
+      "err": "{\"InstructionError\":[18,{\"Custom\":4}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: another epoch",
+      "signature": "36HEYNe5LqhDSPx9VN3tJurn1ue6c173QqUJcgPNo4gdDkieNBRFmkhUhLcyWXKeJL9iUKSdMQQQu7KcJ9g4S4jY",
+      "explorer": "https://explorer.solana.com/tx/36HEYNe5LqhDSPx9VN3tJurn1ue6c173QqUJcgPNo4gdDkieNBRFmkhUhLcyWXKeJL9iUKSdMQQQu7KcJ9g4S4jY?cluster=devnet",
+      "bytes": 1230,
+      "cu": 222603,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: 17 proofs the key never signed",
+      "signature": "51AnpoZvc7KpCn1qwrcVFzSqNrhxYY21KcrHweCuRZ3argqiYYd4vYm3iUFvuoa1Avck8PT4qyp47BTmQqMmm1eB",
+      "explorer": "https://explorer.solana.com/tx/51AnpoZvc7KpCn1qwrcVFzSqNrhxYY21KcrHweCuRZ3argqiYYd4vYm3iUFvuoa1Avck8PT4qyp47BTmQqMmm1eB?cluster=devnet",
+      "bytes": 1230,
+      "cu": 212705,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "Falcon-512 refusal: a valid seal by a key that is not pinned",
+      "signature": "W1jNhgf3UBYUwzb8akTXNGigroJSBxbT3jwQCzhcxym7PD5aPEFtQ3ry85DQyVoFkCoQ7LChuirqhKEUBEM1HFx",
+      "explorer": "https://explorer.solana.com/tx/W1jNhgf3UBYUwzb8akTXNGigroJSBxbT3jwQCzhcxym7PD5aPEFtQ3ry85DQyVoFkCoQ7LChuirqhKEUBEM1HFx?cluster=devnet",
+      "bytes": 1230,
+      "cu": 34616,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    },
+    {
+      "name": "Falcon-512: batch of 17 + seal in one transaction",
+      "signature": "GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx",
+      "explorer": "https://explorer.solana.com/tx/GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx?cluster=devnet",
+      "bytes": 1230,
+      "cu": 223287,
+      "err": null
+    },
+    {
+      "name": "Falcon-512 refusal: the same batch again (REPLAY)",
+      "signature": "4sx8ZKT32X6L3cUbnmrb8vW6z3gKuR8u5b2uGoQ56t25jC1YGWrQrPPt2JXDmSbjMUt1twKUJuKnAUEqXUpQYr4K",
+      "explorer": "https://explorer.solana.com/tx/4sx8ZKT32X6L3cUbnmrb8vW6z3gKuR8u5b2uGoQ56t25jC1YGWrQrPPt2JXDmSbjMUt1twKUJuKnAUEqXUpQYr4K?cluster=devnet",
+      "bytes": 1230,
+      "cu": 1357,
+      "err": "{\"InstructionError\":[2,{\"Custom\":1}]}"
+    },
+    {
+      "name": "Falcon-512: rewrite one byte of the pinned key account",
+      "signature": "2Ktdg55HdrZU3cXeY9PDs9kMBp4jfRFZNFzX25dRNPAzEAVVJG9Ei2bPN8CKpC7WpYJWMhFTe6ZjtLzueMJmAARJ",
+      "explorer": "https://explorer.solana.com/tx/2Ktdg55HdrZU3cXeY9PDs9kMBp4jfRFZNFzX25dRNPAzEAVVJG9Ei2bPN8CKpC7WpYJWMhFTe6ZjtLzueMJmAARJ?cluster=devnet",
+      "bytes": 272,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "Falcon-512 refusal: the pinned key account rewritten",
+      "signature": "2gZA4u2bE8a7aus8jFRKVJ7kWGFLJJXE3XvhRUqRhqNqFH8T3iJzszi7YfeuMxueQG5NLPgnz9S7nWwViPvFaw6d",
+      "explorer": "https://explorer.solana.com/tx/2gZA4u2bE8a7aus8jFRKVJ7kWGFLJJXE3XvhRUqRhqNqFH8T3iJzszi7YfeuMxueQG5NLPgnz9S7nWwViPvFaw6d?cluster=devnet",
+      "bytes": 1230,
+      "cu": 35420,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: no key pinned yet",
+      "signature": "5f6qEaZcpR6QJA7hzq8RJ8cbc9ouukphyZ8MNatACD6JKZTDxjsNc69y7rfPWiK3rcnSDNKYi9BhxPJpmT8VwUEv",
+      "explorer": "https://explorer.solana.com/tx/5f6qEaZcpR6QJA7hzq8RJ8cbc9ouukphyZ8MNatACD6JKZTDxjsNc69y7rfPWiK3rcnSDNKYi9BhxPJpmT8VwUEv?cluster=devnet",
+      "bytes": 1230,
+      "cu": 32301,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: pin without the registry signature",
+      "signature": "35xP3HqbPA8FnMdzeUKrc5Ateiqo16chmtQAA6iPFigwxhjhofE7BFECkA8SL6ZFEPMSBLRPFKzBzFXSFGygRgxc",
+      "explorer": "https://explorer.solana.com/tx/35xP3HqbPA8FnMdzeUKrc5Ateiqo16chmtQAA6iPFigwxhjhofE7BFECkA8SL6ZFEPMSBLRPFKzBzFXSFGygRgxc?cluster=devnet",
+      "bytes": 336,
+      "cu": 1034,
+      "err": "{\"InstructionError\":[0,{\"Custom\":69}]}"
+    },
+    {
+      "name": "ML-DSA-44: pin the key to its registry",
+      "signature": "4xmgK79jt9xnPm9BDohjZLvhpzEkv4R7MecB2QysHRrR2MARXqHe9APRKy69dyBKhi8PcHhm68HzaKV8xZFDadyZ",
+      "explorer": "https://explorer.solana.com/tx/4xmgK79jt9xnPm9BDohjZLvhpzEkv4R7MecB2QysHRrR2MARXqHe9APRKy69dyBKhi8PcHhm68HzaKV8xZFDadyZ?cluster=devnet",
+      "bytes": 400,
+      "cu": 27002,
+      "err": null
+    },
+    {
+      "name": "ML-DSA-44 refusal: pin a second key",
+      "signature": "2ZsYbqDqUg1WT2Dq6seRwnWBHb1DDZXb5RGGzSkQagBuMZLLpiL6EtzwZ4aig436qQfBguUy8nixiw1RUViMqBWk",
+      "explorer": "https://explorer.solana.com/tx/2ZsYbqDqUg1WT2Dq6seRwnWBHb1DDZXb5RGGzSkQagBuMZLLpiL6EtzwZ4aig436qQfBguUy8nixiw1RUViMqBWk?cluster=devnet",
+      "bytes": 400,
+      "cu": 8698,
+      "err": "{\"InstructionError\":[0,{\"Custom\":68}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: one changed proof",
+      "signature": "4gNmek5CWTukBQcTjJdDYZGx7xY9h9VejU8RDCMGBwxFtnEC4q3kHQmaD6ijPvqgAC8tU2fQoPzDgkkSND3rGMTn",
+      "explorer": "https://explorer.solana.com/tx/4gNmek5CWTukBQcTjJdDYZGx7xY9h9VejU8RDCMGBwxFtnEC4q3kHQmaD6ijPvqgAC8tU2fQoPzDgkkSND3rGMTn?cluster=devnet",
+      "bytes": 1230,
+      "cu": 318272,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: two proofs swapped",
+      "signature": "2xNLdeBwYBQbtTBTyAekaVuHVApKUQaSZooadK7MmUnNjtDqnMVNe1MYJ6vBRJSip17YYadYuqucbZfrDhjbdDwZ",
+      "explorer": "https://explorer.solana.com/tx/2xNLdeBwYBQbtTBTyAekaVuHVApKUQaSZooadK7MmUnNjtDqnMVNe1MYJ6vBRJSip17YYadYuqucbZfrDhjbdDwZ?cluster=devnet",
+      "bytes": 1230,
+      "cu": 318272,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: one proof dropped",
+      "signature": "2aJMvkhwtWbvFbrQ9zeTvtR8Ru1oHerxuDA7okgrmBKD4ugvwExXDr7AYfj47FPg73frimeJKjXgWUt3jpiqpgDX",
+      "explorer": "https://explorer.solana.com/tx/2aJMvkhwtWbvFbrQ9zeTvtR8Ru1oHerxuDA7okgrmBKD4ugvwExXDr7AYfj47FPg73frimeJKjXgWUt3jpiqpgDX?cluster=devnet",
+      "bytes": 1184,
+      "cu": 315572,
+      "err": "{\"InstructionError\":[18,{\"Custom\":4}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: another epoch",
+      "signature": "5Dhy67dRyQ3rSAhq2AsSHY5848x5JbaSM11iDjsb3Z2PdeCH9RqnvniMhNP3FAzwsn5vtuQZLAy392cMAttpvTPA",
+      "explorer": "https://explorer.solana.com/tx/5Dhy67dRyQ3rSAhq2AsSHY5848x5JbaSM11iDjsb3Z2PdeCH9RqnvniMhNP3FAzwsn5vtuQZLAy392cMAttpvTPA?cluster=devnet",
+      "bytes": 1230,
+      "cu": 318318,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: 17 proofs the key never signed",
+      "signature": "527hnP4yu2f4rCbydnXZ93BK9TaFEgnhgJEAuWtqNNG2UHcaoyUPPrxwSrivfCm9TjPh2q2rBuBMpcZmQPD67gX5",
+      "explorer": "https://explorer.solana.com/tx/527hnP4yu2f4rCbydnXZ93BK9TaFEgnhgJEAuWtqNNG2UHcaoyUPPrxwSrivfCm9TjPh2q2rBuBMpcZmQPD67gX5?cluster=devnet",
+      "bytes": 1230,
+      "cu": 318242,
+      "err": "{\"InstructionError\":[19,{\"Custom\":4}]}"
+    },
+    {
+      "name": "ML-DSA-44 refusal: a valid seal by a key that is not pinned",
+      "signature": "5AvkX6osa5M5JDfwZD4VYRyKp75ttvkxBiUD5THdKUe64gPGbp2GoZobnej9FzWQEpFEEFcw9wYLcEzpfdxbJspo",
+      "explorer": "https://explorer.solana.com/tx/5AvkX6osa5M5JDfwZD4VYRyKp75ttvkxBiUD5THdKUe64gPGbp2GoZobnej9FzWQEpFEEFcw9wYLcEzpfdxbJspo?cluster=devnet",
+      "bytes": 1230,
+      "cu": 44376,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    },
+    {
+      "name": "ML-DSA-44: batch of 17 + seal in one transaction",
+      "signature": "5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ",
+      "explorer": "https://explorer.solana.com/tx/5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ?cluster=devnet",
+      "bytes": 1230,
+      "cu": 318988,
+      "err": null
+    },
+    {
+      "name": "ML-DSA-44 refusal: the same batch again (REPLAY)",
+      "signature": "2WusbNuQxuqoP9um7xeYkH4D8J9veABSrzT5ucXJ1atbD5ZVYXFoUHZQwjFhBsA4EXYBWEyjgbdTtG19hZWqri7X",
+      "explorer": "https://explorer.solana.com/tx/2WusbNuQxuqoP9um7xeYkH4D8J9veABSrzT5ucXJ1atbD5ZVYXFoUHZQwjFhBsA4EXYBWEyjgbdTtG19hZWqri7X?cluster=devnet",
+      "bytes": 1230,
+      "cu": 1357,
+      "err": "{\"InstructionError\":[2,{\"Custom\":1}]}"
+    },
+    {
+      "name": "ML-DSA-44: rewrite one byte of the pinned key account",
+      "signature": "4spxrhPwbCHhkxPzy1CnfAXiyGJ7uvMDTxiN1AKzR7aGmFkarifiNhS1q854MMBD5USY4PRpzRX16PcZitGsAejb",
+      "explorer": "https://explorer.solana.com/tx/4spxrhPwbCHhkxPzy1CnfAXiyGJ7uvMDTxiN1AKzR7aGmFkarifiNhS1q854MMBD5USY4PRpzRX16PcZitGsAejb?cluster=devnet",
+      "bytes": 272,
+      "cu": 331,
+      "err": null
+    },
+    {
+      "name": "ML-DSA-44 refusal: the pinned key account rewritten",
+      "signature": "4jePgiEX3vDFMPUfr465Ye3ZJhgjWMyk9AU4NtounWcvsWTVspRkREpwBKp3GoqxisKsNXkksnMCAVd6aHw8qQjX",
+      "explorer": "https://explorer.solana.com/tx/4jePgiEX3vDFMPUfr465Ye3ZJhgjWMyk9AU4NtounWcvsWTVspRkREpwBKp3GoqxisKsNXkksnMCAVd6aHw8qQjX?cluster=devnet",
+      "bytes": 1230,
+      "cu": 45180,
+      "err": "{\"InstructionError\":[19,{\"Custom\":64}]}"
+    }
+  ],
+  "seals": {
+    "Falcon-512": {
+      "registry": "bugVLL7GGyuC5dkoAiFhMnWG2gw5RCaoE8S5ZkR6Xbp",
+      "pin": "Cw1jsMZkL8UQ4EaoaYjmuJDYbGqw7C1eexxUXht63XAu",
+      "pinTx": "5m98AsKDTGNibYmf8y7YTi8NCVNkfV8AUpdjwtcwJtyH7bdGMy4EnhSjX2yGFAh9pHPrqMWDEFKkCbWfM79kuGah",
+      "counts": [
+        0,
+        0,
+        17,
+        17
+      ],
+      "batch": {
+        "name": "Falcon-512: batch of 17 + seal in one transaction",
+        "signature": "GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx",
+        "explorer": "https://explorer.solana.com/tx/GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx?cluster=devnet",
+        "bytes": 1230,
+        "cu": 223287,
+        "err": null
+      }
+    },
+    "ML-DSA-44": {
+      "registry": "9XqHBw2hS7UdCCdF35m7apQDpFWQw91m4a5ej9ccCBfu",
+      "pin": "2dsj878zKXN847GwUaNYefE9xr2wmNFKr1q8QDt9KB2M",
+      "pinTx": "4xmgK79jt9xnPm9BDohjZLvhpzEkv4R7MecB2QysHRrR2MARXqHe9APRKy69dyBKhi8PcHhm68HzaKV8xZFDadyZ",
+      "counts": [
+        0,
+        0,
+        17,
+        17
+      ],
+      "batch": {
+        "name": "ML-DSA-44: batch of 17 + seal in one transaction",
+        "signature": "5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ",
+        "explorer": "https://explorer.solana.com/tx/5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ?cluster=devnet",
+        "bytes": 1230,
+        "cu": 318988,
+        "err": null
+      }
+    }
+  },
+  "s1": [
+    {
+      "seal": "Falcon-512",
+      "name": "no key pinned yet",
+      "want": 64,
+      "got": 64,
+      "cu": 32301,
+      "signature": "23fSmcBCpqgTeo9o86vwLDdgq8iUnxYXCbjf8TRe4AvRR6xTKJYXQAis6tVgqUrpUrbo8nTeT2gKSiX3ZZHBLq3w",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "pin without the registry signature",
+      "want": 69,
+      "got": 69,
+      "cu": 1034,
+      "signature": "2Hx5N62MbpMa5Z2T1m4UT2Am4vFXPyppYzZnc3NvDJuhJkVAHGcPAjjAcKSgURFdfh2kHi9vA8ZY4DAw76sjUCYW",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "pin a second key",
+      "want": 68,
+      "got": 68,
+      "cu": 11772,
+      "signature": "2wcvhsdb9VQX2xcVqQQp9xFGMK18Mzepr3EH2hTD4RmLSkgqNRUYVYJnWpCuxKJz7MDLVq3du7qnU3CzDjBqnJbe",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "one changed proof",
+      "want": 4,
+      "got": 4,
+      "cu": 212737,
+      "signature": "3xxrofd2SN251eipUFJkMHJMAmywHUZXdmrSs1wuGxdExd2VmUgPNgfqy1qan9oR7EFP8s5XTqo5fk8K81JGMKFd",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "two proofs swapped",
+      "want": 4,
+      "got": 4,
+      "cu": 212745,
+      "signature": "5Q76ci7qi2nimNjxUiLuN43YNHHwaRwvXpjw23EPVsNdS2P3YreV57SnAtu5adpWyrzAsumkuWoJhs7g7urAHSbe",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "one proof dropped",
+      "want": 4,
+      "got": 4,
+      "cu": 210065,
+      "signature": "61pPnQNZmaVrh3rSXTGU3MY4nJdvN4xfKHdGB3FLrh8CFSQycyXxru5YpUTnTJfeDo2kuW9zEWEoJNJy62admk7U",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "another epoch",
+      "want": 4,
+      "got": 4,
+      "cu": 222603,
+      "signature": "36HEYNe5LqhDSPx9VN3tJurn1ue6c173QqUJcgPNo4gdDkieNBRFmkhUhLcyWXKeJL9iUKSdMQQQu7KcJ9g4S4jY",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "17 proofs the key never signed",
+      "want": 4,
+      "got": 4,
+      "cu": 212705,
+      "signature": "51AnpoZvc7KpCn1qwrcVFzSqNrhxYY21KcrHweCuRZ3argqiYYd4vYm3iUFvuoa1Avck8PT4qyp47BTmQqMmm1eB",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "a valid seal by a key that is not pinned",
+      "want": 64,
+      "got": 64,
+      "cu": 34616,
+      "signature": "W1jNhgf3UBYUwzb8akTXNGigroJSBxbT3jwQCzhcxym7PD5aPEFtQ3ry85DQyVoFkCoQ7LChuirqhKEUBEM1HFx",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "the same batch again (REPLAY)",
+      "want": 1,
+      "got": 1,
+      "cu": 1357,
+      "signature": "4sx8ZKT32X6L3cUbnmrb8vW6z3gKuR8u5b2uGoQ56t25jC1YGWrQrPPt2JXDmSbjMUt1twKUJuKnAUEqXUpQYr4K",
+      "ok": true
+    },
+    {
+      "seal": "Falcon-512",
+      "name": "the pinned key account rewritten",
+      "want": 64,
+      "got": 64,
+      "cu": 35420,
+      "signature": "2gZA4u2bE8a7aus8jFRKVJ7kWGFLJJXE3XvhRUqRhqNqFH8T3iJzszi7YfeuMxueQG5NLPgnz9S7nWwViPvFaw6d",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "no key pinned yet",
+      "want": 64,
+      "got": 64,
+      "cu": 32301,
+      "signature": "5f6qEaZcpR6QJA7hzq8RJ8cbc9ouukphyZ8MNatACD6JKZTDxjsNc69y7rfPWiK3rcnSDNKYi9BhxPJpmT8VwUEv",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "pin without the registry signature",
+      "want": 69,
+      "got": 69,
+      "cu": 1034,
+      "signature": "35xP3HqbPA8FnMdzeUKrc5Ateiqo16chmtQAA6iPFigwxhjhofE7BFECkA8SL6ZFEPMSBLRPFKzBzFXSFGygRgxc",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "pin a second key",
+      "want": 68,
+      "got": 68,
+      "cu": 8698,
+      "signature": "2ZsYbqDqUg1WT2Dq6seRwnWBHb1DDZXb5RGGzSkQagBuMZLLpiL6EtzwZ4aig436qQfBguUy8nixiw1RUViMqBWk",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "one changed proof",
+      "want": 4,
+      "got": 4,
+      "cu": 318272,
+      "signature": "4gNmek5CWTukBQcTjJdDYZGx7xY9h9VejU8RDCMGBwxFtnEC4q3kHQmaD6ijPvqgAC8tU2fQoPzDgkkSND3rGMTn",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "two proofs swapped",
+      "want": 4,
+      "got": 4,
+      "cu": 318272,
+      "signature": "2xNLdeBwYBQbtTBTyAekaVuHVApKUQaSZooadK7MmUnNjtDqnMVNe1MYJ6vBRJSip17YYadYuqucbZfrDhjbdDwZ",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "one proof dropped",
+      "want": 4,
+      "got": 4,
+      "cu": 315572,
+      "signature": "2aJMvkhwtWbvFbrQ9zeTvtR8Ru1oHerxuDA7okgrmBKD4ugvwExXDr7AYfj47FPg73frimeJKjXgWUt3jpiqpgDX",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "another epoch",
+      "want": 4,
+      "got": 4,
+      "cu": 318318,
+      "signature": "5Dhy67dRyQ3rSAhq2AsSHY5848x5JbaSM11iDjsb3Z2PdeCH9RqnvniMhNP3FAzwsn5vtuQZLAy392cMAttpvTPA",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "17 proofs the key never signed",
+      "want": 4,
+      "got": 4,
+      "cu": 318242,
+      "signature": "527hnP4yu2f4rCbydnXZ93BK9TaFEgnhgJEAuWtqNNG2UHcaoyUPPrxwSrivfCm9TjPh2q2rBuBMpcZmQPD67gX5",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "a valid seal by a key that is not pinned",
+      "want": 64,
+      "got": 64,
+      "cu": 44376,
+      "signature": "5AvkX6osa5M5JDfwZD4VYRyKp75ttvkxBiUD5THdKUe64gPGbp2GoZobnej9FzWQEpFEEFcw9wYLcEzpfdxbJspo",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "the same batch again (REPLAY)",
+      "want": 1,
+      "got": 1,
+      "cu": 1357,
+      "signature": "2WusbNuQxuqoP9um7xeYkH4D8J9veABSrzT5ucXJ1atbD5ZVYXFoUHZQwjFhBsA4EXYBWEyjgbdTtG19hZWqri7X",
+      "ok": true
+    },
+    {
+      "seal": "ML-DSA-44",
+      "name": "the pinned key account rewritten",
+      "want": 64,
+      "got": 64,
+      "cu": 45180,
+      "signature": "4jePgiEX3vDFMPUfr465Ye3ZJhgjWMyk9AU4NtounWcvsWTVspRkREpwBKp3GoqxisKsNXkksnMCAVd6aHw8qQjX",
+      "ok": true
+    }
+  ],
+  "s1AllAsExpected": true
+}

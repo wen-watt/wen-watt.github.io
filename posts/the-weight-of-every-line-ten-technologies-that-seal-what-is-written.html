@@ -145,7 +145,7 @@
     <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> Each key is pinned to its registry once, only with the registry&rsquo;s own signature. A second pin is 0x44, a pin without that signature 0x45, any other key 0x40, before any lattice work. Proved in Lean (<code>pin_binds</code>).</p>
     <p style="margin:0 0 6px"><strong>In plain words.</strong> Only the stamp registered to this box counts, and the registration cannot be changed.</p>
     <p style="margin:0;font-size:14px"><strong>Given openly:</strong> <a href="../sources.html#sa-pq6-pin-falcon">pin tx</a> &middot; <a href="../sources.html#sa-pq6-unpinned">0x40 tx</a></p></section>
-    <section class="lab-box" id="registry" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">9 &middot; The nullifier and the registry: used once, used forever</h2>
+    <section class="lab-box" id="registry" style="border-left:4px solid #14f195;scroll-margin-top:130px"><h2 style="margin-top:0">9 &middot; The nullifier and the registry: used once, never evicted</h2>
     <p style="margin:0 0 6px"><strong style="color:#f0be5a">The weight.</strong> Double use is the oldest fraud of money, tickets and coupons.</p>
     <p style="margin:0 0 6px"><strong style="color:#14f195">What we did.</strong> A second use is REPLAY (code 1), stopped at 1,357 CU before the seal is even read; a full registry evicts nothing. Both proved in Lean (<code>no_replay</code>, <code>never_evict</code>).</p>
     <p style="margin:0 0 6px"><strong>In plain words.</strong> A ticket punched once stays punched.</p>
@@ -159,7 +159,7 @@
     <h2 id="next">Next</h2>
     <p><a href="ten-proofs-anyone-can-check-the-weight-given-openly.html"><strong>Part 2 &middot; Ten Proofs Anyone Can Check</strong></a>. The theorems, the stress tests and the records behind these ten lines.</p>
     <p style="font-size:14px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</p>
-    <p><em>No prices, no forecasts, no ranking. Devnet only, not audited. Texts CC BY 4.0, code Apache-2.0. Learn from WEN, do not clone it. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    <p><em>No prices, no forecasts, no ranking. Devnet, <a href="../lab/code/DEVNET-STAGE.md">checked three ways</a>. Texts CC BY 4.0, code Apache-2.0. Learn from WEN, do not clone it. Check it yourself&hellip; welcome to the world of WEN.</em></p>
     </article>
 
   <div id="footer-slot"></div>

@@ -831,6 +831,230 @@ Source: `qws-rs/devnet/pq6-verified-deploy.json` · raw: https://raw.githubuserc
 }
 ```
 
+## PQ-6 · the same suite on the verifiable build (Dec 22)
+Source: `qws-rs/devnet/pq6-devnet-6nit2t-keeper.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/devnet/pq6-devnet-6nit2t-keeper.json · shown without the setup steps
+```json
+{
+ "run": "PQ-6 devnet (qws-pq-seal: prepared Falcon-512 and ML-DSA-44, pinned keys, S1)",
+ "date": "2026-12-21T22:30:03.066Z",
+ "qwsProgram": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+ "pqSeal": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+ "k": 17,
+ "epoch": 2027,
+ "seals": {
+  "Falcon-512": {
+   "registry": "bugVLL7GGyuC5dkoAiFhMnWG2gw5RCaoE8S5ZkR6Xbp",
+   "pin": "Cw1jsMZkL8UQ4EaoaYjmuJDYbGqw7C1eexxUXht63XAu",
+   "counts": [
+    0,
+    0,
+    17,
+    17
+   ],
+   "batch": {
+    "signature": "GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx",
+    "bytes": 1230,
+    "cu": 223287
+   }
+  },
+  "ML-DSA-44": {
+   "registry": "9XqHBw2hS7UdCCdF35m7apQDpFWQw91m4a5ej9ccCBfu",
+   "pin": "2dsj878zKXN847GwUaNYefE9xr2wmNFKr1q8QDt9KB2M",
+   "counts": [
+    0,
+    0,
+    17,
+    17
+   ],
+   "batch": {
+    "signature": "5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ",
+    "bytes": 1230,
+    "cu": 318988
+   }
+  }
+ },
+ "s1": [
+  {
+   "seal": "Falcon-512",
+   "name": "no key pinned yet",
+   "want": 64,
+   "got": 64,
+   "cu": 32301,
+   "signature": "23fSmcBCpqgTeo9o86vwLDdgq8iUnxYXCbjf8TRe4AvRR6xTKJYXQAis6tVgqUrpUrbo8nTeT2gKSiX3ZZHBLq3w"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "pin without the registry signature",
+   "want": 69,
+   "got": 69,
+   "cu": 1034,
+   "signature": "2Hx5N62MbpMa5Z2T1m4UT2Am4vFXPyppYzZnc3NvDJuhJkVAHGcPAjjAcKSgURFdfh2kHi9vA8ZY4DAw76sjUCYW"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "pin a second key",
+   "want": 68,
+   "got": 68,
+   "cu": 11772,
+   "signature": "2wcvhsdb9VQX2xcVqQQp9xFGMK18Mzepr3EH2hTD4RmLSkgqNRUYVYJnWpCuxKJz7MDLVq3du7qnU3CzDjBqnJbe"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "one changed proof",
+   "want": 4,
+   "got": 4,
+   "cu": 212737,
+   "signature": "3xxrofd2SN251eipUFJkMHJMAmywHUZXdmrSs1wuGxdExd2VmUgPNgfqy1qan9oR7EFP8s5XTqo5fk8K81JGMKFd"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "two proofs swapped",
+   "want": 4,
+   "got": 4,
+   "cu": 212745,
+   "signature": "5Q76ci7qi2nimNjxUiLuN43YNHHwaRwvXpjw23EPVsNdS2P3YreV57SnAtu5adpWyrzAsumkuWoJhs7g7urAHSbe"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "one proof dropped",
+   "want": 4,
+   "got": 4,
+   "cu": 210065,
+   "signature": "61pPnQNZmaVrh3rSXTGU3MY4nJdvN4xfKHdGB3FLrh8CFSQycyXxru5YpUTnTJfeDo2kuW9zEWEoJNJy62admk7U"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "another epoch",
+   "want": 4,
+   "got": 4,
+   "cu": 222603,
+   "signature": "36HEYNe5LqhDSPx9VN3tJurn1ue6c173QqUJcgPNo4gdDkieNBRFmkhUhLcyWXKeJL9iUKSdMQQQu7KcJ9g4S4jY"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "17 proofs the key never signed",
+   "want": 4,
+   "got": 4,
+   "cu": 212705,
+   "signature": "51AnpoZvc7KpCn1qwrcVFzSqNrhxYY21KcrHweCuRZ3argqiYYd4vYm3iUFvuoa1Avck8PT4qyp47BTmQqMmm1eB"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "a valid seal by a key that is not pinned",
+   "want": 64,
+   "got": 64,
+   "cu": 34616,
+   "signature": "W1jNhgf3UBYUwzb8akTXNGigroJSBxbT3jwQCzhcxym7PD5aPEFtQ3ry85DQyVoFkCoQ7LChuirqhKEUBEM1HFx"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "the same batch again (REPLAY)",
+   "want": 1,
+   "got": 1,
+   "cu": 1357,
+   "signature": "4sx8ZKT32X6L3cUbnmrb8vW6z3gKuR8u5b2uGoQ56t25jC1YGWrQrPPt2JXDmSbjMUt1twKUJuKnAUEqXUpQYr4K"
+  },
+  {
+   "seal": "Falcon-512",
+   "name": "the pinned key account rewritten",
+   "want": 64,
+   "got": 64,
+   "cu": 35420,
+   "signature": "2gZA4u2bE8a7aus8jFRKVJ7kWGFLJJXE3XvhRUqRhqNqFH8T3iJzszi7YfeuMxueQG5NLPgnz9S7nWwViPvFaw6d"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "no key pinned yet",
+   "want": 64,
+   "got": 64,
+   "cu": 32301,
+   "signature": "5f6qEaZcpR6QJA7hzq8RJ8cbc9ouukphyZ8MNatACD6JKZTDxjsNc69y7rfPWiK3rcnSDNKYi9BhxPJpmT8VwUEv"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "pin without the registry signature",
+   "want": 69,
+   "got": 69,
+   "cu": 1034,
+   "signature": "35xP3HqbPA8FnMdzeUKrc5Ateiqo16chmtQAA6iPFigwxhjhofE7BFECkA8SL6ZFEPMSBLRPFKzBzFXSFGygRgxc"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "pin a second key",
+   "want": 68,
+   "got": 68,
+   "cu": 8698,
+   "signature": "2ZsYbqDqUg1WT2Dq6seRwnWBHb1DDZXb5RGGzSkQagBuMZLLpiL6EtzwZ4aig436qQfBguUy8nixiw1RUViMqBWk"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "one changed proof",
+   "want": 4,
+   "got": 4,
+   "cu": 318272,
+   "signature": "4gNmek5CWTukBQcTjJdDYZGx7xY9h9VejU8RDCMGBwxFtnEC4q3kHQmaD6ijPvqgAC8tU2fQoPzDgkkSND3rGMTn"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "two proofs swapped",
+   "want": 4,
+   "got": 4,
+   "cu": 318272,
+   "signature": "2xNLdeBwYBQbtTBTyAekaVuHVApKUQaSZooadK7MmUnNjtDqnMVNe1MYJ6vBRJSip17YYadYuqucbZfrDhjbdDwZ"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "one proof dropped",
+   "want": 4,
+   "got": 4,
+   "cu": 315572,
+   "signature": "2aJMvkhwtWbvFbrQ9zeTvtR8Ru1oHerxuDA7okgrmBKD4ugvwExXDr7AYfj47FPg73frimeJKjXgWUt3jpiqpgDX"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "another epoch",
+   "want": 4,
+   "got": 4,
+   "cu": 318318,
+   "signature": "5Dhy67dRyQ3rSAhq2AsSHY5848x5JbaSM11iDjsb3Z2PdeCH9RqnvniMhNP3FAzwsn5vtuQZLAy392cMAttpvTPA"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "17 proofs the key never signed",
+   "want": 4,
+   "got": 4,
+   "cu": 318242,
+   "signature": "527hnP4yu2f4rCbydnXZ93BK9TaFEgnhgJEAuWtqNNG2UHcaoyUPPrxwSrivfCm9TjPh2q2rBuBMpcZmQPD67gX5"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "a valid seal by a key that is not pinned",
+   "want": 64,
+   "got": 64,
+   "cu": 44376,
+   "signature": "5AvkX6osa5M5JDfwZD4VYRyKp75ttvkxBiUD5THdKUe64gPGbp2GoZobnej9FzWQEpFEEFcw9wYLcEzpfdxbJspo"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "the same batch again (REPLAY)",
+   "want": 1,
+   "got": 1,
+   "cu": 1357,
+   "signature": "2WusbNuQxuqoP9um7xeYkH4D8J9veABSrzT5ucXJ1atbD5ZVYXFoUHZQwjFhBsA4EXYBWEyjgbdTtG19hZWqri7X"
+  },
+  {
+   "seal": "ML-DSA-44",
+   "name": "the pinned key account rewritten",
+   "want": 64,
+   "got": 64,
+   "cu": 45180,
+   "signature": "4jePgiEX3vDFMPUfr465Ye3ZJhgjWMyk9AU4NtounWcvsWTVspRkREpwBKp3GoqxisKsNXkksnMCAVd6aHw8qQjX"
+  }
+ ],
+ "s1AllAsExpected": true
+}
+```
+
 ## PQ-6 · Solana VM · 17, 49, 61 proofs, three CI runs; verifiable build
 Source: `qws-rs/tests-svm/pq6-vm-ci.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/tests-svm/pq6-vm-ci.json
 ```json
