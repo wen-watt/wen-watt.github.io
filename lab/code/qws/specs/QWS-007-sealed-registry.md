@@ -134,7 +134,7 @@ Compute of the whole transaction in the Solana VM (LiteSVM), 28 records:
 | 1,008 | 192,272 CU | 298,036 CU |
 | 100,000 (put in place by the test) | 211,902 CU | 317,649 CU |
 
-Falcon-512 does not cost the same for every signature: over 37 batches the largest was 202,621 CU. Preparing an ML-DSA-44 key takes four transactions, 1,088,674 CU in all; a Falcon-512 key takes 3,920 CU. These are numbers of the VM, not of a network.
+Falcon-512 does not cost the same for every signature: over 37 batches the largest was 202,621 CU. Preparing an ML-DSA-44 key takes four transactions, 1,088,674 CU in all; a Falcon-512 key takes 3,920 CU. CI repeated the run on another machine with fresh keys: 202,281 CU and 298,053 CU at 1,008 entries. These are numbers of the VM, not of a network.
 
 ## 8. The next registry
 A registry can fill up, end its epoch, or lose its key. The issuer then opens a new one and says so inside the old one, under the old seal:
