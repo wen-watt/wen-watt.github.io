@@ -1,6 +1,6 @@
 # QWS-006 · One program, two prepared seals, the key pinned to its registry
 
-Status: **run on devnet (December 21, 2026): 22 of 22 refusals with their expected codes, both batches written.** Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`. Prepared Falcon-512 sealed 17 proofs in **223,143 CU** and prepared ML-DSA-44 in **319,121 CU** (1,230 bytes each). Record: [`pq6-devnet-keeper.json`](../../qws-rs/devnet/pq6-devnet-keeper.json). Devnet only, not audited.
+Status: **run on devnet (December 21, 2026): 22 of 22 refusals with their expected codes, both batches written.** Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`. Prepared Falcon-512 sealed 17 proofs in **223,143 CU** and prepared ML-DSA-44 in **319,121 CU** (1,230 bytes each). Record: [`pq6-devnet-keeper.json`](../../qws-rs/devnet/pq6-devnet-keeper.json). Devnet; how it was checked, and the limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
 It closes in one deployment the four open items left by PQ-5 (QWS-005):
 
@@ -96,6 +96,7 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 - [x] The record kept unchanged in `pq6-devnet-keeper.json`, checked by `pq6-record.test.mjs`.
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
 - [x] A verifiable build, deployed and locked on devnet: `6nit2t…`, hash on chain = build `1d9f6df9…` (December 21, 2026).
+- [x] The same suite on `6nit2t…`: 22 of 22, both batches written, Falcon-512 223,287 CU, ML-DSA-44 318,988 CU (December 22, 2026; [`pq6-devnet-6nit2t-keeper.json`](../../qws-rs/devnet/pq6-devnet-6nit2t-keeper.json)).
 - Outside review by people: welcome, not a condition (owner's decision, December 22, 2026; [DEVNET-STAGE.md](../../DEVNET-STAGE.md)). No third-party security audit has been made.
 - [x] A one-page statement of what a mainnet deployment would and would not protect: [MAINNET-SCOPE.md](../../MAINNET-SCOPE.md).
 - [x] ⟂ **The owner's explicit yes** (December 21, 2026). The deployment itself is a separate decision.

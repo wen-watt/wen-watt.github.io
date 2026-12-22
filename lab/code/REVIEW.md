@@ -15,18 +15,19 @@ Out of scope: Blueshift's verifiers (`solana-falcon512`, `solana-ml-dsa`), Solan
 ## Invariants to break, if you can
 1. In a transaction that includes the seal check, a batch is written only if a seal over D of **exactly** its proofs verifies (same program, mint, registry, epoch, count and order).
 2. Only the key pinned to the registry can seal it. The pin is made once, only with the registry's signature, and never changes.
-3. A refused transaction writes nothing. A used proof can never be used again. A full registry evicts nothing.
+3. A refused transaction writes nothing. A proof used by a sender cannot be used again by that sender in the same registry and epoch. A full registry evicts nothing.
 4. `collect_batch` reads only UseProof instructions of QWS-001 on this registry, all in one epoch.
 5. Error codes are unique across the four programs.
 
-## Open item
-- **The recorded suite.** The 22 of 22 refusals were run on `Grau9…`. The same suite has not been recorded on `6nit2t…` yet.
+## Recorded suite
+- 22 of 22 refusals on `Grau9…` (December 21) and 22 of 22 on `6nit2t…` (December 22), with the same codes.
 
 ## Known limits (not findings)
 - The seal covers transactions that include the seal check. QWS-001 does not ask for it itself.
+- One use is counted per sender: the registry entry names the sender, the seal does not ([DEVNET-STAGE.md](DEVNET-STAGE.md)).
 - The digest D and the seals rest on SHA-256, Falcon-512 and ML-DSA-44 as published.
 - The pin hashes the whole key account, so ML-DSA pays about 12,000 CU more per batch for it.
-- Review this program: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet, deployed from the verifiable build (hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396`, same as the build anyone can repeat). The older Grau9… was built on the keeper's machine; it ran the recorded suite.
+- Review this program: `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet, deployed from the verifiable build (hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396`, same as the build anyone can repeat). The older Grau9… was built on the keeper's machine. Both ran the recorded suite.
 
 ## How to start
 ```bash
@@ -34,4 +35,4 @@ npm install && npm test
 bash qws-lean/check.sh
 (cd qws-rs/qws-pq-seal && cargo test --release)
 ```
-Records with every transaction: `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json`, `pq6-devnet-keeper.json`.
+Records with every transaction: `qws-rs/devnet/pq3-devnet-keeper.json`, `pq5-devnet-keeper.json`, `pq6-devnet-keeper.json`, `pq6-devnet-6nit2t-keeper.json`.

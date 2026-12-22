@@ -67,9 +67,9 @@ Each was sent to devnet once per seal. The program refused all 22, and the regis
 | Host stress test | ML-DSA-44: 1 accepted, 9,180 refused; Falcon-512: 1 accepted, 5,153 refused | off chain |
 | Solana VM in CI, three runs | ML-DSA-44 at 49 records: 401,775 CU each time | a local VM |
 | Verifiable build | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`: hash on chain = hash of the build | same code, not safe code |
-| Outside AI, record check (Dec 22) | 17 of 17 claims matched the records | not an audit |
+| Outside digital mind (AI), record check (Dec 22) | 17 of 17 claims matched the records | not an audit |
 
-**Scope of the seal:** it covers transactions that include the seal check; QWS-001 does not ask for it itself. **Still running:** the 22 refusals on `6nit2t…`. How the stage was checked, why, and its limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
+**Scope of the seal:** it covers transactions that include the seal check; QWS-001 does not ask for it itself. One use is counted per sender: the seal does not name the sender. **Recorded December 22:** the same 22 of 22 on `6nit2t…`. How the stage was checked, why, and its limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
 ---
 
@@ -197,4 +197,4 @@ npx tsx qws-rs/devnet/pq6.ts prepare
 npx tsx qws-rs/devnet/pq6.ts run      # writes qws-rs/devnet/pq6-devnet-6nit2t.json
 ```
 
-Not recorded yet.
+Recorded on December 22, 2026: **22 of 22** with the same codes; Falcon-512 223,287 CU, ML-DSA-44 318,988 CU; both registries 0 → 0 → 17 → 17. Record: [`pq6-devnet-6nit2t-keeper.json`](pq6-devnet-6nit2t-keeper.json). Check: `node --test lab/code/qws/pq6-verified-run.test.mjs`.
