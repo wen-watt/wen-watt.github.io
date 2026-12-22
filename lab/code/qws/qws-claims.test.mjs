@@ -348,3 +348,12 @@ test('QWS rights and the five-post FAQ are on the page and in the protocol', () 
     assert.ok(m[2].length > 20, 'alt ' + m[1]);
   }
 });
+
+test('the graph for posts draws with the same code as tab 4.12', () => {
+  const root = join(here, '../../..'), js = readFileSync(join(root, 'assets/js/qws-graph.js'), 'utf8'), tab = readFileSync(join(root, 'lab/qws.html'), 'utf8');
+  const cut = (s) => s.slice(s.indexOf('// Shared graph core: modes'), s.indexOf("  var mode='bridge', paused=false"));
+  assert.ok(cut(tab).length > 10000); assert.equal(cut(js), cut(tab));
+  for (const f of ['posts/seven-riddles-guess-first-then-check-it-on-the-chain.html', 'posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html', 'posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html', 'lab/live/qws-graph.html']) {
+    const p = readFileSync(join(root, f), 'utf8'); assert.equal(p.split('<figure data-qws-graph').length, 2, f); assert.ok(p.includes('assets/js/qws-graph.js') && p.includes('not a forecast'), f);
+  }
+});

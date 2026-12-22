@@ -1,0 +1,49 @@
+[
+ {
+  "file": "wen-media-f/qws/sapphire/01-no-seal-no-write-1600x900.jpg",
+  "title": "No seal, no write",
+  "alt": "Among streams of blue crystals and a golden nebula Wen in his spacesuit waves, his helmet under one arm; Maki Tao laughs, the boy in golden armour points up, the enchantress raises her glowing staff. Caption: No seal, no write. 28 records, one post-quantum seal, 42 of 42 bad attempts refused.",
+  "width": 1600,
+  "height": 900,
+  "covers": [
+   "wen-media-f/qws/sapphire/01-no-seal-no-write-1600x840.jpg",
+   "wen-media-f/qws/sapphire/01-no-seal-no-write-1000x420.jpg"
+  ],
+  "page": "qws/#mainnet",
+  "art": "Art of Wen by the keeper; card by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/sapphire/02-nine-cards-one-key-1600x900.jpg",
+  "title": "Nine cards and one key",
+  "alt": "Wen, Maki Tao, the boy in golden armour and the enchantress fly in a ring of blue crystals under a planet with bright auroras and a crystal bowl that holds a galaxy. Caption: Nine cards and one key. Decode it, then check it.",
+  "width": 1600,
+  "height": 900,
+  "covers": [
+   "wen-media-f/qws/sapphire/02-nine-cards-one-key-1600x840.jpg",
+   "wen-media-f/qws/sapphire/02-nine-cards-one-key-1000x420.jpg"
+  ],
+  "page": "qws/key/",
+  "art": "Art of Wen by the keeper; card by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/sapphire/03-two-prices-1600x900.jpg",
+  "title": "Falcon-512 has two prices",
+  "alt": "Wen, Maki Tao, the boy in golden armour and the enchantress fly in a ring of blue crystals under a banded planet; a crystal bowl holds a small galaxy. Caption: Falcon-512 has two prices, 8 or 9 Keccak permutations, 9,805 CU each.",
+  "width": 1600,
+  "height": 900,
+  "covers": [
+   "wen-media-f/qws/sapphire/03-two-prices-1600x840.jpg",
+   "wen-media-f/qws/sapphire/03-two-prices-1000x420.jpg"
+  ],
+  "page": "lab/code/qws/notes/keccak-share.md",
+  "art": "Art of Wen by the keeper; card by QWS"
+ },
+ {
+  "file": "wen-media-f/qws/sapphire/no-seal-no-write.mp4",
+  "title": "No seal, no write: the film",
+  "alt": "Wen turns a somersault among blue crystals and flies up to the camera, then the enchantress lights her staff and Maki Tao joins her.",
+  "seconds": 10,
+  "poster": "wen-media-f/qws/sapphire/no-seal-no-write-poster.jpg",
+  "page": "qws/#mainnet"
+ }
+]
