@@ -8,79 +8,49 @@ Wen began as a poem. Meow, co-founder of Jupiter, wrote "A Love Letter to Wen Br
 
 The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. Names and tickers can be copied; the address cannot.
 
-> [!NOTE]
-> **December 22, 2026: the QWS devnet stage is closed.** The same 22 bad attempts ran on the program from the verifiable build, `6nit2t…`: 22 of 22 refused, both seals wrote 17 of 17. Proved in Lean, run on chain, read by an outside digital mind (AI). [How it was checked, why, and the limits](lab/code/DEVNET-STAGE.md) · [record](lab/code/qws-rs/devnet/pq6-devnet-6nit2t-keeper.json).
+## Quantum Wen Save (QWS): the result
 
-> [!IMPORTANT]
-> **December 21, 2026: we just completed.** One locked rule on Solana devnet took two post-quantum seals, Falcon-512 and ML-DSA-44, over the same 17 records. Each key was pinned to its registry, 22 of 22 forgeries were refused, the binding is proved in Lean, and no key stands behind the rules. Squads' result is on mainnet and protects who acts; ours is on devnet and protects what is written. [We Just Completed](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) · [Part 1 · ten technologies](https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html) · [Part 2 · ten proofs](https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html) · all code and records in one repository: [wen-watt/qws](https://github.com/wen-watt/qws) · **[QWS live, for everyone](https://wen-watt.github.io/qws/)**: read devnet from your browser, no wallet
->
-> **Same day: deployed from the verifiable build.** The seal program `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet has the on-chain hash `1d9f6df9…b396`, equal to the build anyone can repeat; locked. [The record](https://wen-watt.github.io/lab/qws.html#qws-verified).
+**One-time records on Solana under a post-quantum seal, with no key behind the rules.** QWS is the WEN specification for one-time rights, receipts and warranties. It is an open example of use on Solana devnet, not a replacement for Solana, Algorand, QRL or anyone else.
 
-> [!IMPORTANT]
-> **December 21, 2026: one seal, two lattices.** The same locked QWS-001 rule on Solana devnet took a second post-quantum seal: ML-DSA-44 failed the naive way (all 1,400,000 CU) and passed with a prepared key, 17 proofs at 306,660 CU (Falcon-512 on Dec 14: 657,980). Every forgery: Custom 4, nothing written; the new program is locked (Authority: none). The binding is now a Lean theorem ([`Binding.lean`](lab/code/qws-lean/Binding.lean), 14 theorems), and the S1 stress test refused 9,180 forged inputs. **PQ-6** closes the rest in one program ([QWS-006](lab/code/qws/specs/QWS-006-pq-seal.md)): a prepared Falcon-512 (Blueshift solana-falcon512), the key pinned to its registry, every refusal on chain, codes in their own range (A2), and B = 61 at 8,192 bytes, bound by the 64-instruction limit. On devnet the same day: prepared Falcon-512 sealed 17 proofs in **223,143 CU**, prepared ML-DSA-44 in **319,121 CU**, and the S1 suite returned **22 of 22** refusals with their expected codes. Credit: Blueshift solana-ml-dsa (MIT), Squads. [Read the post](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · record [`pq5-devnet-keeper.json`](lab/code/qws-rs/devnet/pq5-devnet-keeper.json) · devnet, [checked three ways](lab/code/DEVNET-STAGE.md).
+> In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
-> [!NOTE]
-> **December 20, 2026: checked from outside.** Asked to check, not to trust, Grok found the published records and the live-page code consistent with both claims: the page refuses anything short of 64/64, and the devnet program returned Custom 4 on a changed proof with Authority: none. [first answer](https://wen-watt.github.io/sources.html#ext-grok-check-1) · [second answer](https://wen-watt.github.io/sources.html#ext-grok-check-3) · [saved copy](https://wen-watt.github.io/sources.html#ext-grok-check-2) · devnet, [checked three ways](lab/code/DEVNET-STAGE.md).
+[**The key and the message for engineers**](https://wen-watt.github.io/qws/key/) · [the result in one file](lab/code/RESULT.md) · [read devnet live](https://wen-watt.github.io/qws/) · [how it was checked](lab/code/DEVNET-STAGE.md)
 
-> [!IMPORTANT]
-> **December 19, 2026: the proof runs in your browser, and Solana checks it.** The [live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html) recomputes the batch digest D digit by digit: 64 of 64 identical is the only way in; one changed bit gives 3 of 64 and code 4, nothing written. The same rule ran on Solana devnet in public: the program rebuilds D, verifies the Falcon-512 seal and returns Custom 4 on any mismatch ([records](https://wen-watt.github.io/sources.html#sa-pq3-changed)). No PIN, no login, no wallet. [Read the post](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html) · [proof cards](https://wen-watt.github.io/lab/qws.html#qws-proof-cards) · devnet, [checked three ways](lab/code/DEVNET-STAGE.md).
+| Code | Constant | In plain words |
+|---|---|---|
+| [K1](https://wen-watt.github.io/qws/key/#K1) | Entry | One registry entry is SHA-256 of five fields: the domain QWS-001/nullifier/v0, the proof, the sender, the mint and the epoch. Before each field goes its length as u32 big-endian; the epoch itself is u64 little-endian. The entry holds the hash only. |
+| [K2](https://wen-watt.github.io/qws/key/#K2) | Batch | The digest D is SHA-256 of the domain QWS-PQ1/batch/v0, the QWS-001 program, the mint, the registry, the epoch (u64 LE), the count (u16 LE) and the proofs in order, joined without lengths. The sender, the seal program, the algorithm, the network and an expiry are not in D. |
+| [K3](https://wen-watt.github.io/qws/key/#K3) | Order | In the recorded transactions two budget commands come first, then k UseProof commands of QWS-001, then one check. Each UseProof looks for a repeat, then for room, then writes. The check looks at owners, the pin, the registry header, D and the seal, in this order. One failure rolls everything back. |
+| [K4](https://wen-watt.github.io/qws/key/#K4) | Records per transaction | 22 records without a seal take 1,210 bytes. 17 with a seal take 1,230 of 1,232. In a v1 transaction 61 with a seal take 3,322 bytes, and the limit of 64 instructions binds, not the bytes. |
+| [K5](https://wen-watt.github.io/qws/key/#K5) | Work on devnet | 17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry. |
+| [K6](https://wen-watt.github.io/qws/key/#K6) | Work in the Solana VM | Three runs in CI. ML-DSA-44 used 401,775 compute units at 49 records and 433,195 at 61, the same each time. Falcon-512 used 296,113 to 306,150 at 49 and 327,283 to 337,318 at 61. |
+| [K7](https://wen-watt.github.io/qws/key/#K7) | Transactions before the first seal | The sealing transaction is the last step. Registry, key, pin and signature need 8 transactions before it for Falcon-512 and 16 for ML-DSA-44. Each later batch needs 2 or 5 for its new signature. The ML-DSA-44 key is prepared once. |
+| [K8](https://wen-watt.github.io/qws/key/#K8) | Refusals | 11 bad attempts, 2 seals, 2 deployments: 44 of 44 refused with the expected code. 4 is another batch or a seal that does not verify, 0x40 another key, 0x44 a second pin, 0x45 a pin without the registry's signature, 1 a repeat. The registries read 0, 0, 17, 17. |
+| [K9](https://wen-watt.github.io/qws/key/#K9) | Room | A registry in these runs has 64 places in 2,092 bytes. A repeat is refused with REPLAY 1, a new entry without room with FULL 2, and no entry is ever removed. Two full batches of 22 fit and leave 20 places; three sealed batches of 17 fit and leave 13. |
+| [K10](https://wen-watt.github.io/qws/key/#K10) | Accounts apart | QWS-001 has one more kind of account, and its commands write only to an account of exactly 376 bytes. A registry takes 44 + 32c bytes. No whole c gives 376, so no other command of the program can write over a registry. |
+| [K11](https://wen-watt.github.io/qws/key/#K11) | Same bytes | The seal program 6nit2t… on devnet has the hash of the build that CI repeats from this source with solana-verify and --arch v3. This holds for 6nit2t… only. The earlier Grau9… was built on the keeper's machine, and QWS-001 has no such record yet. |
+| [K12](https://wen-watt.github.io/qws/key/#K12) | No upgrade key | All five QWS programs on devnet show Authority: none. Nobody can change them. A fix is a new program at a new address. |
+| [K13](https://wen-watt.github.io/qws/key/#K13) | Proved in a model | 30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is the next theorem to write. |
+| [K14](https://wen-watt.github.io/qws/key/#K14) | Next, a design | Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. It is a specification; the program is not written. |
 
-> [!IMPORTANT]
-> **December 14, 2026: zero keys on Solana devnet.** One transaction recorded 17 one-time proofs and checked a post-quantum Falcon-512 signature over exactly those proofs. Forged batches were refused with nothing written. Both programs were then locked: `solana program show` returns **Authority: none**, so nobody, including us, can change them.
-> QWS-001 `2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C` · qws-pq-verify `55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG` · record [`pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) · [read the post](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) · devnet, [checked three ways](lab/code/DEVNET-STAGE.md).
+**When an entry is sealed.** S1: The check was made by qws-pq-seal (6nit2t… or Grau9…), the program that knows the pin. S2: The fourth account of the check is this registry. S3: The transaction succeeded. S4: Every UseProof of this registry in that transaction is a top-level instruction. The check does not see one made inside another program's call. S5: The sender is the one you expect. All five together; finding a seal check in the transaction is not enough.
 
-## What QWS is, in one line
+**The limits**, in the same breath: L1: QWS-001 does not ask for the seal. An entry without S1 to S5 is an entry, not a sealed one. L2: A version 1 registry is open: any signer may enter any 32 bytes, so its places are shared. L3: The seal does not name the sender. The same sealed batch sent from another address counts as new entries. L4: The entry keeps no trace of the seal. The proof of sealing is the transaction, and devnet history may be reset; the records in this repository stay. L5: The epoch is a number in the instruction. It is not compared with the clock. L6: What a proof stands for is decided by the application. The program sees 32 bytes. The runs used test values and a test mint. L7: The chain does not say which registry is the official one, or which comes next. The issuer says it. L8: SHA-256, Falcon-512 and ML-DSA-44 are taken as published. Runs are tests, Lean proves a model. L2, L3 and S4 were read from the source, not run. No third-party security audit has been made.
 
-QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it. It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else.
+Mainnet is a separate decision, and nothing is deployed there. The code and the records are mirrored in [wen-watt/qws](https://github.com/wen-watt/qws).
 
-What is ours, together in one place:
-1. **One signature, one batch, one transaction.** A Falcon-512 signature certifies exactly the proofs that transaction records; a forgery rolls back everything.
-2. **The rules are theorems.** 16 Lean 4 theorems, standard axioms only: `no_replay`, `never_evict`, `batch_bound`, `refuses_23`.
-3. **Constants from bytes.** B = 22 (legacy), 49 (v1, VM), 17 (devnet with the check), each checked against real serialization.
-4. **Zero keys, open records.** Devnet programs final (Authority: none); every signature in the repository; anyone can repeat the run.
+### Trust to trust: the check model
 
-## Trust to trust: the check model
-
-QWS does not ask to be trusted. Four constants replace trust; each can be read by anyone. Two checkers, neither of them us: your browser ([live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html)) and the Solana devnet program, which returns Custom 4 on any mismatch ([record](https://wen-watt.github.io/sources.html#sa-pq3-changed)).
+QWS does not ask to be trusted. Four constants replace trust; each can be read by anyone. Two checkers, neither of them us: your browser ([live proof](https://wen-watt.github.io/lab/live/qws-proof-live.html)) and the Solana devnet program, which returns Custom 4 on a changed batch ([record](https://wen-watt.github.io/sources.html#sa-pq3-changed)).
 
 | Under the heading | What it means | The constant |
 |---|---|---|
 | Trust | no one to trust: no key rules the token | `mint authority none · freeze authority none` |
-| Absoluteness | a used proof stays used, in every later slot | `REPLAY 1 · Lean no_replay, never_evict` |
+| Absoluteness | a proof used by a sender stays used, in every later slot | `REPLAY 1 · Lean no_replay, never_evict` |
 | A constant of time | one slot of about 400 ms is shared by the batch | `400 / B: 18.18 ms at 22, 8.16 ms at 49` |
-| Immutability | nobody can change the rules, their authors included | `Authority: none on both devnet programs` |
+| Immutability | nobody can change the rules, their authors included | `Authority: none on all five devnet programs` |
 
-More: [QWS · Trust to trust](https://wen-watt.github.io/lab/qws.html#qws-trust) · [Trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model) · devnet, [checked three ways](lab/code/DEVNET-STAGE.md).
-
-## What we added this week (December 15–21, 2026)
-
-| Area | What was added | Where |
-|---|---|---|
-| Live proof | SHA-256 D recomputed in the browser: 64/64 in, 3/64 code 4; batch constant 22; trust to trust; FAQ "Solana check" | [qws-proof-live](https://wen-watt.github.io/lab/live/qws-proof-live.html) |
-| Post | Nothing to Trust, Everything to Check, with a conclusion on AI and cyber debt | [post](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html) |
-| Proved, six marks | registry 64 · B = 22 · Falcon-512 measured · 16 theorems · 64/64 · outside check; five new FAQ entries | [cards](https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html#proved) · `wen-media-f/qws/proved/` |
-| Outside check | Grok asked to check, not trust: records and page code match both claims; verbatim text kept; RPC command to check without an explorer | [answers](https://wen-watt.github.io/sources.html#ext-grok-check) · `lab/code/qws/reviews/` |
-| PQ-6, Dec 21 | qws-pq-seal on devnet: prepared Falcon-512 223,143 CU, ML-DSA-44 319,121 CU, key pin (0x40), A2 codes 0x40–0x46, S1 22 of 22, B = 61 at 8,192 B; mainnet gate; record `pq6-devnet-keeper.json` | [spec](lab/code/qws/specs/QWS-006-pq-seal.md) · [QWS](https://wen-watt.github.io/lab/qws.html#qws-pq6) |
-| PQ-5, Dec 21 | ML-DSA-44 over the same batch on devnet: 306,660 CU, refusals code 4, program locked; Lean binding (14 theorems, with the pin); S1 stress, 9,180 refused | [post](https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html) · [record](lab/code/qws-rs/devnet/pq5-devnet-keeper.json) |
-| Trust to trust | four constants replace trust, on QWS, Trust chain, README and llms | [trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model) |
-| Media | key-screen cuts (post / X / Behance), Silence has its own image | `wen-media-f/qws/cuts/` · `wen-media-f/silence/` |
-| Articles | No. 16 and No. 17 on dev.to and Hashnode | [sources](https://wen-watt.github.io/sources.html#pub16) |
-| Policy | AI policy: learn from WEN, do not clone it | [AI-POLICY.md](AI-POLICY.md) |
-| Site | footer: seven key sections, QWS first | [home](https://wen-watt.github.io/) |
-
-## What we added this week (December 8–14, 2026)
-
-| Area | What was added | Where |
-|---|---|---|
-| Post-quantum binding | PQ-1 (signature over the batch digest), PQ-2 (one transaction, 49 proofs, 740,540 CU), PQ-3 (devnet, 17 proofs) | [`lab/code/qws-rs/qws-pq-verify`](lab/code/qws-rs/qws-pq-verify/) |
-| Zero keys | both devnet programs set `--final`, Authority: none | [`devnet/pq3-devnet-keeper.json`](lab/code/qws-rs/devnet/pq3-devnet-keeper.json) |
-| Specification | QWS-004: digest, five schemes, limits, every error code | [`QWS-004`](lab/code/qws/specs/QWS-004-pq-batch-binding.md) |
-| Guide | build, deploy, run, lock and check on devnet | [`devnet/README.md`](lab/code/qws-rs/devnet/README.md) |
-| Coverage map | what each part protects and does not | [QWS #qws-coverage](https://wen-watt.github.io/lab/qws.html#qws-coverage) |
-| Posts | The Divisor in Motion; Zero Keys on Devnet (with FAQ); Silence updated | [posts](https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html) |
-| Translations | zero-keys block in Italian, Chinese, Korean | `it-wen/`, `cn-wen/`, `ko-wen/` |
-| Articles | No. 13, 14, 15 on dev.to and Hashnode | [sources](https://wen-watt.github.io/sources.html#qws-articles-no-15) |
-| Protocol | review of outside drafts, order S1–S4, documentation gaps, weekly status | [`protocol/WEN_PROTOCOL.md`](protocol/WEN_PROTOCOL.md) |
+More: [QWS · Trust to trust](https://wen-watt.github.io/lab/qws.html#qws-trust) · [Trust chain](https://wen-watt.github.io/lab/trust.html#qws-trust-model).
 
 ## Verified provenance, rerunnable
 
@@ -110,7 +80,7 @@ The provenance in one line: poem → one NFT on WNS (Token-2022) → 1T WEN on t
 **The key results of the last seven posts**
 
 <table>
-<tr><td align="center" valign="middle"><h2>NEW</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html"><img src="wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html"><b>One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same Batch on Devnet</b></a><br>naive ML-DSA fails; prepared ML-DSA seals 17 at 306,660 CU; forgeries code 4; the binding proved in Lean</td></tr>
+<tr><td align="center" valign="middle"><h2>NEW</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html"><img src="wen-media-f/qws/two-lattices/01-one-rule-two-lattices.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html"><b>One Seal, Two Lattices: Falcon-512 and ML-DSA-44 Over the Same 17 Records on Devnet</b></a><br>naive ML-DSA fails; prepared ML-DSA seals 17 at 306,660 CU; forgeries code 4; the binding proved in Lean</td></tr>
 <tr><td align="center" valign="middle"><h2>NEW</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html"><img src="wen-media-f/qws/cuts/01a-sixty-four.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html"><b>Nothing to Trust, Everything to Check: The Proof in Your Browser</b></a><br>64 identical digits are the only way in; one changed bit is code 4; the proof runs in your browser</td></tr>
 <tr><td align="center" valign="middle"><h2>NEW</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/two-layers-of-one-future-who-acts-and-what-is-written.html"><img src="wen-media-f/qws/two-layers/01-two-layers.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/two-layers-of-one-future-who-acts-and-what-is-written.html"><b>Two Layers of One Future: Who Acts, and What Is Written</b></a><br>Squads and Blueshift protect who acts; WEN / QWS protects what is written; thirteen technology cards with sources and checks</td></tr>
 <tr><td align="center" valign="middle"><h2>NEW</h2></td><td width="190"><a href="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html"><img src="wen-media-f/qws/pq/01-falcon-in-the-vm.jpg" alt="" width="180"></a></td><td><a href="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html"><b>Zero Keys on Devnet: A Batch No One Can Forge</b></a><br>on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key</td></tr>
@@ -174,6 +144,8 @@ A map for the reader: open any line, read it, and check it yourself.
 
 - [0 · Today → March 2027](https://wen-watt.github.io/lab/qws.html#t0)
 - [? · The quantum cliff: Q&A](https://wen-watt.github.io/lab/qws.html#faq)
+- [The result, in constants](https://wen-watt.github.io/lab/qws.html#qws-completed)
+- [The key and the message](https://wen-watt.github.io/qws/key/)
 - [How we got here](https://wen-watt.github.io/lab/qws.html#log)
 - [Foreword: Wen](https://wen-watt.github.io/lab/qws.html#wen)
 

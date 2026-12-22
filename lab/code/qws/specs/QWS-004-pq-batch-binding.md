@@ -4,9 +4,9 @@
 **Requires:** QWS-001 (nullifier set). **Code:** `lab/code/qws-rs/qws-pq-verify` (scheme 3 and 4), `lab/code/qws-rs/tests-svm/qws.pq2.cu.ts`, `lab/code/qws-rs/devnet/pq3.ts`.
 
 ## 1. What it guarantees
-A transaction that includes the seal check records its QWS-001 proofs only if one Falcon-512 signature covers exactly those proofs: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged.
+A transaction that includes the seal check records its QWS-001 proofs only if one Falcon-512 signature covers exactly those proofs: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged. The program `qws-pq-verify` of this specification has no key pin; the pin came with QWS-006.
 
-**Scope (settled December 22, 2026).** This holds for transactions that include the seal check. The check is a separate instruction of another program; QWS-001 does not ask for it itself. To know that a batch is sealed, look for the check in its transaction. A registry that demands the seal would be version 2, a new program.
+**Scope (settled December 22, 2026).** This holds for transactions that include the seal check. The check is a separate instruction of another program; QWS-001 does not ask for it itself. Finding a seal check in the transaction is not enough: an entry is sealed when conditions S1 to S5 of [RESULT.md](../../RESULT.md#when-an-entry-is-sealed) hold. A registry that demands the seal is version 2, a new program ([QWS-007](QWS-007-sealed-registry.md)).
 
 ## 2. The digest
 ```

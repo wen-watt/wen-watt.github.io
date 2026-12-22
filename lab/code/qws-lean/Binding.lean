@@ -103,7 +103,7 @@ theorem devnet_0_to_17 :
      | .ok r => r.items.length
      | .error _ => 0) = 17 := by decide
 
-/-- The same 17 sent again are refused as REPLAY: used once, used forever. -/
+/-- The same 17 sent again are refused as REPLAY: used once per sender. -/
 theorem devnet_replay :
     (match insertAll { cap := 64, items := [] } (List.range 17) with
      | .ok r => (match insertAll r (List.range 17) with

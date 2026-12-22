@@ -1,7 +1,7 @@
 # Quantum Wen Save (QWS): sandbox code
 
 Open, tested models behind the Lab page [Quantum Wen Save](https://wen-watt.github.io/lab/qws.html).
-Node 22, no dependencies, no network, no keys. Not deployed anywhere. Not audited.
+Node 22, no network, no keys. These JavaScript models run on your computer only; the Rust programs beside them are on Solana devnet. The result, in constants: [RESULT.md](../RESULT.md) and, for machines, `result.json`.
 
 ```bash
 cd lab/code

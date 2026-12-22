@@ -57,7 +57,7 @@ Each was sent to devnet once per seal. The program refused all 22, and the regis
 | the pinned key account rewritten | 0x40 | the key bytes changed | the key itself |
 | a pin without the registry's signature | 0x45 | the registry did not agree | who may set the key |
 | a second pin | 0x44 | a pin is never replaced | the key for good |
-| the same batch again | 1 | REPLAY: already used | "used once, used forever" |
+| the same batch again | 1 | REPLAY: already used | "used once per sender" |
 
 ## Who checked what
 
@@ -69,7 +69,7 @@ Each was sent to devnet once per seal. The program refused all 22, and the regis
 | Verifiable build | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`: hash on chain = hash of the build | same code, not safe code |
 | Outside digital mind (AI), record check (Dec 22) | 17 of 17 claims matched the records, 12 of 12 test statements judged correctly | compares words with records; it does not run the programs |
 
-**Scope of the seal:** it covers transactions that include the seal check; QWS-001 does not ask for it itself. One use is counted per sender: the seal does not name the sender. **Recorded December 22:** the same 22 of 22 on `6nit2t…`. How the stage was checked, why, and its limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
+**When an entry is sealed:** conditions S1 to S5 in [RESULT.md](../../RESULT.md#when-an-entry-is-sealed); the limits are L1 to L8 there. The same 22 of 22 are recorded on `6nit2t…`, the program from the verifiable build. To repeat that build: `solana-verify build qws-rs/qws-pq-seal --library-name qws_pq_seal --arch v3`. How the stage was checked: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
 ---
 

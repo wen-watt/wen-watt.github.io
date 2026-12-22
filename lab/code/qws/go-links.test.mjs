@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 const root = new URL('../../../', import.meta.url);
 const links = JSON.parse(readFileSync(new URL('go/links.json', root), 'utf8'));
-const KEEP = ['done', 'tech', 'proofs', 'seal', 'live', 'qws'];
+const KEEP = ['done', 'tech', 'proofs', 'seal', 'live', 'qws', 'app', 'key'];
 test('no short link is ever removed', () => { for (const k of KEEP) assert.ok(k in links, k); });
 test('every short link redirects to an existing page and names it canonical', () => {
   for (const [k, t] of Object.entries(links)) {

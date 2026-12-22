@@ -61,7 +61,7 @@
 
   // Quantum Wen Save: its own top-level item with its sections; open on the QWS page itself
   var QWS_SECTIONS = [
-    ['qws-one-page', '★ · QWS on one page'], ['qws-verified', '★ · Deployed from the verifiable build'], ['qws-completed', '★ · What we just completed'], ['qws-pq5', '★ · PQ-5 · ML-DSA-44 on devnet'], ['qws-pq6', '★ · PQ-6 · Two seals, one pinned key'], ['qws-tech', '★ · Technologies, one line each'], ['t0', '0 · Today → March 2027'], ['t3', '3 · Safe & fixed points'], ['t44', '4.4 · RFC drafts, LiteSVM'], ['t45', '4.5 · E2Ec lamports'],
+    ['qws-one-page', '★ · QWS on one page'], ['qws-verified', '★ · Deployed from the verifiable build'], ['qws-completed', '★ · The result, in constants'], ['qws-pq5', '★ · PQ-5 · ML-DSA-44 on devnet'], ['qws-pq6', '★ · PQ-6 · Two seals, one pinned key'], ['qws-tech', '★ · Technologies, one line each'], ['t0', '0 · Today → March 2027'], ['t3', '3 · Safe & fixed points'], ['t44', '4.4 · RFC drafts, LiteSVM'], ['t45', '4.5 · E2Ec lamports'],
     ['pbqp', '4.11 · P = BQP'], ['pbqp2', '4.12 · P = BQP → QWS'], ['pbqp2-batch', '4.12 · Batch constant'], ['pbqp2-batch-world', '4.12 · Batch in the token world'], ['pbqp2-closed-eyes', '4.12 · Batch with closed eyes'], ['pbqp2-solana-proof', '4.12 · Solana and the proof'], ['qws-nn', 'QWS NN · Not Now'], ['qws-nn-2', 'QWS-NN-2 · Zero period and PQ overlay'], ['qws-devnet', 'QWS · Zero keys on devnet'], ['qws-trust', 'QWS · Trust to trust'], ['qws-proof-live', 'QWS · Proof, live'], ['qws-proof-cards', 'QWS · Nothing to trust'], ['qws-two-layers', 'QWS · Two layers'], ['qws-coverage', 'QWS · Coverage map'], ['qws-sq', 'QWS-SQ · Self-quantization: the root model'], ['qws-hs', '4.13 · The human second'], ['pbqp2-complex-faq', '4.12 · Five posts, one set of questions'], ['qws-rights', 'QWS · Rights of use'], ['pbqp2-workbench-note', '4.12 · A note from the workbench'], ['pbqp2-terms', '4.12 · The model’s terms'], ['t7', '7 · Use in the economy']
   ];
   var QWS_I18N = {
@@ -72,7 +72,9 @@
   var onQws = inLab && here === 'qws.html';
   var qwsBase = labBase + 'qws.html';
   var qwsI18n = labAttr !== null ? QWS_I18N[docLang] : null;
-  var qwsSub = '<ul class="lab-sub" id="qws-sub">';
+  var qwsSub = '<ul class="lab-sub" id="qws-sub">'
+    + '<li><a href="' + p + 'qws/">★ · QWS, the result, live</a></li>'
+    + '<li><a href="' + p + 'qws/key/">★ · The key and the message</a></li>';
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];
     // Sections not yet translated are left out of a translated menu, so no link points nowhere

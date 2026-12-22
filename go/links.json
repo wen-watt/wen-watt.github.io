@@ -5,5 +5,6 @@
  "seal": "posts/one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html",
  "live": "lab/live/qws-proof-live.html",
  "qws": "lab/qws.html#qws-completed",
- "app": "qws/index.html"
+ "app": "qws/index.html",
+ "key": "qws/key/index.html"
 }
