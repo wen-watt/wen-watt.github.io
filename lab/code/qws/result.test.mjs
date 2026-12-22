@@ -143,11 +143,22 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
 });
 test('every key document says what it is for, and leads to the home of Wen and to the one contract', () => {
-  const docs = ['RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
+  const docs = ['RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
     ...['001-nullifier', '002-threshold-update', '003-size-budget', '004-pq-batch-binding', '005-mldsa44-path-a', '006-pq-seal', '007-sealed-registry'].map((x) => `qws/specs/QWS-${x}`)];
   for (const d of docs) {
     const t = raw(`../${d}.md`);
     assert.equal(t.split('**Wen and QWS.**').length, 2, d);
     assert.ok(t.includes('](https://wen-watt.github.io/)') && t.includes('[`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html)'), d);
+  }
+});
+test('the Keccak note says what the record holds', () => {
+  const r = j('../qws-rs/tests-svm/keccak-share.json'), t = raw('./notes/keccak-share.md'), n = (x) => x.toLocaleString('en-US');
+  assert.deepEqual(r.rows.map((x) => x.groups.map((g) => g.permutations)), [[8, 9], [9]]);
+  assert.ok(t.includes(`differ by ${n(r.gapBetweenFalconGroups)} CU`) && t.includes(`costs ${n(r.cuPerPermutation)} CU`));
+  for (const x of r.rows) for (const g of x.groups) {
+    assert.equal(g.keccakCu, g.permutations * r.cuPerPermutation);
+    assert.ok(t.includes(`${n(g.cuMin)} to ${n(g.cuMax)} CU`));
+    assert.ok(t.includes(`| ${x.seal} | ${g.permutations} | ${g.signatures} | ${n(g.cuMean)} CU | ${n(g.keccakCu)} CU | ${(100 * g.keccakCu / g.cuMean).toFixed(1)} % |`));
+    assert.equal(Math.round((g.cuMean - g.keccakCu + 130 * g.permutations) / 1000), x.seal === 'Falcon-512' ? 104 : 200);
   }
 });

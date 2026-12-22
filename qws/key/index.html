@@ -73,7 +73,7 @@
     <h1>The key and the message</h1>
     <p class="lede" style="font-size:19px">A message for engineers, in nine short parts. It has no story, only signs and constants. This page is the key to it. Give both to any mind you trust, biological or digital. Decode it, then check it.</p>
     <p style="font-weight:600">WEN &middot; nothing to trust, everything to check.</p>
-    <p><a href="#message">Message</a> &middot; <a href="#read">How to read it</a> &middot; <a href="#signs">Signs</a> &middot; <a href="#constants">Constants K1 to K14</a> &middot; <a href="#sealed">Conditions S1 to S5</a> &middot; <a href="#limits">Limits L1 to L8</a> &middot; <a href="#where">Where to look W1 to W13</a> &middot; <a href="../">QWS, live &rarr;</a></p>
+    <p><a href="#message">Message</a> &middot; <a href="#start">Where to begin</a> &middot; <a href="#read">How to read it</a> &middot; <a href="#signs">Signs</a> &middot; <a href="#constants">Constants K1 to K14</a> &middot; <a href="#sealed">Conditions S1 to S5</a> &middot; <a href="#limits">Limits L1 to L8</a> &middot; <a href="#where">Where to look W1 to W13</a> &middot; <a href="../">QWS, live &rarr;</a></p>
 
     <h2 id="message">The message</h2>
     <ol class="msgs"><li id="m0"><a href="../../wen-media-f/qws/message/00-main.jpg"><img src="../../wen-media-f/qws/message/00-main.jpg" alt="Wen in his spacesuit pours light from a glowing orb onto a stone pedestal before an arch with a swirling portal; the enchantress lifts her staff, the boy in golden armour points, Maki Tao flies above." width="1600" height="1600" loading="eager" decoding="async"></a><pre>WEN · QWS/1 · 22.12.2026
@@ -121,6 +121,15 @@ v2, not deployed: no seal -&gt; no write, s in D, k = 28
 now: devnet
 WEN · nothing to trust, everything to check.
 <a href="#sealed">https://wen-watt.github.io/qws/key/#sealed</a></pre></li></ol>
+
+    <h2 id="start">Where to begin: three places</h2>
+    <ol>
+      <li><strong>Bytes and work.</strong> How much fits and what it costs, Falcon-512 next to ML-DSA-44: <a href="#K4">K4</a>, <a href="#K5">K5</a>, <a href="#K7">K7</a>.</li>
+      <li><strong>When an entry is sealed, and the gaps.</strong> Five conditions, <a href="#sealed">S1 to S5</a>, and what version 1 leaves open, <a href="#limits">L1 to L4</a>.</li>
+      <li><strong>What closes the gaps.</strong> Version 2: no seal, no write; the sender is in the digest: <a href="#K14">K14</a> and <a href="../../lab/code/qws/specs/QWS-007-sealed-registry.md">its specification</a>.</li>
+    </ol>
+    <p>One measurement on the way: Falcon-512 has two prices in the Solana VM, because its hash needs 8 or 9 Keccak permutations, and one costs 9,805 CU. <a href="../../lab/code/qws/notes/keccak-share.md">How it was counted, and what a syscall would touch</a>.</p>
+    <p style="font-size:14px">The three places were named in public, with what holds and what is still open: <a href="../../sources.html#ext-message-check">two questions, two answers</a>.</p>
 
     <h2 id="read">How to read it</h2>
     <ol>

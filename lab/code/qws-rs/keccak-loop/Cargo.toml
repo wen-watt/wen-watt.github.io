@@ -1,0 +1,20 @@
+[package]
+name = "keccak-loop"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Not a part of QWS: a loop that shows what one Keccak-f[1600] permutation costs in the Solana VM"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+solana-program = "2.3"
+# The same crate and version that the Falcon-512 and ML-DSA-44 verifiers use (Blueshift, MIT).
+solana-shake = "=0.1.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))', 'cfg(feature, values("custom-heap", "custom-panic", "no-entrypoint"))'] }

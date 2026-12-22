@@ -1,0 +1,51 @@
+{
+ "run": "Keccak share of a sealed batch, QWS-007 in LiteSVM",
+ "date": "2026-12-22",
+ "litesvm": "1.6.0",
+ "crates": "solana-falcon512 0.2.1, solana-ml-dsa rev ffbadd4c, solana-shake 0.1.1",
+ "programSha256": "618fdc76c776e55f2d629faad51e68438a4ed20ad3254710fa94d585e86aaa6c",
+ "note": "cuMean, cuMin and cuMax are whole transactions: one budget instruction and one record instruction with 28 records into an empty registry. The Falcon-512 key is new in every run, so the number of signatures in each group changes.",
+ "cuPerPermutation": 9805,
+ "gapBetweenFalconGroups": 9790,
+ "rows": [
+  {
+   "seal": "Falcon-512",
+   "k": 28,
+   "groups": [
+    {
+     "permutations": 8,
+     "signatures": 10,
+     "cuMin": 180189,
+     "cuMax": 181658,
+     "cuMean": 181200,
+     "keccakCu": 78440,
+     "keccakShare": 0.433
+    },
+    {
+     "permutations": 9,
+     "signatures": 27,
+     "cuMin": 189948,
+     "cuMax": 191682,
+     "cuMean": 190990,
+     "keccakCu": 88245,
+     "keccakShare": 0.462
+    }
+   ]
+  },
+  {
+   "seal": "ML-DSA-44",
+   "k": 28,
+   "groups": [
+    {
+     "permutations": 9,
+     "signatures": 37,
+     "cuMin": 286220,
+     "cuMax": 287536,
+     "cuMean": 286824,
+     "keccakCu": 88245,
+     "keccakShare": 0.308
+    }
+   ]
+  }
+ ]
+}
