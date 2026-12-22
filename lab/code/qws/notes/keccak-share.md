@@ -31,7 +31,7 @@ Falcon hashes a message to 512 coefficients. It reads 16-bit numbers from SHAKE2
 For ML-DSA-44 the nine are: one for μ, one for the challenge polynomial, seven for the last hash over μ and w₁ (832 bytes).
 
 ## What a syscall would touch
-[SIMD-0579](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md) proposes `sol_keccak_p1600`. In the text we read, 24 rounds cost 130 CU. By arithmetic, not by a run, and without the cost of the calls themselves, the same transactions would then use about 104,000 CU with Falcon-512, whichever of the two prices it had, and about 200,000 CU with ML-DSA-44. The two prices of Falcon-512 would be 130 CU apart.
+[SIMD-0579](https://github.com/solana-foundation/solana-improvement-documents/blob/main/proposals/0579-keccak-p1600-syscall.md) proposes `sol_keccak_p1600`. Its text of November 27, 2026 prices a call at 10 + 5 · rounds, so 130 CU for 24 rounds with the base cost in it, and puts a standard implementation in a program at about 12,000 CU for 24 rounds; here it is 9,805. By arithmetic, not by a run, and without the few instructions around each call, the same transactions would then use about 104,000 CU with Falcon-512, whichever of the two prices it had, and about 200,000 CU with ML-DSA-44. The two prices of Falcon-512 would be 130 CU apart.
 
 ## One more thing for builders
 `solana-ml-dsa` (rev `ffbadd4c`) does not build for SBF with `overflow-checks = true`: `rustc-LLVM ERROR: Branch target out of insn range` (platform-tools v1.57, the default target and `--arch v3`). A workspace that switches the checks on for everything can switch them off for this crate only:
