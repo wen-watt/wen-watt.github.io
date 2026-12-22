@@ -1,0 +1,400 @@
+//! QWS-007 host checks: the accepted path for both seals, every refusal with its code and an unchanged registry,
+//! exact bytes, and the vectors that the JavaScript side recomputes.
+use qws_sealed::{code::*, *};
+use solana_program::{account_info::AccountInfo, program_error::ProgramError, pubkey::Pubkey};
+
+const EPOCH: u64 = 2027;
+const TOKEN: Pubkey = solana_program::pubkey!("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const TOKEN_2022: Pubkey = solana_program::pubkey!("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+fn id() -> Pubkey { Pubkey::new_from_array([0xA7; 32]) }
+fn pk(b: u8) -> Pubkey { Pubkey::new_from_array([b; 32]) }
+fn proofs(from: u8, k: usize) -> Vec<Hash> { (0..k).map(|i| [from + i as u8; 32]).collect() }
+
+/// An account with eight-byte aligned data, as the runtime gives it.
+#[derive(Clone)]
+struct Acc { key: Pubkey, owner: Pubkey, signer: bool, words: Vec<u64>, len: usize, lamports: u64 }
+impl Acc {
+    fn new(key: Pubkey, owner: Pubkey, signer: bool, len: usize) -> Self { Acc { key, owner, signer, words: vec![0; len.div_ceil(8)], len, lamports: 1 } }
+    fn data(&self) -> &[u8] { unsafe { core::slice::from_raw_parts(self.words.as_ptr() as *const u8, self.len) } }
+    fn data_mut(&mut self) -> &mut [u8] { unsafe { core::slice::from_raw_parts_mut(self.words.as_mut_ptr() as *mut u8, self.len) } }
+    fn signs(mut self, s: bool) -> Self { self.signer = s; self }
+    fn owned(mut self, o: Pubkey) -> Self { self.owner = o; self }
+}
+/// Run one instruction. As on chain, a refused instruction leaves every account as it was.
+fn run(accs: &mut [&mut Acc], data: &[u8]) -> Result<(), u32> {
+    let before: Vec<Vec<u64>> = accs.iter().map(|a| a.words.clone()).collect();
+    let r = {
+        let infos: Vec<AccountInfo> = accs.iter_mut().map(|a| {
+            let d = unsafe { core::slice::from_raw_parts_mut(a.words.as_mut_ptr() as *mut u8, a.len) };
+            AccountInfo::new(&a.key, a.signer, true, &mut a.lamports, d, &a.owner, false, 0)
+        }).collect();
+        process_instruction(&id(), &infos, data)
+    };
+    r.map_err(|e| {
+        let touched = accs.iter().zip(&before).any(|(a, b)| &a.words != b);
+        assert!(!touched, "a refused instruction changed an account before returning");
+        match e { ProgramError::Custom(c) => c, other => panic!("{other:?}") }
+    })
+}
+
+fn wdata(off: usize, b: &[u8]) -> Vec<u8> { let mut v = vec![2]; v.extend((off as u32).to_le_bytes()); v.extend(b); v }
+fn cdata(cap: usize) -> Vec<u8> { let mut v = vec![0]; v.extend((cap as u32).to_le_bytes()); v.extend(EPOCH.to_le_bytes()); v }
+fn rdata(p: &[Hash]) -> Vec<u8> { let mut v = vec![4]; v.extend((p.len() as u16).to_le_bytes()); for x in p { v.extend(x); } v }
+fn write_all(a: &mut Acc, o: &mut Acc, b: &[u8]) { for (i, c) in b.chunks(900).enumerate() { run(&mut [&mut *a, &mut *o], &wdata(i * 900, c)).unwrap(); } }
+fn mint() -> Acc { let mut m = Acc::new(pk(2), TOKEN_2022, false, 82); m.data_mut()[45] = 1; m }
+fn registry(b: u8, cap: usize) -> Acc { Acc::new(pk(b), id(), true, REG_HEADER + 32 * cap) }
+
+enum Signer { Falcon(Box<pqcrypto_falcon::falcon512::SecretKey>), Mldsa([u8; 32]) }
+/// An issuer: the opener account, the ready key account, and the secret half.
+struct Issuer { alg: u8, opener: Acc, key: Acc, sk: Signer, raw: Vec<u8> }
+impl Issuer {
+    fn falcon(tag: u8) -> Self {
+        use pqcrypto_traits::sign::PublicKey as _;
+        let (p, sk) = pqcrypto_falcon::falcon512::keypair();
+        let raw = p.as_bytes().to_vec();
+        let prepared = solana_falcon512::Falcon512Pubkey::<false>::try_from(&raw[..]).unwrap().try_prepare_pubkey().unwrap().as_bytes().to_vec();
+        let (mut opener, mut key) = (Acc::new(pk(tag), pk(0), true, 0), Acc::new(pk(tag + 1), id(), true, KEY_HEADER + FALCON_KEY));
+        run(&mut [&mut key, &mut opener], &[1, 1]).unwrap();
+        write_all(&mut key, &mut opener, &prepared);
+        assert_eq!(key.data()[9], 0);
+        run(&mut [&mut key, &mut opener], &[3]).unwrap();
+        Issuer { alg: FALCON, opener, key, sk: Signer::Falcon(Box::new(sk)), raw }
+    }
+    fn mldsa(tag: u8) -> Self {
+        use ml_dsa::{ExpandedSigningKey, MlDsa44, B32};
+        let seed = [tag; 32];
+        let raw = ExpandedSigningKey::<MlDsa44>::from_seed(&B32::from(seed)).verifying_key().encode().to_vec();
+        let (mut opener, mut key) = (Acc::new(pk(tag), pk(0), true, 0), Acc::new(pk(tag + 1), id(), true, KEY_HEADER + MLDSA_KEY));
+        let mut r = Acc::new(pk(tag + 2), id(), true, DATA_HEADER + MLDSA_RAW);
+        run(&mut [&mut key, &mut opener], &[1, 2]).unwrap();
+        run(&mut [&mut r, &mut opener], &[1, 3]).unwrap();
+        write_all(&mut r, &mut opener, &raw);
+        for (a, b) in [(0u8, 4u8), (5, 9), (10, 14), (15, 19)] {
+            assert_eq!(key.data()[9], 0, "not ready before the last part");
+            run(&mut [&mut key, &mut opener, &mut r], &[3, a, b]).unwrap();
+        }
+        Issuer { alg: MLDSA, opener, key, sk: Signer::Mldsa(seed), raw }
+    }
+    fn sign(&self, d: &Hash) -> Vec<u8> {
+        match &self.sk {
+            Signer::Falcon(sk) => {
+                use pqcrypto_traits::sign::DetachedSignature as _;
+                let mut s = pqcrypto_falcon::falcon512::detached_sign(d, sk).as_bytes().to_vec();
+                s.resize(FALCON_SIG, 0); s
+            }
+            Signer::Mldsa(seed) => {
+                use ml_dsa::{ExpandedSigningKey, MlDsa44, B32};
+                ExpandedSigningKey::<MlDsa44>::from_seed(&B32::from(*seed)).sign_deterministic(d, &[]).unwrap().encode().to_vec()
+            }
+        }
+    }
+    /// The signature account of one batch.
+    fn seal(&mut self, reg: &Pubkey, sender: &Pubkey, p: &[Hash]) -> Acc {
+        let d = digest(&id().to_bytes(), &pk(2).to_bytes(), &reg.to_bytes(), self.alg, &sender.to_bytes(), EPOCH, p);
+        self.seal_over(&d)
+    }
+    fn seal_over(&mut self, d: &Hash) -> Acc {
+        let s = self.sign(d);
+        let mut a = Acc::new(pk(0xEE), id(), true, DATA_HEADER + s.len());
+        run(&mut [&mut a, &mut self.opener], &[1, 4]).unwrap();
+        write_all(&mut a, &mut self.opener, &s);
+        a.signs(false)
+    }
+    fn create(&mut self, b: u8, cap: usize) -> Acc {
+        let mut r = registry(b, cap);
+        run(&mut [&mut r, &mut mint(), &mut self.key], &cdata(cap)).unwrap();
+        r.signs(false)
+    }
+}
+fn record(reg: &mut Acc, sender: &mut Acc, i: &mut Issuer, sig: &mut Acc, p: &[Hash]) -> Result<(), u32> { run(&mut [reg, sender, &mut i.key, sig], &rdata(p)) }
+fn sender(b: u8) -> Acc { Acc::new(pk(b), pk(0), true, 0) }
+fn both() -> [Issuer; 2] { [Issuer::falcon(0x20), Issuer::mldsa(0x30)] }
+
+#[test]
+fn codes_are_distinct_and_in_their_own_range() {
+    let mut c = ALL.to_vec(); c.sort(); c.dedup();
+    assert_eq!(c.len(), 16);
+    assert!(c.iter().all(|x| (0x50..0x60).contains(x)));
+}
+
+#[test]
+fn both_seals_two_batches_exact_bytes() {
+    for mut i in both() {
+        let mut reg = i.create(3, 40);
+        assert_eq!(reg.len, REG_HEADER + 32 * 40);
+        let (mut a, mut b) = (sender(8), sender(9));
+        let (p, q) = (proofs(1, 28), proofs(100, 5));
+        let mut s = i.seal(&reg.key, &a.key, &p);
+        record(&mut reg, &mut a, &mut i, &mut s, &p).unwrap();
+        let mut t = i.seal(&reg.key, &b.key, &q);
+        record(&mut reg, &mut b, &mut i, &mut t, &q).unwrap();
+        // The whole account, rebuilt from the rules alone.
+        let mut e: Vec<Hash> = p.iter().chain(&q).map(|x| entry(x, &pk(2).to_bytes(), EPOCH)).collect();
+        e.sort();
+        let mut want = b"QWS7REG1".to_vec();
+        want.extend(40u32.to_le_bytes()); want.extend(33u32.to_le_bytes()); want.extend([2u8; 32]); want.push(i.alg);
+        want.extend(key_hash(i.alg, &i.key.data()[KEY_HEADER..])); want.extend(EPOCH.to_le_bytes());
+        for x in &e { want.extend(x); }
+        want.resize(REG_HEADER + 32 * 40, 0);
+        assert_eq!(reg.data(), &want[..]);
+        let r = Registry::read(reg.data()).unwrap();
+        assert!(e.iter().all(|x| r.contains(x)) && !r.contains(&[9; 32]));
+        // The same proof again: the same sender, another sender, alone or among new ones.
+        for (who, again) in [(8u8, p.clone()), (9, vec![p[0]]), (9, vec![[200; 32], q[4]])] {
+            let mut w = sender(who); let mut s = i.seal(&reg.key, &w.key, &again);
+            assert_eq!(record(&mut reg, &mut w, &mut i, &mut s, &again), Err(REPLAY));
+        }
+    }
+}
+
+#[test]
+fn nothing_enters_without_a_seal_over_exactly_this_batch() {
+    for mut i in both() {
+        let mut reg = i.create(3, 40); let mut other = i.create(4, 40);
+        let mut a = sender(8); let p = proofs(1, 6);
+        let mut s = i.seal(&reg.key, &a.key, &p);
+        let mut changed = p.clone(); changed[2][0] ^= 1;
+        let mut swapped = p.clone(); swapped.swap(0, 1);
+        let mut longer = p.clone(); longer.push([77; 32]);
+        for bad in [&changed, &swapped, &p[..5].to_vec(), &longer] { assert_eq!(record(&mut reg, &mut a, &mut i, &mut s, bad), Err(BAD_DIGEST)); }
+        assert_eq!(record(&mut reg, &mut sender(9), &mut i, &mut s, &p), Err(BAD_DIGEST), "another sender");
+        assert_eq!(record(&mut other, &mut a, &mut i, &mut s, &p), Err(BAD_DIGEST), "another registry");
+        // A seal over the version 1 digest of the same batch.
+        let mut v1: Vec<u8> = b"QWS-PQ1/batch/v0".to_vec();
+        for x in [id(), pk(2), reg.key] { v1.extend(x.to_bytes()); }
+        v1.extend(EPOCH.to_le_bytes()); v1.extend(6u16.to_le_bytes()); for x in &p { v1.extend(x); }
+        let mut old = i.seal_over(&solana_program::hash::hash(&v1).to_bytes());
+        assert_eq!(record(&mut reg, &mut a, &mut i, &mut old, &p), Err(BAD_DIGEST), "version 1 seal");
+        assert_eq!(Registry::read(reg.data()).unwrap().len(), 0);
+        record(&mut reg, &mut a, &mut i, &mut s, &p).unwrap();
+        // The seal for the other registry is its own seal: one registry, one rule.
+        let mut s2 = i.seal(&other.key, &a.key, &p);
+        record(&mut other, &mut a, &mut i, &mut s2, &p).unwrap();
+        assert_eq!(reg.data()[REG_HEADER..], other.data()[REG_HEADER..]);
+    }
+}
+
+#[test]
+fn record_refuses_wrong_accounts_data_and_room() {
+    let [mut f, mut m] = both();
+    let mut f2 = Issuer::falcon(0x40);
+    let mut reg = f.create(3, 8); let mut a = sender(8); let p = proofs(1, 6);
+    let mut s = f.seal(&reg.key, &a.key, &p);
+    let (r0, k0, s0) = (reg.clone(), f.key.clone(), s.clone());
+    // owner and type of each role
+    for (n, want) in [(0, BAD_OWNER), (2, BAD_OWNER), (3, BAD_OWNER)] {
+        let mut v = [r0.clone(), a.clone(), k0.clone(), s0.clone()];
+        v[n] = v[n].clone().owned(pk(0x99));
+        let [w, x, y, z] = &mut v;
+        assert_eq!(run(&mut [w, x, y, z], &rdata(&p)), Err(want));
+    }
+    assert_eq!(run(&mut [&mut s0.clone(), &mut a, &mut f.key, &mut s], &rdata(&p)), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut s0.clone(), &mut s], &rdata(&p)), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut f.key, &mut k0.clone()], &rdata(&p)), Err(BAD_TYPE));
+    // sender, algorithm, key
+    assert_eq!(record(&mut reg, &mut a.clone().signs(false), &mut f, &mut s, &p), Err(SIGNER));
+    assert_eq!(record(&mut reg, &mut a, &mut m, &mut s, &p), Err(BAD_ALG));
+    assert_eq!(record(&mut reg, &mut a, &mut f2, &mut s, &p), Err(BAD_KEY));
+    // data
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut f.key, &mut s], &[4]), Err(BAD_LENGTH));
+    let mut short = rdata(&p); short.pop();
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut f.key, &mut s], &short), Err(BAD_LENGTH));
+    let mut long = rdata(&p); long.push(0);
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut f.key, &mut s], &long), Err(BAD_LENGTH));
+    assert_eq!(run(&mut [&mut reg, &mut a, &mut f.key], &rdata(&p)), Err(BAD_LENGTH));
+    assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &[]), Err(EMPTY));
+    let mut twice = p.clone(); twice[5] = twice[0];
+    assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &twice), Err(DUPLICATE));
+    // a signature account of the other algorithm, and an empty one
+    let mut ms = m.seal(&reg.key, &a.key, &p);
+    assert_eq!(record(&mut reg, &mut a, &mut f, &mut ms, &p), Err(BAD_SIG));
+    let mut none = Acc::new(pk(0xEF), id(), true, DATA_HEADER + FALCON_SIG);
+    run(&mut [&mut none, &mut f.opener], &[1, 4]).unwrap();
+    assert!([BAD_SIG, BAD_DIGEST].contains(&record(&mut reg, &mut a, &mut f, &mut none, &p).unwrap_err()));
+    // room: 6 of 8, then 3 do not fit, then 2 fill it, then 1 does not fit
+    assert_eq!(reg.data(), r0.data());
+    record(&mut reg, &mut a, &mut f, &mut s, &p).unwrap();
+    for (from, k, want) in [(100u8, 3usize, Err(FULL)), (100, 2, Ok(())), (110, 1, Err(FULL))] {
+        let q = proofs(from, k); let mut s = f.seal(&reg.key, &a.key, &q);
+        assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &q), want);
+    }
+    assert_eq!(Registry::read(reg.data()).unwrap().len(), 8);
+}
+
+#[test]
+fn only_create_makes_a_registry_and_only_record_changes_one() {
+    let mut f = Issuer::falcon(0x20);
+    let mut o = f.opener.clone();
+    // A new account takes no bytes at all before `open`, whatever they say.
+    let mut n = registry(5, 4);
+    assert_eq!(run(&mut [&mut n, &mut o], &wdata(0, b"QWS7REG1")), Err(BAD_TYPE));
+    // An opened account keeps its type: offsets count from the payload.
+    let mut s = Acc::new(pk(6), id(), true, DATA_HEADER + FALCON_SIG);
+    run(&mut [&mut s, &mut o], &[1, 4]).unwrap();
+    run(&mut [&mut s, &mut o], &wdata(0, b"QWS7REG1")).unwrap();
+    assert_eq!(&s.data()[..8], SIG);
+    assert_eq!(run(&mut [&mut s, &mut o], &wdata(FALCON_SIG, &[1])), Err(BAD_LENGTH));
+    assert_eq!(run(&mut [&mut s, &mut o], &wdata(u32::MAX as usize, &[1])), Err(BAD_LENGTH));
+    assert_eq!(run(&mut [&mut s, &mut o], &wdata(0, &[])), Err(BAD_LENGTH));
+    // Only its opener writes, and the opener signs.
+    assert_eq!(run(&mut [&mut s, &mut sender(9)], &wdata(0, &[1])), Err(SIGNER));
+    assert_eq!(run(&mut [&mut s, &mut o.clone().signs(false)], &wdata(0, &[1])), Err(SIGNER));
+    assert_eq!(run(&mut [&mut s.clone().owned(pk(9)), &mut o], &wdata(0, &[1])), Err(BAD_OWNER));
+    // A registry is not written, opened or created again.
+    let mut reg = f.create(3, 4).signs(true);
+    assert_eq!(run(&mut [&mut reg, &mut o], &wdata(0, &[1])), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut reg, &mut o], &[1, 4]), Err(EXISTS));
+    assert_eq!(run(&mut [&mut reg, &mut mint(), &mut f.key], &cdata(4)), Err(EXISTS));
+    for t in [5u8, 6, 255] { assert_eq!(run(&mut [&mut reg, &mut o], &[t]), Err(UNKNOWN)); }
+    assert_eq!(run(&mut [&mut reg], &[]), Err(UNKNOWN));
+}
+
+#[test]
+fn create_and_open_refuse_what_does_not_fit() {
+    let mut f = Issuer::falcon(0x20); let mut k = f.key.clone();
+    let go = |r: &mut Acc, m: &mut Acc, k: &mut Acc, d: &[u8]| run(&mut [r, m, k], d);
+    assert_eq!(go(&mut registry(3, 4), &mut mint(), &mut k, &cdata(5)), Err(BAD_LENGTH));
+    assert_eq!(go(&mut registry(3, 0), &mut mint(), &mut k, &cdata(0)), Err(BAD_LENGTH));
+    assert_eq!(go(&mut registry(3, 4), &mut mint(), &mut k, &cdata(4)[..12]), Err(BAD_LENGTH));
+    assert_eq!(go(&mut registry(3, 4).signs(false), &mut mint(), &mut k, &cdata(4)), Err(SIGNER));
+    assert_eq!(go(&mut registry(3, 4).owned(pk(9)), &mut mint(), &mut k, &cdata(4)), Err(BAD_OWNER));
+    // the mint
+    let long = |t: u8, n: usize| { let mut m = Acc::new(pk(2), TOKEN_2022, false, n); m.data_mut()[45] = 1; m.data_mut()[165] = t; m };
+    for mut m in [mint().owned(pk(9)), Acc::new(pk(2), TOKEN, false, 82), Acc::new(pk(2), TOKEN, false, 165), long(2, 200), long(1, 355)] {
+        assert_eq!(go(&mut registry(3, 4), &mut m, &mut k, &cdata(4)), Err(BAD_MINT));
+    }
+    for mut m in [mint().owned(TOKEN), long(1, 234)] { go(&mut registry(3, 4), &mut m, &mut k, &cdata(4)).unwrap(); }
+    // a key that is not ready: one byte written again
+    let b = f.key.data()[KEY_HEADER];
+    run(&mut [&mut f.key, &mut f.opener], &wdata(0, &[b])).unwrap();
+    assert_eq!(go(&mut registry(3, 4), &mut mint(), &mut f.key, &cdata(4)), Err(BAD_PREPARED));
+    run(&mut [&mut f.key, &mut f.opener], &[3]).unwrap();
+    go(&mut registry(3, 4), &mut mint(), &mut f.key, &cdata(4)).unwrap();
+    // open: sizes, kinds, the opener
+    let n = |len| Acc::new(pk(7), id(), true, len);
+    for (kind, len) in [(1u8, KEY_HEADER + MLDSA_KEY), (2, KEY_HEADER + FALCON_KEY), (3, DATA_HEADER + 1311), (4, DATA_HEADER + 667)] {
+        assert_eq!(run(&mut [&mut n(len), &mut f.opener], &[1, kind]), Err(BAD_LENGTH));
+    }
+    assert_eq!(run(&mut [&mut n(DATA_HEADER + 666), &mut f.opener], &[1, 5]), Err(BAD_ALG));
+    assert_eq!(run(&mut [&mut n(DATA_HEADER + 666), &mut f.opener.clone().signs(false)], &[1, 4]), Err(SIGNER));
+}
+
+#[test]
+fn a_changed_key_no_longer_opens_its_registry_and_the_same_bytes_do() {
+    let mut f = Issuer::falcon(0x20);
+    let mut reg = f.create(3, 8); let mut a = sender(8); let p = proofs(1, 3);
+    let mut s = f.seal(&reg.key, &a.key, &p);
+    let was = f.key.data()[KEY_HEADER..].to_vec();
+    let mut other = was.clone(); other[0] ^= 1;
+    run(&mut [&mut f.key, &mut f.opener], &wdata(0, &other[..1])).unwrap();
+    assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &p), Err(BAD_KEY));
+    // Put back in a new account by somebody else: the registry pins bytes, not an address.
+    let mut o2 = sender(0x51); let mut k2 = Acc::new(pk(0x52), id(), true, KEY_HEADER + FALCON_KEY);
+    run(&mut [&mut k2, &mut o2], &[1, 1]).unwrap(); write_all(&mut k2, &mut o2, &was);
+    run(&mut [&mut k2, &mut o2], &[3]).unwrap();
+    run(&mut [&mut reg, &mut a, &mut k2, &mut s], &rdata(&p)).unwrap();
+}
+
+#[test]
+fn an_mldsa_key_is_ready_only_from_one_raw_key_in_full() {
+    let mut m = Issuer::mldsa(0x30); let raw2 = Issuer::mldsa(0x60).raw;
+    let mut o = m.opener.clone();
+    // The ready key takes no more bytes and is not prepared again.
+    assert_eq!(run(&mut [&mut m.key, &mut o], &wdata(0, &[1])), Err(BAD_PREPARED));
+    let mut r1 = Acc::new(pk(0x71), id(), true, DATA_HEADER + MLDSA_RAW);
+    run(&mut [&mut r1, &mut o], &[1, 3]).unwrap(); write_all(&mut r1, &mut o, &m.raw);
+    assert_eq!(run(&mut [&mut m.key, &mut o, &mut r1], &[3, 0, 4]), Err(BAD_PREPARED));
+    // Parts in any order, twice, but from one raw key.
+    let mut k = Acc::new(pk(0x72), id(), true, KEY_HEADER + MLDSA_KEY);
+    run(&mut [&mut k, &mut o], &[1, 2]).unwrap();
+    for (a, b) in [(10u8, 14u8), (0, 4), (3, 6)] { run(&mut [&mut k, &mut o, &mut r1], &[3, a, b]).unwrap(); }
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut mint(), &mut k], &cdata(4)), Err(BAD_PREPARED));
+    let mut r2 = Acc::new(pk(0x73), id(), true, DATA_HEADER + MLDSA_RAW);
+    run(&mut [&mut r2, &mut o], &[1, 3]).unwrap(); write_all(&mut r2, &mut o, &raw2);
+    assert_eq!(run(&mut [&mut k, &mut o, &mut r2], &[3, 7, 9]), Err(BAD_PREPARED));
+    for d in [&[3u8, 5, 4][..], &[3, 0, 20], &[3, 0], &[3]] { assert_eq!(run(&mut [&mut k, &mut o, &mut r1], d), Err(BAD_LENGTH)); }
+    assert_eq!(run(&mut [&mut k, &mut sender(9), &mut r1], &[3, 7, 9]), Err(SIGNER));
+    assert_eq!(run(&mut [&mut k, &mut o, &mut r1.clone().owned(pk(9))], &[3, 7, 9]), Err(BAD_OWNER));
+    for (a, b) in [(7u8, 9u8), (15, 19)] { run(&mut [&mut k, &mut o, &mut r1], &[3, a, b]).unwrap(); }
+    assert_eq!(k.data()[9], 1);
+    assert_eq!(k.data()[KEY_HEADER..], m.key.data()[KEY_HEADER..], "the same prepared bytes whatever the order");
+}
+
+#[test]
+fn a_falcon_key_of_a_wrong_shape_is_not_made_ready() {
+    let mut o = sender(0x20); let mut k = Acc::new(pk(0x21), id(), true, KEY_HEADER + FALCON_KEY);
+    run(&mut [&mut k, &mut o], &[1, 1]).unwrap();
+    write_all(&mut k, &mut o, &[0xFF; FALCON_KEY]);
+    assert_eq!(run(&mut [&mut k, &mut o], &[3]), Err(BAD_PREPARED));
+    assert_eq!(run(&mut [&mut k, &mut o], &[3, 0, 4]), Err(BAD_LENGTH));
+}
+
+/// Many batches in arbitrary order give the same account as one sorted list: 1,000 entries, both ends of the order.
+#[test]
+fn many_batches_give_one_sorted_registry() {
+    let mut f = Issuer::falcon(0x20);
+    let mut reg = f.create(3, 1000); let mut a = sender(8); let mut all: Vec<Hash> = vec![]; let mut n = 0u32;
+    while all.len() < 1000 {
+        let k = [1usize, 28, 7, 16][all.len() % 4].min(1000 - all.len());
+        let p: Vec<Hash> = (0..k).map(|_| { n += 1; solana_program::hash::hash(&n.to_le_bytes()).to_bytes() }).collect();
+        let mut s = f.seal(&reg.key, &a.key, &p);
+        record(&mut reg, &mut a, &mut f, &mut s, &p).unwrap();
+        all.extend(p.iter().map(|x| entry(x, &pk(2).to_bytes(), EPOCH)));
+    }
+    all.sort();
+    assert_eq!(&reg.data()[REG_HEADER..], &all.concat()[..]);
+    let p = proofs(1, 1); let mut s = f.seal(&reg.key, &a.key, &p);
+    assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &p), Err(FULL));
+}
+
+/// The convention that names the next registry: any entry added later changes the hash, so the reader sees it.
+#[test]
+fn the_next_registry_is_named_under_the_old_seal() {
+    let mut f = Issuer::falcon(0x20);
+    let mut old = f.create(3, 8); let new = f.create(4, 8); let mut a = sender(8); let p = proofs(1, 3);
+    let mut s = f.seal(&old.key, &a.key, &p); record(&mut old, &mut a, &mut f, &mut s, &p).unwrap();
+    let held = Registry::read(old.data()).unwrap().entries().to_vec();
+    let link = next_proof(&old.key.to_bytes(), &new.key.to_bytes(), &held);
+    let mut s = f.seal(&old.key, &a.key, &[link]); record(&mut old, &mut a, &mut f, &mut s, &[link]).unwrap();
+    let e = entry(&link, &pk(2).to_bytes(), EPOCH);
+    let check = |r: &Acc| { let r = Registry::read(r.data()).unwrap(); let rest: Vec<u8> = r.entries().chunks(32).filter(|x| *x != &e[..]).flatten().copied().collect();
+        next_proof(&old.key.to_bytes(), &new.key.to_bytes(), &rest) == link && r.contains(&e) };
+    assert!(check(&old));
+    let mut later = old.clone(); let q = proofs(50, 1); let mut s = f.seal(&old.key, &a.key, &q);
+    record(&mut later, &mut a, &mut f, &mut s, &q).unwrap();
+    assert!(!check(&later));
+}
+
+/// The vectors file is what this code computes; qws007.test.mjs recomputes the same values in JavaScript.
+#[test]
+fn vectors_match() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../qws/qws007-vectors.json");
+    let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let h = |x: &serde_json::Value| -> Hash { hex::decode(x.as_str().unwrap()).unwrap().try_into().unwrap() };
+    let list = v["cases"].as_array().unwrap(); assert!(list.len() >= 3);
+    for c in list {
+        let p: Vec<Hash> = c["proofs"].as_array().unwrap().iter().map(h).collect();
+        let (e, a) = (c["epoch"].as_str().unwrap().parse().unwrap(), c["algorithm"].as_u64().unwrap() as u8);
+        assert_eq!(digest(&h(&c["program"]), &h(&c["mint"]), &h(&c["registry"]), a, &h(&c["sender"]), e, &p), h(&c["digest"]));
+        let mut es: Vec<Hash> = p.iter().map(|x| entry(x, &h(&c["mint"]), e)).collect();
+        assert_eq!(es, c["entries"].as_array().unwrap().iter().map(h).collect::<Vec<_>>());
+        es.sort();
+        assert_eq!(next_proof(&h(&c["registry"]), &h(&c["next"]), &es.concat()), h(&c["nextProof"]));
+        assert_eq!(key_hash(a, &h(&c["keySample"])), h(&c["keyHash"]));
+    }
+}
+
+/// Not a check: signs the digests of the VM run (tests-svm/qws.sealed-vm.env.mjs) with fresh one-time keys.
+#[test]
+#[ignore]
+fn vm_fixture() {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/target/");
+    let req: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}vm-request.json")).unwrap()).unwrap();
+    let mut out = serde_json::Map::new();
+    for i in both() {
+        let sigs: Vec<String> = req[i.alg.to_string()].as_array().unwrap().iter()
+            .map(|d| hex::encode(i.sign(&hex::decode(d.as_str().unwrap()).unwrap().try_into().unwrap()))).collect();
+        out.insert(i.alg.to_string(), serde_json::json!({ "raw": hex::encode(&i.raw), "prepared": hex::encode(&i.key.data()[KEY_HEADER..]), "sigs": sigs }));
+    }
+    std::fs::write(format!("{dir}vm-fixture.json"), serde_json::to_string(&out).unwrap()).unwrap();
+}

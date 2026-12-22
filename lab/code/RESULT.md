@@ -105,16 +105,16 @@ Source: [`pq3-devnet-keeper.json`](qws-rs/devnet/pq3-devnet-keeper.json), [`pq5-
 ### K13 · Proved in a model
 `Lean: 16 + 14 | assume: D, key hash, one signed D`
 
-30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is the next theorem to write.
+30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is covered in the model of version 2, K14.
 
 Source: [`QWS.lean`](qws-lean/QWS.lean), [`Binding.lean`](qws-lean/Binding.lean)
 
-### K14 · Next, a design
+### K14 · Next: version 2, written, not deployed
 `v2: 28 | no seal -> no write | s in D`
 
-Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. It is a specification; the program is not written.
+Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 192,272 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 15 theorems. It is not deployed.
 
-Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md)
+Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md), [`lib.rs`](qws-rs/qws-sealed/src/lib.rs), [`qws007-vm.json`](qws-rs/tests-svm/qws007-vm.json), [`Sealed.lean`](qws-lean/Sealed.lean)
 
 ## Limits
 
