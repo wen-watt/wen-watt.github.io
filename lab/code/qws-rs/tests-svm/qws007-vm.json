@@ -2,44 +2,48 @@
  "run": "QWS-007 in LiteSVM",
  "date": "2026-12-22",
  "litesvm": "1.6.0",
- "programSha256": "96372dd52e79930f25478b76073796d7bf6f9ed2f2003c9434aafbd7eefea7de",
- "programBytes": 343984,
- "note": "Fresh one-time keys for each run. Falcon-512 verification does not cost the same for every signature.",
+ "programSha256": "618fdc76c776e55f2d629faad51e68438a4ed20ad3254710fa94d585e86aaa6c",
+ "programBytes": 344120,
+ "note": "One-time test keys: the Falcon-512 key is new in every run, the ML-DSA-44 key comes from a fixed test seed. Falcon-512 verification does not cost the same for every signature.",
  "rows": [
   {
    "seal": "Falcon-512",
    "k": 28,
    "bytes": 1221,
-   "cuFirst": 181369,
-   "cuNearFull": 192272,
-   "cuMax": 202621,
+   "cuFirst": 191530,
+   "cuNearFull": 202225,
+   "cuMax": 202575,
    "entriesBeforeLast": 1008,
-   "cuAt100000": 211902,
+   "cuAt100000": 222063,
+   "largestCall": {
+    "k": 319,
+    "cu": 625792
+   },
    "separatePayer": {
     "k": 25,
     "bytes": 1221,
-    "cu": 199570
+    "cu": 199575
    },
    "prepareCu": [
     3920
    ],
    "entries": 1061,
-   "registrySha256": "bc0756e2cc524cb96620a5f8e636f64bdaf396f34c4a1b0b6c8b0b6d8e2c861a",
+   "registrySha256": "d69ba6cdfaebaea5d1b001ed6247ee13191e1032c2503696f565193f0f6d4242",
    "refusals": [
     {
      "case": "one changed proof",
      "code": "0x50",
-     "cu": 188452
+     "cu": 178771
     },
     {
      "case": "two swapped",
      "code": "0x50",
-     "cu": 178605
+     "cu": 188657
     },
     {
      "case": "the same seal, another sender",
      "code": "0x50",
-     "cu": 188426
+     "cu": 178792
     },
     {
      "case": "write to the registry",
@@ -49,7 +53,7 @@
     {
      "case": "accepted, then a later instruction fails",
      "code": "0x5f",
-     "cu": 181469
+     "cu": 191630
     },
     {
      "case": "a recorded proof, sealed again for another sender",
@@ -72,16 +76,20 @@
    "cuMax": 298326,
    "entriesBeforeLast": 1008,
    "cuAt100000": 317649,
+   "largestCall": {
+    "k": 319,
+    "cu": 721712
+   },
    "separatePayer": {
     "k": 25,
     "bytes": 1221,
     "cu": 295625
    },
    "prepareCu": [
-    246845,
-    246868,
-    246853,
-    348108
+    246852,
+    246875,
+    246860,
+    348115
    ],
    "entries": 1061,
    "registrySha256": "ece201dfde6a52645d95e2210f50c145a4375cf03a5f4e8b52f5844f670c1fdd",

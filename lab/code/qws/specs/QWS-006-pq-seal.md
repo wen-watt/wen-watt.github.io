@@ -2,6 +2,8 @@
 
 Status: **run on devnet (December 21, 2026): 22 of 22 refusals with their expected codes, both batches written.** Program `qws-pq-seal` `Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu`. Prepared Falcon-512 sealed 17 proofs in **223,143 CU** and prepared ML-DSA-44 in **319,121 CU** (1,230 bytes each). Record: [`pq6-devnet-keeper.json`](../../qws-rs/devnet/pq6-devnet-keeper.json). Devnet; how it was checked, and the limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 It closes in one deployment the four open items left by PQ-5 (QWS-005):
 
 | # | Open item | What closes it | Status |

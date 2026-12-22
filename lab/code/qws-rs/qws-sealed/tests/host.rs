@@ -329,6 +329,59 @@ fn a_falcon_key_of_a_wrong_shape_is_not_made_ready() {
     assert_eq!(run(&mut [&mut k, &mut o], &[3, 0, 4]), Err(BAD_LENGTH));
 }
 
+/// Every role of every instruction: a wrong type, a wrong owner, a wrong length, an account missing or used twice.
+#[test]
+fn every_role_has_its_own_check() {
+    let [mut f, mut m] = both(); let mut o = m.opener.clone();
+    // `prepare` looks for an opener at byte 16; a registry keeps its mint there. The type stops it.
+    for i in [&mut f, &mut m] {
+        let mut reg = i.create(3, 4); let mut holder = sender(2);
+        assert_eq!(run(&mut [&mut reg, &mut holder], &[3]), Err(BAD_TYPE));
+        assert_eq!(run(&mut [&mut reg, &mut holder, &mut o.clone()], &[3, 0, 19]), Err(BAD_TYPE));
+    }
+    // prepare: the raw key must be a raw key, and another account than the key
+    let mut k = Acc::new(pk(0x72), id(), true, KEY_HEADER + MLDSA_KEY);
+    run(&mut [&mut k, &mut o], &[1, 2]).unwrap();
+    let mut s = Acc::new(pk(0x74), id(), true, DATA_HEADER + MLDSA_SIG);
+    run(&mut [&mut s, &mut o], &[1, 4]).unwrap();
+    assert_eq!(run(&mut [&mut k, &mut o, &mut s], &[3, 0, 4]), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut k, &mut o], &[3, 0, 4]), Err(BAD_LENGTH));
+    {
+        let d = unsafe { core::slice::from_raw_parts_mut(k.words.as_mut_ptr() as *mut u8, k.len) };
+        let a = AccountInfo::new(&k.key, true, true, &mut k.lamports, d, &k.owner, false, 0);
+        let b = AccountInfo::new(&o.key, true, true, &mut o.lamports, &mut [], &o.owner, false, 0);
+        assert_eq!(process_instruction(&id(), &[a.clone(), b, a], &[3, 0, 4]), Err(ProgramError::Custom(BAD_TYPE)));
+    }
+    // create: the key account
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut mint(), &mut s], &cdata(4)), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut mint(), &mut f.key.clone().owned(pk(9))], &cdata(4)), Err(BAD_OWNER));
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut mint()], &cdata(4)), Err(BAD_LENGTH));
+    // create: a token account of SPL Token is not a mint, whatever its bytes; one byte of data too many
+    let mut t = Acc::new(pk(2), TOKEN, false, 165); t.data_mut().fill(1);
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut t, &mut f.key], &cdata(4)), Err(BAD_MINT));
+    let mut long = cdata(4); long.push(0);
+    assert_eq!(run(&mut [&mut registry(3, 4), &mut mint(), &mut f.key], &long), Err(BAD_LENGTH));
+    // open: data, a very short account, an account that is open already
+    let mut n = Acc::new(pk(7), id(), true, DATA_HEADER + FALCON_SIG);
+    for d in [&[1u8][..], &[1, 4, 0]] { assert_eq!(run(&mut [&mut n, &mut o], d), Err(BAD_LENGTH)); }
+    assert_eq!(run(&mut [&mut Acc::new(pk(7), id(), true, 4), &mut o], &[1, 4]), Err(BAD_LENGTH));
+    assert_eq!(run(&mut [&mut n], &[1, 4]), Err(BAD_LENGTH));
+    for a in [&mut s, &mut k, &mut f.key] { assert_eq!(run(&mut [a, &mut o], &[1, 4]), Err(EXISTS)); }
+    // write
+    assert_eq!(run(&mut [&mut Acc::new(pk(7), id(), true, 4), &mut o], &wdata(0, &[1])), Err(BAD_TYPE));
+    assert_eq!(run(&mut [&mut s], &wdata(0, &[1])), Err(BAD_LENGTH));
+}
+
+/// The reader inside the program takes only a registry that `create` could have made.
+#[test]
+fn a_registry_is_read_only_in_its_exact_shape() {
+    let mut f = Issuer::falcon(0x20); let good = f.create(3, 4).data().to_vec();
+    assert!(Registry::read(&good).is_ok());
+    let with = |at: usize, v: u32| { let mut b = good.clone(); b[at..at + 4].copy_from_slice(&v.to_le_bytes()); b };
+    for bad in [with(8, 0), with(8, 5), with(12, 5), good[..good.len() - 1].to_vec()] { assert_eq!(Registry::read(&bad).err(), Some(BAD_LENGTH)); }
+    for bad in [with(0, 0), good[..80].to_vec()] { assert_eq!(Registry::read(&bad).err(), Some(BAD_TYPE)); }
+}
+
 /// Many batches in arbitrary order give the same account as one sorted list: 1,000 entries, both ends of the order.
 #[test]
 fn many_batches_give_one_sorted_registry() {
@@ -363,6 +416,17 @@ fn the_next_registry_is_named_under_the_old_seal() {
     let mut later = old.clone(); let q = proofs(50, 1); let mut s = f.seal(&old.key, &a.key, &q);
     record(&mut later, &mut a, &mut f, &mut s, &q).unwrap();
     assert!(!check(&later));
+    // The link may share its batch: the other proofs of the batch are counted among the other entries.
+    let mut old = f.create(5, 8); let mates = proofs(70, 2); let e_mates: Vec<Hash> = mates.iter().map(|x| entry(x, &pk(2).to_bytes(), EPOCH)).collect();
+    let mut s = f.seal(&old.key, &a.key, &p); record(&mut old, &mut a, &mut f, &mut s, &p).unwrap();
+    let mut all: Vec<Hash> = Registry::read(old.data()).unwrap().entries().chunks(32).map(|x| x.try_into().unwrap()).chain(e_mates).collect();
+    all.sort();
+    let link = next_proof(&old.key.to_bytes(), &new.key.to_bytes(), &all.concat());
+    let batch = vec![mates[0], link, mates[1]];
+    let mut s = f.seal(&old.key, &a.key, &batch); record(&mut old, &mut a, &mut f, &mut s, &batch).unwrap();
+    let e = entry(&link, &pk(2).to_bytes(), EPOCH);
+    let rest: Vec<u8> = Registry::read(old.data()).unwrap().entries().chunks(32).filter(|x| *x != &e[..]).flatten().copied().collect();
+    assert_eq!(next_proof(&old.key.to_bytes(), &new.key.to_bytes(), &rest), link);
 }
 
 /// The vectors file is what this code computes; qws007.test.mjs recomputes the same values in JavaScript.
@@ -384,7 +448,8 @@ fn vectors_match() {
     }
 }
 
-/// Not a check: signs the digests of the VM run (tests-svm/qws.sealed-vm.env.mjs) with fresh one-time keys.
+/// Not a check: signs the digests of the VM run (tests-svm/qws.sealed-vm.env.mjs) with one-time test keys: the Falcon-512 key is
+/// new in every run, the ML-DSA-44 key comes from a fixed test seed.
 #[test]
 #[ignore]
 fn vm_fixture() {

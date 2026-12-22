@@ -1,0 +1,371 @@
+{
+ "what": "One check at a time taken out of qws-sealed/src/lib.rs; the host tests that failed without it. Script: qws-rs/scripts/sealed-checks.mjs",
+ "seen": 47,
+ "of": 47,
+ "rows": [
+  {
+   "where": "record",
+   "check": "the sender signed",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the key account is a key of this program",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the signature account is a signature of this program",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the algorithm is the one of the registry",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the key hash is the one of the registry",
+   "tests": [
+    "a_changed_key_no_longer_opens_its_registry_and_the_same_bytes_do",
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the data has two bytes for k",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the data has exactly k proofs",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "at least one proof",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "no proof twice in the batch",
+   "tests": [
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "no proof that the registry holds",
+   "tests": [
+    "both_seals_two_batches_exact_bytes"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "room for the whole batch",
+   "tests": [
+    "many_batches_give_one_sorted_registry",
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the seal",
+   "tests": [
+    "nothing_enters_without_a_seal_over_exactly_this_batch",
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the sender is in D2",
+   "tests": [
+    "nothing_enters_without_a_seal_over_exactly_this_batch",
+    "vectors_match"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "the registry is in D2",
+   "tests": [
+    "nothing_enters_without_a_seal_over_exactly_this_batch",
+    "vectors_match"
+   ]
+  },
+  {
+   "where": "record",
+   "check": "each block moves to its own place",
+   "tests": [
+    "both_seals_two_batches_exact_bytes",
+    "many_batches_give_one_sorted_registry",
+    "the_next_registry_is_named_under_the_old_seal"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "the registry is a new account",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit",
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "the key account is a key of this program",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "exactly twelve bytes of data",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "the mint",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit",
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "a mint of SPL Token has 82 bytes",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "a mint is initialized",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "at least one place",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "create",
+   "check": "the key is ready",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full",
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "open",
+   "check": "the account is new",
+   "tests": [
+    "every_role_has_its_own_check",
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "open",
+   "check": "the opener signed",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "open",
+   "check": "the account has the size of its kind",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "open, create",
+   "check": "a new account belongs to this program",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "open, create",
+   "check": "a new account signs",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "open, create",
+   "check": "a new account can hold a type",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "open, create",
+   "check": "a new account has no type yet",
+   "tests": [
+    "every_role_has_its_own_check",
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "the account belongs to this program",
+   "tests": [
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "at least one byte",
+   "tests": [
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "the account can hold a type",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "an ML-DSA-44 key is not written",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "the bytes stay inside the account",
+   "tests": [
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "write",
+   "check": "a written key is not ready",
+   "tests": [
+    "create_and_open_refuse_what_does_not_fit"
+   ]
+  },
+  {
+   "where": "write, prepare",
+   "check": "the signer is the opener",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full",
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "write, prepare",
+   "check": "the opener signed",
+   "tests": [
+    "only_create_makes_a_registry_and_only_record_changes_one"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "the account is a key of this program",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "no data for a Falcon-512 key",
+   "tests": [
+    "a_falcon_key_of_a_wrong_shape_is_not_made_ready"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "the shape of a Falcon-512 key",
+   "tests": [
+    "a_falcon_key_of_a_wrong_shape_is_not_made_ready"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "the range is a range",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "the raw key is another account",
+   "tests": [
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "the raw key is a raw key of this program",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full",
+    "every_role_has_its_own_check"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "a ready key is not prepared again",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "all parts come from one raw key",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full"
+   ]
+  },
+  {
+   "where": "prepare",
+   "check": "ready only when all twenty parts are done",
+   "tests": [
+    "an_mldsa_key_is_ready_only_from_one_raw_key_in_full",
+    "both_seals_two_batches_exact_bytes",
+    "every_role_has_its_own_check",
+    "nothing_enters_without_a_seal_over_exactly_this_batch",
+    "record_refuses_wrong_accounts_data_and_room"
+   ]
+  }
+ ],
+ "twice": [
+  {
+   "where": "record",
+   "check": "the registry has the type of a registry",
+   "why": "Registry::read looks at the type again; the owner is tested"
+  },
+  {
+   "where": "record",
+   "check": "size and length of the registry",
+   "why": "create and record keep them true; the reader itself has a test"
+  },
+  {
+   "where": "verify_seal",
+   "check": "the prepared key has a valid shape",
+   "why": "only a ready key gets into a registry, and its hash is compared first"
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 import Sealed
+import Sorted
 #print axioms QWS.Sealed.set_same
 #print axioms QWS.Sealed.set_other
 #print axioms QWS.Sealed.step_cases
@@ -14,3 +15,31 @@ import Sealed
 #print axioms QWS.Sealed.two_batches_accepted
 #print axioms QWS.Sealed.third_sender_refused
 #print axioms QWS.Sealed.write_does_not_make_a_registry
+#print axioms QWS.Sealed.getD_get
+#print axioms QWS.Sealed.asc_getD
+#print axioms QWS.Sealed.seek_spec
+#print axioms QWS.Sealed.place_spec
+#print axioms QWS.Sealed.place_finds
+#print axioms QWS.Sealed.fill_perm
+#print axioms QWS.Sealed.fill_asc
+#print axioms QWS.Sealed.merge_perm
+#print axioms QWS.Sealed.merge_asc
+#print axioms QWS.Sealed.ins_perm
+#print axioms QWS.Sealed.sorted_perm
+#print axioms QWS.Sealed.ins_le
+#print axioms QWS.Sealed.sorted_le
+#print axioms QWS.Sealed.noTwins_asc
+#print axioms QWS.Sealed.asc_nodup
+#print axioms QWS.Sealed.noTwins_nodup
+#print axioms QWS.Sealed.Same.left
+#print axioms QWS.Sealed.Same.set
+#print axioms QWS.Sealed.accepts_iff
+#print axioms QWS.Sealed.step_same
+#print axioms QWS.Sealed.run_same
+#print axioms QWS.Sealed.sorted_content
+#print axioms QWS.Sealed.sorted_once_for_all
+#print axioms QWS.Sealed.sorted_sealed_only
+#print axioms QWS.Sealed.place_runs
+#print axioms QWS.Sealed.merge_runs
+#print axioms QWS.Sealed.sorted_run
+#print axioms QWS.Sealed.sorted_replay

@@ -4,6 +4,8 @@
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 Codes: **K** a constant, **S** a condition of a sealed entry, **L** a limit, **W** where to look. The same codes in machine form: [`qws/result.json`](qws/result.json). The key to the signs and the message for engineers: [wen-watt.github.io/qws/key](https://wen-watt.github.io/qws/key/).
 
 ## When an entry is sealed
@@ -112,9 +114,9 @@ Source: [`QWS.lean`](qws-lean/QWS.lean), [`Binding.lean`](qws-lean/Binding.lean)
 ### K14 · Next: version 2, written, not deployed
 `v2: 28 | no seal -> no write | s in D`
 
-Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 192,272 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 15 theorems. It is not deployed.
+Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 202,225 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 43 theorems. It is not deployed.
 
-Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md), [`lib.rs`](qws-rs/qws-sealed/src/lib.rs), [`qws007-vm.json`](qws-rs/tests-svm/qws007-vm.json), [`Sealed.lean`](qws-lean/Sealed.lean)
+Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md), [`lib.rs`](qws-rs/qws-sealed/src/lib.rs), [`qws007-vm.json`](qws-rs/tests-svm/qws007-vm.json), [`Sealed.lean`](qws-lean/Sealed.lean), [`Sorted.lean`](qws-lean/Sorted.lean), [`checks.json`](qws-rs/qws-sealed/checks.json)
 
 ## Limits
 

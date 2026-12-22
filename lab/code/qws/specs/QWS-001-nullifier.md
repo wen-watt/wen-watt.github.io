@@ -2,6 +2,8 @@
 
 **Problem.** A valid one-time proof seen in flight could be sent again.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 **Rule.** `nullifier = SHA-256(len‖"QWS-001/nullifier/v0" ‖ len‖proof ‖ len‖sender ‖ len‖mint ‖ len‖epoch)`.
 `len` is the length of the next field as u32 big-endian. The epoch is u64 little-endian, 8 bytes. The entry in the registry is this 32-byte hash and nothing else.
 

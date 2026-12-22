@@ -31,19 +31,19 @@ pub mod code {
     pub const BAD_DIGEST: u32 = 0x50; // the seal does not verify over D2 of exactly this batch and sender
     pub const BAD_KEY: u32 = 0x51; // not the key of this registry
     pub const BAD_ALG: u32 = 0x52; // unknown algorithm or kind, or not the algorithm of this registry
-    pub const BAD_PREPARED: u32 = 0x53; // the key is not ready, or cannot be prepared this way
-    pub const BAD_SIG: u32 = 0x54; // the bytes are not a signature encoding of this algorithm
+    pub const BAD_PREPARED: u32 = 0x53; // the key is not ready, cannot be prepared this way, or is an ML-DSA-44 key and cannot be written
+    pub const BAD_SIG: u32 = 0x54; // wrong size for this algorithm, or not an ML-DSA-44 signature encoding
     pub const BAD_OWNER: u32 = 0x55; // the account belongs to another program
-    pub const BAD_TYPE: u32 = 0x56; // the account is of another type
+    pub const BAD_TYPE: u32 = 0x56; // the account is of another type, or too short to have one
     pub const BAD_LENGTH: u32 = 0x57; // instruction data or account size is wrong
     pub const EMPTY: u32 = 0x58; // no proofs
     pub const DUPLICATE: u32 = 0x59; // one proof twice in this batch
     pub const REPLAY: u32 = 0x5A; // a proof is already in the registry
     pub const FULL: u32 = 0x5B; // no room for the whole batch
-    pub const EXISTS: u32 = 0x5C; // the account already has a type
+    pub const EXISTS: u32 = 0x5C; // the first eight bytes are not zero: the account is not new
     pub const SIGNER: u32 = 0x5D; // a required signature is missing, or the signer is not the opener
     pub const BAD_MINT: u32 = 0x5E; // not an initialized mint of a token program
-    pub const UNKNOWN: u32 = 0x5F; // no such instruction
+    pub const UNKNOWN: u32 = 0x5F; // no such instruction, or no data at all
     pub const ALL: [u32; 16] = [BAD_DIGEST, BAD_KEY, BAD_ALG, BAD_PREPARED, BAD_SIG, BAD_OWNER, BAD_TYPE, BAD_LENGTH,
         EMPTY, DUPLICATE, REPLAY, FULL, EXISTS, SIGNER, BAD_MINT, UNKNOWN];
 }
@@ -92,7 +92,7 @@ pub fn entry(proof: &Hash, mint: &Hash, epoch: u64) -> Hash {
 }
 
 /// The proof an issuer records in the old registry to name the next one (a convention for readers, no instruction needs it).
-/// It covers the entries held at that moment, so an entry added afterwards breaks the link.
+/// `entries` are all other entries of the old registry once this one is recorded, sorted; an entry added later breaks the link.
 pub fn next_proof(old: &Hash, new: &Hash, entries: &[u8]) -> Hash {
     let n = ((entries.len() / 32) as u32).to_le_bytes();
     hashv(&[b"QWS-007/next/v0", old, new, &n, entries]).to_bytes()
@@ -300,6 +300,7 @@ fn prepare(id: &Pubkey, accounts: &[AccountInfo], m: &[u8]) -> Result<(), u32> {
     let ([from, to], [raw, ..]) = (m, rest) else { return Err(BAD_LENGTH) };
     let (from, to) = (*from as usize, *to as usize);
     if from > to || to >= POLYS { return Err(BAD_LENGTH); }
+    if raw.key == key.key { return Err(BAD_TYPE); } // one account in both places: it is borrowed already
     typed(raw, id, RAW)?;
     let r = raw.data.borrow();
     let rh = hashv(&[&r[DATA_HEADER..]]).to_bytes();

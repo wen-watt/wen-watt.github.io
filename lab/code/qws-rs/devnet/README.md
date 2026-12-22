@@ -2,6 +2,8 @@
 
 **Quantum Wen Save (QWS) is WEN's open specification for one-time records on Solana.** A receipt, a warranty or a pass is written once, sealed by a post-quantum key, and nobody holds a key that could change the rule.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 **Why WEN.** WEN has had no mint key and no freeze key since its launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record. The runs below use a test mint. The WEN token on mainnet (`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`) is not changed by them.
 
 Devnet only. Proved in Lean, run on chain, records read from outside. **WEN · nothing to trust, everything to check.**

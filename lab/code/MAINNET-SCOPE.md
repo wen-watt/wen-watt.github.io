@@ -2,6 +2,8 @@
 
 One page, written before any mainnet deployment and kept as part of the gate in [QWS-006](qws/specs/QWS-006-pq-seal.md). The result it rests on is stated in [RESULT.md](RESULT.md). Nothing is on mainnet today. Mainnet happens only after this gate and the owner's explicit yes.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 ## It would protect
 - **One-time records.** A receipt, a warranty or a pass, written once into a QWS-001 registry. A second use by the same sender is refused (`REPLAY 1`). A full registry evicts nothing (`FULL 2`).
 - **Exactly what was sealed.** A post-quantum seal (Falcon-512 or ML-DSA-44) covers the digest D of exactly the batch its own transaction writes, when conditions S1 to S5 of [RESULT.md](RESULT.md#when-an-entry-is-sealed) hold. A changed, swapped, dropped or foreign record fails the whole transaction (`4`), and nothing is written.
@@ -26,7 +28,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] The seal question settled (December 22): the seal covers transactions that include the check; QWS-001 does not ask for it itself. The exact conditions are S1 to S5 in [RESULT.md](RESULT.md#when-an-entry-is-sealed).
 - [x] The recorded PQ-6 suite repeated on `6nit2t…`, the program from the verifiable build: 22 of 22, December 22. Record `qws-rs/devnet/pq6-devnet-6nit2t-keeper.json`.
 - Review by people is welcome at any time; for the devnet stage it is not a condition ([DEVNET-STAGE.md](DEVNET-STAGE.md)). No third-party security audit has been made.
-- [ ] Version 2 of the registry, which demands the seal and names the sender: written and tested on the host and in the Solana VM, revision 3 of [QWS-007](qws/specs/QWS-007-sealed-registry.md). Still open: the verifiable build and devnet.
+- [ ] Version 2 of the registry, which demands the seal and names the sender: written and tested on the host and in the Solana VM, revision 4 of [QWS-007](qws/specs/QWS-007-sealed-registry.md). Still open: the verifiable build and devnet.
 - [x] This page.
 - [x] ⟂ The owner's explicit yes: given on 2026-12-21. The deployment itself is a separate decision, and nothing is on mainnet today.
 

@@ -9,7 +9,7 @@ import { createTransactionMessage, setTransactionMessageFeePayerSigner, setTrans
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
-import { ID, EPOCH, FILL, K, CAP, SEALS, BATCHES, seed, pub, digestOf, proof } from './qws.sealed-vm.env.mjs';
+import { ID, EPOCH, FILL, K, CAP, LARGEST, SEALS, BATCHES, seed, pub, digestOf, proof } from './qws.sealed-vm.env.mjs';
 import { entry, keyHash, readRegistry } from '../../qws/qws007.mjs';
 
 const at = (p: string) => new URL(p, import.meta.url);
@@ -37,13 +37,13 @@ const ix = (accounts: any[], ...data: (Uint8Array | number[])[]) => ({ programAd
 const limit = { programAddress: CB, accounts: [], data: cat([2], le(1_400_000, 4)) }, price = { programAddress: CB, accounts: [], data: cat([3], le(1, 8)) };
 const alloc = (s: any, n: number) => ({ programAddress: SYS, accounts: [S(payer, true), S(s, true)], data: cat(le(0, 4), le(svm.minimumBalanceForRentExemption(BigInt(n)), 8), le(n, 8), pub(ID.program).toBytes()) });
 
-async function send(ixs: any[], fee: any = payer) {
+async function send(ixs: any[], fee: any = payer, wire = true) {
   let m: any = createTransactionMessage({ version: 'legacy' });
   m = setTransactionMessageFeePayerSigner(fee, m);
   m = setTransactionMessageLifetimeUsingBlockhash({ blockhash: svm.latestBlockhash() as any, lastValidBlockHeight: 0n }, m);
   const tx = await signTransactionMessageWithSigners(appendTransactionMessageInstructions([limit, price, ...ixs], m));
   const bytes = getTransactionEncoder().encode(tx).length;
-  assert.ok(bytes <= 1232, `${bytes} bytes`);
+  if (wire) assert.ok(bytes <= 1232, `${bytes} bytes`);
   const res = svm.sendTransaction(tx as any); svm.expireBlockhash();
   if (res instanceof FailedTransactionMetadata) {
     const logs = res.meta().logs().join('\n'), c = logs.match(/custom program error: 0x([0-9a-f]+)/i);
@@ -114,15 +114,17 @@ for (const s of SEALS) {
   assert.deepEqual(got, { capacity: CAP, length: CAP, mint: Buffer.from(pub(ID.mint).toBytes()).toString('hex'), algorithm: s.algorithm, keyHash: keyHash(s.algorithm, prepared), epoch: EPOCH,
     entries: all.map((p) => entry({ proof: p, mint: Buffer.from(pub(ID.mint).toBytes()).toString('hex'), epoch: EPOCH })).sort() });
   // the same batch in a large registry: 100,000 entries put in place by the test, not by the program
-  const N = 100_000, big = new Uint8Array(89 + 32 * (N + 28)); big.set(full.subarray(0, 89)); big.set(le(N + 28, 4), 8); big.set(le(N, 4), 12);
+  const N = 100_000, M = N + 28 + LARGEST, big = new Uint8Array(89 + 32 * M); big.set(full.subarray(0, 89)); big.set(le(M, 4), 8); big.set(le(N, 4), 12);
   Array.from({ length: N }, (_, i) => createHash('sha256').update(`filler ${i}`).digest()).sort(Buffer.compare).forEach((e, i) => big.set(e, 89 + 32 * i));
   svm.setAccount({ address: key(s.reg), data: big, executable: false, lamports: lamports(svm.minimumBalanceForRentExemption(BigInt(big.length))), programAddress: PROG, space: BigInt(big.length) });
   await seal(0); const large = must(await send([rec(payer, b0.proofs)]), 'large registry');
-  assert.equal(readRegistry(data(s.reg)).length, N + 28); // the reader also checks that every entry stands in order
-  const row = { seal: s.name, k: K, bytes: size, cuFirst: cu[0], cuNearFull: cu[FILL], cuMax: Math.max(...cu), entriesBeforeLast: FILL * K, cuAt100000: large.cu, separatePayer: { k: split.proofs.length, bytes: sp.bytes, cu: sp.cu }, prepareCu: prep, entries: CAP, registrySha256: createHash('sha256').update(full).digest('hex'), refusals };
+  // 319 records in one instruction, with the default heap of 32 KiB. No packet carries it; a call from another program can.
+  await seal(FILL + 4); const most = must(await send([rec(payer, BATCHES[FILL + 4].proofs)], payer, false), 'the largest call');
+  assert.equal(readRegistry(data(s.reg)).length, M); // the reader also checks that every entry stands in order
+  const row = { seal: s.name, k: K, bytes: size, cuFirst: cu[0], cuNearFull: cu[FILL], cuMax: Math.max(...cu), entriesBeforeLast: FILL * K, cuAt100000: large.cu, largestCall: { k: LARGEST, cu: most.cu }, separatePayer: { k: split.proofs.length, bytes: sp.bytes, cu: sp.cu }, prepareCu: prep, entries: CAP, registrySha256: createHash('sha256').update(full).digest('hex'), refusals };
   report.push(row);
-  console.log(`${s.name}: 28 records in ${size} B, ${cu[0]} CU in an empty registry, ${cu[FILL]} CU at ${FILL * K} entries (largest ${row.cuMax}), ${large.cu} CU at 100,000; 25 with a separate payer in ${sp.bytes} B, ${sp.cu} CU; prepare ${prep.join(' + ')} CU; ${CAP} of ${CAP} entries, same bytes as in JavaScript`);
+  console.log(`${s.name}: 28 records in ${size} B, ${cu[0]} CU in an empty registry, ${cu[FILL]} CU at ${FILL * K} entries (largest ${row.cuMax}), ${large.cu} CU at 100,000; ${LARGEST} in one instruction ${most.cu} CU; 25 with a separate payer in ${sp.bytes} B, ${sp.cu} CU; prepare ${prep.join(' + ')} CU; ${CAP} of ${CAP} entries, same bytes as in JavaScript`);
   for (const r of refusals) console.log(`  refused ${r.code}  ${r.case} (${r.cu} CU)`);
 }
-writeFileSync(at('./qws007-vm.json'), JSON.stringify({ run: 'QWS-007 in LiteSVM', date: new Date().toISOString().slice(0, 10), litesvm: '1.6.0', programSha256: createHash('sha256').update(so).digest('hex'), programBytes: so.length, note: 'Fresh one-time keys for each run. Falcon-512 verification does not cost the same for every signature.', rows: report }, null, 1) + '\n');
+writeFileSync(at('./qws007-vm.json'), JSON.stringify({ run: 'QWS-007 in LiteSVM', date: new Date().toISOString().slice(0, 10), litesvm: '1.6.0', programSha256: createHash('sha256').update(so).digest('hex'), programBytes: so.length, note: 'One-time test keys: the Falcon-512 key is new in every run, the ML-DSA-44 key comes from a fixed test seed. Falcon-512 verification does not cost the same for every signature.', rows: report }, null, 1) + '\n');
 console.log('wrote qws-rs/tests-svm/qws007-vm.json');

@@ -5,6 +5,8 @@ nullifier set (QWS-001), threshold update with a challenge window (QWS-002),
 WEN custody of facts (no mint authority, no freeze authority, one address, supply only down, SPL Token),
 exposure window of a key, lamport fees.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 `qws-program` — a Solana program that maps accounts and instruction bytes onto those rules,
 plus `CheckWen`, which fails on any breach of WEN's fixed facts.
 
@@ -25,10 +27,11 @@ cd .. && npx tsx qws-rs/scripts/read-mints.ts             # read-only: program, 
 `qws-sealed` — version 2, one program for the registry and the seal ([QWS-007](../qws/specs/QWS-007-sealed-registry.md)). A workspace of its own. Not deployed.
 
 ```bash
-cd qws-sealed && cargo test --release          # 12 host tests
+cd qws-sealed && cargo test --release          # 14 host tests
+node ../scripts/sealed-checks.mjs               # takes one check out at a time; a test must fail: 47 of 47
 # in the Solana VM, from the folder that holds qws/ and qws-rs/:
 node qws-rs/tests-svm/qws.sealed-vm.env.mjs                                              # the digests to sign
-(cd qws-rs/qws-sealed && cargo test --release --test host vm_fixture -- --ignored)       # fresh one-time keys sign them
+(cd qws-rs/qws-sealed && cargo test --release --test host vm_fixture -- --ignored)       # one-time test keys sign them
 (cd qws-rs/qws-sealed && cargo build-sbf) && npx tsx qws-rs/tests-svm/qws.sealed-vm.cu.ts
 ```
 
