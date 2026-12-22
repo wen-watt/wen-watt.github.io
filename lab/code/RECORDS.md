@@ -2,6 +2,8 @@
 
 Every figure QWS publishes comes from these records. This file brings their content into one place, so a reader (or a model that cannot open JSON) can check each number without fetching anything. Each section names its source file; the raw link opens the full file.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 Rule for checking: compare a claim with the record below. Answer "matches", "does not match" or "cannot see". Do not add numbers that are not here.
 
 Two things are not copied here. The setup steps of the devnet runs (accounts, keys, signatures, 8 transactions before the first seal for Falcon-512 and 16 for ML-DSA-44) are in the JSON files named in each section. The host figures, 9,180 and 5,153 refused, come from the tests `qws-rs/qws-pq-mldsa/tests/stress.rs` and `qws-rs/qws-pq-seal/tests/host.rs`. The result drawn from all of it: [RESULT.md](RESULT.md).
@@ -1309,44 +1311,48 @@ Source: `qws-rs/tests-svm/qws007-vm.json` · raw: https://raw.githubusercontent.
  "run": "QWS-007 in LiteSVM",
  "date": "2026-12-22",
  "litesvm": "1.6.0",
- "programSha256": "96372dd52e79930f25478b76073796d7bf6f9ed2f2003c9434aafbd7eefea7de",
- "programBytes": 343984,
- "note": "Fresh one-time keys for each run. Falcon-512 verification does not cost the same for every signature.",
+ "programSha256": "618fdc76c776e55f2d629faad51e68438a4ed20ad3254710fa94d585e86aaa6c",
+ "programBytes": 344120,
+ "note": "One-time test keys: the Falcon-512 key is new in every run, the ML-DSA-44 key comes from a fixed test seed. Falcon-512 verification does not cost the same for every signature.",
  "rows": [
   {
    "seal": "Falcon-512",
    "k": 28,
    "bytes": 1221,
-   "cuFirst": 181369,
-   "cuNearFull": 192272,
-   "cuMax": 202621,
+   "cuFirst": 191530,
+   "cuNearFull": 202225,
+   "cuMax": 202575,
    "entriesBeforeLast": 1008,
-   "cuAt100000": 211902,
+   "cuAt100000": 222063,
+   "largestCall": {
+    "k": 319,
+    "cu": 625792
+   },
    "separatePayer": {
     "k": 25,
     "bytes": 1221,
-    "cu": 199570
+    "cu": 199575
    },
    "prepareCu": [
     3920
    ],
    "entries": 1061,
-   "registrySha256": "bc0756e2cc524cb96620a5f8e636f64bdaf396f34c4a1b0b6c8b0b6d8e2c861a",
+   "registrySha256": "d69ba6cdfaebaea5d1b001ed6247ee13191e1032c2503696f565193f0f6d4242",
    "refusals": [
     {
      "case": "one changed proof",
      "code": "0x50",
-     "cu": 188452
+     "cu": 178771
     },
     {
      "case": "two swapped",
      "code": "0x50",
-     "cu": 178605
+     "cu": 188657
     },
     {
      "case": "the same seal, another sender",
      "code": "0x50",
-     "cu": 188426
+     "cu": 178792
     },
     {
      "case": "write to the registry",
@@ -1356,7 +1362,7 @@ Source: `qws-rs/tests-svm/qws007-vm.json` · raw: https://raw.githubusercontent.
     {
      "case": "accepted, then a later instruction fails",
      "code": "0x5f",
-     "cu": 181469
+     "cu": 191630
     },
     {
      "case": "a recorded proof, sealed again for another sender",
@@ -1379,16 +1385,20 @@ Source: `qws-rs/tests-svm/qws007-vm.json` · raw: https://raw.githubusercontent.
    "cuMax": 298326,
    "entriesBeforeLast": 1008,
    "cuAt100000": 317649,
+   "largestCall": {
+    "k": 319,
+    "cu": 721712
+   },
    "separatePayer": {
     "k": 25,
     "bytes": 1221,
     "cu": 295625
    },
    "prepareCu": [
-    246845,
-    246868,
-    246853,
-    348108
+    246852,
+    246875,
+    246860,
+    348115
    ],
    "entries": 1061,
    "registrySha256": "ece201dfde6a52645d95e2210f50c145a4375cf03a5f4e8b52f5844f670c1fdd",
@@ -1443,4 +1453,9 @@ Source: `qws-lean/Binding.lean` · raw: https://raw.githubusercontent.com/wen-wa
 Source: `qws-lean/Sealed.lean` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-lean/Sealed.lean
 ```
 15 theorems of version 2: set_same, set_other, step_cases, exact_content, once_for_all, every_record_sealed, sealed_only, never_evict, replay_refused, full_refuses, binding_many, every_entry_was_signed, two_batches_accepted, third_sender_refused, write_does_not_make_a_registry
+```
+
+Source: `qws-lean/Sorted.lean` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-lean/Sorted.lean
+```
+28 theorems of version 2, the sorted registry: getD_get, asc_getD, seek_spec, place_spec, place_finds, fill_perm, fill_asc, merge_perm, merge_asc, ins_perm, sorted_perm, ins_le, sorted_le, noTwins_asc, asc_nodup, noTwins_nodup, Same.left, Same.set, accepts_iff, step_same, run_same, sorted_content, sorted_once_for_all, sorted_sealed_only, place_runs, merge_runs, sorted_run, sorted_replay
 ```

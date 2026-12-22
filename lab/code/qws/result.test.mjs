@@ -130,11 +130,24 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   assert.deepEqual(vm.map((r) => [r.separatePayer.k, r.separatePayer.bytes]), [[25, 1221], [25, 1221]]);
   for (const r of vm) assert.deepEqual(r.refusals.map((x) => x.code), ['0x50', '0x50', '0x50', '0x56', '0x5f', '0x5a', '0x5b']);
   for (const n of [...v.vm_cu, v.v2[1]]) assert.ok(K.K14.text.includes(n.toLocaleString('en-US')), String(n));
-  const s = raw('../qws-lean/Sealed.lean'), names = [...s.matchAll(/^theorem (\w+)/gm)].map((m) => m[1]);
+  const names = ['Sealed', 'Sorted'].flatMap((f) => [...raw(`../qws-lean/${f}.lean`).matchAll(/^theorem ([\w.']+)/gm)].map((m) => m[1]));
   assert.equal(names.length, v.theorems);
-  assert.deepEqual([...raw('../qws-lean/AxiomsSealed.lean').matchAll(/^#print axioms QWS\.Sealed\.(\w+)$/gm)].map((m) => m[1]), names);
+  assert.deepEqual([...raw('../qws-lean/AxiomsSealed.lean').matchAll(/^#print axioms QWS\.Sealed\.([\w.']+)$/gm)].map((m) => m[1]), names);
+  const ck = j('../qws-rs/qws-sealed/checks.json');
+  assert.deepEqual([ck.seen, ck.of, ck.rows.length], [47, 47, 47]);
+  assert.ok(ck.rows.every((r) => r.tests.length > 0));
   const spec = raw('./specs/QWS-007-sealed-registry.md'), rs = raw('../qws-rs/qws-sealed/src/lib.rs');
   for (const [, name, n] of rs.matchAll(/pub const (\w+): u32 = 0x([0-9A-F]+);/g)) assert.ok(spec.includes(`| 0x${n} | \`${name}\` |`), name);
-  for (const r of vm) for (const n of [r.cuFirst, r.cuNearFull, r.cuAt100000]) assert.ok(spec.includes(n.toLocaleString('en-US')), String(n));
+  for (const r of vm) for (const n of [r.cuFirst, r.cuNearFull, r.cuAt100000, r.largestCall.cu]) assert.ok(spec.includes(n.toLocaleString('en-US')), String(n));
+  assert.ok(spec.includes('47 of 47') && spec.includes(`${names.length} theorems`));
   assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
+});
+test('every key document says what it is for, and leads to the home of Wen and to the one contract', () => {
+  const docs = ['RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
+    ...['001-nullifier', '002-threshold-update', '003-size-budget', '004-pq-batch-binding', '005-mldsa44-path-a', '006-pq-seal', '007-sealed-registry'].map((x) => `qws/specs/QWS-${x}`)];
+  for (const d of docs) {
+    const t = raw(`../${d}.md`);
+    assert.equal(t.split('**Wen and QWS.**').length, 2, d);
+    assert.ok(t.includes('](https://wen-watt.github.io/)') && t.includes('[`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html)'), d);
+  }
 });

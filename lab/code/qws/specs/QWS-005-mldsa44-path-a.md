@@ -2,6 +2,8 @@
 
 Status: **run on devnet (December 21, 2026)**. The naive path failed with all 1,400,000 CU; the prepared key passed: 17 proofs at 306,660 CU, three refusals Custom 4, registry 0 → 0 → 17, program `qws-pq-mldsa` `BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k` locked (Authority: none). Record: [`pq5-devnet-keeper.json`](../../qws-rs/devnet/pq5-devnet-keeper.json). The binding is proved in Lean ([`Binding.lean`](../../qws-lean/Binding.lean)); S1 host stress: 1 accepted, 9,180 refused. Devnet only, not audited.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 ## The blocker we had
 
 The QWS check for ML-DSA-44 already existed in `qws-pq-verify`, as scheme 2. It used RustCrypto `ml-dsa` 0.1.3, which verifies correctly on the host. Inside the Solana VM it failed on the stack: verification expands the public matrix **A** (4×4 polynomials of 256 coefficients) from a 1,312-byte key, and those frames do not fit the VM's 4,096-byte stack frame.

@@ -2,6 +2,8 @@
 
 The batch constant and the QWS-001 registry, written as Lean theorems (core Lean, no Mathlib).
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 Status: proved. On 2026-12-11 the keeper's machine (macOS, Apple Silicon, Lean 4.36.0) built every theorem; `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound` (`exposure` needs none). Record: `run-2026-12-11-keeper.json`. Repeat it:
 
 ```sh
@@ -49,9 +51,22 @@ QWS-007 over all five instructions and every state they can reach from new accou
 | `exact_content` | a registry holds exactly the entries of what was recorded in it, within its capacity |
 | `never_evict` | the header stays and every earlier entry stays, after any instruction |
 | `replay_refused`, `full_refuses` | a repeated proof or a batch without room is refused whole |
-| `binding_many`, `every_entry_was_signed` | for a key that signs any number of batches, every entry belongs to a batch the holder signed. These two need `hKey`, `hUnforge` and `hD`, and only for the messages of the run |
+| `binding_many`, `every_entry_was_signed` | for a key that signs any number of batches, every entry belongs to a batch the holder signed. These two need `hKey`, `hUnforge` and `hD`, and only for the records of this registry |
 | `two_batches_accepted`, `third_sender_refused`, `write_does_not_make_a_registry` | small runs, computed: the model accepts what it should and refuses what it should |
 | `step_cases`, `set_same`, `set_other` | helpers |
+
+### Sorted.lean: the order of the entries (added 2026-12-22, 28 theorems with the helpers)
+
+The program keeps a registry sorted and searches it by halves. `Sorted.lean` writes `place` and `merge` as they stand in `qws-sealed/src/lib.rs` and proves that nothing changes by it.
+
+| Theorem | What it says |
+|---|---|
+| `place_finds`, `place_spec` | in a sorted registry the search finds an entry exactly when it is there, and otherwise gives its place |
+| `merge_perm`, `merge_asc` | the insertion loses nothing, adds only the batch, and keeps the order |
+| `noTwins_nodup` | two equal neighbours in the sorted batch: the same as a proof twice in the batch |
+| `step_same`, `run_same` | the sorted machine and the machine of `Sealed.lean` accept, refuse and record the same |
+| `sorted_content`, `sorted_once_for_all`, `sorted_sealed_only` | the main theorems, for the sorted machine |
+| `place_runs`, `merge_runs`, `sorted_run`, `sorted_replay` | small runs, computed |
 
 `QWS.lean` is unchanged, so the commit sent to Lean Directory still builds as sent.
 

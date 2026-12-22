@@ -248,17 +248,19 @@
      1221
     ],
     "vm_cu": [
-     192272,
+     202225,
      298036
     ],
-    "theorems": 15
+    "theorems": 43
    },
-   "text": "Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 192,272 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 15 theorems. It is not deployed.",
+   "text": "Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 202,225 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 43 theorems. It is not deployed.",
    "src": [
     "qws/specs/QWS-007-sealed-registry.md",
     "qws-rs/qws-sealed/src/lib.rs",
     "qws-rs/tests-svm/qws007-vm.json",
-    "qws-lean/Sealed.lean"
+    "qws-lean/Sealed.lean",
+    "qws-lean/Sorted.lean",
+    "qws-rs/qws-sealed/checks.json"
    ]
   }
  ],

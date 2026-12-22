@@ -2,6 +2,8 @@
 
 Anyone is invited to review the QWS programs. Start with [RESULT.md](RESULT.md): the result in constants, each with its source. A review is welcome at any time; it is not a condition for the devnet stage ([DEVNET-STAGE.md](DEVNET-STAGE.md) says how the stage was checked and why). No third-party security audit has been made. There is no bounty and no payment. Findings are credited with the reviewer's consent. Open an issue in this repository; for anything sensitive, open one that asks for a private channel.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 ## Scope
 | Program | Path | Devnet address (Authority: none) |
 |---|---|---|

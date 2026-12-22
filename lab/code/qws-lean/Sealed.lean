@@ -11,7 +11,7 @@
   `write` and `prepare` are modelled wider than the program: they may put any bytes into an account of their type
   and mark a key ready at will. What holds here holds for the narrower program.
   What is assumed, as named hypotheses and never as `axiom`: only `binding_many` and `every_entry_was_signed` need
-  cryptography (`hKey`, `hUnforge`, `hD`), and only for the messages of the run. The other theorems need none.
+  cryptography (`hKey`, `hUnforge`, `hD`), and only for the records of one registry and the messages its holder signed. The other theorems need none.
   The model is not the Rust code; the host tests and the run in the VM check the code.
 
   Code Apache-2.0. No third-party security audit has been made.
@@ -198,7 +198,7 @@ theorem step_cases (w : World δ) (st st' : State) (i : Instr) (t : List Rec) (h
 
 /-- EXACT CONTENT. A registry holds exactly the entries of the proofs recorded in it, without repeats and within its
     capacity; an account that is not a registry has no records. The list here is newest first; the program keeps the same
-    entries sorted, and no theorem uses the order. -/
+    entries sorted, and `Sorted.lean` shows that this changes nothing. -/
 theorem exact_content (w : World δ) (st : State) (T : List Rec) (h : Reach w st T) (a : Nat) :
     (∀ r, st a = .reg r → r.items = (proofsOf a T).map (w.E r.mint r.epoch) ∧ r.items.Nodup ∧ r.items.length ≤ r.cap) ∧
     ((∀ r, st a ≠ .reg r) → proofsOf a T = []) := by
@@ -313,27 +313,28 @@ theorem full_refuses (w : World δ) (st : State) (a sender k s : Nat) (b : List 
   · rfl
 
 /-- BINDING, for a key that signs many batches. `Signed` is the set of messages the key holder signed, of any size.
-    hKey: in this run no other key bytes have the hash in the header. hUnforge: in this run the check accepted a digest
+    The three hypotheses speak about the records of registry `a` only.
+    hKey: no other key bytes among them have the hash in the header. hUnforge: for them the check accepted a digest
     under the holder's key only if the holder signed a message with that digest. hD: no signed message shares its digest
     with another message of this run. Then every recorded step is a signed message: this registry, this sender, this batch. -/
 theorem binding_many (w : World δ) (st : State) (T : List Rec) (h : Reach w st T) (a : Nat) (r : Registry)
     (hr : st a = .reg r) (holder : List Nat) (Signed : Msg → Prop)
-    (hKey : ∀ t ∈ T, w.H r.alg t.keyBytes = r.keyHash → t.keyBytes = holder)
-    (hUnforge : ∀ t ∈ T, w.verify r.alg holder t.sig (w.D t.msg) = true → ∃ m, Signed m ∧ w.D m = w.D t.msg)
-    (hD : ∀ t ∈ T, ∀ m, Signed m → w.D m = w.D t.msg → m = t.msg)
+    (hKey : ∀ t ∈ T, t.msg.reg = a → w.H r.alg t.keyBytes = r.keyHash → t.keyBytes = holder)
+    (hUnforge : ∀ t ∈ T, t.msg.reg = a → w.verify r.alg holder t.sig (w.D t.msg) = true → ∃ m, Signed m ∧ w.D m = w.D t.msg)
+    (hD : ∀ t ∈ T, t.msg.reg = a → ∀ m, Signed m → w.D m = w.D t.msg → m = t.msg)
     (t : Rec) (ht : t ∈ T) (hta : t.msg.reg = a) : Signed t.msg := by
   obtain ⟨r', h1, _, _, _, h5, h6⟩ := every_record_sealed w st T h t ht
   rw [hta, hr] at h1; injection h1 with h1; subst h1
-  rw [hKey t ht h5] at h6
-  obtain ⟨m, hm, he⟩ := hUnforge t ht h6
-  exact hD t ht m hm he ▸ hm
+  rw [hKey t ht hta h5] at h6
+  obtain ⟨m, hm, he⟩ := hUnforge t ht hta h6
+  exact hD t ht hta m hm he ▸ hm
 
 /-- Together: under the same three hypotheses every entry in the registry belongs to a batch the key holder signed. -/
 theorem every_entry_was_signed (w : World δ) (st : State) (T : List Rec) (h : Reach w st T) (a : Nat) (r : Registry)
     (hr : st a = .reg r) (holder : List Nat) (Signed : Msg → Prop)
-    (hKey : ∀ t ∈ T, w.H r.alg t.keyBytes = r.keyHash → t.keyBytes = holder)
-    (hUnforge : ∀ t ∈ T, w.verify r.alg holder t.sig (w.D t.msg) = true → ∃ m, Signed m ∧ w.D m = w.D t.msg)
-    (hD : ∀ t ∈ T, ∀ m, Signed m → w.D m = w.D t.msg → m = t.msg)
+    (hKey : ∀ t ∈ T, t.msg.reg = a → w.H r.alg t.keyBytes = r.keyHash → t.keyBytes = holder)
+    (hUnforge : ∀ t ∈ T, t.msg.reg = a → w.verify r.alg holder t.sig (w.D t.msg) = true → ∃ m, Signed m ∧ w.D m = w.D t.msg)
+    (hD : ∀ t ∈ T, t.msg.reg = a → ∀ m, Signed m → w.D m = w.D t.msg → m = t.msg)
     (x : Nat) (hx : x ∈ r.items) :
     ∃ m, Signed m ∧ m.reg = a ∧ ∃ p ∈ m.batch, w.E r.mint r.epoch p = x := by
   obtain ⟨t, ht, hta, hp, _, _⟩ := sealed_only w st T h a r hr x hx

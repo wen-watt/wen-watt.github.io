@@ -1,7 +1,9 @@
 # QWS-007 · The sealed registry (version 2)
 
-**Status:** revision 3, December 22, 2026. The program is written and tested on the host and in the Solana VM; its model is proved in Lean. **It is not deployed on any network.** · **License:** CC BY 4.0 (text), Apache-2.0 (code) · **Builds on:** QWS-001, QWS-004, QWS-006.
-**Code:** [`qws-sealed`](../../qws-rs/qws-sealed/src/lib.rs) · **Vectors:** [`qws007-vectors.json`](../qws007-vectors.json) · **VM record:** [`qws007-vm.json`](../../qws-rs/tests-svm/qws007-vm.json) · **Lean:** [`Sealed.lean`](../../qws-lean/Sealed.lean)
+**Status:** revision 4, December 22, 2026. The program is written and tested on the host and in the Solana VM; its model is proved in Lean. **It is not deployed on any network.** · **License:** CC BY 4.0 (text), Apache-2.0 (code) · **Builds on:** QWS-001, QWS-004, QWS-006.
+**Code:** [`qws-sealed`](../../qws-rs/qws-sealed/src/lib.rs) · **Vectors:** [`qws007-vectors.json`](../qws007-vectors.json) · **VM record:** [`qws007-vm.json`](../../qws-rs/tests-svm/qws007-vm.json) · **Lean:** [`Sealed.lean`](../../qws-lean/Sealed.lean), [`Sorted.lean`](../../qws-lean/Sorted.lean) · **Which test watches which check:** [`checks.json`](../../qws-rs/qws-sealed/checks.json)
+
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
 ## 1. Why
 Version 1 works as two programs. QWS-001 keeps the registry; `qws-pq-seal` checks the seal in the same transaction. Its limits are listed in [RESULT.md](../../RESULT.md) as L1 to L8. Version 2 closes three of them by construction and gives a rule for a fourth:
@@ -49,9 +51,11 @@ Every account the program owns begins with an 8-byte type. An instruction that m
 
 **`QWS7RAW1` · raw ML-DSA-44 key** and **`QWS7SIG1` · signature:** type 8 · opener 32 · payload at 40. The payload is 1,312 bytes for a raw key, 666 for a Falcon-512 signature, 2,420 for an ML-DSA-44 signature.
 
+- **A new account** belongs to this program, signs, and begins with eight zero bytes. Solana gives new accounts zeros, so the places not yet used, the reserved bytes and a payload not yet written are zeros too.
 - Only `create` makes a registry, and only `record` changes one.
 - `open` gives a new account its type and stores who opened it. A new account takes no bytes before that, so its first bytes are never the caller's choice.
-- `write` counts its offset from the payload, so it cannot reach a type or a header. Only the opener writes.
+- `write` counts its offset from the payload, so it cannot reach a type or a header. It takes at least one byte and stays inside the account. Only the opener writes.
+- A Falcon-512 signature shorter than 666 bytes is filled with zeros at the end. The signature account does not name its algorithm; the registry decides, and a payload of the wrong size gets `BAD_SIG`.
 - No instruction closes an account. An opener can use one signature account for all batches.
 
 ## 4. The hashes
@@ -65,26 +69,28 @@ key = SHA-256( "QWS-007/key/v0" ‖ algorithm u8 ‖ prepared key )
 - D2 begins with another domain than D of version 1, so a version 1 seal does not pass here. A test checks it.
 - The entry leaves the sender out, so one proof counts once for everyone in that registry. The sender is in the transaction and in the log line.
 - D2 names no network. **Do not reuse a program or registry key pair on a second network:** the address is what tells two deployments apart.
-- D2 has no expiry. An issuer can cancel a batch that was sealed and not yet sent: seal one of its proofs for the issuer's own address and record it. The old batch then gets `REPLAY`.
+- D2 has no expiry. An issuer can cancel a batch that was sealed and not yet recorded: seal one of its proofs for the issuer's own address and record it first. The old batch then gets `REPLAY`. The price: that proof is used, it takes a place in the registry, and the other proofs of the batch need a new seal.
 
 ## 5. Instructions
 
 | Tag | Data | Accounts | What it does |
 |---|---|---|---|
-| 0 `create` | capacity u32 · epoch u64 | registry (signer, writable, new) · mint · ready key | writes the header, once. The mint must be an initialized mint of SPL Token or Token-2022. Algorithm and key hash are taken from the key account |
+| 0 `create` | capacity u32 · epoch u64 | registry (signer, writable, new) · mint · ready key | writes the header, once. The mint must be an initialized mint: 82 bytes under SPL Token; under Token-2022 82 bytes, or more than 165 with the account type 1 at byte 165 and not 355; byte 45 is 1 in all cases. Algorithm and key hash are taken from the key account |
 | 1 `open` | kind u8 | account (signer, writable, new) · opener (signer) | 1 Falcon-512 key, 2 ML-DSA-44 key, 3 raw ML-DSA-44 key, 4 signature |
 | 2 `write` | offset u32 · bytes | account (writable) · opener (signer) | puts bytes into the payload. A Falcon-512 key that is written again is no longer ready. An ML-DSA-44 key is never written, only prepared |
-| 3 `prepare` | Falcon-512: none · ML-DSA-44: from u8, to u8 | key (writable) · opener (signer) · raw key (ML-DSA-44) | checks the shape of a Falcon-512 key, or expands polynomials `from` to `to` of an ML-DSA-44 key. A key becomes ready only when all twenty come from one raw key |
+| 3 `prepare` | Falcon-512: none · ML-DSA-44: from u8, to u8 | key (writable) · opener (signer) · raw key (ML-DSA-44) | checks the shape of a Falcon-512 key, or expands polynomials `from` to `to`, both included, of an ML-DSA-44 key. A key becomes ready only when all twenty come from one raw key; a ready ML-DSA-44 key is not prepared again. The raw key is known by its bytes, not by its opener |
 | 4 `record` | k u16 · k × proof 32 | registry (writable) · sender (signer) · key · signature | records the whole batch or nothing |
 
-Extra accounts are ignored. The sender is any address that signs; it may be the fee payer or not.
+Extra accounts are ignored. The sender is any address that signs; it may be the fee payer or not. It may also be an address that another program signs for; then "the sender" is whoever that program lets call it.
+
+**If the preparation of an ML-DSA-44 key stops halfway,** the account stays not ready and remembers which parts are done and the hash of the raw key. The way out: go on with the same raw bytes, from any raw account. If the first part used wrong bytes, open a new key account; there is no reset.
 
 **Order inside `record`.** The first failure ends the transaction, and nothing is written before the last step.
 1. types and owners of the accounts
-2. the sender signed
-3. the algorithm and the key hash equal the header. The key is hashed in every `record`; nothing is taken from its address
+2. the sender signed; then the size and the length of the registry are read
+3. the algorithm and the key hash equal the header. The key is hashed in every `record`; nothing is taken from its address. The ready mark is not asked again: `create` pinned the bytes of a ready key, and equal bytes are the same key
 4. the data has exactly 3 + 32k bytes, and k ≥ 1
-5. no proof appears twice in the batch
+5. no proof appears twice in the batch (the entries are compared: equal proofs give equal entries)
 6. no entry is already in the registry → `REPLAY`
 7. there is room for all k → `FULL`
 8. D2 is rebuilt, and the seal is verified over it
@@ -92,7 +98,7 @@ Extra accounts are ignored. The sender is any address that signs; it may be the 
 
 The cheap checks come first, so `REPLAY` or `FULL` says nothing about the seal. If two senders bring the same proof, the first recorded transaction keeps it; the second gets `REPLAY`, and its whole batch rolls back.
 
-**The log line.** After step 9 the program logs six fields: `QWS7REC1`, registry, sender, k (u16 LE), new length (u32 LE), D2. It is there for indexers. No rule depends on it, and a log line alone proves nothing: read the registry or rebuild the entries.
+**The log line.** After step 9 the program logs six fields: `QWS7REC1`, registry, sender, k (u16 LE), new length (u32 LE), D2. It is there for indexers. No rule depends on it, and a log line alone proves nothing: a record that is rolled back later in its transaction leaves the line too, and another program can log the same bytes. An indexer takes a transaction that succeeded, reads the instruction, also when another program made the call, rebuilds the entries and compares them with the registry. New length minus k is the length before; a gap shows a missed record.
 
 ## 6. Codes
 One range that no other QWS program uses.
@@ -102,19 +108,19 @@ One range that no other QWS program uses.
 | 0x50 | `BAD_DIGEST` | the seal does not verify over D2 of this batch and this sender |
 | 0x51 | `BAD_KEY` | not the key of this registry |
 | 0x52 | `BAD_ALG` | unknown algorithm or kind, or not the registry's |
-| 0x53 | `BAD_PREPARED` | the key is not ready, or cannot be prepared this way |
-| 0x54 | `BAD_SIG` | the bytes are not a signature encoding of this algorithm |
+| 0x53 | `BAD_PREPARED` | the key is not ready, cannot be prepared this way, or is an ML-DSA-44 key and cannot be written |
+| 0x54 | `BAD_SIG` | the payload has the wrong size for this algorithm, or is not an ML-DSA-44 encoding. Falcon-512 bytes of the right size that are no signature get 0x50 |
 | 0x55 | `BAD_OWNER` | the account belongs to another program |
-| 0x56 | `BAD_TYPE` | the account is of another type |
+| 0x56 | `BAD_TYPE` | the account is of another type or too short to have one, or one account stands in two places |
 | 0x57 | `BAD_LENGTH` | wrong size of data or account, or an account is missing |
 | 0x58 | `EMPTY` | no proofs |
 | 0x59 | `DUPLICATE` | one proof twice in the batch |
 | 0x5A | `REPLAY` | a proof is already in the registry |
 | 0x5B | `FULL` | no room for the whole batch |
-| 0x5C | `EXISTS` | the account already has a type |
+| 0x5C | `EXISTS` | the first eight bytes are not zero: the account is not new |
 | 0x5D | `SIGNER` | a signature is missing, or the signer is not the opener |
 | 0x5E | `BAD_MINT` | not an initialized mint of a token program |
-| 0x5F | `UNKNOWN` | no such instruction |
+| 0x5F | `UNKNOWN` | no such instruction, or no data |
 
 A changed batch and a false seal give one answer, `BAD_DIGEST`: the program cannot tell them apart.
 
@@ -123,47 +129,70 @@ Each proof takes 32 bytes; version 1 needs 46. With two compute-budget instructi
 
 | | Records | Bytes | One more |
 |---|---|---|---|
-| the sender pays the fee | **28** | 1,221 | 1,253, over the limit of 1,232 |
-| another account pays the fee | **25** | 1,221 | 1,253 |
+| legacy, the sender pays the fee | **28** | 1,221 | 1,253, over the limit of 1,232 |
+| legacy, another account pays the fee | **25** | 1,221 | 1,253 |
+| v0 with a lookup table, the sender pays | **30** | 1,228 | 1,260 |
+| v0 with a lookup table, another account pays | **27** | 1,228 | 1,260 |
 
-Compute of the whole transaction in the Solana VM (LiteSVM), 28 records:
+The lookup table holds the registry, the key and the signature account; the program and the signers cannot be in it. A heap request adds 8 bytes: 28 and 25 still fit, 30 and 27 do not. The program does not need one.
 
-| Entries already in the registry | Falcon-512 | ML-DSA-44 |
-|---|---|---|
-| 0 | 181,369 CU | 287,116 CU |
-| 1,008 | 192,272 CU | 298,036 CU |
-| 100,000 (put in place by the test) | 211,902 CU | 317,649 CU |
+Compute of the whole transaction in the Solana VM (LiteSVM):
 
-Falcon-512 does not cost the same for every signature: over 37 batches the largest was 202,621 CU. Preparing an ML-DSA-44 key takes four transactions, 1,088,674 CU in all; a Falcon-512 key takes 3,920 CU. CI repeated the run on another machine with fresh keys: 202,281 CU and 298,053 CU at 1,008 entries. These are numbers of the VM, not of a network.
+| Records | Entries already in the registry | Falcon-512 | ML-DSA-44 |
+|---|---|---|---|
+| 28 | 0 | 191,530 CU | 287,116 CU |
+| 28 | 1,008 | 202,225 CU | 298,036 CU |
+| 28 | 100,000 (put in place by the test) | 222,063 CU | 317,649 CU |
+| 319, one instruction | 100,028 | 625,792 CU | 721,712 CU |
+
+The last row is what a call from another program can carry: 10,240 bytes of data hold 319 records. It ran with the default heap, so for such a call the data is the first limit, before memory and before compute.
+
+Falcon-512 does not cost the same for every signature: over 37 batches the largest was 202,575 CU, and runs with other keys gave 192,272 to 202,281 CU at 1,008 entries. Preparing an ML-DSA-44 key takes four transactions, 1,088,702 CU in all; a Falcon-512 key takes 3,920 CU. The Falcon-512 keys were new in every run; the ML-DSA-44 key came from a fixed test seed. These are numbers of the VM, not of a network.
 
 ## 8. The next registry
 A registry can fill up, end its epoch, or lose its key. The issuer then opens a new one and says so inside the old one, under the old seal:
 ```
-next = SHA-256( "QWS-007/next/v0" ‖ old registry ‖ new registry ‖ n u32 LE ‖ the n entries of the old registry, sorted, before this one )
+next = SHA-256( "QWS-007/next/v0" ‖ old registry ‖ new registry ‖ n u32 LE ‖ all n other entries of the old registry, sorted )
 ```
-`next` is recorded in the old registry as an ordinary proof, sealed like any other. A reader takes the old registry, sets aside the entry of `next`, and rebuilds `next` from the rest. If it fits, the old key named this successor, and nothing was added afterwards.
+`next` is recorded in the old registry as an ordinary proof, sealed like any other. "Other entries" are all that the old registry holds once `next` is recorded, except the entry of `next` itself; proofs of the same batch are among them.
 
-What this does not do: the program does not know about it; an entry added later breaks the link; a holder of a leaked key can name a successor too. Keep one place free for it.
+**The issuer publishes** the program, both registry addresses and the 32 bytes of `next`. The old registry alone does not show them: it holds a hash of `next`, not `next`.
+
+**A reader** makes the entry of `next`, finds it in the old registry, sets it aside, and rebuilds `next` from the rest. If it fits, the old key named this successor, and the old registry holds nothing that `next` did not count.
+
+What this does not do: the program does not know about it. A batch that was sealed earlier and recorded later breaks the link, so cancel or record such batches first. If `next` takes the last free place, nothing can follow it. A holder of a leaked key can name a successor too.
 
 ## 9. How it was checked
-- **Host, 12 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order. After each refusal the accounts are compared with what they were. When any one of 20 checks is taken out of the code, at least one test fails.
+- **Host, 14 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order. After each refusal the accounts are compared with what they were.
+- **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
 - **The Solana VM, for each seal.** 37 batches of 28 records and one of 25 under one key, until all 1,061 places are taken. Seven bad attempts, each refused with its code and no change to the registry. The final bytes equal those rebuilt in JavaScript.
-- **Lean, over every instruction and every reachable state**, 15 theorems, standard axioms only:
+- **Lean, over every instruction and every reachable state**, 43 theorems with the helpers, standard axioms only:
   - `sealed_only`: every entry came from a recorded step whose seal was accepted over its batch and its sender;
   - `once_for_all`: no proof is recorded twice in one registry, over all senders and all batches;
   - `never_evict`, `replay_refused`, `full_refuses`, `exact_content`;
-  - `binding_many`, `every_entry_was_signed`: for a key that signs any number of batches, every entry belongs to a batch the key holder signed. Only these two assume anything about cryptography, by name and only for the messages of the run;
-  - `two_batches_accepted`: the model does accept, so the theorems are not empty.
+  - `binding_many`, `every_entry_was_signed`: for a key that signs any number of batches, every entry belongs to a batch the key holder signed. Only these two assume anything about cryptography, by name: about the records of this registry and the messages the holder signed;
+  - `place_finds`, `merge_perm`, `merge_asc`: the search and the insertion of the program, as they stand in the code, find exactly what is there and keep the registry sorted;
+  - `step_same`, `run_same`, `sorted_content`: the machine with the sorted registry accepts and refuses the same instructions as the machine of the first theorems and holds the same entries, so they are true for it too;
+  - `two_batches_accepted`, `sorted_run`: the model does accept, so the theorems are not empty.
 
-One sheet of questions about revision 2 went to several readers. What held when checked is in this revision.
+Two sheets of questions, one about revision 2 and one about the code of revision 3, went to several readers. What held when checked is in this revision.
 
 ## 10. Still to do before it is called done
-- The verifiable build, then devnet, with the refusals of section 9 on chain for both seals, then `--final`.
+- The verifiable build, then devnet, with the refusals of section 9 on chain for both seals, then `--final`. Until then an upgrade key could change the program, and no theorem speaks about that.
 - Forged signatures in number on the host for this program, as QWS-006 had. The verifiers are the same.
-- Lean proves the model. The link from the model to the Rust code is tests, not a proof.
+- Lean proves the model. It follows the Rust text line by line for `place`, `merge` and the checks of `record`, but the link from one to the other is reading and tests, not a proof.
+
+**What the devnet record will hold,** so that a stranger can check it even if the history of devnet is reset:
+1. commit, build image, lockfile, hash and size of the program on chain, its address, its authority before and after `--final`;
+2. for each transaction: signature, slot, time, all its bytes, result, code, compute units, log. Bad attempts are sent without a trial run, so that they land on chain and fail there;
+3. mint, registry, sender, epoch, algorithm, k, the proofs in order, D2, the seal, the raw and the prepared key;
+4. all bytes of the registry before and after, with their SHA-256.
+
+After a reset this still lets anyone recompute the hashes, the seals and the change of the registry. It cannot prove that the network accepted them; only the network's own history could.
 
 ## 11. Limits that stay
+- **A registry that names a key or a mint shows no consent of either.** Anyone can create one with any ready key and any mint, and choose its capacity and epoch. Only entries show that the key holder agreed. The issuer publishes the addresses of its registries.
 - The issuer keeps the signing key. A leaked key can seal false batches for its own registry, and the way out is a new registry.
 - "Once" means once in one registry. An issuer who opens two registries can enter a proof in both.
 - The epoch is a number the issuer chose. It is not compared with the clock.

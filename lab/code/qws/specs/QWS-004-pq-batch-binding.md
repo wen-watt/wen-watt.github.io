@@ -3,6 +3,8 @@
 **Status:** measured in the Solana VM and on devnet; how it was checked: [DEVNET-STAGE.md](../../DEVNET-STAGE.md) · **License:** CC BY 4.0 (text), Apache-2.0 (code) · **December 2026**
 **Requires:** QWS-001 (nullifier set). **Code:** `lab/code/qws-rs/qws-pq-verify` (scheme 3 and 4), `lab/code/qws-rs/tests-svm/qws.pq2.cu.ts`, `lab/code/qws-rs/devnet/pq3.ts`.
 
+> **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
+
 ## 1. What it guarantees
 A transaction that includes the seal check records its QWS-001 proofs only if one Falcon-512 signature covers exactly those proofs: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged. The program `qws-pq-verify` of this specification has no key pin; the pin came with QWS-006.
 
