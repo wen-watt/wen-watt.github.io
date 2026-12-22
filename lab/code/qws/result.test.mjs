@@ -148,7 +148,7 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
 });
 test('every key document says what it is for, and leads to the home of Wen and to the one contract', () => {
-  const docs = ['RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
+  const docs = ['RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws/notes/ours-and-theirs', 'qws-rs/qws-sealed/README', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
     ...['001-nullifier', '002-threshold-update', '003-size-budget', '004-pq-batch-binding', '005-mldsa44-path-a', '006-pq-seal', '007-sealed-registry'].map((x) => `qws/specs/QWS-${x}`)];
   for (const d of docs) {
     const t = raw(`../${d}.md`);
@@ -166,6 +166,29 @@ test('the Keccak note says what the record holds', () => {
     assert.ok(t.includes(`| ${x.seal} | ${g.permutations} | ${g.signatures} | ${n(g.cuMean)} CU | ${n(g.keccakCu)} CU | ${(100 * g.keccakCu / g.cuMean).toFixed(1)} % |`));
     assert.equal(Math.round((g.cuMean - g.keccakCu + 130 * g.permutations) / 1000), x.seal === 'Falcon-512' ? 104 : 200);
   }
+});
+test('the notes for integrators say what the record, the program and the tests say', () => {
+  const t = raw('../qws-rs/qws-sealed/README.md'), rec = j('../qws-rs/devnet/sealed-devnet-keeper.json'), vm = j('../qws-rs/tests-svm/qws007-vm.json').rows, n = (x) => Math.round(x).toLocaleString('en-US');
+  const [f, m] = rec.seals, of = (s, k) => s.accepted.find((a) => a.k === k);
+  assert.deepEqual([f.seal, m.seal], ['Falcon-512', 'ML-DSA-44']);
+  for (const k of [1, 10, 28]) {
+    assert.equal(of(f, k).bytes, of(m, k).bytes);
+    assert.ok(t.includes(`| ${k} | ${n(of(f, k).bytes)} | ${n(of(f, k).cu)} CU | ${n(of(f, k).cu / k)} CU | ${n(of(m, k).cu)} CU | ${n(of(m, k).cu / k)} CU |`), String(k));
+  }
+  assert.deepEqual([f, m].map((s) => Math.round(of(s, 1).cu / (of(s, 28).cu / 28))), [26, 27]);
+  const full = vm.map((r) => r.refusals.find((x) => x.case === 'one proof more than the registry holds'));
+  assert.deepEqual(full.map((x) => x.code), ['0x5b', '0x5b']);
+  assert.ok(t.includes(`${n(full[0].cu)} CU with Falcon-512 and ${n(full[1].cu)} CU with ML-DSA-44`));
+  const rs = raw('../qws-rs/qws-sealed/src/lib.rs'), host = raw('../qws-rs/qws-sealed/tests/host.rs');
+  for (const [, code, name] of t.matchAll(/`0x([0-9A-F]{2})` `(\w+)`/g)) assert.ok(rs.includes(`pub const ${name}: u32 = 0x${code};`), name);
+  const tests = (host.match(/^#\[test\]$/gm) ?? []).length - (host.match(/^#\[ignore\]$/gm) ?? []).length;
+  assert.equal(tests, 17);
+  for (const d of [t, raw('../qws-rs/README.md')]) assert.ok(d.includes(`${tests} host tests`));
+  assert.ok(raw('./specs/QWS-007-sealed-registry.md').includes(`Host, ${tests} tests in Rust`));
+  assert.ok(host.includes('258 * 15') && t.includes((258 * 15).toLocaleString('en-US')));
+  assert.ok(!/VersionedTransaction|LookupTable/.test(raw('../qws-rs/devnet/sealed.ts')), 'the client builds legacy transactions only');
+  const v = j('./qws007-vectors.json').cases.map((c) => [c.algorithm, c.proofs.length]);
+  assert.deepEqual(v, [[1, 1], [1, 28], [2, 3], [2, 28]]);
 });
 test('version 2 on devnet: the whole record, what devnet says and the live page agree', async () => {
   const rec = j('../qws-rs/devnet/sealed-devnet-keeper.json'), ch = j('../qws-rs/devnet/sealed-on-chain.json'), n = (x) => x.toLocaleString('en-US');

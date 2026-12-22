@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Quantum Wen Save (QWS) or the Wen Open Lab, please name them as the source."
+type: software
+title: "Quantum Wen Save (QWS): one-time records on Solana under a post-quantum seal"
+abstract: "A program that keeps a registry of one-time records and writes nothing without a post-quantum seal (Falcon-512 or ML-DSA-44) over exactly the batch, the sender and the registry. Specifications, code, tests, Lean theorems about a model, and the records of every run on Solana devnet. No third-party security audit has been made."
+authors:
+  - name: "Wen Open Lab"
+    website: "https://wen-watt.github.io/lab/"
+version: "2.0-devnet"
+date-released: "2026-12-22"
+license: Apache-2.0
+url: "https://wen-watt.github.io/lab/qws.html"
+repository-code: "https://github.com/wen-watt/qws"
+keywords:
+  - Solana
+  - post-quantum
+  - Falcon-512
+  - ML-DSA-44
+  - Lean 4
+  - WEN

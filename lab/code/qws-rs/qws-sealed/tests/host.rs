@@ -464,6 +464,47 @@ fn the_next_registry_is_named_under_the_old_seal() {
     assert_eq!(next_proof(&old.key.to_bytes(), &new.key.to_bytes(), &rest), link);
 }
 
+/// A new key means a new registry. The old proofs can be sealed into it under the new key, with no instruction of its own,
+/// and with the same mint and epoch they come out as the same entries. The old registry stays as it was and still takes the old key only.
+#[test]
+fn old_proofs_go_into_a_new_registry_under_a_new_key_as_the_same_entries() {
+    let [mut old, mut new] = [Issuer::falcon(0x20), Issuer::mldsa(0x30)];
+    let mut r1 = old.create(3, 28); let mut r2 = new.create(4, 28); let mut a = sender(8); let p = proofs(1, 28);
+    let mut s1 = old.seal(&r1.key, &a.key, &p); record(&mut r1, &mut a, &mut old, &mut s1, &p).unwrap();
+    let was = r1.data().to_vec();
+    let mut s2 = new.seal(&r2.key, &a.key, &p); record(&mut r2, &mut a, &mut new, &mut s2, &p).unwrap();
+    assert_eq!(r1.data()[REG_HEADER..], r2.data()[REG_HEADER..]); assert_ne!(r1.data()[..REG_HEADER], r2.data()[..REG_HEADER]);
+    assert_eq!(record(&mut r1, &mut a, &mut new, &mut s2, &proofs(60, 1)), Err(BAD_ALG)); assert_eq!(r1.data(), &was[..]);
+}
+
+/// Every count and every length of the data of `record`, tried one by one: no panic, one answer each, and the registry stays as it was.
+/// The seal is real and over a full batch, so only the data decides.
+#[test]
+fn every_count_and_length_of_record_has_one_answer() {
+    for mut i in both() {
+        let cap = 6usize; let mut reg = i.create(3, cap); let mut a = sender(8); let p = proofs(1, cap);
+        let mut s = i.seal(&reg.key, &a.key, &p); let empty = reg.data().to_vec();
+        let mut seen = std::collections::BTreeMap::new();
+        for bytes in 0..=32 * (cap + 2) + 1 {
+            for n in (0..=cap as u16 + 3).chain([255, 256, 1023, u16::MAX - 1, u16::MAX]) {
+                let mut d = vec![4u8]; d.extend(n.to_le_bytes()); d.extend((0..bytes).map(|b| (1 + b / 32) as u8));
+                let got = run(&mut [&mut reg, &mut a, &mut i.key, &mut s], &d);
+                let want = if bytes != 32 * n as usize { Err(BAD_LENGTH) } else if n == 0 { Err(EMPTY) }
+                    else if n as usize > cap { Err(FULL) } else if (n as usize) < cap { Err(BAD_DIGEST) } else { Ok(()) };
+                assert_eq!(got, want, "k = {n}, {bytes} bytes of proofs");
+                *seen.entry(got.err().unwrap_or(0)).or_insert(0u32) += 1;
+                if got.is_ok() { reg.data_mut().copy_from_slice(&empty); } else { assert_eq!(reg.data(), &empty[..]); }
+            }
+        }
+        // k = 1 to 5 under a seal for 6, k = 6 once, k = 7 and 8 over the room, k = 0 once, and every other pair is a wrong length.
+        assert_eq!([seen[&BAD_DIGEST], seen[&0], seen[&FULL], seen[&EMPTY]], [5, 1, 2, 1]);
+        assert_eq!(seen.values().sum::<u32>(), 258 * 15); assert_eq!(seen[&BAD_LENGTH], 258 * 15 - 9);
+        // The count itself cut off: no data at all has its own code, a tag without its two bytes is a wrong length.
+        assert_eq!(run(&mut [&mut reg, &mut a, &mut i.key, &mut s], &[]), Err(UNKNOWN));
+        for d in [&[4u8][..], &[4, 6]] { assert_eq!(run(&mut [&mut reg, &mut a, &mut i.key, &mut s], d), Err(BAD_LENGTH)); }
+    }
+}
+
 /// The vectors file is what this code computes; qws007.test.mjs recomputes the same values in JavaScript.
 #[test]
 fn vectors_match() {

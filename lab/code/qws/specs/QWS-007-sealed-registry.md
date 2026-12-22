@@ -165,7 +165,7 @@ next = SHA-256( "QWS-007/next/v0" ‖ old registry ‖ new registry ‖ n u32 LE
 What this does not do: the program does not know about it. A batch that was sealed earlier and recorded later breaks the link, so cancel or record such batches first. If `next` takes the last free place, nothing can follow it. A holder of a leaked key can name a successor too.
 
 ## 9. How it was checked
-- **Host, 15 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order. After each refusal the accounts are compared with what they were.
+- **Host, 17 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order; 3,870 pairs of count and length per seal, each with its one answer; old proofs sealed into a new registry under a new key. After each refusal the accounts are compared with what they were.
 - **One seal against thousands of changes.** For each seal one batch of 28 is signed. Then every bit of every proof and of the sender is changed, every two proofs are swapped, every proof is left out, and every byte of the signature is changed: 8,496 refused with Falcon-512, 10,250 with ML-DSA-44, and in each case only the signed batch is recorded.
 - **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
@@ -181,11 +181,14 @@ What this does not do: the program does not know about it. A batch that was seal
 
 Two sheets of questions, one about revision 2 and one about the code of revision 3, went to several readers. What held when checked is in this revision.
 
-## 10. Still to do before it is called done
-- The verifiable build, then devnet, then `--final`. Until then an upgrade key could change the program, and no theorem speaks about that. The run is written, [`sealed.ts`](../../qws-rs/devnet/sealed.ts): for each seal 21 bad attempts, four sealed batches up to a full registry of 64 places, and the next registry named under the old seal. It was rehearsed whole, with the lock, on a local validator.
-- Lean proves the model. It follows the Rust text line by line for `place`, `merge` and the checks of `record`, but the link from one to the other is reading and tests, not a proof.
+## 10. What is done, and what stays open
+- **Done on December 22, 2026:** the verifiable build, the run on devnet and `--final`, in this order. The program on chain has the bytes of the build, and nobody can change it. The run is [`sealed.ts`](../../qws-rs/devnet/sealed.ts): for each seal 21 bad attempts, four sealed batches up to a full registry of 64 places, and the next registry named under the old seal. It was rehearsed whole, with the lock, on a local validator first.
+- **Open:** Lean proves the model. It follows the Rust text line by line for `place`, `merge` and the checks of `record`, but the link from one to the other is reading and tests, not a proof.
+- **Open:** a theorem about `next`, and a run of version 2 in larger transactions.
 
-**What the devnet record will hold,** so that a stranger can check it even if the history of devnet is reset:
+Notes for integrators, with the cost of one entry and the choice of the transaction: [`qws-sealed/README.md`](../../qws-rs/qws-sealed/README.md).
+
+**What the [devnet record](../../qws-rs/devnet/sealed-devnet-keeper.json) holds,** so that a stranger can check it even if the history of devnet is reset:
 1. commit, build image, lockfile, hash and size of the program on chain, its address, its authority before and after `--final`;
 2. for each transaction: signature, slot, time, all its bytes, result, code, compute units, log. Bad attempts are sent without a trial run, so that they land on chain and fail there;
 3. mint, registry, sender, epoch, algorithm, k, the proofs in order, D2, the seal, the raw and the prepared key;
