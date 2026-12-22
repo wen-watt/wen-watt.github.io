@@ -230,4 +230,10 @@ solana program set-upgrade-authority $(solana-keygen pubkey qws-rs/devnet/local/
 npx tsx qws-rs/devnet/sealed.ts show
 ```
 
-`run` can be repeated: every run makes its own accounts, keys and proofs. The secret halves of the post-quantum keys never leave the process that signs, and `local/` is never committed. The record is `sealed-devnet.json`, kept as `sealed-devnet-keeper.json`. Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).
+`run` can be repeated: every run makes its own accounts, keys and proofs. The secret halves of the post-quantum keys never leave the process that signs, and `local/` is never committed. The record is `sealed-devnet.json`.
+
+**The run of December 22, 2026:** `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3`, 42 of 42 bad attempts refused, 128 records in two registries of 64, locked. 28 records in one transaction of 1,221 bytes: 191,484 CU with Falcon-512, 287,280 CU with ML-DSA-44. To hear it from devnet and not from us:
+```bash
+node qws-rs/devnet/on-chain.mjs
+```
+It needs no key and sends nothing. [`sealed-on-chain.json`](sealed-on-chain.json) is what it wrote after the lock: 113 transactions name the program, one is the deployment and 112 are steps of the run (one more step, the test mint, does not name it). Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).

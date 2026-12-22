@@ -132,6 +132,11 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   for (const n of [...v.vm_cu, v.v2[1]]) assert.ok(K.K14.text.includes(n.toLocaleString('en-US')), String(n));
   const names = ['Sealed', 'Sorted'].flatMap((f) => [...raw(`../qws-lean/${f}.lean`).matchAll(/^theorem ([\w.']+)/gm)].map((m) => m[1]));
   assert.equal(names.length, v.theorems);
+  const ch = j('../qws-rs/devnet/sealed-on-chain.json'); // read from devnet by on-chain.mjs
+  assert.deepEqual([ch.program, ch.authority, ch.sha256], [v.program, 'none', '64facbc8395e5dc03595bcd9fca00d559b9744aaa649ce3b3b1b1afe484956e2']);
+  assert.ok(K.K14.text.includes(ch.program) && raw('../qws-rs/devnet/on-chain.mjs').includes(ch.sha256));
+  assert.equal(ch.transactions.filter((t) => t[2] !== 'ok').length, v.refused[0]);
+  assert.deepEqual(Object.keys(ch.refused).sort(), ['0x50', '0x51', '0x52', '0x53', '0x54', '0x56', '0x58', '0x59', '0x5a', '0x5b', '0x5c', '0x5d', '0x5f']);
   assert.deepEqual([...raw('../qws-lean/AxiomsSealed.lean').matchAll(/^#print axioms QWS\.Sealed\.([\w.']+)$/gm)].map((m) => m[1]), names);
   const ck = j('../qws-rs/qws-sealed/checks.json');
   assert.deepEqual([ck.seen, ck.of, ck.rows.length], [47, 47, 47]);

@@ -100,7 +100,7 @@ Source: [`pq6-verified-deploy.json`](qws-rs/devnet/pq6-verified-deploy.json)
 ### K12 · No upgrade key
 `authority = none x 5`
 
-All five QWS programs on devnet show Authority: none. Nobody can change them. A fix is a new program at a new address.
+All five programs of version 1 on devnet show Authority: none, and so does version 2. Nobody can change them. A fix is a new program at a new address.
 
 Source: [`pq3-devnet-keeper.json`](qws-rs/devnet/pq3-devnet-keeper.json), [`pq5-devnet-keeper.json`](qws-rs/devnet/pq5-devnet-keeper.json), [`pq6-devnet-keeper.json`](qws-rs/devnet/pq6-devnet-keeper.json), [`pq6-verified-deploy.json`](qws-rs/devnet/pq6-verified-deploy.json)
 
@@ -111,12 +111,12 @@ Source: [`pq3-devnet-keeper.json`](qws-rs/devnet/pq3-devnet-keeper.json), [`pq5-
 
 Source: [`QWS.lean`](qws-lean/QWS.lean), [`Binding.lean`](qws-lean/Binding.lean)
 
-### K14 · Next: version 2, written, not deployed
+### K14 · Version 2, on devnet, locked
 `v2: 28 | no seal -> no write | s in D`
 
-Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 202,225 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is written, tested on the host and in the VM, and its model is proved in 43 theorems. It is not deployed.
+Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. In the Solana VM, with 1,008 entries already there, they took 202,225 CU with Falcon-512 and 298,036 CU with ML-DSA-44. The program is tested on the host and in the VM, and its model is proved in 43 theorems. It runs on Solana devnet since December 22, 2026 at Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, with no upgrade key: 42 of 42 bad attempts were refused with the expected code.
 
-Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md), [`lib.rs`](qws-rs/qws-sealed/src/lib.rs), [`qws007-vm.json`](qws-rs/tests-svm/qws007-vm.json), [`Sealed.lean`](qws-lean/Sealed.lean), [`Sorted.lean`](qws-lean/Sorted.lean), [`checks.json`](qws-rs/qws-sealed/checks.json)
+Source: [`QWS-007-sealed-registry.md`](qws/specs/QWS-007-sealed-registry.md), [`lib.rs`](qws-rs/qws-sealed/src/lib.rs), [`sealed-on-chain.json`](qws-rs/devnet/sealed-on-chain.json), [`qws007-vm.json`](qws-rs/tests-svm/qws007-vm.json), [`Sealed.lean`](qws-lean/Sealed.lean), [`Sorted.lean`](qws-lean/Sorted.lean), [`checks.json`](qws-rs/qws-sealed/checks.json)
 
 ## Limits
 
