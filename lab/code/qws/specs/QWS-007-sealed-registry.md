@@ -15,6 +15,8 @@ Version 1 works as two programs. QWS-001 keeps the registry; `qws-pq-seal` check
 | L3 · the seal does not name the sender | the sender is inside the signed digest |
 | L7 · the chain does not link one registry to the next | the old registry records a proof that names the new one (section 8). It is a convention for readers, not a rule of the program |
 
+L4 changes its meaning. In version 2 no entry can exist without an accepted seal, so an entry in the registry says that it was sealed. Which seal it was, only the transaction says. L5, L6 and L8 stay as they are.
+
 It is a new program at a new address. Version 1 and its records stay as they are.
 
 ## 2. The rule

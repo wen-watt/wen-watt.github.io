@@ -76,6 +76,7 @@ Programs on devnet, all with Authority: none:
 - qws-pq-seal from the verifiable build: 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni
 
 The road to this result, in posts:
+- Seven Riddles: Guess First, Then Check It on the Chain: https://wen-watt.github.io/posts/seven-riddles-guess-first-then-check-it-on-the-chain.html
 - We Just Completed: Two Post-Quantum Seals, One Rule, 22 of 22 Refused: https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html
 - The Weight of Every Line: Ten Technologies That Seal What Is Written: https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html
 - Ten Proofs Anyone Can Check: The Weight, Given Openly: https://wen-watt.github.io/posts/ten-proofs-anyone-can-check-the-weight-given-openly.html
@@ -89,6 +90,7 @@ In other languages: https://wen-watt.github.io/it-wen/lab/qws.html#qws-completed
 
 - Articles No. 16: dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 - Articles No. 17: dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
+- Articles No. 20: dev.to https://dev.to/wen-cat/no-seal-no-write-one-solana-program-falcon-512-and-ml-dsa-44-and-a-test-behind-every-check-4455 · Hashnode https://wen-cat.hashnode.dev/no-seal-no-write-one-solana-program-falcon-512-and-ml-dsa-44-and-a-test-behind-every-check
 - Articles No. 18: dev.to https://dev.to/wen-cat/we-just-completed-falcon-512-ml-dsa-44-over-one-batch-on-solana-keys-pinned-2222-forgeries-3jaf · Hashnode https://wen-cat.hashnode.dev/a-message-for-engineers-two-post-quantum-seals-one-rule-on-solana-and-where-it-ends
 
 ## Trust to trust: the QWS check model (2026-12-19)
