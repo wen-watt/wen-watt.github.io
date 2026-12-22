@@ -3,13 +3,14 @@
 Both questions were asked on X in public, with the link to the [key page](https://wen-watt.github.io/qws/key/). The answers are copied word for word below. They are readings: the programs, the tests and the proofs were not run.
 
 ## Read against the record
-The numbers in both answers match K4, K5, K8, K12, K13 and K14 of [RESULT.md](../../RESULT.md). Three spots need more exact words:
+The numbers in both answers match K4, K5, K8, K12, K13 and K14 of [RESULT.md](../../RESULT.md). Three spots need more exact words, and one date in our own question was old:
 
 | In the answer | In the record |
 |---|---|
 | "on-chain hashes match the builds" | This is shown for one program, `6nit2t…` (K11). The earlier `Grau9…` was built on another machine, and QWS-001 has no such record yet. |
 | "30 theorems on binding/pin" | 14 theorems speak about the binding and the pin, 16 about the registry (K13). |
 | long-term questions "are deliberately left out" | Keys, registries and what is not protected stand in [MAINNET-SCOPE.md](../../MAINNET-SCOPE.md). The cost under load has not been measured. |
+| "March 31, 2027 target", in question 1 and in the answer | This was the date of the Solana post of December 3. On December 17 the target for post-quantum asset security moved to [February 2027](https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus), starting with ML-DSA-44. The old date was ours. |
 
 ## Question 1
 > Solana's target for post-quantum asset security on mainnet: March 31, 2027. On devnet today: 17 records under one post-quantum seal, 44 of 44 bad attempts refused, no key behind the rule. Check one line. If it holds, who should read it?
