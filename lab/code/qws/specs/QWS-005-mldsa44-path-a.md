@@ -31,7 +31,7 @@ Their verifier answers one question: does this signature match this message unde
 D = SHA-256("QWS-PQ1/batch/v0" ‖ program ‖ mint ‖ registry ‖ epoch u64 LE ‖ k u16 LE ‖ proof_1 … proof_k)
 ```
 
-The program builds D from the UseProof instructions of its own transaction, read through the instructions sysvar, and verifies ML-DSA-44 over D with the prepared key. On any mismatch it returns `4`, and the whole transaction rolls back.
+The program builds D from the UseProof instructions of its own transaction, read through the instructions sysvar, and verifies ML-DSA-44 over D with the prepared key. Another batch, or a signature that does not verify over D, returns `4`, and the whole transaction rolls back.
 
 ## Planned instructions
 

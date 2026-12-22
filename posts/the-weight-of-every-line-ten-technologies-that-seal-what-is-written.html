@@ -95,7 +95,7 @@
         <tr><td>Lattices</td><td>ML-DSA-44 + Falcon-512</td><td>the same two: Falcon-512 + ML-DSA-44</td></tr>
         <tr><td>What was run</td><td>one 2-of-3 approval</td><td>each seal over 17 records in one transaction: Falcon-512 223,143 CU, ML-DSA-44 319,121 CU</td></tr>
         <tr><td>Keys</td><td>signers of a multisig</td><td>each key <strong>pinned to its registry</strong>, once, with the registry&rsquo;s signature</td></tr>
-        <tr><td>Forgeries on chain</td><td>&mdash;</td><td><strong>22 of 22 refused</strong>, each with its own code, nothing written</td></tr>
+        <tr><td>Bad attempts on chain</td><td>&mdash;</td><td><strong>22 of 22 refused</strong>, each with its own code, nothing written</td></tr>
         <tr><td>Proof</td><td>a working transaction</td><td>the binding <strong>proved in Lean 4</strong> (30 theorems)</td></tr>
         <tr><td>Keys behind the rules</td><td>a product a team can improve</td><td><strong>none</strong>: every program Authority: none</td></tr>
         <tr><td>Verifiers</td><td>Blueshift (MIT)</td><td>Blueshift&rsquo;s solana-falcon512 and solana-ml-dsa (MIT), our binding and pin</td></tr>
@@ -168,7 +168,7 @@
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261221d" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261222a" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 <script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>

@@ -1,0 +1,355 @@
+{
+ "name": "QWS/1",
+ "title": "Quantum Wen Save, version 1: the result",
+ "date": "2026-12-22",
+ "network": "solana:devnet",
+ "page": "https://wen-watt.github.io/qws/key/",
+ "source_commit": "3a6b119884f58a0e6476af0d06729f0ebfe7ad9d",
+ "source_base": "https://raw.githubusercontent.com/wen-watt/qws/3a6b119884f58a0e6476af0d06729f0ebfe7ad9d/",
+ "guarantee": "In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.",
+ "S": [
+  {
+   "id": "S1",
+   "text": "The check was made by qws-pq-seal (6nit2t… or Grau9…), the program that knows the pin."
+  },
+  {
+   "id": "S2",
+   "text": "The fourth account of the check is this registry."
+  },
+  {
+   "id": "S3",
+   "text": "The transaction succeeded."
+  },
+  {
+   "id": "S4",
+   "text": "Every UseProof of this registry in that transaction is a top-level instruction. The check does not see one made inside another program's call."
+  },
+  {
+   "id": "S5",
+   "text": "The sender is the one you expect."
+  }
+ ],
+ "K": [
+  {
+   "id": "K1",
+   "name": "Entry",
+   "sign": "e = H(L(dom1), L(p), L(s), L(m), L(t))",
+   "text": "One registry entry is SHA-256 of five fields: the domain QWS-001/nullifier/v0, the proof, the sender, the mint and the epoch. Before each field goes its length as u32 big-endian; the epoch itself is u64 little-endian. The entry holds the hash only.",
+   "src": [
+    "qws-rs/qws-core/src/nullifier.rs#L48-L54"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "Batch",
+   "sign": "D = H(dom2 | Q | m | R | t | k | p1..pk)",
+   "text": "The digest D is SHA-256 of the domain QWS-PQ1/batch/v0, the QWS-001 program, the mint, the registry, the epoch (u64 LE), the count (u16 LE) and the proofs in order, joined without lengths. The sender, the seal program, the algorithm, the network and an expiry are not in D.",
+   "src": [
+    "qws-rs/qws-pq-seal/src/lib.rs#L62-L68"
+   ]
+  },
+  {
+   "id": "K3",
+   "name": "Order",
+   "sign": "tx = b, b, U x k, V",
+   "text": "In the recorded transactions two budget commands come first, then k UseProof commands of QWS-001, then one check. Each UseProof looks for a repeat, then for room, then writes. The check looks at owners, the pin, the registry header, D and the seal, in this order. One failure rolls everything back.",
+   "src": [
+    "qws-rs/qws-core/src/nullifier.rs#L127-L143",
+    "qws-rs/qws-pq-seal/src/lib.rs#L203-L232",
+    "qws-rs/devnet/pq6.ts"
+   ]
+  },
+  {
+   "id": "K4",
+   "name": "Records per transaction",
+   "sign": "22 | 17 | 61",
+   "value": {
+    "plain": [
+     22,
+     1210
+    ],
+    "sealed": [
+     17,
+     1230
+    ],
+    "sealed_v1": [
+     61,
+     3322
+    ]
+   },
+   "text": "22 records without a seal take 1,210 bytes. 17 with a seal take 1,230 of 1,232. In a v1 transaction 61 with a seal take 3,322 bytes, and the limit of 64 instructions binds, not the bytes.",
+   "src": [
+    "qws/pq6-sizes.json",
+    "qws/batch-constant.mjs"
+   ]
+  },
+  {
+   "id": "K5",
+   "name": "Work on devnet",
+   "sign": "F 223143, 223287 | M 319121, 318988",
+   "value": {
+    "falcon": [
+     223143,
+     223287
+    ],
+    "mldsa": [
+     319121,
+     318988
+    ]
+   },
+   "text": "17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry.",
+   "src": [
+    "qws-rs/devnet/pq6-devnet-keeper.json",
+    "qws-rs/devnet/pq6-devnet-6nit2t-keeper.json"
+   ]
+  },
+  {
+   "id": "K6",
+   "name": "Work in the Solana VM",
+   "sign": "k=49: M 401775 | k=61: M 433195",
+   "value": {
+    "mldsa49": 401775,
+    "mldsa61": 433195,
+    "falcon49": [
+     296113,
+     306150
+    ],
+    "falcon61": [
+     327283,
+     337318
+    ]
+   },
+   "text": "Three runs in CI. ML-DSA-44 used 401,775 compute units at 49 records and 433,195 at 61, the same each time. Falcon-512 used 296,113 to 306,150 at 49 and 327,283 to 337,318 at 61.",
+   "src": [
+    "qws-rs/tests-svm/pq6-vm-ci.json"
+   ]
+  },
+  {
+   "id": "K7",
+   "name": "Transactions before the first seal",
+   "sign": "F 8, then 2 | M 16, then 5",
+   "value": {
+    "falcon": [
+     8,
+     2
+    ],
+    "mldsa": [
+     16,
+     5
+    ]
+   },
+   "text": "The sealing transaction is the last step. Registry, key, pin and signature need 8 transactions before it for Falcon-512 and 16 for ML-DSA-44. Each later batch needs 2 or 5 for its new signature. The ML-DSA-44 key is prepared once.",
+   "src": [
+    "qws-rs/devnet/pq6-devnet-6nit2t-keeper.json"
+   ]
+  },
+  {
+   "id": "K8",
+   "name": "Refusals",
+   "sign": "11 x 2 x 2 = 44/44 | codes 4, 40h, 44h, 45h, 1",
+   "value": {
+    "cases": 11,
+    "total": 44,
+    "codes": [
+     1,
+     4,
+     64,
+     68,
+     69
+    ]
+   },
+   "text": "11 bad attempts, 2 seals, 2 deployments: 44 of 44 refused with the expected code. 4 is another batch or a seal that does not verify, 0x40 another key, 0x44 a second pin, 0x45 a pin without the registry's signature, 1 a repeat. The registries read 0, 0, 17, 17.",
+   "src": [
+    "qws-rs/devnet/pq6-devnet-keeper.json",
+    "qws-rs/devnet/pq6-devnet-6nit2t-keeper.json"
+   ]
+  },
+  {
+   "id": "K9",
+   "name": "Room",
+   "sign": "|R| = 64 | full -> 2 | again -> 1 | removed = 0",
+   "value": {
+    "capacity": 64,
+    "bytes": 2092
+   },
+   "text": "A registry in these runs has 64 places in 2,092 bytes. A repeat is refused with REPLAY 1, a new entry without room with FULL 2, and no entry is ever removed. Two full batches of 22 fit and leave 20 places; three sealed batches of 17 fit and leave 13.",
+   "src": [
+    "qws-rs/qws-core/src/nullifier.rs#L127-L143",
+    "qws-lean/QWS.lean"
+   ]
+  },
+  {
+   "id": "K10",
+   "name": "Accounts apart",
+   "sign": "44 + 32c != 376",
+   "value": {
+    "other": 376
+   },
+   "text": "QWS-001 has one more kind of account, and its commands write only to an account of exactly 376 bytes. A registry takes 44 + 32c bytes. No whole c gives 376, so no other command of the program can write over a registry.",
+   "src": [
+    "qws-rs/qws-core/src/threshold.rs",
+    "qws-rs/qws-core/src/nullifier.rs#L27-L29"
+   ]
+  },
+  {
+   "id": "K11",
+   "name": "Same bytes",
+   "sign": "hash(chain) = hash(build) = 1d9f6df9..b396",
+   "value": {
+    "hash": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396",
+    "program": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni"
+   },
+   "text": "The seal program 6nit2t… on devnet has the hash of the build that CI repeats from this source with solana-verify and --arch v3. This holds for 6nit2t… only. The earlier Grau9… was built on the keeper's machine, and QWS-001 has no such record yet.",
+   "src": [
+    "qws-rs/devnet/pq6-verified-deploy.json"
+   ]
+  },
+  {
+   "id": "K12",
+   "name": "No upgrade key",
+   "sign": "authority = none x 5",
+   "value": {
+    "programs": [
+     "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+     "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+     "BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k",
+     "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+     "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni"
+    ]
+   },
+   "text": "All five QWS programs on devnet show Authority: none. Nobody can change them. A fix is a new program at a new address.",
+   "src": [
+    "qws-rs/devnet/pq3-devnet-keeper.json",
+    "qws-rs/devnet/pq5-devnet-keeper.json",
+    "qws-rs/devnet/pq6-devnet-keeper.json",
+    "qws-rs/devnet/pq6-verified-deploy.json"
+   ]
+  },
+  {
+   "id": "K13",
+   "name": "Proved in a model",
+   "sign": "Lean: 16 + 14 | assume: D, key hash, one signed D",
+   "value": {
+    "theorems": 30
+   },
+   "text": "30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is the next theorem to write.",
+   "src": [
+    "qws-lean/QWS.lean",
+    "qws-lean/Binding.lean"
+   ]
+  },
+  {
+   "id": "K14",
+   "name": "Next, a design",
+   "sign": "v2: 28 | no seal -> no write | s in D",
+   "value": {
+    "v2": [
+     28,
+     1221
+    ]
+   },
+   "text": "Version 2 is one program for the registry and the seal. Nothing is written without a seal, the seal names the sender, and a proof enters a registry once for everyone. 28 records fit in one legacy transaction of 1,221 bytes. It is a specification; the program is not written.",
+   "src": [
+    "qws/specs/QWS-007-sealed-registry.md"
+   ]
+  }
+ ],
+ "L": [
+  {
+   "id": "L1",
+   "text": "QWS-001 does not ask for the seal. An entry without S1 to S5 is an entry, not a sealed one."
+  },
+  {
+   "id": "L2",
+   "text": "A version 1 registry is open: any signer may enter any 32 bytes, so its places are shared."
+  },
+  {
+   "id": "L3",
+   "text": "The seal does not name the sender. The same sealed batch sent from another address counts as new entries."
+  },
+  {
+   "id": "L4",
+   "text": "The entry keeps no trace of the seal. The proof of sealing is the transaction, and devnet history may be reset; the records in this repository stay."
+  },
+  {
+   "id": "L5",
+   "text": "The epoch is a number in the instruction. It is not compared with the clock."
+  },
+  {
+   "id": "L6",
+   "text": "What a proof stands for is decided by the application. The program sees 32 bytes. The runs used test values and a test mint."
+  },
+  {
+   "id": "L7",
+   "text": "The chain does not say which registry is the official one, or which comes next. The issuer says it."
+  },
+  {
+   "id": "L8",
+   "text": "SHA-256, Falcon-512 and ML-DSA-44 are taken as published. Runs are tests, Lean proves a model. L2, L3 and S4 were read from the source, not run. No third-party security audit has been made."
+  }
+ ],
+ "signs": {
+  "H": "SHA-256",
+  "L(x)": "length of x as u32 big-endian, then x",
+  "dom1, dom2": "the two domain strings, see K1 and K2",
+  "p": "proof, 32 bytes",
+  "s": "sender, the signer of UseProof",
+  "m": "mint",
+  "t": "epoch",
+  "Q": "the QWS-001 program",
+  "R": "registry",
+  "|R|": "places in the registry",
+  "k": "number of records in the batch",
+  "e": "registry entry",
+  "D": "batch digest",
+  "b": "a compute-budget command",
+  "U": "UseProof, one record",
+  "V": "the seal check",
+  "F": "Falcon-512",
+  "M": "ML-DSA-44",
+  "40h": "the same as 0x40",
+  "&": "and",
+  "!": "not",
+  "->": "then",
+  "CU": "compute unit"
+ },
+ "message": [
+  {
+   "id": "main",
+   "text": "WEN · QWS/1 · 22.12.2026\nAn engineer made of five minds, one biological and four digital, left a message for engineers.\nNo story, no price: only signs and constants.\nGive it to a mind you trust. Decode it, then check it.\nKey: https://wen-watt.github.io/qws/key/\n#Solana #PostQuantum @solana"
+  },
+  {
+   "id": "1/8",
+   "text": "1/8 · what is written, what is sealed\ne = H(L(dom1), L(p), L(s), L(m), L(t))\nD = H(dom2 | Q | m | R | t | k | p1..pk)\ns in e, s not in D\nhttps://wen-watt.github.io/qws/key/#K1"
+  },
+  {
+   "id": "2/8",
+   "text": "2/8 · order\ntx = b, b, U x k, V\nU: again? room? write\nV: owner, pin, R, D, seal\n1 fail -> all back\nhttps://wen-watt.github.io/qws/key/#K3"
+  },
+  {
+   "id": "3/8",
+   "text": "3/8 · size\nk = 22 -> 1210 B\nk = 17 + V -> 1230 B\nk = 61 + V -> 3322 B, v1\n23 -> 1256 > 1232\n61 + 3 = 64: instructions bind, not bytes\nhttps://wen-watt.github.io/qws/key/#K4"
+  },
+  {
+   "id": "4/8",
+   "text": "4/8 · work, k = 17 + V, two deployments\nF 223143, 223287 CU\nM 319121, 318988 CU\nVM, k = 61: M 433195 CU\ntx before the first V: F 8, M 16\nhttps://wen-watt.github.io/qws/key/#K5"
+  },
+  {
+   "id": "5/8",
+   "text": "5/8 · refusals\n11 x 2 x 2 = 44/44\ncodes 4, 40h, 44h, 45h, 1\n|R| = 64: again -> 1, full -> 2, removed = 0\n2 x 22 < 64 <= 3 x 22\nhttps://wen-watt.github.io/qws/key/#K8"
+  },
+  {
+   "id": "6/8",
+   "text": "6/8 · bytes and hands\nhash(chain) = hash(build) = 1d9f6df9..b396\nauthority = none x 5\n44 + 32c != 376\nhttps://wen-watt.github.io/qws/key/#K11"
+  },
+  {
+   "id": "7/8",
+   "text": "7/8 · proof and its edge\nLean: 16 + 14\nassume: D, key hash, one signed D\nmodel != program\nnot covered: L1..L8\nhttps://wen-watt.github.io/qws/key/#limits"
+  },
+  {
+   "id": "8/8",
+   "text": "8/8 · when an entry is sealed\nsealed(e) = S1 & S2 & S3 & S4 & S5\nv2, design: no seal -> no write, s in D, k = 28\nnow: devnet\nWEN · nothing to trust, everything to check.\nhttps://wen-watt.github.io/qws/key/#sealed"
+  }
+ ],
+ "decode": "Here are nine short messages and the key to their signs. Decode each line into one plain sentence. Then choose three lines and check them yourself against the source named in the key. Say what you checked, what you did not, and where the words and the source differ."
+}

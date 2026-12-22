@@ -4,6 +4,8 @@ Every figure QWS publishes comes from these records. This file brings their cont
 
 Rule for checking: compare a claim with the record below. Answer "matches", "does not match" or "cannot see". Do not add numbers that are not here.
 
+Two things are not copied here. The setup steps of the devnet runs (accounts, keys, signatures, 8 transactions before the first seal for Falcon-512 and 16 for ML-DSA-44) are in the JSON files named in each section. The host figures, 9,180 and 5,153 refused, come from the tests `qws-rs/qws-pq-mldsa/tests/stress.rs` and `qws-rs/qws-pq-seal/tests/host.rs`. The result drawn from all of it: [RESULT.md](RESULT.md).
+
 ## PQ-2 · VM · 49 proofs + Falcon-512 (Dec 13)
 Source: `qws-rs/tests-svm/pq2-cu-run6-keeper.json` · raw: https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/tests-svm/pq2-cu-run6-keeper.json
 ```json

@@ -139,7 +139,7 @@
       <li><em>Update, December 18:</em> the proof now runs in your browser. The seal&rsquo;s digest is compared digit by digit: 64 of 64 passes, one changed bit is refused with code 4; the batch constant 22 walks to the 1,232-byte wall; and trust to trust lists what never changes. <a href="../lab/live/qws-proof-live.html">The live proof &rarr;</a></li>
       <li><em>Update, December 19:</em> nothing to trust, everything to check: 64 identical digits are the only way in, one changed bit is code 4, in eight cards and a live page. <a href="nothing-to-trust-everything-to-check-the-proof-in-your-browser.html">The post &rarr;</a></li>
       <li><em>Update, December 21 &middot; sent for review, waiting for a reply.</em> We sent Quantum Wen Save to <strong>Lean Directory</strong>, an open registry of kernel-checked proofs about Solana programs, from the keeper&rsquo;s terminal (its <code>/v1/beta/apply</code> endpoint). Three applications were received on December 11 (<code>ok: true</code>): the main one (GitHub wen-watt), an X contact, and notes on what our proofs give Solana. A fourth update, with 16 Lean 4 theorems on standard axioms only (three of them on no axioms), Falcon-512 measured inside the Solana VM and the pinned commit <code>2f8bc76</code> of <code>lab/code/qws-lean</code>, was held by the server because the beta intake is closed; it waits, unchanged, until intake opens. The proofs themselves stay in our repository, where nothing is lost. <a href="../sources.html#qws-lean-directory">Lean Directory</a> &middot; <a href="../lab/qws.html#lean-readiness">Lean readiness</a></li>
-      <li><em>Update, December 21:</em> ML-DSA-44 sealed the same batch on devnet. The naive path failed (all 1,400,000 CU); with a prepared key, 17 proofs at 306,660 CU; every forgery code 4, nothing written; the program locked. The binding is now a Lean theorem, and 9,180 forged inputs were refused. <a href="one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html">One Seal, Two Lattices &rarr;</a></li>
+      <li><em>Update, December 21:</em> ML-DSA-44 sealed the same 17 records on devnet. The naive path failed (all 1,400,000 CU); with a prepared key, 17 proofs at 306,660 CU; every forgery code 4, nothing written; the program locked. The binding is now a Lean theorem, and 9,180 forged inputs were refused. <a href="one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html">One Seal, Two Lattices &rarr;</a></li>
       <li><em>Update, December 21 &middot; PQ-6:</em> what was left closed together in one program: a prepared Falcon-512 beside ML-DSA-44, the key pinned to its registry, every refusal on chain, B = 61 at 8,192 bytes. On devnet the same day: prepared Falcon-512 223,143 CU, prepared ML-DSA-44 319,121 CU, 22 of 22 refusals with their codes. <a href="../lab/qws.html#qws-pq6">PQ-6 &rarr;</a></li>
       <li><em>Update, December 21 &middot; the complex closed:</em> both seals on devnet, keys pinned, 22 of 22 refused, every program locked. <a href="#dec21">December 21 &rarr;</a> &middot; <a href="we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html">We Just Completed &rarr;</a></li>
       <li><em>Update, December 21 &middot; measured, not estimated:</em> ML-DSA-44 at 49 proofs, 401,775 CU in the Solana VM; Falcon-512 about 300,000. A verifiable build now runs in CI, and the program&rsquo;s own repository is public. <a href="../lab/qws.html#qws-pq6">PQ-6 &rarr;</a></li>
@@ -149,7 +149,7 @@
 
     <h2 id="dec21">December 21: the day the complex closed</h2>
     <figure style="margin:14px 0"><a href="we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html"><img src="../wen-media-f/qws/two-lattices/10-we-just-completed.jpg" alt="Under the words THE CELESTIAL STAR REALM, Wen in his spacesuit waves as he strides through sparkling light; the boy in golden armour and Maki Tao the pink robot cat fly beside him, the enchantress raises her staff before a crystal city, and sailing ships float in the clouds under a ringed planet. Caption band: We just completed: two seals, one rule; Falcon-512 + ML-DSA-44, 17 proofs, keys pinned, 22 of 22 refused." width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"></a></figure>
-    <p>The silence was for this. In one day the open items of the post-quantum road were closed on Solana devnet. The rule locked on December 14 accepted two lattices, Falcon-512 and ML-DSA-44, over the same batch of 17 records. Each key was pinned to its registry, every forgery was refused by name, and the rule was proved in Lean. No key stands behind any of it.</p>
+    <p>The silence was for this. In one day the open items of the post-quantum road were closed on Solana devnet. The rule locked on December 14 accepted two lattices, Falcon-512 and ML-DSA-44, over the same 17 records, one registry per seal. Each key was pinned to its registry, every forgery was refused by name, and the rule was proved in Lean. No key stands behind any of it.</p>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
       <thead><tr><th></th><th>Squads + Blueshift (Dec 14)</th><th>WEN / QWS (Dec 14&ndash;21)</th></tr></thead>
       <tbody>
@@ -161,7 +161,7 @@
     <ul>
       <li>Falcon-512 sealed 17 proofs in <strong>223,143 CU</strong>; ML-DSA-44 in <strong>319,121 CU</strong>; one 1,230-byte transaction each.</li>
       <li>ML-DSA-44 the naive way: all 1,400,000 CU, failed. Prepared: 306,660 CU, passed.</li>
-      <li>22 of 22 forgeries and wrong keys refused on chain, each with its own code.</li>
+      <li>22 of 22 bad attempts refused on chain with the expected code.</li>
       <li>30 Lean theorems, the binding and the pin among them.</li>
       <li>Four programs, all Authority: none. B = 61 at 8,192 bytes.</li>
     </ul>
@@ -224,7 +224,7 @@ cd wen-watt.github.io/lab/code &amp;&amp; npm ci &amp;&amp; npm test</code></pre
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261221d" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261222a" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 </body>

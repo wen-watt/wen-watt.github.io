@@ -1,0 +1,115 @@
+// The result (result.json, codes K1..K14, S1..S5, L1..L8) against the records, the source and the pages that carry it. No network.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const raw = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+const j = (p) => JSON.parse(raw(p));
+const R = j('./result.json');
+const K = Object.fromEntries(R.K.map((x) => [x.id, x]));
+const a = j('../qws-rs/devnet/pq6-devnet-keeper.json'), b = j('../qws-rs/devnet/pq6-devnet-6nit2t-keeper.json');
+const f = (n) => n.toLocaleString('en-US');
+
+test('codes are complete and in order', () => {
+  assert.deepEqual(R.K.map((x) => x.id), Array.from({ length: 14 }, (_, i) => `K${i + 1}`));
+  assert.deepEqual(R.S.map((x) => x.id), ['S1', 'S2', 'S3', 'S4', 'S5']);
+  assert.deepEqual(R.L.map((x) => x.id), Array.from({ length: 8 }, (_, i) => `L${i + 1}`));
+  for (const x of R.K) for (const s of x.src) assert.ok(existsSync(new URL('../' + s.split('#')[0], import.meta.url)), s);
+});
+test('K4: sizes', () => {
+  const s = j('./pq6-sizes.json');
+  assert.equal(s.legacy.pq6Layout17, K.K4.value.sealed[1]);
+  assert.equal(455 + 47 * 61, K.K4.value.sealed_v1[1]);
+  assert.equal(198 + 46 * 22, K.K4.value.plain[1]);
+  for (const [, n] of Object.values(K.K4.value)) assert.ok(K.K4.text.includes(f(n)));
+});
+test('K5: work on devnet; the same 17 records, two registries', () => {
+  assert.deepEqual(K.K5.value.falcon, [a, b].map((r) => r.seals['Falcon-512'].batch.cu));
+  assert.deepEqual(K.K5.value.mldsa, [a, b].map((r) => r.seals['ML-DSA-44'].batch.cu));
+  for (const r of [a, b]) assert.notEqual(r.seals['Falcon-512'].registry, r.seals['ML-DSA-44'].registry);
+  assert.match(raw('../qws-rs/devnet/pq6.ts'), /const proof = \(i: number\) => Buffer\.alloc\(32, i \+ 1\)/);
+});
+test('K6: work in the VM', () => {
+  const rows = j('../qws-rs/tests-svm/pq6-vm-ci.json').runs.flatMap((r) => r.rows);
+  const cu = (seal, k) => rows.filter((x) => x.seal === seal && x.k === k).map((x) => x.cu);
+  assert.ok(cu('ML-DSA-44', 49).every((x) => x === K.K6.value.mldsa49) && cu('ML-DSA-44', 61).every((x) => x === K.K6.value.mldsa61));
+  assert.deepEqual([Math.min(...cu('Falcon-512', 49)), Math.max(...cu('Falcon-512', 49))], K.K6.value.falcon49);
+  assert.deepEqual([Math.min(...cu('Falcon-512', 61)), Math.max(...cu('Falcon-512', 61))], K.K6.value.falcon61);
+});
+test('K7: transactions before the first seal, counted in the record', () => {
+  const n = b.steps.map((s) => s.name);
+  const own = (seal, word) => {
+    const end = n.indexOf(`${seal}: batch of 17 + seal in one transaction`);
+    return n.slice(0, end).filter((x) => !x.includes('refusal') && !x.includes('other') && (x.startsWith(`${seal}:`) || (!/^(Falcon-512|ML-DSA-44)/.test(x) && x.includes(word))));
+  };
+  const fa = own('Falcon-512', 'Falcon'), ml = own('ML-DSA-44', 'ML-DSA');
+  assert.deepEqual([fa.length, fa.filter((x) => x.includes('signature')).length], K.K7.value.falcon);
+  assert.deepEqual([ml.length, ml.filter((x) => x.includes('signature')).length], K.K7.value.mldsa);
+});
+test('K8: 44 of 44, five codes', () => {
+  const all = [...a.s1, ...b.s1];
+  assert.equal(all.length, K.K8.value.total);
+  assert.ok(all.every((x) => x.got === x.want));
+  assert.equal(new Set(a.s1.map((x) => x.name)).size, K.K8.value.cases);
+  assert.deepEqual([...new Set(all.map((x) => x.got))].sort((x, y) => x - y), K.K8.value.codes);
+});
+test('K9, K10: room, and accounts that can never be mistaken for each other', () => {
+  assert.equal(44 + 32 * K.K9.value.capacity, K.K9.value.bytes);
+  assert.match(raw('../qws-rs/devnet/pq6.ts'), /44 \+ 32 \* 64/);
+  const m = raw('../qws-rs/qws-core/src/threshold.rs').match(/pub const SPACE: usize = ([^;]+);/)[1].replace('MAX_SIGNERS', '9');
+  assert.match(m, /^[0-9 +*]+$/);
+  const space = m.split('+').reduce((t, x) => t + x.split('*').reduce((q, y) => q * Number(y), 1), 0);
+  assert.equal(space, K.K10.value.other);
+  assert.notEqual((space - 44) % 32, 0);
+  assert.equal(64 - 2 * 22, 20);
+  assert.equal(64 - 3 * 17, 13);
+});
+test('K11, K12: hash and authority', () => {
+  const v = j('../qws-rs/devnet/pq6-verified-deploy.json');
+  assert.equal(v.hash.on_chain, K.K11.value.hash);
+  assert.equal(v.program, K.K11.value.program);
+  assert.equal(new Set(K.K12.value.programs).size, 5);
+});
+test('K13: 30 theorem names, and the three assumptions exist by name', () => {
+  const q = raw('../qws-lean/QWS.lean'), bi = raw('../qws-lean/Binding.lean');
+  assert.equal((q.match(/^theorem /gm) || []).length, 16);
+  assert.equal((bi.match(/^theorem /gm) || []).length, 14);
+  for (const h of ['hUnforge', 'hD', 'hinj']) assert.ok(bi.includes(h), h);
+});
+test('K1: the entry can be recomputed from the text of K1', () => {
+  const L = (x) => { const n = Buffer.alloc(4); n.writeUInt32BE(x.length); return Buffer.concat([n, x]); };
+  const t = Buffer.alloc(8); t.writeBigUInt64LE(2027n);
+  const e = createHash('sha256').update(Buffer.concat([Buffer.from('QWS-001/nullifier/v0'), Buffer.alloc(32, 1), Buffer.alloc(32, 2), Buffer.alloc(32, 3), t].map(L))).digest();
+  assert.equal(e.length, 32);
+  const src = raw('../qws-rs/qws-core/src/nullifier.rs');
+  assert.ok(src.includes('to_be_bytes') && src.includes('epoch.to_le_bytes()') && src.includes('b"QWS-001/nullifier/v0"'));
+});
+test('the readable page says what the data says', () => {
+  const md = raw('../RESULT.md');
+  for (const x of [...R.K, ...R.S, ...R.L]) assert.ok(md.includes(x.text), x.id);
+  assert.ok(md.includes(R.guarantee));
+});
+const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&rsquo;/g, '’');
+const page = new URL('../../../qws/key/index.html', import.meta.url);
+test('the key page carries every code, with its anchor and its words', { skip: !existsSync(page) }, () => {
+  const h = readFileSync(page, 'utf8'), t = strip(h);
+  for (const x of [...R.K, ...R.S, ...R.L]) { assert.ok(h.includes(`id="${x.id}"`), x.id); assert.ok(t.includes(x.text), x.id + ' text'); }
+  for (const m of R.message) assert.ok(t.includes(m.text), m.id);
+});
+test('the message: nine parts, each fits one post, each points at an existing anchor', () => {
+  assert.equal(R.message.length, 9);
+  const ids = new Set([...R.K, ...R.S, ...R.L].map((x) => x.id).concat('sealed', 'limits'));
+  for (const m of R.message) {
+    assert.ok(m.text.replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length <= 280, m.id);
+    const a = m.text.match(/qws\/key\/#(\w+)/);
+    if (m.id !== 'main') assert.ok(a && ids.has(a[1]), m.id);
+  }
+});
+test('the message says the numbers of the constants', () => {
+  const t = R.message.map((m) => m.text).join('\n'), v = (i) => K[i].value;
+  for (const n of [...v('K5').falcon, ...v('K5').mldsa, v('K6').mldsa61, v('K4').plain[1], v('K4').sealed[1], v('K4').sealed_v1[1], v('K10').other]) assert.ok(t.includes(String(n)), String(n));
+  assert.ok(t.includes(`F ${v('K7').falcon[0]}, M ${v('K7').mldsa[0]}`));
+  assert.ok(t.includes(v('K11').hash.slice(0, 8)) && t.includes(v('K11').hash.slice(-4)));
+  assert.equal(198 + 46 * 23, 1256);
+  assert.ok(2 * 22 < 64 && 64 <= 3 * 22 && 61 + 3 === 64);
+});

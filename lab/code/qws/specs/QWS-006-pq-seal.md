@@ -50,7 +50,7 @@ None collides with QWS-001 (1, 2, 3, 10–16, 20), qws-pq-verify (0x10–0x12) o
 - Falcon-512 prepared (signed with PQClean through `pqcrypto-falcon`, as Blueshift tests it) accepts D. It refuses a changed proof, a swap, a dropped proof, another epoch, another registry, another key and a short signature.
 - ML-DSA-44 prepared: the same refusals.
 - The pin accepts the pinned key. It refuses another key, the key rewritten after the pin, another algorithm and a short pin. Key shapes are checked, and a Falcon coefficient out of range is refused.
-- A2: the codes are unique and kept apart from every earlier program.
+- A2: the codes 0x40 to 0x46 are used by no other QWS program. `4` is shared by the three seal programs on purpose.
 - S1 for Falcon: 1 accepted, 5,153 refused (every bit of every proof, every swapped pair, every signature byte after the header).
 
 ## S1 on devnet (`devnet/pq6.ts`), for each seal
@@ -80,7 +80,7 @@ The registry must read 0 → 0 → 17 → 17. That makes 11 refusals per seal an
 | 49 | 296,113–306,150 CU | **401,775 CU** | 2,758 |
 | 61 | 327,283–337,318 CU | 433,195 CU | 3,322 |
 
-ML-DSA-44 at 49 proofs is now measured: **401,775 CU** (8,199 per proof). It is the same in all three runs, because the key is fixed. Falcon-512 varies with each signature. At 49, a changed proof is refused with 4 and an unpinned key with 0x40; the registry stays unchanged. Every figure is under the 1,400,000 CU budget. The CI build repeats byte for byte.
+ML-DSA-44 at 49 proofs is now measured: **401,775 CU** (8,199 per proof). It is the same in all three runs, because the key is fixed. Falcon-512 varies with each signature. At 49, a changed proof is refused with 4 under both seals; an unpinned key was tried at 49 for Falcon-512 only and is refused with 0x40. The registry stays unchanged. On devnet, at 17, the unpinned key is refused for both seals. Every figure is under the 1,400,000 CU budget. The CI build repeats byte for byte.
 
 ## B at 8,192 bytes (`qws/pq6-sizes.mjs`, `pq6-sizes.json`)
 
@@ -97,7 +97,7 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
 - [x] A verifiable build, deployed and locked on devnet: `6nit2t…`, hash on chain = build `1d9f6df9…` (December 21, 2026).
 - [x] The same suite on `6nit2t…`: 22 of 22, both batches written, Falcon-512 223,287 CU, ML-DSA-44 318,988 CU (December 22, 2026; [`pq6-devnet-6nit2t-keeper.json`](../../qws-rs/devnet/pq6-devnet-6nit2t-keeper.json)).
-- Outside review by people: welcome, not a condition (owner's decision, December 22, 2026; [DEVNET-STAGE.md](../../DEVNET-STAGE.md)). No third-party security audit has been made.
+- Review by people: welcome at any time, not a condition for devnet ([DEVNET-STAGE.md](../../DEVNET-STAGE.md)). No third-party security audit has been made.
 - [x] A one-page statement of what a mainnet deployment would and would not protect: [MAINNET-SCOPE.md](../../MAINNET-SCOPE.md).
 - [x] ⟂ **The owner's explicit yes** (December 21, 2026). The deployment itself is a separate decision.
 
