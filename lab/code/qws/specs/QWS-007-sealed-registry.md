@@ -147,7 +147,7 @@ Compute of the whole transaction in the Solana VM (LiteSVM):
 
 The last row is what a call from another program can carry: 10,240 bytes of data hold 319 records. It ran with the default heap, so for such a call the data is the first limit, before memory and before compute.
 
-Falcon-512 does not cost the same for every signature: over 37 batches the largest was 202,575 CU, and runs with other keys gave 192,272 to 202,281 CU at 1,008 entries. Preparing an ML-DSA-44 key takes four transactions, 1,088,702 CU in all; a Falcon-512 key takes 3,920 CU. The Falcon-512 keys were new in every run; the ML-DSA-44 key came from a fixed test seed. These are numbers of the VM, not of a network.
+Falcon-512 does not cost the same for every signature. It has two prices, because its hash needs 8 or 9 Keccak permutations ([measured](../notes/keccak-share.md)): over 37 batches the largest was 202,575 CU, and runs with other keys gave 192,272 to 202,281 CU at 1,008 entries. Preparing an ML-DSA-44 key takes four transactions, 1,088,702 CU in all; a Falcon-512 key takes 3,920 CU. The Falcon-512 keys were new in every run; the ML-DSA-44 key came from a fixed test seed. These are numbers of the VM, not of a network.
 
 ## 8. The next registry
 A registry can fill up, end its epoch, or lose its key. The issuer then opens a new one and says so inside the old one, under the old seal:
