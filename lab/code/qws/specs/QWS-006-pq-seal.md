@@ -95,10 +95,10 @@ The layout is the one pq6.ts sends: 2 compute-budget instructions, k UseProofs, 
 - [x] The program locked (`--final`): `program show` gives Authority: none (December 21, 2026; program data `EYGEc7kRhip4Y8VHPVUD2eswZxrh7SUxuSLmNRAbD9tZ`, 375,856 bytes).
 - [x] The record kept unchanged in `pq6-devnet-keeper.json`, checked by `pq6-record.test.mjs`.
 - [x] The Lean binding (`Binding.lean`) extended to the pin: `pin_once`, `pin_binds`, `unpinned_refused` (December 21, 2026).
-- [~] A verifiable build: it now exists in CI (`wen-watt/qws`, workflow `measure`, `solana-verify`, Solana 4.3.0), hash `a6050681fa6414fdce21b4fda1e964ab76c501a2f5ad7d231c010cd62c3947f3`. The locked devnet program was built on the keeper machine before it (hash `8d99733f…`), so the two do not match. **The next deployment comes from the verifiable build.**
-- [ ] An outside review of the program: the call is published ([REVIEW.md](../../REVIEW.md)). Until a review is done: "not audited", in every place it is named.
+- [x] A verifiable build, deployed and locked on devnet: `6nit2t…`, hash on chain = build `1d9f6df9…` (December 21, 2026).
+- Outside review by people: welcome, not a condition (owner's decision, December 22, 2026; [DEVNET-STAGE.md](../../DEVNET-STAGE.md)). No third-party security audit has been made.
 - [x] A one-page statement of what a mainnet deployment would and would not protect: [MAINNET-SCOPE.md](../../MAINNET-SCOPE.md).
-- [ ] ⟂ **The owner's explicit yes.** Without it, nothing goes to mainnet.
+- [x] ⟂ **The owner's explicit yes** (December 21, 2026). The deployment itself is a separate decision.
 
 ## Credit
 

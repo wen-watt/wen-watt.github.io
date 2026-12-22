@@ -4,7 +4,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 
 ## It would protect
 - **One-time records.** A receipt, a warranty or a pass, written once into a QWS-001 registry. A second use is refused (`REPLAY 1`). A full registry evicts nothing (`FULL 2`).
-- **Exactly what was sealed.** A post-quantum seal (Falcon-512 or ML-DSA-44) covers the digest D of exactly the batch its own transaction writes. A changed, swapped, dropped or foreign record fails the whole transaction (`4`), and nothing is written.
+- **Exactly what was sealed.** A post-quantum seal (Falcon-512 or ML-DSA-44) covers the digest D of exactly the batch its own transaction writes, when that transaction includes the seal check. A changed, swapped, dropped or foreign record fails the whole transaction (`4`), and nothing is written.
 - **Who may seal.** Each registry has one key, pinned once with the registry's own signature. Any other key is refused (`0x40`) before any signature work. The pin cannot be replaced (`0x44`).
 - **The rules themselves.** Programs are deployed with no upgrade key (`--final`, Authority: none). Nobody, including the authors, can change them. A fix would be a new program at a new address.
 
@@ -13,7 +13,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - **Prices, balances or value.** QWS moves no funds and promises no price. It protects a record from forgery, nothing more.
 - **Keys you lose or leak.** The key that signs a batch is the issuer's responsibility. A leaked signing key can seal false batches for its own registry; the pin cannot know intent.
 - **The cryptography itself.** QWS relies on SHA-256, Falcon-512 and ML-DSA-44 as published; the Lean binding names these assumptions instead of proving them. FIPS 206 (Falcon) is not final.
-- **Bugs that are already in the code.** Locked programs cannot be patched in place. This is why the review and the verifiable build come first.
+- **Bugs that are already in the code.** Locked programs cannot be patched in place. This is why the proofs, the runs and the verifiable build come first.
 
 ## Before mainnet (the gate, QWS-006)
 - [x] Devnet run: 22 of 22 refusals with their expected codes; both seals written.
@@ -21,10 +21,10 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - [x] The binding and the pin proved in Lean (30 theorems, standard axioms only).
 - [x] Devnet program locked (Authority: none).
 - [x] Verifiable build, and a deployment from it (Dec 21): qws-pq-seal `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni` on devnet; the on-chain hash equals the build hash `1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396` (solana-verify, `--arch v3`; the same bytes from cargo-build-sbf in CI); locked, Authority: none. Record `qws-rs/devnet/pq6-verified-deploy.json`. The first build (`a6050681…`, SBPFv0) was refused by devnet at deploy and never deployed.
-- [ ] Settle the open question on invariant 1: does QWS-001 itself require the seal? ([REVIEW.md](REVIEW.md), December 22, 2026.) Until then, "exactly what was sealed" is a statement about transactions that include the check.
+- [x] The seal question settled (December 22): the seal covers transactions that include the check; QWS-001 does not ask for it itself. [DEVNET-STAGE.md](DEVNET-STAGE.md).
 - [ ] The recorded PQ-6 suite repeated on `6nit2t…`, the program from the verifiable build.
-- [ ] Outside review of the programs ([REVIEW.md](REVIEW.md)).
+- Outside review by people: welcome, and no longer a condition (owner's decision, December 22; the reasons are in [DEVNET-STAGE.md](DEVNET-STAGE.md)). No third-party security audit has been made.
 - [x] This page.
-- [x] ⟂ The owner's explicit yes: given on 2026-12-21, on one condition: the mainnet deployment comes only after the outside review above.
+- [x] ⟂ The owner's explicit yes: given on 2026-12-21. The deployment itself is a separate decision, and nothing is on mainnet today.
 
-**WEN · nothing to trust, everything to check.** Devnet only, not audited.
+**WEN · nothing to trust, everything to check.** Devnet only.

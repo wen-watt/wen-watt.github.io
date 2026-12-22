@@ -1,12 +1,12 @@
 # QWS-004 · Post-quantum batch binding
 
-**Status:** measured in the Solana VM and on devnet; not audited · **License:** CC BY 4.0 (text), Apache-2.0 (code) · **December 2026**
+**Status:** measured in the Solana VM and on devnet; how it was checked: [DEVNET-STAGE.md](../../DEVNET-STAGE.md) · **License:** CC BY 4.0 (text), Apache-2.0 (code) · **December 2026**
 **Requires:** QWS-001 (nullifier set). **Code:** `lab/code/qws-rs/qws-pq-verify` (scheme 3 and 4), `lab/code/qws-rs/tests-svm/qws.pq2.cu.ts`, `lab/code/qws-rs/devnet/pq3.ts`.
 
 ## 1. What it guarantees
-No QWS-001 proof is recorded in a transaction unless one Falcon-512 signature in the same transaction covers exactly the proofs that transaction records: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged.
+A transaction that includes the seal check records its QWS-001 proofs only if one Falcon-512 signature covers exactly those proofs: the same program, mint, registry, epoch, count and order. Anything else fails the whole transaction, so the registry is left unchanged.
 
-**Open question (December 22, 2026).** The seal is checked by a separate instruction of another program. Whether QWS-001 itself refuses records sent without that check is not settled: it came up when we re-read the code, and no run has confirmed it either way. Until it is settled, read this as a statement about transactions that include the check. Mainnet waits for the answer.
+**Scope (settled December 22, 2026).** This holds for transactions that include the seal check. The check is a separate instruction of another program; QWS-001 does not ask for it itself. To know that a batch is sealed, look for the check in its transaction. A registry that demands the seal would be version 2, a new program.
 
 ## 2. The digest
 ```

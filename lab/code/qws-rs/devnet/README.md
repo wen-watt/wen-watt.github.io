@@ -4,7 +4,7 @@
 
 **Why WEN.** WEN has had no mint key and no freeze key since its launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record. The runs below use a test mint. The WEN token on mainnet (`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`) is not changed by them.
 
-Devnet only, not audited. **WEN · nothing to trust, everything to check.**
+Devnet only. Proved in Lean, run on chain, records read from outside. **WEN · nothing to trust, everything to check.**
 
 ## The result at a glance
 
@@ -69,7 +69,7 @@ Each was sent to devnet once per seal. The program refused all 22, and the regis
 | Verifiable build | `6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni`: hash on chain = hash of the build | same code, not safe code |
 | Outside AI, record check (Dec 22) | 17 of 17 claims matched the records | not an audit |
 
-**Still open:** whether QWS-001 itself requires the seal ([REVIEW.md](../../REVIEW.md)); the 22 refusals repeated on `6nit2t…`; a review by people outside the project. Mainnet waits for all three.
+**Scope of the seal:** it covers transactions that include the seal check; QWS-001 does not ask for it itself. **Still running:** the 22 refusals on `6nit2t…`. How the stage was checked, why, and its limits: [DEVNET-STAGE.md](../../DEVNET-STAGE.md).
 
 ---
 
