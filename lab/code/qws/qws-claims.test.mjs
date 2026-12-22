@@ -171,15 +171,15 @@ test('section 0 · flow of usefulness: WEN facts → QWS-001 → QWS-002 → E2 
   assert.ok(!/<svg|<canvas|<script/i.test(steps.map((x) => x.html).join('')), 'the flow is plain HTML');
 });
 
-test('section 0 · road map: NIST → Solana → QWS → March 31, 2027, with the dates the page states', () => {
+test('section 0 · road map: NIST → Solana → QWS → February 2027, with the dates the page states', () => {
   const steps = diagram('road-map');
-  assert.deepEqual(steps.map((x) => x.step), ['nist', 'solana', 'qws', 'march-2027']);
+  assert.deepEqual(steps.map((x) => x.step), ['nist', 'solana', 'qws', 'target-2027']);
   anchorsResolve(steps);
   const date = (step) => steps.find((x) => x.step === step).html.match(/datetime="([^"]+)"/)[1];
   assert.equal(date('nist'), '2024-08-13'); assert.ok(page.includes('August 13, 2024'));
   assert.equal(date('solana'), '2025-12-16'); assert.ok(page.includes('December 16, 2025'));
-  assert.equal(date('march-2027'), '2027-03-31'); assert.ok(page.includes('March 31, 2027'));
-  assert.match(steps.find((x) => x.step === 'march-2027').html, /not our forecast/, 'a target, not a forecast');
+  assert.equal(date('target-2027'), '2027-02'); assert.ok(page.includes('February 2027') && page.includes('it was March 31'));
+  assert.match(steps.find((x) => x.step === 'target-2027').html, /not our forecast/, 'a target, not a forecast');
 });
 
 // December 10, 2026: E2 is the base term of the model (the path); E2Ec ("E2, economy") carries the lamport fees.
@@ -203,7 +203,7 @@ test('translations carry both Tab 0 diagrams in the English order, and Tab 4.12 
   const order = (html, name) => [...(html.match(new RegExp(`<ol[^>]*data-qws-diagram="${name}"[^>]*>([\\s\\S]*?)</ol>`)) ?? [, ''])[1].matchAll(/data-step="([^"]+)"/g)].map((x) => x[1]);
   for (const [lang, html] of Object.entries(pages)) {
     assert.deepEqual(order(html, 'utility-flow'), ['wen-facts', 'qws-001', 'qws-002', 'e2', 'holder', 'economy'], `${lang}: flow`);
-    assert.deepEqual(order(html, 'road-map'), ['nist', 'solana', 'qws', 'march-2027'], `${lang}: road map`);
+    assert.deepEqual(order(html, 'road-map'), ['nist', 'solana', 'qws', 'target-2027'], `${lang}: road map`);
     for (const id of ['pbqp2', 'pbqp2-graph', 'pbqp2-terms', 'pbqp2-dynamics-note', 'pbqp2-uniqueness', 'pbqp2-formulas', 'pbqp2-batch']) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
     assert.ok(html.includes('<li><a href="#pbqp2">'), `${lang}: Tab 4.12 is in the section menu`);
     for (const [, id] of html.matchAll(/<a href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: link #${id} has no target`);

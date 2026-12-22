@@ -167,3 +167,14 @@ test('the Keccak note says what the record holds', () => {
     assert.equal(Math.round((g.cuMean - g.keccakCu + 130 * g.permutations) / 1000), x.seal === 'Falcon-512' ? 104 : 200);
   }
 });
+test('version 2 on devnet: the whole record, what devnet says and the live page agree', async () => {
+  const rec = j('../qws-rs/devnet/sealed-devnet-keeper.json'), ch = j('../qws-rs/devnet/sealed-on-chain.json'), n = (x) => x.toLocaleString('en-US');
+  const { check } = await import('../qws-rs/devnet/sealed-check.mjs'), r = await check(rec);
+  assert.deepEqual([r.transactions, r.signatures, r.refusals, r.records, r.locked], [113, 134, 42, 128, true]);
+  const seen = new Map(ch.transactions.map(([s, , c]) => [s, c])); // the test mint does not name the program
+  for (const s of rec.steps.slice(1)) assert.equal(seen.get(s.signature), s.code ?? 'ok', s.name);
+  assert.equal(seen.size, rec.steps.length); assert.ok(!seen.has(rec.steps[0].signature));
+  const live = new URL('../../../qws/index.html', import.meta.url); if (!existsSync(live)) return; // the mirror has no pages
+  const page = readFileSync(live, 'utf8');
+  for (const s of rec.seals) { assert.ok(page.includes(`data-registry="${s.registry}" data-sha="${s.registrySha256}"`)); for (const a of s.accepted) if (a.k !== 25) assert.ok(page.includes(`${n(a.cu)} CU &middot; ${n(a.bytes)} bytes`), `${s.seal} ${a.k}`); }
+});
