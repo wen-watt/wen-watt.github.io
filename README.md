@@ -147,7 +147,7 @@ A map for the reader: open any line, read it, and check it yourself.
 - [0 · Today → March 2027](https://wen-watt.github.io/lab/qws.html#t0)
 - [? · The quantum cliff: Q&A](https://wen-watt.github.io/lab/qws.html#faq)
 - [The result, in constants](https://wen-watt.github.io/lab/qws.html#qws-completed)
-- [The key and the message](https://wen-watt.github.io/qws/key/)
+- [The key and the message](https://wen-watt.github.io/qws/key/) · [its nine cards](https://wen-watt.github.io/wen-media.html#qws-message) · [three lines checked in public](https://wen-watt.github.io/sources.html#ext-message-check)
 - [How we got here](https://wen-watt.github.io/lab/qws.html#log)
 - [Foreword: Wen](https://wen-watt.github.io/lab/qws.html#wen)
 
