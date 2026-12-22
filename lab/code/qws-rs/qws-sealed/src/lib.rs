@@ -19,7 +19,7 @@
 //!   3 prepare  [from u8][to u8]            [0] key (writable), [1] its opener (signer), [2] raw key (ML-DSA-44 only)
 //!   4 record   [k u16][k * proof 32]       [0] registry (writable), [1] sender (signer), [2] key, [3] signature
 //! Only `create` makes a registry and only `record` changes one. No instruction closes an account.
-//! Not deployed. No third-party security audit has been made.
+//! On Solana devnet, locked. No third-party security audit has been made.
 extern crate alloc;
 use alloc::vec::Vec;
 use solana_falcon512::{Falcon512PreparedPubkey, Falcon512Signature, FALCON_512_PREPARED_PUBKEY_LEN, FALCON_512_SIGNATURE_LEN};

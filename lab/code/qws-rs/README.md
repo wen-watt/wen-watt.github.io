@@ -24,7 +24,7 @@ cd .. && npx tsx qws-rs/scripts/read-mints.ts             # read-only: program, 
 # cd .. && npm run snapshot:refresh -- --pin
 ```
 
-`qws-sealed` — version 2, one program for the registry and the seal ([QWS-007](../qws/specs/QWS-007-sealed-registry.md)). A workspace of its own. Not deployed.
+`qws-sealed` — version 2, one program for the registry and the seal ([QWS-007](../qws/specs/QWS-007-sealed-registry.md)). A workspace of its own. On devnet at `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3`, locked.
 
 ```bash
 cd qws-sealed && cargo test --release          # 15 host tests
