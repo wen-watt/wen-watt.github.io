@@ -182,6 +182,7 @@ test('the two prices of Falcon-512 show on devnet: 8 or 9 permutations, counted 
   const { readTx, base58 } = await import('../qws-rs/devnet/sealed-check.mjs'), { digest } = await import('./qws007.mjs');
   const rec = j('../qws-rs/devnet/sealed-devnet-keeper.json'), note = raw('./notes/keccak-share.md'), sigs = {}, cu = { 8: [], 9: [] }, h = (b) => b.toString('hex');
   for (const s of rec.steps) for (const t of [readTx(s.tx)]) for (const i of t.instructions.filter((x) => x.program === rec.program.address)) {
+    if (!i.accounts.length) continue; // the call that fails on purpose brings none
     const k = i.accounts.map((a) => t.keys[a]), to = base58(k[0]);
     if (i.data[0] === 2 && s.code === null) i.data.subarray(5).copy(sigs[to] ??= Buffer.alloc(2500), i.data.readUInt32LE(1));
     if (i.data[0] !== 4 || s.code !== '0x50' || !s.name.startsWith('Falcon') || i.data.readUInt16LE(1) !== 28) continue;
