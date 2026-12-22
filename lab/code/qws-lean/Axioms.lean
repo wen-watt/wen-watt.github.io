@@ -1,7 +1,15 @@
 import QWS
 import Binding
+#print axioms QWS.fits_22
+#print axioms QWS.size_22
+#print axioms QWS.refuses_23
 #print axioms QWS.batch_bound
+#print axioms QWS.holders_bound
+#print axioms QWS.holders_table
+#print axioms QWS.fill_cycle
+#print axioms QWS.tau_3
 #print axioms QWS.no_replay
+#print axioms QWS.full_refuses
 #print axioms QWS.never_evict
 #print axioms QWS.capture
 #print axioms QWS.exposure

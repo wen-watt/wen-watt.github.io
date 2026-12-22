@@ -14,6 +14,8 @@ test('codes are complete and in order', () => {
   assert.deepEqual(R.K.map((x) => x.id), Array.from({ length: 14 }, (_, i) => `K${i + 1}`));
   assert.deepEqual(R.S.map((x) => x.id), ['S1', 'S2', 'S3', 'S4', 'S5']);
   assert.deepEqual(R.L.map((x) => x.id), Array.from({ length: 8 }, (_, i) => `L${i + 1}`));
+  assert.deepEqual(R.W.map((x) => x.id), Array.from({ length: 13 }, (_, i) => `W${i + 1}`));
+  for (const x of R.W) for (const s of x.src) assert.ok(existsSync(new URL('../' + s, import.meta.url)), `${x.id} ${s}`);
   for (const x of R.K) for (const s of x.src) assert.ok(existsSync(new URL('../' + s.split('#')[0], import.meta.url)), s);
 });
 test('K4: sizes', () => {
@@ -86,14 +88,14 @@ test('K1: the entry can be recomputed from the text of K1', () => {
 });
 test('the readable page says what the data says', () => {
   const md = raw('../RESULT.md');
-  for (const x of [...R.K, ...R.S, ...R.L]) assert.ok(md.includes(x.text), x.id);
+  for (const x of [...R.K, ...R.S, ...R.L, ...R.W]) assert.ok(md.includes(x.text), x.id);
   assert.ok(md.includes(R.guarantee));
 });
 const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/&middot;/g, '·').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&rsquo;/g, '’');
 const page = new URL('../../../qws/key/index.html', import.meta.url);
 test('the key page carries every code, with its anchor and its words', { skip: !existsSync(page) }, () => {
   const h = readFileSync(page, 'utf8'), t = strip(h);
-  for (const x of [...R.K, ...R.S, ...R.L]) { assert.ok(h.includes(`id="${x.id}"`), x.id); assert.ok(t.includes(x.text), x.id + ' text'); }
+  for (const x of [...R.K, ...R.S, ...R.L, ...R.W]) { assert.ok(h.includes(`id="${x.id}"`), x.id); assert.ok(t.includes(x.text), x.id + ' text'); }
   for (const m of R.message) assert.ok(t.includes(m.text), m.id);
 });
 test('the message: nine parts, each fits one post, each points at an existing anchor', () => {
@@ -112,4 +114,12 @@ test('the message says the numbers of the constants', () => {
   assert.ok(t.includes(v('K11').hash.slice(0, 8)) && t.includes(v('K11').hash.slice(-4)));
   assert.equal(198 + 46 * 23, 1256);
   assert.ok(2 * 22 < 64 && 64 <= 3 * 22 && 61 + 3 === 64);
+});
+test('W3, W10: the hash of the registries and the axioms of all 30 theorems', () => {
+  const g = j('./digests.json').registry.sha256, w = Object.fromEntries(R.W.map((x) => [x.id, x.text]));
+  assert.ok(w.W3.includes(`${g.slice(0, 8)}..${g.slice(-4)}`));
+  const ax = raw('../qws-lean/Axioms.lean');
+  assert.equal((ax.match(/^#print axioms /gm) || []).length, K.K13.value.theorems);
+  for (const m of raw('../qws-lean/QWS.lean').matchAll(/^theorem (\w+)/gm)) assert.ok(ax.includes(`QWS.${m[1]}\n`), m[1]);
+  for (const m of raw('../qws-lean/Binding.lean').matchAll(/^theorem (\w+)/gm)) assert.ok(ax.includes(`QWS.Binding.${m[1]}\n`), m[1]);
 });

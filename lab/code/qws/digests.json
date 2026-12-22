@@ -1,0 +1,75 @@
+{
+ "what": "Computed from public inputs, not read from the chain: the digest D of each sealed batch of PQ-6 and the bytes its registry must hold. Anyone can recompute them and compare with devnet.",
+ "inputs": {
+  "qwsProgram": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+  "mint": "9TrebetynnVZWoLS3BzZVPEgsrRGyTy6Fj7GuQY4ReRb",
+  "sender": "J8eAgRnrBEb5ZuhHiZxKZRTFR8ewJt3CkcpGjkZUj76a",
+  "epoch": 2027,
+  "k": 17,
+  "capacity": 64,
+  "proof_i": "byte i+1 repeated 32 times, i = 0..16 (qws-rs/devnet/pq6.ts)"
+ },
+ "batches": [
+  {
+   "program": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+   "seal": "Falcon-512",
+   "registry": "AV7ek3YAq7J47xuu87rj518eEU9ZBipzi2UPATBmFRY5",
+   "batchSignature": "3AQLbdbAvLWj4Risq8gvhWqSCSnbxs8L7qr7d9XWQxSCjMAmexVLSZKcEfkT5kp4hZW9rc23sLCaD6PsW4zUC5UN",
+   "D": "bf1463225b8f391221c79f475b84462dd53fa7a4cd676f1b1c79dbb1afddddda"
+  },
+  {
+   "program": "Grau9scRs5vrF1X8qXvb5hwNnnWKdSkyJgP7d7rvD2Zu",
+   "seal": "ML-DSA-44",
+   "registry": "Dh8VFWEKhrEgWZqwWeJJdLigjoFDsK5neQEcrBeXrPVx",
+   "batchSignature": "2kAaFjoXjvytTpToy1ro98MaHWUnbzdEGzgJ4CqibiH1RZppYoJy4eDQsEVmAChMZASTARDYh3BLJGbYfWkGfymw",
+   "D": "09d09de426f5f2647d6c708f39f8e8dc4988af2666dc5f7932443cf8840b3697"
+  },
+  {
+   "program": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+   "seal": "Falcon-512",
+   "registry": "bugVLL7GGyuC5dkoAiFhMnWG2gw5RCaoE8S5ZkR6Xbp",
+   "batchSignature": "GYFAPgMbKiSVqxeU4YGoHyjrVndmVwwQBHv38MEQZiLkadWb3KYyRN9JkwWVUbej44kHgYtwnEraT58D2QLZ1Yx",
+   "D": "c30c3ab5ec29d5b8e185ef2bb4516003320c0ab266cae51deaa26c19b4cce8ef"
+  },
+  {
+   "program": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+   "seal": "ML-DSA-44",
+   "registry": "9XqHBw2hS7UdCCdF35m7apQDpFWQw91m4a5ej9ccCBfu",
+   "batchSignature": "5KjW41a85fTNLeX2m3orhL9xPqwY1xKiDR594L5gAmwsgcD7FHnEc5UgVv9hFBTzGhy1PxeGsF3EUFnT77Sv7rDJ",
+   "D": "48742b7da698b438d6a148d8dbe10e1fd33c0a3da5dd6cb203ad17ecf0990e22"
+  }
+ ],
+ "registry": {
+  "layout": "\"QWS1\" | capacity u32 LE | length u32 LE | mint 32 | entries, sorted, 32 each | zeros",
+  "bytes": 2092,
+  "sha256": "5afc08b506e4e231399cc6b762552c4eee1c8e019c740a14c8adc04e56ead3b0",
+  "entries": [
+   "0a6d51d667ab5d8ec52396073331e9aa6a00319d4917a8923cbe74cad14a3365",
+   "104ea70e6415f6d2197b2477c1479836f90ea6f07c82cff575466f920a3c751a",
+   "19bde5c55fa971f8b47a6c7396cc40fe8e77350ea6a154a8421f6a7d3ee8e240",
+   "3f46d6401a190f7b7ad54be69e9655f06351c28668ed44e9f8f5085316829d76",
+   "4be8f4c3d0de59206d9044e40e9bbbba759b793ded7748792d46fa77b132918c",
+   "51bd571b425b93e680a429d1be64aec44e1f47bdfc3162ade3e64605c46f896f",
+   "5a6449d29bac4d4ccf32ae528497039e691b1fd3c4b452fe4aea3642eea27134",
+   "79b3ae770391753c6c4692e32cacb1f4f814044df02ce81cef97635fa54681a0",
+   "8cef5cc4f73f6af1665e536b42a50c3fb531f3cad9695d47eb16b841bbea9927",
+   "9085a9ad87065e7f3bd5ea43f0194f9400dc2ac813284c1ed194a514cf6d4fef",
+   "adf040fbd3d37ba9ccd2c2b14e5c8befa7aa88e5060026932537c3b1ac1e7e71",
+   "c34e1a466e6c09e10e7f4a43580c93fe9a241959e1ddbd1cece9b798b3f3bdbb",
+   "c3e885a7aa44452054677f48633366c052fae72820213133a6b898f971078d1b",
+   "c7dfc04a55ae2b7f5a7a2351bea3d430c00273f5063f979a0a2b67f07ceba9d5",
+   "cb17b2b59b17b5d450dc27ebf63570bd3e8ec6f54d762b79b35b270e40c63873",
+   "ce06f3d18a174b4a6a9fc654edb3765523169c9b2f8232bb2a586dc757f054e0",
+   "ebb965248aa367cefcbedf87f5daa3cfc00693d3dd600eff2ef7c571ef840366"
+  ],
+  "note": "These five registries have the same mint, sender, epoch and proofs, so their contents are equal byte for byte. The registry address is in D, not in an entry.",
+  "addresses": [
+   "AV7ek3YAq7J47xuu87rj518eEU9ZBipzi2UPATBmFRY5",
+   "Dh8VFWEKhrEgWZqwWeJJdLigjoFDsK5neQEcrBeXrPVx",
+   "bugVLL7GGyuC5dkoAiFhMnWG2gw5RCaoE8S5ZkR6Xbp",
+   "9XqHBw2hS7UdCCdF35m7apQDpFWQw91m4a5ej9ccCBfu",
+   "CdMwfJYs5c6vDTkHHKPj5aNTPPBU4L5YpmiUNRkSAH5k"
+  ]
+ },
+ "check": "Test: qws/digests.test.mjs. The same values were computed by the project's Rust code (qws-core, qws-pq-seal). The page https://wen-watt.github.io/qws/ compares the live accounts with this hash in the browser."
+}
