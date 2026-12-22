@@ -163,7 +163,8 @@ next = SHA-256( "QWS-007/next/v0" ‖ old registry ‖ new registry ‖ n u32 LE
 What this does not do: the program does not know about it. A batch that was sealed earlier and recorded later breaks the link, so cancel or record such batches first. If `next` takes the last free place, nothing can follow it. A holder of a leaked key can name a successor too.
 
 ## 9. How it was checked
-- **Host, 14 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order. After each refusal the accounts are compared with what they were.
+- **Host, 15 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order. After each refusal the accounts are compared with what they were.
+- **One seal against thousands of changes.** For each seal one batch of 28 is signed. Then every bit of every proof and of the sender is changed, every two proofs are swapped, every proof is left out, and every byte of the signature is changed: 8,496 refused with Falcon-512, 10,250 with ML-DSA-44, and in each case only the signed batch is recorded.
 - **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
 - **The Solana VM, for each seal.** 37 batches of 28 records and one of 25 under one key, until all 1,061 places are taken. Seven bad attempts, each refused with its code and no change to the registry. The final bytes equal those rebuilt in JavaScript.
@@ -179,8 +180,7 @@ What this does not do: the program does not know about it. A batch that was seal
 Two sheets of questions, one about revision 2 and one about the code of revision 3, went to several readers. What held when checked is in this revision.
 
 ## 10. Still to do before it is called done
-- The verifiable build, then devnet, with the refusals of section 9 on chain for both seals, then `--final`. Until then an upgrade key could change the program, and no theorem speaks about that.
-- Forged signatures in number on the host for this program, as QWS-006 had. The verifiers are the same.
+- The verifiable build, then devnet, then `--final`. Until then an upgrade key could change the program, and no theorem speaks about that. The run is written, [`sealed.ts`](../../qws-rs/devnet/sealed.ts): for each seal 21 bad attempts, four sealed batches up to a full registry of 64 places, and the next registry named under the old seal. It was rehearsed whole, with the lock, on a local validator.
 - Lean proves the model. It follows the Rust text line by line for `place`, `merge` and the checks of `record`, but the link from one to the other is reading and tests, not a proof.
 
 **What the devnet record will hold,** so that a stranger can check it even if the history of devnet is reset:
@@ -188,6 +188,8 @@ Two sheets of questions, one about revision 2 and one about the code of revision
 2. for each transaction: signature, slot, time, all its bytes, result, code, compute units, log. Bad attempts are sent without a trial run, so that they land on chain and fail there;
 3. mint, registry, sender, epoch, algorithm, k, the proofs in order, D2, the seal, the raw and the prepared key;
 4. all bytes of the registry before and after, with their SHA-256.
+
+[`sealed-check.mjs`](../../qws-rs/devnet/sealed-check.mjs) checks such a record without the network, from the bytes of its transactions, and verifies the seals with a library that is not in the program.
 
 After a reset this still lets anyone recompute the hashes, the seals and the change of the registry. It cannot prove that the network accepted them; only the network's own history could.
 

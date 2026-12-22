@@ -60,9 +60,9 @@ impl Issuer {
         run(&mut [&mut key, &mut opener], &[3]).unwrap();
         Issuer { alg: FALCON, opener, key, sk: Signer::Falcon(Box::new(sk)), raw }
     }
-    fn mldsa(tag: u8) -> Self {
+    fn mldsa(tag: u8) -> Self { Self::mldsa_from(tag, [tag; 32]) }
+    fn mldsa_from(tag: u8, seed: [u8; 32]) -> Self {
         use ml_dsa::{ExpandedSigningKey, MlDsa44, B32};
-        let seed = [tag; 32];
         let raw = ExpandedSigningKey::<MlDsa44>::from_seed(&B32::from(seed)).verifying_key().encode().to_vec();
         let (mut opener, mut key) = (Acc::new(pk(tag), pk(0), true, 0), Acc::new(pk(tag + 1), id(), true, KEY_HEADER + MLDSA_KEY));
         let mut r = Acc::new(pk(tag + 2), id(), true, DATA_HEADER + MLDSA_RAW);
@@ -400,6 +400,41 @@ fn many_batches_give_one_sorted_registry() {
     assert_eq!(record(&mut reg, &mut a, &mut f, &mut s, &p), Err(FULL));
 }
 
+/// One seal, one batch of 28, one sender. Then every single bit of every proof and of the sender, every pair of proofs
+/// swapped, every proof left out, and every byte of the signature changed: only the signed batch is recorded.
+#[test]
+fn only_the_signed_batch_is_recorded_out_of_thousands() {
+    for mut i in both() {
+        let mut reg = i.create(3, 28); let a = sender(8); let p = proofs(1, 28);
+        let mut s = i.seal(&reg.key, &a.key, &p); let empty = reg.data().to_vec(); let mut n = [0usize; 5];
+        for k in 0..28 { for bit in 0..256 {
+            let mut q = p.clone(); q[k][bit / 8] ^= 1 << (bit % 8);
+            let e = record(&mut reg, &mut a.clone(), &mut i, &mut s, &q).unwrap_err();
+            assert!(e == BAD_DIGEST || (e == DUPLICATE && q.iter().filter(|x| **x == q[k]).count() == 2)); n[0] += 1;
+        } }
+        for bit in 0..256 {
+            let mut k = a.key.to_bytes(); k[bit / 8] ^= 1 << (bit % 8);
+            let mut b = Acc::new(Pubkey::new_from_array(k), pk(0), true, 0);
+            assert_eq!(record(&mut reg, &mut b, &mut i, &mut s, &p), Err(BAD_DIGEST)); n[1] += 1;
+        }
+        for x in 0..28 { for y in x + 1..28 {
+            let mut q = p.clone(); q.swap(x, y);
+            assert_eq!(record(&mut reg, &mut a.clone(), &mut i, &mut s, &q), Err(BAD_DIGEST)); n[2] += 1;
+        } }
+        for x in 0..28 { let mut q = p.clone(); q.remove(x); assert_eq!(record(&mut reg, &mut a.clone(), &mut i, &mut s, &q), Err(BAD_DIGEST)); n[3] += 1; }
+        for x in DATA_HEADER..s.len {
+            s.data_mut()[x] ^= 1;
+            assert!([BAD_DIGEST, BAD_SIG].contains(&record(&mut reg, &mut a.clone(), &mut i, &mut s, &p).unwrap_err()), "signature byte {x}");
+            s.data_mut()[x] ^= 1; n[4] += 1;
+        }
+        assert_eq!(reg.data(), &empty[..], "nothing was written");
+        record(&mut reg, &mut a.clone(), &mut i, &mut s, &p).unwrap();
+        let sig = if i.alg == FALCON { FALCON_SIG } else { MLDSA_SIG };
+        assert_eq!(n, [7168, 256, 378, 28, sig]);
+        println!("algorithm {}: 1 recorded, {} refused", i.alg, n.iter().sum::<usize>());
+    }
+}
+
 /// The convention that names the next registry: any entry added later changes the hash, so the reader sees it.
 #[test]
 fn the_next_registry_is_named_under_the_old_seal() {
@@ -462,4 +497,26 @@ fn vm_fixture() {
         out.insert(i.alg.to_string(), serde_json::json!({ "raw": hex::encode(&i.raw), "prepared": hex::encode(&i.key.data()[KEY_HEADER..]), "sigs": sigs }));
     }
     std::fs::write(format!("{dir}vm-fixture.json"), serde_json::to_string(&out).unwrap()).unwrap();
+}
+
+/// Not a check: signs the digests of the devnet run (devnet/sealed.ts) with keys made for this run only. The secret
+/// halves stay in this process and are gone when it ends.
+#[test]
+#[ignore]
+fn devnet_fixture() {
+    use rand_core::RngCore;
+    let dir = std::env::var("QWS_FIXTURE_DIR").expect("QWS_FIXTURE_DIR");
+    let seed = || { let mut s = [0u8; 32]; rand_core::OsRng.fill_bytes(&mut s); s };
+    let req: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/request.json")).unwrap()).unwrap();
+    let mut out = serde_json::Map::new();
+    for (own, other) in [(Issuer::falcon(0x20), Issuer::falcon(0x24)), (Issuer::mldsa_from(0x30, seed()), Issuer::mldsa_from(0x34, seed()))] {
+        let mut one = serde_json::Map::new();
+        for (who, i) in [("own", &own), ("other", &other)] {
+            let sigs: serde_json::Map<String, serde_json::Value> = req[own.alg.to_string()][who].as_object().unwrap().iter()
+                .map(|(name, d)| (name.clone(), hex::encode(i.sign(&hex::decode(d.as_str().unwrap()).unwrap().try_into().unwrap())).into())).collect();
+            one.insert(who.into(), serde_json::json!({ "raw": hex::encode(&i.raw), "prepared": hex::encode(&i.key.data()[KEY_HEADER..]), "sigs": sigs }));
+        }
+        out.insert(own.alg.to_string(), one.into());
+    }
+    std::fs::write(format!("{dir}/fixture.json"), serde_json::to_string(&out).unwrap()).unwrap();
 }

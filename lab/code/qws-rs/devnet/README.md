@@ -200,3 +200,34 @@ npx tsx qws-rs/devnet/pq6.ts run      # writes qws-rs/devnet/pq6-devnet-6nit2t.j
 ```
 
 Recorded on December 22, 2026: **22 of 22** with the same codes; Falcon-512 223,287 CU, ML-DSA-44 318,988 CU; both registries 0 → 0 → 17 → 17. Record: [`pq6-devnet-6nit2t-keeper.json`](pq6-devnet-6nit2t-keeper.json). Check: `node --test lab/code/qws/pq6-verified-run.test.mjs`.
+
+## QWS-007: version 2, one program for the registry and the seal
+
+**For QWS:** nothing is written without a seal, the seal names the sender, and a proof counts once for everyone. **For WEN:** the whole rule in one place, and no key behind it.
+
+The program is `qws-sealed`. The bytes come from the verifiable build in CI, so that the hash on chain can be compared with a build that anyone can repeat.
+
+```bash
+# 0. about 3 devnet SOL for the program and the accounts
+solana balance -u devnet -k ~/.config/solana/qws-devnet.json
+
+# 1. in lab/code: the packages, the program from the release of wen-watt/qws, its hash, and an address for it
+npm install
+mkdir -p qws-rs/devnet/local
+curl -L -o qws-rs/devnet/local/qws_sealed.so https://github.com/wen-watt/qws/releases/download/qws-sealed-devnet/qws_sealed.so
+solana-verify get-executable-hash qws-rs/devnet/local/qws_sealed.so
+solana-keygen new -s --no-bip39-passphrase -o qws-rs/devnet/local/qws-sealed-id.json
+
+# 2. deploy, then the whole run: keys, registries, 42 bad attempts, eight sealed batches (about ten minutes)
+solana program deploy qws-rs/devnet/local/qws_sealed.so --program-id qws-rs/devnet/local/qws-sealed-id.json -u devnet -k ~/.config/solana/qws-devnet.json
+npx tsx qws-rs/devnet/sealed.ts run
+
+# 3. check the record without the network
+node qws-rs/devnet/sealed-check.mjs qws-rs/devnet/sealed-devnet.json
+
+# 4. only if everything is as expected: lock it, no upgrade key left, and add the state on chain to the record
+solana program set-upgrade-authority $(solana-keygen pubkey qws-rs/devnet/local/qws-sealed-id.json) --final -u devnet -k ~/.config/solana/qws-devnet.json
+npx tsx qws-rs/devnet/sealed.ts show
+```
+
+`run` can be repeated: every run makes its own accounts, keys and proofs. The secret halves of the post-quantum keys never leave the process that signs, and `local/` is never committed. The record is `sealed-devnet.json`, kept as `sealed-devnet-keeper.json`. Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).

@@ -87,6 +87,7 @@
    "check": "the seal",
    "tests": [
     "nothing_enters_without_a_seal_over_exactly_this_batch",
+    "only_the_signed_batch_is_recorded_out_of_thousands",
     "record_refuses_wrong_accounts_data_and_room"
    ]
   },
@@ -95,7 +96,8 @@
    "check": "the sender is in D2",
    "tests": [
     "nothing_enters_without_a_seal_over_exactly_this_batch",
-    "vectors_match"
+    "vectors_match",
+    "only_the_signed_batch_is_recorded_out_of_thousands"
    ]
   },
   {
@@ -347,7 +349,8 @@
     "both_seals_two_batches_exact_bytes",
     "every_role_has_its_own_check",
     "nothing_enters_without_a_seal_over_exactly_this_batch",
-    "record_refuses_wrong_accounts_data_and_room"
+    "record_refuses_wrong_accounts_data_and_room",
+    "only_the_signed_batch_is_recorded_out_of_thousands"
    ]
   }
  ],
