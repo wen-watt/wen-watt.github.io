@@ -35,3 +35,8 @@ The heading of a page (`h1`) stays the name of the article. The title may be sho
 - `nav.js?v=` stays as it is when only the menu changes. The browser keeps a file from GitHub Pages for ten minutes, and a new number would touch every page.
 - Titles and descriptions of old pages are not rewritten in bulk. One page at a time, with a reason.
 - The same tool names every page that may be indexed and does not stand in the map. On the gateway wen-crypto.com 26 pages had dropped out in silence; now such a thing ends red.
+
+## Picture stories
+- `tools/media/image-stories.json` holds, for each of the 303 pictures, what the frame really shows (`alt`), the picture in words (`see`) and the fact carried on (`more`). One entry, one picture, no template. A test refuses two pictures with one text.
+- `python3 tools/media/image_stories.py` writes them into the pages, their index, the gallery and the sitemap. Then `build_meta.py`, then `dates.mjs`.
+- `tools/media/build_media.py` does not know the tiles that were added by hand after December 20, 2026. Do not run it before they stand in `media.json`.

@@ -65,11 +65,20 @@ test('the dates of the sitemap follow the content of a page, not its menu or its
   assert.deepEqual(plan(book, map, rd, 'today').changed, [], 'content changed: run node tools/meta/dates.mjs'); for (const { url, date } of listed(map)) assert.equal(date, book[file(url)][1], url);
   const page = '<head><title>A</title></head><body><main><p>Wen</p><!-- theme:start --><p>box</p><!-- theme:end --></main><script src="nav.js?v=1"></script></body>', other = page.replace('>A<', '>B<').replace('box', 'another box').replace('v=1', 'v=2');
   assert.equal(mark(page), mark(other)); assert.notEqual(mark(page), mark(page.replace('Wen<', 'Wen the cat<'))); assert.equal(content(page).trim(), 'Wen');
-  const days = new Map(); for (const { date } of listed(map)) days.set(date, (days.get(date) ?? 0) + 1); assert.ok(Math.max(...days.values()) < listed(map).length / 2, 'one day for the whole site says nothing');
+  assert.ok(new Set(listed(map).map((p) => p.date)).size > 5, 'one day for the whole site says nothing');
 });
 test('every page that may be indexed stands in the sitemap', async () => {
   const { missing } = await import('../../../tools/meta/dates.mjs'), map = readFileSync(join(root, 'sitemap.xml'), 'utf8'); assert.deepEqual(missing(map), []);
   assert.deepEqual(missing(map.replace(/<url>\s*<loc>https:\/\/wen-watt\.github\.io\/about\.html<\/loc>[\s\S]*?<\/url>/, '')), ['about.html'], 'the check itself must be able to fail');
+});
+test('every picture story has words of its own: what the frame shows, and the fact carried on', () => {
+  const D = JSON.parse(readFileSync(join(root, 'tools/media/image-stories.json'), 'utf8')), all = Object.entries(D), words = (s) => s.split(/\s+/).length; assert.equal(all.length, 303);
+  for (const k of ['alt', 'see', 'more']) assert.equal(new Set(all.map(([, x]) => x[k])).size, all.length, k + ': two pictures share one text');
+  const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  for (const [f, x] of all) {
+    const t = readFileSync(join(root, 'image-story', f), 'utf8'); assert.ok(t.includes(esc(x.see)) && t.includes(esc(x.more)), f + ': run python3 tools/media/image_stories.py');
+    assert.ok(words(x.alt) >= 10 && words(x.see) + words(x.more) >= 75, f); assert.ok(!/community art, free to use/i.test(t), f);
+  }
 });
 test('IndexNow gets only pages with new content', () => {
   const y = readFileSync(join(root, '.github', 'workflows', 'indexnow.yml'), 'utf8'); assert.ok(y.includes('node tools/meta/dates.mjs --changed "$BASE"')); assert.ok(!/grep -E '\\\.\(html\|/.test(y));

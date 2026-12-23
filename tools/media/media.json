@@ -2605,371 +2605,371 @@
  },
  {
   "file": "reader-finding-1-fee-rounding.png",
-  "alt": "Wen in a space suit at a starship window beside a card titled Fee rounding: thank you, fixed",
+  "alt": "A lab card, reader finding 1: a cat at the controls of a spaceship and the text that the rounding of a fee was fixed",
   "note": "Token-2022 computes the fee as ceil(amount × basis points ÷ 10,000), capped at the maximum fee. For 401 base units at 25 bps the program expects 2, not 1. A reader caught the Lab rounding it down, and the formula was fixed on November 9, 2026 with new tests.",
   "link": "image-story/reader-finding-1-fee-rounding.html",
   "series": "Image story"
  },
  {
   "file": "reader-finding-2-memo-content.png",
-  "alt": "Wen with a blue blade faces a figure with red blades beside a card: a memo exists is not the invoice is right",
+  "alt": "A lab card, reader finding 2: Wen with a light sword faces a dark armoured figure in the rain; a memo is not yet a right invoice",
   "note": "Token-2022 rejects a transfer without a memo, but it never reads the text: a payment marked with a wrong invoice number still passes on-chain. Wen Open Lab now matches the invoice off-chain at reconciliation and tests both the right and the wrong case.",
   "link": "image-story/reader-finding-2-memo-content.html",
   "series": "Image story"
  },
  {
   "file": "reader-findings-thank-you.png",
-  "alt": "Small Wen in a space suit under a giant glowing Wen spirit, card: two readers, two gaps, two fixes",
+  "alt": "A lab card, proof before trust: a masked cat in lightning above, a small cat with a helmet below, and the line two readers, two gaps, two fixes",
   "note": "Every question a reader raises gets one answer that cites a test anyone can run with npm test, an honest status with the reason, and credit to the reader. Nothing is deleted: old answers stay with the date they changed.",
   "link": "image-story/reader-findings-thank-you.html",
   "series": "Image story"
  },
  {
   "file": "wen-card-verified-1-spl-token.png",
-  "alt": "Golden Wen coins in space beside a card: WEN lives on the original SPL Token",
+  "alt": "A lab card, verified on chain: WEN lives on the original SPL Token, read at slot 468049071; gold cat coins in space on the left",
   "note": "An open check read the mint at slot 468049071: owner program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, the original SPL Token program, with no extensions.",
   "link": "image-story/wen-card-verified-1-spl-token.html",
   "series": "Image story"
  },
  {
   "file": "wen-card-verified-2-chain.png",
-  "alt": "Wen drives a white van through space beside a card: poem to WNS on Token-2022 to WEN on SPL Token",
+  "alt": "A lab card, the verified chain: from the poem to WNS on Token-2022 to WEN on SPL Token, with dates; a cat drives a white van",
   "note": "The poem behind WEN was minted as an NFT with WNS, a standard on Token-2022; the trillion fungible WEN tokens live on the original SPL Token program.",
   "link": "image-story/wen-card-verified-2-chain.html",
   "series": "Image story"
  },
  {
   "file": "wen-card-verified-3-trust-2.png",
-  "alt": "Wen in sunglasses and a red down suit holds a Mt. Everest 8,848.86 m sign beside a card: no hidden percentage",
+  "alt": "A lab card, no hidden percentage: a white cat in a red mountain suit with sunglasses holds a sign with the height of Mount Everest",
   "note": "The original SPL Token program cannot carry extensions, so a transfer fee cannot exist on WEN; the mint and freeze authorities are also revoked. What you pay is the Solana network fee and, on a swap, the pool fee your wallet shows before you sign.",
   "link": "image-story/wen-card-verified-3-trust-2.html",
   "series": "Image story"
  },
  {
   "file": "wen-cards-verified-chain-stack.png",
-  "alt": "Three Wen Open Lab cards stacked: original SPL Token, the verified chain, no hidden percentage",
+  "alt": "Three lab cards in one column: WEN on the original SPL Token, the path from the poem to WEN, and no hidden percentage",
   "note": "Meow asked whether to test the JUP launch site with a meme coin first; 83.5% of 14,581 votes said yes. That test became WEN.",
   "link": "image-story/wen-cards-verified-chain-stack.html",
   "series": "Image story"
  },
  {
   "file": "wen-news-verified-chain-og.png",
-  "alt": "News card: the verified chain, from a poem to a token, read on-chain at slot 468049071",
+  "alt": "A news card of November 11, 2026, the verified chain from a poem to a token: a poem NFT, then a trillion WEN, gold cat coins in space",
   "note": "The launch-eve thread from the Ovols side described the poem as the first and only NFT on WNS at the time.",
   "link": "image-story/wen-news-verified-chain-og.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-og.png",
-  "alt": "Wen in an apron serves ice cream to children next to a phone showing the Wen Counter till",
+  "alt": "A banner, a free till in your browser: Wen in a bow tie at an ice cream counter, a phone with the ledger beside him",
   "note": "Wen Counter is receive-only by design: no wallet connection, no signing, no keys, and only three read requests in code. Refunds are made inside the shop's own wallet.",
   "link": "image-story/wen-counter-og.html",
   "series": "Image story"
  },
  {
   "file": "wen-chain-coins-space.jpg",
-  "alt": "Golden Wen coins with the cat face float on glowing streams past the Earth and a starship",
+  "alt": "Large gold coins with the face of Wen fly over a blue planet on glowing lines, spaceships in the background",
   "note": "The Wen cat is the brand identity of WEN, the coin that was the first real-world use of WNS. The cat theme runs from the mascot to the creator's handle, Meow.",
   "link": "image-story/wen-chain-coins-space.html",
   "series": "Image story"
  },
  {
   "file": "wen-chain-rocket-duo.jpg",
-  "alt": "Two Wen kittens in space suits ride a rocket ship among donuts and Wen coins",
+  "alt": "Two cats in helmets ride a small rocket ship through space among pink doughnuts, gold coins and other flying things",
   "note": "Transfer fees, transfer hooks, confidential transfers, interest-bearing tokens, permanent delegate, non-transferable tokens, metadata and metadata pointer, and group and member pointers, all set at the mint or account level.",
   "link": "image-story/wen-chain-rocket-duo.html",
   "series": "Image story"
  },
  {
   "file": "wen-chain-van-donut.jpg",
-  "alt": "A white Wen van with cat ears and a WEN plate drives through space past a giant donut",
+  "alt": "A cat drives an old white van with the word wen through space, doughnuts and coins float around it, a blue planet to the right",
   "note": "The poem was minted with WNS, so the NFT itself carried Token-2022 extensions; it was then split into one trillion WEN on the original SPL Token program, which is why WEN moves like an ordinary SPL token.",
   "link": "image-story/wen-chain-van-donut.html",
   "series": "Image story"
  },
  {
   "file": "wen-chain-van-front.jpg",
-  "alt": "Front view of the white Wen van with cat-face headlights and a WEN plate, Wen at the wheel in a helmet",
+  "alt": "Close view of the white wen van with whiskers and headlights, a cat at the wheel, a pink doughnut and spaceships around",
   "note": "With Token-2022 transfer hooks, checks such as KYC or geo-restrictions can run on every transfer of the token itself, a requirement for regulated financial instruments.",
   "link": "image-story/wen-chain-van-front.html",
   "series": "Image story"
  },
  {
   "file": "wen-chain-van-ufo.jpg",
-  "alt": "The Wen van flies through space while a UFO beams light nearby",
+  "alt": "The wen van drives past flying saucers with beams of light, a gold Wen coin in front, a doughnut on the right",
   "note": "On Ethereum, rules for security tokens are added as extra standards; on Solana, Token-2022 makes such controls a native part of the token program.",
   "link": "image-story/wen-chain-van-ufo.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-payment-nft-web3-methon1.jpg",
-  "alt": "Story card 1 of 5: a warranty card can live in your wallet and refuse to be resold",
+  "alt": "A violet lab card, did you know: a warranty card can live in your wallet and refuse to be resold; Wen in a red helmet in the frame, small falling objects",
   "note": "The chain stores only a hash; the buyer keeps the order and can prove the match later, with no personal data on a public ledger.",
   "link": "image-story/wen-lab-payment-nft-web3-methon1.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-payment-nft-web3-methon2.jpg",
-  "alt": "Story card 2 of 5: a payment can refuse to arrive without an invoice number",
+  "alt": "A violet lab card, a payment can refuse to arrive without an invoice number; Wen floats beside a red beam in the frame",
   "note": "Default Account State = Frozen: only accounts the issuer thaws after its own checks can send or receive.",
   "link": "image-story/wen-lab-payment-nft-web3-methon2.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-payment-nft-web3-methon3.jpg",
-  "alt": "Story card 3 of 5: an NFT can carry its royalty rule inside the token",
+  "alt": "A violet lab card, an NFT can carry its royalty rule inside the token; Wen flies upwards on a golden flame in the frame",
   "note": "The program is today's rule; the authority decides who can point the hook somewhere else tomorrow.",
   "link": "image-story/wen-lab-payment-nft-web3-methon3.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-payment-nft-web3-methon4.jpg",
-  "alt": "Story card 4 of 5: a small shop can match every payment to its order",
+  "alt": "A violet lab card, a small shop can match every payment to its order; Wen dives towards us between small ships in the frame",
   "note": "Each order gets a fresh reference key; the wallet adds it to the transfer, so the shop can find that payment on-chain.",
   "link": "image-story/wen-lab-payment-nft-web3-methon4.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-payment-nft-web3-methon5.jpg",
-  "alt": "Story card 5 of 5: all four models are open code, with a golden eye medallion",
+  "alt": "A violet lab card, all four models are open code; a golden Eye of Horus in the frame, small falling objects around",
   "note": "LiteSVM loads the real Token-2022 and Memo programs into the test process, so the Lab's checks run in milliseconds, offline.",
   "link": "image-story/wen-lab-payment-nft-web3-methon5.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-beach-chair.jpg",
-  "alt": "Wen in sunglasses and a flowered shirt relaxes in a beach chair with a coconut drink",
+  "alt": "Wen in a blue flowered shirt and sunglasses lies in a deck chair on a beach, a coconut with a straw in his paw",
   "note": "In the example the network part is 0.02 SOL for 2,000 payments a month, while a 0.5% conversion comes to $400.",
   "link": "image-story/wen-trip-beach-chair.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-beach-sandcastle.jpg",
-  "alt": "Wen in a flowered shirt builds a sandcastle on a tropical beach",
+  "alt": "Wen in a flowered shirt and sunglasses builds a sandcastle with a tower on a palm beach",
   "note": "Zero decimals, supply 1 and no mint authority make a true one-of-one, the light-NFT layout WNS uses.",
   "link": "image-story/wen-trip-beach-sandcastle.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-beach-walk.jpg",
-  "alt": "Wen in sunglasses walks along the waterline of a sunny beach",
+  "alt": "Wen in a flowered shirt and sunglasses walks along the edge of the sea, waves at his feet, palms on the right",
   "note": "The address is identity. The real WEN is WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk: search the address, not the name.",
   "link": "image-story/wen-trip-beach-walk.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-everest-rope.jpg",
-  "alt": "Wen in a red down suit climbs a snowy ridge holding a fixed rope",
+  "alt": "Wen in a red mountain suit with a backpack climbs a snowy ridge on a rope, peaks behind him",
   "note": "The Lab's token inspector flags it in plain words, so a holder knows the powers behind a token before receiving it.",
   "link": "image-story/wen-trip-everest-rope.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-everest-summit.jpg",
-  "alt": "Wen holds a Mt. Everest 8,848.86 m sign at the summit with prayer flags behind",
+  "alt": "Wen in a red down suit and sunglasses holds a sign Mt. Everest, 8,848.86 m, prayer flags and snowy peaks behind him",
   "note": "findReference only says a transaction mentions the key; validateTransfer checks the recipient, amount, token, reference and memo.",
   "link": "image-story/wen-trip-everest-summit.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-everest-trek.jpg",
-  "alt": "Wen in sunglasses and a red down suit treks with a pole below snowy peaks",
+  "alt": "Wen in a red down suit with a fur hood and sunglasses stands with a walking pole before a chain of white peaks",
   "note": "The shop pastes its wallet's public receiving address; the counter checks it on-chain at setup and shows it on every QR screen.",
   "link": "image-story/wen-trip-everest-trek.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-ice-cream-kids.jpg",
-  "alt": "Wen in an apron hands ice cream cones to laughing children at a street stall",
+  "alt": "Wen in a striped apron and bow tie hands four ice cream cones to laughing children at a cart with the words ice cream",
   "note": "0.087 plus 0.30 is 0.387, or 12.9% of 3. The fixed part makes small tickets the most expensive: the micro-ticket effect.",
   "link": "image-story/wen-trip-ice-cream-kids.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-ice-cream-serve.jpg",
-  "alt": "Wen scoops pink ice cream into a cone while children watch",
+  "alt": "Wen in a striped apron holds out a pink ice cream over the counter to a group of laughing children, little flags above",
   "note": "The counter is free and open (Apache-2.0) and takes no fee per sale; the only on-chain cost of a sale is the Solana network fee, paid by the buyer's wallet.",
   "link": "image-story/wen-trip-ice-cream-serve.html",
   "series": "Image story"
  },
  {
   "file": "wen-trip-ice-cream-thumbs.jpg",
-  "alt": "Wen gives a thumbs up among smiling children holding ice cream cones",
+  "alt": "Wen in a striped apron and bow tie gives a thumbs up in the middle of a crowd of laughing children with ice cream cones",
   "note": "The signer pays the fee: 5,000 lamports per signature, half burned and half to the validator. The shop receives the full amount.",
   "link": "image-story/wen-trip-ice-cream-thumbs.html",
   "series": "Image story"
  },
  {
   "file": "wen-news-wen-counter-og.png",
-  "alt": "News card: a free till for every shop, Wen Counter, open and receive-only",
+  "alt": "A news card, a free till for every shop: the white van in the dark, a phone with a payment code and the sign paid, 12.50 USDC on devnet",
   "note": "Wen Counter, opened by the Wen Open Lab on November 12, 2026, is a till that lives in a web page: type the amount, show a Solana Pay QR, and the chain confirms the sale. No server, no app store, no card data, no fee per sale.",
   "link": "image-story/wen-news-wen-counter-og.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-1-coffee.png",
-  "alt": "Card: 12.9% on a coffee; Wen Counter costs 0 per sale",
+  "alt": "A lab card, 12.9 per cent on a coffee: Wen hands out ice cream to laughing children, a phone with a payment code on the right",
   "note": "On a 3-dollar coffee a published plan of 2.9% + 30¢ takes 12.9%, because the fixed part of the fee hurts small tickets most. With Wen Counter the till costs 0; the buyer's wallet pays only the Solana network fee, 5,000 lamports per signature.",
   "link": "image-story/wen-counter-card-1-coffee.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-2-receive-only.png",
-  "alt": "Card: receive-only by design, three read requests, 57 open checks",
+  "alt": "A lab card, receive-only by design: a white cat in a red mountain suit climbs a snowy slope with a rope",
   "note": "The counter never connects to a wallet, never asks it to sign and holds no key. Its code may send only getSignaturesForAddress, getTransaction and getAccountInfo, so there is no path from the counter to the shop's money.",
   "link": "image-story/wen-counter-card-2-receive-only.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-3-today-you-kept.png",
-  "alt": "Card: today you kept, measured from confirmed sales",
+  "alt": "A lab card, today you kept: Wen in a striped apron holds an ice cream and gives a thumbs up, a phone with a ledger on the right",
   "note": "The ledger measures the card fee you did not pay from confirmed sales at your card terms, shows the effective rate of your own ticket mix, and exports a CSV for your accountant for today, a week, a month, a quarter, a year or any period.",
   "link": "image-story/wen-counter-card-3-today-you-kept.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-4-setup-pin.png",
-  "alt": "Card: the owner sets the wallets, setup locked by a PIN",
+  "alt": "A lab card, the owner sets the wallets: Wen puts a paper bag with thank you on it on the counter, a phone with the setup screen",
   "note": "Setup is locked by a PIN, so nobody at the till can put their own wallet in. Forgot it? Reinstall, enter the wallets again and set a new PIN: nothing on-chain changes, and every QR shows the address, so a swap cannot stay hidden.",
   "link": "image-story/wen-counter-card-4-setup-pin.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-5-many-wallets.png",
-  "alt": "Card: one counter, many wallets, head office view",
+  "alt": "A lab card, one counter, many wallets: Wen shows a blue hoodie on a hanger, a phone with three wallets on the right",
   "note": "Wallet #1 plus wallets #2..X, each with a type and a name, such as #2 · Department · Toys or #3 · Tips · Bar tips. The cashier picks where the sale goes, and the head office view adds up sales per wallet.",
   "link": "image-story/wen-counter-card-5-many-wallets.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-6-open-audit.png",
-  "alt": "Card: 57 open checks, break it if you can",
+  "alt": "A lab card, 57 open checks: the white wen van with a cat at the wheel flies through space, gold coins around it",
   "note": "25 checks for the logic, 13 that prove by reading the code that the counter cannot sign, send or reach a wallet, and 19 in a real phone browser with fake wallets, hostile text, the setup PIN and the head office view. Anyone can rerun them.",
   "link": "image-story/wen-counter-card-6-open-audit.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-card-7-im-a-cat.png",
-  "alt": "Card: Wen says, I am a cat, make something useful",
+  "alt": "A lab card, Wen says: I’m a cat. Two cats on a small rocket among doughnuts and coins, with a line about making something useful",
   "note": "\"We require nothing,\" Wen says: post on X or on your site that you use the WEN solution, with its name, and nobody will ever ask how many shops you run.",
   "link": "image-story/wen-counter-card-7-im-a-cat.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-cards-stack.png",
-  "alt": "Three Wen Counter cards stacked: coffee, receive-only, today you kept",
+  "alt": "Three lab cards in one column: 12.9 per cent on a coffee, receive-only by design, and today you kept",
   "note": "A payment counts only when the reference, the recipient, the token, the amount and the success all match on-chain. Anything else stays unpaid.",
   "link": "image-story/wen-counter-cards-stack.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-cards-stack-2.png",
-  "alt": "Three Wen Counter cards stacked: setup PIN, many wallets, open audit",
+  "alt": "Three lab cards in one column: the owner sets the wallets, one counter with many wallets, and 57 open checks",
   "note": "One WCP-1 block fingerprint identifies the original build of the counter, so a copy can be checked against it; the code and the 57 checks are public for anyone to rerun.",
   "link": "image-story/wen-counter-cards-stack-2.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-banner-x.png",
-  "alt": "Banner: hey, where are you going? Wen Counter, the till costs 0 and only receives",
+  "alt": "A banner of Wen Counter: Hey, where are you going? with two phones, a payment code and the laughing face of the white wen van",
   "note": "A refund is a new payment from the shop's own wallet, with refund: plus the original transaction in the memo, so anyone can match the two.",
   "link": "image-story/wen-counter-banner-x.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-toys-bear.jpg",
-  "alt": "Wen shows a teddy bear to children at a toy shop counter",
+  "alt": "Wen in a striped apron holds up a teddy bear in a toy shop, wooden cars on the counter, two children from behind",
   "note": "Open the counter on a phone or tablet, create a wallet in a Solana wallet app you trust, register it in Setup behind your own PIN, paste the receiving address (the counter checks it on-chain), and manage the money in your own wallet.",
   "link": "image-story/wen-counter-shop-toys-bear.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-toys-robot.jpg",
-  "alt": "Wen holds up a toy robot for smiling children",
+  "alt": "Wen holds an old tin robot out to four children in a toy shop with shelves full of soft animals",
   "note": "The buyer can get a QR, the text or a receipt NFT, but it is not a fiscal receipt: shops check their country's rules and talk to their accountant.",
   "link": "image-story/wen-counter-shop-toys-robot.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-toys-bag.jpg",
-  "alt": "Wen packs toys into a paper bag that says thank you",
+  "alt": "Wen packs toy cars into a paper bag with thank you on it, three children look on in a toy shop full of soft animals",
   "note": "A comment, such as a product code or a name, lands in the ledger, the receipt and the CSV, and travels with the payment as a memo where the buyer's wallet supports it. A memo is public.",
   "link": "image-story/wen-counter-shop-toys-bag.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-grill-1.jpg",
-  "alt": "Wen grills skewers at a night market stall while children watch",
+  "alt": "Wen in a chef’s hat turns meat skewers on a smoking grill with the word shashlik, two boys laugh beside it, evening lamps",
   "note": "US merchants paid $187.2 billion in card fees in 2024, and shops pay roughly 1–3% on every card sale. Small tickets, like skewers at a street grill, feel the fixed part of the fee most.",
   "link": "image-story/wen-counter-shop-grill-1.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-grill-2.jpg",
-  "alt": "Wen lifts a skewer from the grill as children laugh",
+  "alt": "Wen in a chef’s hat hands a skewer from the grill to laughing children, lamps strung over an evening market",
   "note": "The almanac's devnet video shows a sale going from the QR to ✓ Paid in 17 seconds, with the QR blurred on purpose.",
   "link": "image-story/wen-counter-shop-grill-2.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-pizza.jpg",
-  "alt": "Wen slides a fresh pizza out of a wood-fired oven",
+  "alt": "Wen as a pizza baker slides a pizza out of a wood oven on a wooden peel, fire behind him, tomatoes in front",
   "note": "The solution names its audience honestly: crypto communities, events and online shops for their own audience, not mass adoption. Seven answers to read before scaling are written down on the solution page.",
   "link": "image-story/wen-counter-shop-pizza.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-clothes-polo.jpg",
-  "alt": "Wen shows a blue polo shirt to children in a clothing shop",
+  "alt": "Wen holds a pale blue shirt with a collar on a hanger, two boys in dark pullovers look at it with delight",
   "note": "For a chain: a till wallet per branch, and in the evening the day's takings move to the company wallet, for example a multisig.",
   "link": "image-story/wen-counter-shop-clothes-polo.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-clothes-hoodie.jpg",
-  "alt": "Wen holds up a blue hoodie on a hanger for smiling children",
+  "alt": "Wen shows a blue hoodie on a hanger to three laughing boys in a clothes shop with wooden shelves",
   "note": "The mechanism takes nothing, holds nothing and charges nothing; it follows the Solana network's rules, and the wallet is the shop's own. The shop uses the solution on its own responsibility.",
   "link": "image-story/wen-counter-shop-clothes-hoodie.html",
   "series": "Image story"
  },
  {
   "file": "wen-counter-shop-clothes-cap.jpg",
-  "alt": "Wen puts a cap on a smiling boy in a clothing shop",
+  "alt": "Wen in a white shirt and bow tie puts a dark cap on a laughing boy in a clothes shop, a second boy watches",
   "note": "The first PIN is a deployment parameter, a simple 1111, and the owner changes it at the first start so nobody at the till can change the wallets.",
   "link": "image-story/wen-counter-shop-clothes-cap.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-saga-01-desert-two-suns.jpeg",
-  "alt": "Wen the kitten in a white space suit holds a glowing blue blade in a desert under two suns",
+  "alt": "A realistic grey tabby kitten in a white spacesuit holds a blue light sword on red sand, two pale suns in the sky",
   "note": "The Lab takes the open tools behind Wen, the WNS token layout, Solana Token-2022 and Solana Pay, and builds free, working models that a developer, a shop, a fintech team or a bank can study, test and reuse.",
   "link": "image-story/wen-lab-saga-01-desert-two-suns.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-saga-09-hangar-cargo.jpeg",
-  "alt": "Wen checks cargo crates in a starship hangar while robots load boxes",
+  "alt": "The kitten in a spacesuit leans on a crate in a dim hangar, two rusty robots work behind it, a white ship above",
   "note": "The shop hashes the order (id, product, price, date) with SHA-256; only the hash goes on-chain, in a Token-2022 mint with its metadata inside the token and a supply locked at exactly one.",
   "link": "image-story/wen-lab-saga-09-hangar-cargo.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-saga-07-ancient-temple.jpeg",
-  "alt": "Wen with a glowing blade at the gate of an ancient carved temple in a misty forest",
+  "alt": "The kitten in a spacesuit with a blue light sword stands before an old carved gate in a forest, a long-necked dinosaur behind it",
   "note": "A WNS NFT carries the Token-2022 Transfer Hook extension naming the royalty program diste3nXmK7ddDTs1zb6uday6j4etCa9RChD8fJ1xay. Token-2022 calls it on every transfer, and if its conditions are not met the whole transaction is rolled back.",
   "link": "image-story/wen-lab-saga-07-ancient-temple.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-saga-03-city-of-towers-friend.jpeg",
-  "alt": "Wen walks with a friendly green creature through a city of tall towers",
+  "alt": "The kitten in a spacesuit walks beside a green creature with three eyes and huge ears across the square of a space port",
   "note": "The Stage 3 model builds a settlement token that refuses payments carrying no invoice memo and refuses counterparties nobody approved: business rules inside the token itself.",
   "link": "image-story/wen-lab-saga-03-city-of-towers-friend.html",
   "series": "Image story"
  },
  {
   "file": "wen-lab-saga-02-cockpit-hyperspace.jpeg",
-  "alt": "Wen pilots a starship through streaks of light in deep space",
+  "alt": "The grey tabby kitten in a spacesuit sits at the controls of a spaceship, streaks of starlight outside the window",
   "note": "The Payments Bridge confirms a Solana Pay payment in seconds and treats it as final in about 13 seconds, where card acquiring authorizes in seconds but settles the money in days.",
   "link": "image-story/wen-lab-saga-02-cockpit-hyperspace.html",
   "series": "Image story"
@@ -3200,14 +3200,14 @@
  },
  {
   "file": "alien-wen-crypto-solana.jpeg",
-  "alt": "Shiny Wen moon",
+  "alt": "Wen in a white spacesuit with red gloves floats above a cratered moon, a ringed planet and a space station behind him",
   "note": "Did you know? With Etherfuse and Orca: a tokenized ultra-short-term bond fund in Korean won. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/alien-wen-crypto-solana.html",
   "series": "Image story"
  },
  {
   "file": "alt-seasons-2025-bullrun-cat-crypto-wen.jpeg",
-  "alt": "Electric Wen business",
+  "alt": "Collage: a circle of hooded cats around a cauldron, a pink banner about cat season with Wen giving a thumbs up, and a block of news text below",
   "note": "Did you know? wenwencoin.com is the official site, with the contract and core tokenomics. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/alt-seasons-2025-bullrun-cat-crypto-wen.html",
   "series": "Image story"
@@ -3235,14 +3235,14 @@
  },
  {
   "file": "anime-cat-crypto-wen-solana.jpeg",
-  "alt": "Wen orbit",
+  "alt": "Night rain at a forest bus stop: Wen in his spacesuit and a small girl share a red umbrella beside a huge grey forest creature",
   "note": "Did you know? Wen describes itself as the proud owner of @shouldhavecat and @postsofcats, called the #1 and #2 cat accounts in the world.",
   "link": "image-story/anime-cat-crypto-wen-solana.html",
   "series": "Image story"
  },
  {
   "file": "back-to-the-future.jpeg",
-  "alt": "Brave Wen spirit",
+  "alt": "Banner: a sleepy Wen with a flat cap and a cigar, a small Wen with a thumb up and a stone cat; the words Wen x Elevate Pictures, meet the team",
   "note": "Did you know? Transfer Fees takes a percentage (with an optional cap) on every transfer, enforced by the token.",
   "link": "image-story/back-to-the-future.html",
   "series": "Image story"
@@ -3270,21 +3270,21 @@
  },
  {
   "file": "best-crypto-2025-2027-wen-coin.jpeg",
-  "alt": "Bold Wen cat",
+  "alt": "A furry white cat in a spacesuit marked wen waves a paw in front of a dimmed news page about a partnership; the word TWO across the picture",
   "note": "Did you know? 294–134 was the House vote for CLARITY the same day. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/best-crypto-2025-2027-wen-coin.html",
   "series": "Image story"
  },
  {
   "file": "best-crypto-memes-cats-we.jpeg",
-  "alt": "Fearless Wen spirit",
+  "alt": "Poster Cats in Egypt: half of a golden disc with an Eye of Horus on the right, a column of text about cats in ancient Egypt on the left",
   "note": "Did you know? Trim's statue stands in Sydney beside his captain's. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/best-crypto-memes-cats-we.html",
   "series": "Image story"
  },
  {
   "file": "best-crypto-memes-in-the-world.jpeg",
-  "alt": "Active Wen future",
+  "alt": "A profile card of a filmmaker with a city skyline, a round portrait and a purple label that announces a talk about Wen",
   "note": "Did you know? Pictures are a gentle door into a culture — and every picture here leads to a fact. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/best-crypto-memes-in-the-world.html",
   "series": "Image story"
@@ -3319,7 +3319,7 @@
  },
  {
   "file": "best-real-crypto.jpeg",
-  "alt": "Wen moon",
+  "alt": "A GitHub page of the Wen Foundation decorated with gold cat coins, a pink spacesuit portrait, small green toy figures and a paper plane",
   "note": "Did you know? Unlike a culture token, a stock token is a claim on something outside the network. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/best-real-crypto.html",
   "series": "Image story"
@@ -3354,7 +3354,7 @@
  },
  {
   "file": "bonk-2025-wen-2026.jpeg",
-  "alt": "Wen moon",
+  "alt": "Wen in his spacesuit and an orange dog stand among posts about a limited Wen x Bonk plush drop on October 29",
   "note": "Did you know? Wen is the curious cat, Bonk the loyal dog: Solana's best-known mascot duo. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/bonk-2025-wen-2026.html",
   "series": "Image story"
@@ -3375,14 +3375,14 @@
  },
  {
   "file": "bonk-wen-crypto-compare-nft-airdrop-playground.jpeg",
-  "alt": "Wen legend",
+  "alt": "Collage: a hooded figure, a post about Wen x Bonk, a black gift box with coloured symbols, a gold coin and a stone cat",
   "note": "Did you know? More than one million Solana wallets were eligible, one of the widest single-event distributions on Solana.",
   "link": "image-story/bonk-wen-crypto-compare-nft-airdrop-playground.html",
   "series": "Image story"
  },
  {
   "file": "bonk-wen-crypto.jpeg",
-  "alt": "Rising Wen business",
+  "alt": "A wild pink collage with the orange dog, an upside-down Wen, arrows and huge letters about Solana and a great day in October 2025",
   "note": "Did you know? The teams came from several chains: Solana, Ethereum and BNB Chain, where Baby Doge lives.",
   "link": "image-story/bonk-wen-crypto.html",
   "series": "Image story"
@@ -3396,14 +3396,14 @@
  },
  {
   "file": "bonk-wif-wen.jpeg",
-  "alt": "Epic Wen builder",
+  "alt": "Wen, a fox-dog in a suit with a knitted hat and an orange dog stand before a giant coin with a cat face, an American flag beside them",
   "note": "Did you know? Market value is the last price times all tokens — nobody could ever sell at it. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/bonk-wif-wen.html",
   "series": "Image story"
  },
  {
   "file": "bsol-wen-bonk.jpeg",
-  "alt": "Golden Wen business",
+  "alt": "A laptop on a stone bench shows a stock exchange balcony; Wen, the orange dog, a caped cat and a stone cat sit around it",
   "note": "Did you know? Eight teams: WEN, WIF, Pudgy Penguins, Ponke, Shiba Inu, MOG, Turbo and Baby Doge. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/bsol-wen-bonk.html",
   "series": "Image story"
@@ -3424,7 +3424,7 @@
  },
  {
   "file": "btc-wen-crypto-solana.jpeg",
-  "alt": "Bold Wen coin",
+  "alt": "A black and white parcel lies on a magenta ground between the orange dog and Wen, who looks up at it",
   "note": "Did you know? Validators stake SOL, and proof of history orders events like a clock. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/btc-wen-crypto-solana.html",
   "series": "Image story"
@@ -3452,77 +3452,77 @@
  },
  {
   "file": "cat-lumpur-2026.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Two panels: a dark poster for Kuala Lumpur, January 31 to February 1, 2026, with a cat in a violet suit, and a gold Wen coin on green",
   "note": "Did you know? Planetary Call #60, on November 19, 2025, brought back Meow to talk about the Jupiverse and Catlumpur.",
   "link": "image-story/cat-lumpur-2026.html",
   "series": "Image story"
  },
  {
   "file": "cat-season-q4-crypto-wen-solana.jpeg",
-  "alt": "Happy Wen kitty",
+  "alt": "A banner on cat season: robed cats around a cauldron, two blue arrows, a small Wen with a thumb up",
   "note": "Did you know? Names and tickers can match; the Solana address cannot. Always check the address. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/cat-season-q4-crypto-wen-solana.html",
   "series": "Image story"
  },
  {
   "file": "cat-season.jpeg",
-  "alt": "Golden Wen orbit",
+  "alt": "The cat season banner in its shorter version: robed cats, a cauldron, blue arrows and Wen in the corner",
   "note": "Did you know? The winners speak, the many losers stay silent. A promise of multiplied money is an advert, not information.",
   "link": "image-story/cat-season.html",
   "series": "Image story"
  },
  {
   "file": "cat-we-coin-jupiter-exchange.jpeg",
-  "alt": "Fearless Wen moon for builders",
+  "alt": "Wen in his spacesuit sits in a round window of a spaceship; behind him blue sky and clouds",
   "note": "Did you know? A miller's son inherits only a cat — whose wit wins him a castle. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/cat-we-coin-jupiter-exchange.html",
   "series": "Image story"
  },
  {
   "file": "cat-wen-crypto-memecoin-solana.jpeg",
-  "alt": "Shiny Wen whiskers",
+  "alt": "Wen with dark brown eyes sits in a spaceship cabin at night, lamps and three windows with sky behind him",
   "note": "Did you know? A cat as the keeper of stories. A Wen Media photo with one checked fact from the Wen almanac and a link to read more. Wen",
   "link": "image-story/cat-wen-crypto-memecoin-solana.html",
   "series": "Image story"
  },
  {
   "file": "cat-wen-crypto-memecoin.jpeg",
-  "alt": "Electric Wen energy for builders",
+  "alt": "Wen sits in the middle of a wide spaceship cockpit full of panels, a broad window with clouds behind him",
   "note": "Did you know? Wen calls itself the internet's cutest cat and aims to become one of the world's most beloved IPs.",
   "link": "image-story/cat-wen-crypto-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "cat-wen-crypto-travel-japan.jpeg",
-  "alt": "Wen moon",
+  "alt": "Wen with a backpack laughs at the window of a train; outside a white high-speed train crosses green fields under a blue sky",
   "note": "Did you know? The opposite of the belief in many other countries. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/cat-wen-crypto-travel-japan.html",
   "series": "Image story"
  },
  {
   "file": "cat-wen-with-love-for-me.jpeg",
-  "alt": "Bright Wen kitty",
+  "alt": "A tidy bedroom in warm light with a framed poster of Wen in his spacesuit above the bed",
   "note": "Did you know? Meow wrote \"A Love Letter to Wen Bros\" for everyone who kept asking \"wen token?\". The poem became WEN.",
   "link": "image-story/cat-wen-with-love-for-me.html",
   "series": "Image story"
  },
  {
   "file": "catlumpur-2026-wen-coin-crypto-party.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Wen stands with open arms in a lane with red lanterns, three girls with pink and blue hair around him, fireworks above",
   "note": "Did you know? CatLumpurr is a pun on Kuala Lumpur: Jupiter's community-first summit organized by Meow.",
   "link": "image-story/catlumpur-2026-wen-coin-crypto-party.html",
   "series": "Image story"
  },
  {
   "file": "cats-in-egypt-cryptoworld.jpeg",
-  "alt": "Sunny Wen meme on Solana",
+  "alt": "A golden disc like an Egyptian ornament with a large Eye of Horus, blue stones, scarabs and four small cat medallions",
   "note": "Did you know? Thoth, god of writing and wisdom, was shown with the head of an ibis. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/cats-in-egypt-cryptoworld.html",
   "series": "Image story"
  },
  {
   "file": "china-crypto-best-wen-cat.jpeg",
-  "alt": "Wen orbit",
+  "alt": "A pink poster with two Wens, white boxes of other memecoins stacked like a pyramid, gold coins and red flags",
   "note": "Did you know? Wen is a cat — the community calls it the internet's cutest cat. Its dog friend in memes is BONK.",
   "link": "image-story/china-crypto-best-wen-cat.html",
   "series": "Image story"
@@ -3543,14 +3543,14 @@
  },
  {
   "file": "coin-marketcap-reddit-wen-official.jpeg",
-  "alt": "Golden Wen whiskers",
+  "alt": "A page of a Reddit community about Wen with a blue banner, posts and a list of moderators",
   "note": "Did you know? Without the partner's own word, it stays \"reported\". A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/coin-marketcap-reddit-wen-official.html",
   "series": "Image story"
  },
  {
   "file": "coin-wen-official.jpeg",
-  "alt": "Wen whiskers",
+  "alt": "A white Pinterest card titled WEN $WEN with six pictures of Wen, a small Wen on top and a stone cat",
   "note": "Did you know? Wen plushies were made with TOYMAK3RS, a maker that has produced for Adidas, Netflix and J Balvin.",
   "link": "image-story/coin-wen-official.html",
   "series": "Image story"
@@ -3571,14 +3571,14 @@
  },
  {
   "file": "conference-16-october-wen-crypto-elevate.jpeg",
-  "alt": "Wen vibes",
+  "alt": "A collage about a talk of October 16 with Elevate Pictures: posts, a pink comic cover, a small Wen and a stone cat",
   "note": "Did you know? The ChinaAMC Solana ETF began trading on the Hong Kong Stock Exchange on October 27, 2025.",
   "link": "image-story/conference-16-october-wen-crypto-elevate.html",
   "series": "Image story"
  },
  {
   "file": "copa-de-memes-bangkok.jpeg",
-  "alt": "Golden Wen orbit for builders",
+  "alt": "A green poster for Copa de los Memes: a toy team of mascots in violet shirts on the grass, a football and a box in front",
   "note": "Did you know? Copa De Los Memes, organized by Bitso Onchain, was a 5v5 single-elimination memecoin football tournament.",
   "link": "image-story/copa-de-memes-bangkok.html",
   "series": "Image story"
@@ -3599,14 +3599,14 @@
  },
  {
   "file": "cropped-wen-crypto-solana-bonk-1.jpeg",
-  "alt": "Epic Wen coin",
+  "alt": "A round light blue badge: Wen in his spacesuit winks and gives a thumbs up, two yellow stars, the word wen below",
   "note": "Did you know? Bonk arrived at Christmas 2022 and helped bring life back to Solana after the crash. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/cropped-wen-crypto-solana-bonk-1.html",
   "series": "Image story"
  },
  {
   "file": "cropped-wen-crypto-solana-bonk.jpeg",
-  "alt": "Smart Wen cat",
+  "alt": "The round Wen badge on deeper blue: a wink, a thumbs up, two stars and the word wen on a dark band",
   "note": "Did you know? Real-world use needs audits and legal checks; the Lab is for learning and testing. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/cropped-wen-crypto-solana-bonk.html",
   "series": "Image story"
@@ -3620,14 +3620,14 @@
  },
  {
   "file": "crypto-flag-wen-bull-market.jpeg",
-  "alt": "Wen coin",
+  "alt": "A banner with a search field, a page of a price site with a chart, two curved arrows and a small Wen on the left",
   "note": "Did you know? It summarises market mood from signals like volatility and volume — a thermometer, not a forecast.",
   "link": "image-story/crypto-flag-wen-bull-market.html",
   "series": "Image story"
  },
  {
   "file": "crypto-game-solana-memecoin-wen.jpeg",
-  "alt": "Active Wen kitty",
+  "alt": "Wen raises a paw at the edge of a basketball court; other Wens stand behind him, a neon sign on the right",
   "note": "Did you know? Its stated purpose is supporting the development of public goods on Solana and giving back to the community.",
   "link": "image-story/crypto-game-solana-memecoin-wen.html",
   "series": "Image story"
@@ -3655,14 +3655,14 @@
  },
  {
   "file": "crypto-wen-coin-solana-cat-bnb.jpeg",
-  "alt": "Cozy Wen future",
+  "alt": "Wen with a gold chain and a white cat in a blue suit stand by a white and orange sports car above a harbour town",
   "note": "Did you know? MEW, launched in March 2024, tells of a cat standing up to a world ruled by dog coins.",
   "link": "image-story/crypto-wen-coin-solana-cat-bnb.html",
   "series": "Image story"
  },
  {
   "file": "crypto-wen-coin-solana-dance-miami.jpeg",
-  "alt": "Wen future",
+  "alt": "Wen with a pink skateboard walks down a palm-lined street in the sun, two young women in pink behind him",
   "note": "Did you know? LiteSVM runs the real Token-2022 and Memo programs locally — no network, no real funds.",
   "link": "image-story/crypto-wen-coin-solana-dance-miami.html",
   "series": "Image story"
@@ -3676,14 +3676,14 @@
  },
  {
   "file": "crypto-wen-coin-solana-japan-life.jpeg",
-  "alt": "Mighty Wen moon",
+  "alt": "Wen with big dark eyes stands on a city street, a sword handle over his shoulder, signs and people blurred behind him",
   "note": "Did you know? Bitcoin keys use secp256k1, a curve defined years before Bitcoin existed. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/crypto-wen-coin-solana-japan-life.html",
   "series": "Image story"
  },
  {
   "file": "crypto-wen-coin-solana-jdm-japanese.jpeg",
-  "alt": "Wen paws for builders",
+  "alt": "Wen leans on a blue sports car in a city of tall buildings and Japanese signs, one paw in his pocket",
   "note": "Did you know? Check the contract on authoritative explorers and indexers, never from messages or ads.",
   "link": "image-story/crypto-wen-coin-solana-jdm-japanese.html",
   "series": "Image story"
@@ -3704,21 +3704,21 @@
  },
  {
   "file": "cryptocurrency-market-trump-law-july-2025.jpeg",
-  "alt": "Bold Wen business",
+  "alt": "A page of the U.S. Congress with the text of bill S. 1582, the GENIUS Act, as passed by the Senate on June 17, 2025",
   "note": "Did you know? An elective, interim rule for the corporate minimum tax — not a general crypto tax exemption.",
   "link": "image-story/cryptocurrency-market-trump-law-july-2025.html",
   "series": "Image story"
  },
  {
   "file": "cryptocurrency-market-wen-coin-jup-dao-exchange.jpeg",
-  "alt": "Brave Wen mood on Solana",
+  "alt": "A collage of posts about the Giant Unified Market initiative by Jupiter, a phone, a galaxy of logos and Wen with a stone cat",
   "note": "Did you know? After generic listing standards were approved, the SEC asked issuers to withdraw 19b-4s; only the S-1 remained. A Wen Wen",
   "link": "image-story/cryptocurrency-market-wen-coin-jup-dao-exchange.html",
   "series": "Image story"
  },
  {
   "file": "culture-wen-coin-2.jpeg",
-  "alt": "Wen energy on Solana",
+  "alt": "A dark page that explains the Chinese characters read as wen: to ask, culture, warm, to hear; a small Wen on the right",
   "note": "Did you know? 文 (wén) refers to culture, language and writing — fitting for a coin born from a poem.",
   "link": "image-story/culture-wen-coin-2.html",
   "series": "Image story"
@@ -3767,21 +3767,21 @@
  },
  {
   "file": "download-wen-crypto-bonk-solana.jpeg",
-  "alt": "Wen vibes for builders",
+  "alt": "A contact sheet of ten community posters with Wen, the orange dog, sports cars and flags, with a line about open-source material below",
   "note": "Did you know? An on-ramp turns card money into crypto; it is not a payment system for memecoins. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/download-wen-crypto-bonk-solana.html",
   "series": "Image story"
  },
  {
   "file": "elevate-wen-coin-start-2025.jpeg",
-  "alt": "Lucky Wen meme",
+  "alt": "Wen in his spacesuit stands before a brown striped planet, under him a board with the logos of many brands",
   "note": "Did you know? Default Account State can start every new account frozen until the issuer thaws it. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/elevate-wen-coin-start-2025.html",
   "series": "Image story"
  },
  {
   "file": "elevate-wen.jpeg",
-  "alt": "Wen coin for builders",
+  "alt": "A banner with a golden robot, a post about Solana, a purple panel about Elevate Pictures, Wen with a green light sword and a stone cat",
   "note": "Did you know? Names, logos and tickers are copied; the contract address is unique. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/elevate-wen.html",
   "series": "Image story"
@@ -3809,14 +3809,14 @@
  },
  {
   "file": "ethena-wen-crypto-jup.jpeg",
-  "alt": "Smart Wen legend in orbit",
+  "alt": "A dark green banner about JupUSD: a round green sign USD with the words Jup Perps, Jup Lend and Swap around it, Wen and a stone cat in front",
   "note": "Did you know? Jupiter announced JupUSD with Ethena Labs in October 2025; it went live in January 2026.",
   "link": "image-story/ethena-wen-crypto-jup.html",
   "series": "Image story"
  },
  {
   "file": "future-back-wen-crypto.jpeg",
-  "alt": "Happy Wen builder",
+  "alt": "A dark banner headed Wen phenomenon, back to the future: a cat with a flat cap and smoke, a column of small text, a coin falling like a meteor",
   "note": "Did you know? The Tamra Maew, the Cat-Book Poems, described cats that bring good fortune. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/future-back-wen-crypto.html",
   "series": "Image story"
@@ -3830,14 +3830,14 @@
  },
  {
   "file": "github-wns-wen-crypto-solana.jpeg",
-  "alt": "Wen spirit",
+  "alt": "A page of the Wen Foundation on GitHub in a dark frame, decorated with gold coins, toy figures and flags; a cat in violet below",
   "note": "Did you know? Classic Solana NFTs needed several linked accounts (Metaplex metadata, master edition). WNS keeps it in the mint. A Wen Wen",
   "link": "image-story/github-wns-wen-crypto-solana.html",
   "series": "Image story"
  },
  {
   "file": "happy-new-year-7.jpeg",
-  "alt": "Happy Wen future",
+  "alt": "A winter poster: a fox-dog in pink knitwear, Wen in a violet knitted suit and a dog with a hat among fir branches; the words Magic believe",
   "note": "Did you know? A temple cat waved a lord inside just before lightning struck his tree. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/happy-new-year-7.html",
   "series": "Image story"
@@ -3851,7 +3851,7 @@
  },
  {
   "file": "hope-wen-crypto-solana.jpeg",
-  "alt": "Cozy Wen moon",
+  "alt": "A dark film poster: Wen with glowing pink eyes before a child and a red storm in the shape of a beast, ruined houses, the title WEN hope",
   "note": "Did you know? The verb wēnan, \"to expect, to hope\", survives as the old-fashioned \"to ween\". A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/hope-wen-crypto-solana.html",
   "series": "Image story"
@@ -3865,7 +3865,7 @@
  },
  {
   "file": "ids-token-2025-2026-2027-solana.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "A yellow bar chart of September 2025, tokens with the most integrated program IDs: USDC 974, BONK 559 and further bars, WEN 345",
   "note": "Did you know? Shinhan Asset Management signed a non-binding four-party MOU on August 21, 2026 to test a tokenized KRW fund.",
   "link": "image-story/ids-token-2025-2026-2027-solana.html",
   "series": "Image story"
@@ -3970,14 +3970,14 @@
  },
  {
   "file": "japanese-crypto-solana-wen-cat.jpeg",
-  "alt": "Wen legend",
+  "alt": "Wen in a spacesuit walks along a railway line beside a child in blue, a white train passes, trees and tall clouds",
   "note": "Did you know? The legendary Wen poem was the first NFT ever minted on the Wen New Standard. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/japanese-crypto-solana-wen-cat.html",
   "series": "Image story"
  },
  {
   "file": "jup-come-to-future-2.jpeg",
-  "alt": "Wen orbit",
+  "alt": "Two slim black cats with sunglasses in yellow and white jackets on a violet street-art ground; the words JUP and Seeker",
   "note": "Did you know? \"We refuel our spaceship — we all fly to Jupiter.\". A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/jup-come-to-future-2.html",
   "series": "Image story"
@@ -3991,42 +3991,42 @@
  },
  {
   "file": "jup-crypto.jpeg",
-  "alt": "Wen moon",
+  "alt": "A banner with a search field for wen crypto, a man in a light shirt in an office and the words that Jupiter aims to serve every person on this planet",
   "note": "Did you know? \"A Love Letter to Wen Bros\" became 1,000,000,000,000 WEN. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/jup-crypto.html",
   "series": "Image story"
  },
  {
   "file": "jup-exchange-wallet.jpeg",
-  "alt": "Smart Wen energy",
+  "alt": "A turquoise poster with a smartphone floating above a white pedestal, a wallet on its screen, little crystals falling around it",
   "note": "Did you know? Phantom faced challenges at peak demand, while Solflare and Backpack stayed stable. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/jup-exchange-wallet.html",
   "series": "Image story"
  },
  {
   "file": "jup-wen-jupiter-bonk-usa-thai-arabian.jpeg",
-  "alt": "Wen kitty on Solana",
+  "alt": "A poster of November 19, 2025: a large Wen with a circle for a helmet between skyscrapers, flags, a video card about the return of a call",
   "note": "Did you know? Drop 001 on Playground was a limited Wen x Bonk plush made with Toymak3rs. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/jup-wen-jupiter-bonk-usa-thai-arabian.html",
   "series": "Image story"
  },
  {
   "file": "jup-wen-jupiter-bonk-usa-thai.jpeg",
-  "alt": "Cozy Wen vibes",
+  "alt": "The poster of November 19, 2025 without the video card: a large Wen, skyscrapers, flags, and the words Solana and Jupiter in pink",
   "note": "Did you know? About 90% of JupUSD's reserves were planned in USDtb, which holds mainly a tokenized Treasury fund.",
   "link": "image-story/jup-wen-jupiter-bonk-usa-thai.html",
   "series": "Image story"
  },
  {
   "file": "jup-wen-jupiter-bonk.jpeg",
-  "alt": "Fearless Wen cat",
+  "alt": "A bright poster of November 19, 2025: Wen before white skyscrapers, flags of several countries, the words Solana Jupiter in pink",
   "note": "Did you know? Issued by Bitcoin Capital — a dog memecoin reaching ordinary brokerage accounts. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/jup-wen-jupiter-bonk.html",
   "series": "Image story"
  },
  {
   "file": "jupiter-exchange-jup-wen.jpeg",
-  "alt": "Wen mood for builders",
+  "alt": "A collage of posts on the Giant Unified Market with a phone in the middle, a map of tokens and Wen with a stone cat at the edge",
   "note": "Did you know? The WNS 0.0 proposal of January 25, 2024 named Ovols and Jupiter, supported by the Wen Foundation.",
   "link": "image-story/jupiter-exchange-jup-wen.html",
   "series": "Image story"
@@ -4040,7 +4040,7 @@
  },
  {
   "file": "jupiter-stable-coin.jpeg",
-  "alt": "Rising Wen moon for builders",
+  "alt": "A black and green banner: a glowing sphere with USD, the line JupUSD for the good of all crypto, Wen and a stone cat below",
   "note": "Did you know? WEN on January 26, 2024; $JUP on January 31, with the lessons applied. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/jupiter-stable-coin.html",
   "series": "Image story"
@@ -4075,7 +4075,7 @@
  },
  {
   "file": "kukoin-solana-echange-wen.jpeg",
-  "alt": "Bold Wen meme",
+  "alt": "A banner with a search field for wen crypto KuCoin, a page of questions, a white sports car, Wen and a stone cat, green tones",
   "note": "Did you know? Solana's hybrid Proof of History and Proof of Stake gives near-instant finality. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/kukoin-solana-echange-wen.html",
   "series": "Image story"
@@ -4096,14 +4096,14 @@
  },
  {
   "file": "market-crypto-dec-25-wen.jpeg",
-  "alt": "Playful Wen moon",
+  "alt": "A split poster What news Dec 2025: on the left a collage with a green phone and fir branches, on the right a block of white text on black",
   "note": "Did you know? Player versus player. The Wen community's \"PPP\" means the opposite: people making things for each other.",
   "link": "image-story/market-crypto-dec-25-wen.html",
   "series": "Image story"
  },
  {
   "file": "market-wen-bonk-crypto-nov-2025.jpeg",
-  "alt": "Wen legend",
+  "alt": "A dark poster of the Giant Unified Market Initiative: green blocks, two trees of token logos, Wen and the orange dog with a flag",
   "note": "Did you know? The venue was La Rural in Buenos Aires during Devconnect Argentina; early posts wrongly said Bangkok.",
   "link": "image-story/market-wen-bonk-crypto-nov-2025.html",
   "series": "Image story"
@@ -4145,7 +4145,7 @@
  },
  {
   "file": "meet-wen-cat-crypto.jpeg",
-  "alt": "Happy Wen meme",
+  "alt": "A phone lies across a brown planet, a video about how WEN met Meow on its screen, the marks of Jupiter and Wen around it",
   "note": "Did you know? docs.wenwencoin.com covers WNS, the validator and .wen domains. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/meet-wen-cat-crypto.html",
   "series": "Image story"
@@ -4159,35 +4159,35 @@
  },
  {
   "file": "memes-cats-best-crypto-wen-idol-crypto-cat-1.jpeg",
-  "alt": "Bright Wen moon for builders",
+  "alt": "A yellow poster with Egyptian signs, Wen between a black cat statue and small grey cats, a story text on the right",
   "note": "Did you know? He kept the crew's food safe from rats during a long siege. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/memes-cats-best-crypto-wen-idol-crypto-cat-1.html",
   "series": "Image story"
  },
  {
   "file": "memes-cats-best-crypto-wen-idol-crypto-cat-2.jpeg",
-  "alt": "Electric Wen whiskers",
+  "alt": "A yellow poster: Wen beside a tall golden cat statue and a black cat, a column of text on the left about the Wen book story",
   "note": "Did you know? wpl_cli creates collections and runs asset operations from the terminal. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/memes-cats-best-crypto-wen-idol-crypto-cat-2.html",
   "series": "Image story"
  },
  {
   "file": "memes-cats-best-crypto-wen-idol-crypto-cat.jpeg",
-  "alt": "Smart Wen business",
+  "alt": "A yellow poster without text blocks: Wen stands in the middle between black and grey cats, a golden statue and an Eye of Horus",
   "note": "Did you know? Cats were Freyja's animals. A Wen Media photo with one checked fact from the Wen almanac and a link to read more. Wen Wen",
   "link": "image-story/memes-cats-best-crypto-wen-idol-crypto-cat.html",
   "series": "Image story"
  },
  {
   "file": "meow-jupiter.jpeg",
-  "alt": "Smart Wen future in orbit",
+  "alt": "A page about the JUP token with large green arrows that go down like a staircase and then up",
   "note": "Did you know? Catlumpur is Jupiter's gathering in Kuala Lumpur, Malaysia. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/meow-jupiter.html",
   "series": "Image story"
  },
  {
   "file": "meow-wen-coin-market-wallet-exchange-wall-street.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "A dark poster with Wen, a list of supporters, a phone with a token list and the line Wall Street, one swap away",
   "note": "Did you know? Bitwise's BSOL started trading on the NYSE on October 28, 2025. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/meow-wen-coin-market-wallet-exchange-wall-street.html",
   "series": "Image story"
@@ -4208,7 +4208,7 @@
  },
  {
   "file": "new-crypto-wen-1.jpeg",
-  "alt": "Wen kitty",
+  "alt": "Wen sits in the round engine opening of an old spaceship in a desert, other rusty ships behind him",
   "note": "Did you know? Herodotus wrote that families shaved their eyebrows when a house cat died. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/new-crypto-wen-1.html",
   "series": "Image story"
@@ -4229,7 +4229,7 @@
  },
  {
   "file": "new-listiongs-2025.jpeg",
-  "alt": "Bright Wen legend with WNS",
+  "alt": "A banner about alt season: a post with a long list of exchanges, two Wens seen from behind, coloured fog, Wen with a thumb up",
   "note": "Did you know? A Syndicate newsletter reported that WEN acquired the @TweetsOfCats account. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/new-listiongs-2025.html",
   "series": "Image story"
@@ -4250,14 +4250,14 @@
  },
  {
   "file": "new-year-2-turbo-3.jpeg",
-  "alt": "Cozy Wen moon",
+  "alt": "A winter poster with Wen in violet wool, a turtle-like figure in a green suit and the orange dog; fir branches, the words Magic believe",
   "note": "Did you know? WEN launched in January 2024, a few days before Jupiter's own JUP airdrop. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/new-year-2-turbo-3.html",
   "series": "Image story"
  },
  {
   "file": "new-year-mog.jpeg",
-  "alt": "Stellar Wen whiskers",
+  "alt": "The winter poster with the orange dog in pink wool, Wen in a violet knitted suit and a yellow dog; flags, fir branches, Magic believe",
   "note": "Did you know? The claim window lasted three days; unclaimed WEN was then burned. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/new-year-mog.html",
   "series": "Image story"
@@ -4271,49 +4271,49 @@
  },
  {
   "file": "news-16-ocober-cryptoworld-2025.jpeg",
-  "alt": "Cosmic Wen spirit for builders",
+  "alt": "A banner Wen x Elevate Pictures, meet the team, tune in: a large Wen in a beam of blue light, a small one in front, a flag and a coin",
   "note": "Did you know? PayPay, with around 70 million users, took a 40% stake in a Japanese crypto exchange in October 2025.",
   "link": "image-story/news-16-ocober-cryptoworld-2025.html",
   "series": "Image story"
  },
  {
   "file": "news-3.jpeg",
-  "alt": "Cheerful Wen coin",
+  "alt": "A card on sparkling pink: a text on a tax notice with links, a stone cat, a gold coin, an owl and a black emblem, Wen below",
   "note": "Did you know? Chainlink verifies the order; zerohash handles compliance; XSwap supplies liquidity. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/news-3.html",
   "series": "Image story"
  },
  {
   "file": "news-cryptocurrency-wen-crypto.jpeg",
-  "alt": "Wen legend",
+  "alt": "A collage of banners from October 2025, a man in a video frame, a chart, and the slanted line that there is a lot more exciting news",
   "note": "Did you know? Descendants of a cat given to the writer, still cared for today. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/news-cryptocurrency-wen-crypto.html",
   "series": "Image story"
  },
  {
   "file": "night-racing-crypto-cat-wen-solana-memecoin-1.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Wen in his spacesuit between a red and a white racing car on a night street, four children with helmets behind him, neon signs",
   "note": "Did you know? The clients are generated from the programs' IDLs with Kinobi, so they stay in sync with the code.",
   "link": "image-story/night-racing-crypto-cat-wen-solana-memecoin-1.html",
   "series": "Image story"
  },
  {
   "file": "night-racing-crypto-cat-wen-solana-memecoin-2.jpeg",
-  "alt": "Bright Wen business",
+  "alt": "The street race scene a little wider: Wen in the centre, red and white racing cars, four helmeted children, signs to the sky",
   "note": "Did you know? Cats kept mice and snakes away from grain stores — the start of a 4,000-year friendship.",
   "link": "image-story/night-racing-crypto-cat-wen-solana-memecoin-2.html",
   "series": "Image story"
  },
  {
   "file": "night-racing-crypto-cat-wen-solana-memecoin-3.jpeg",
-  "alt": "Playful Wen future",
+  "alt": "Wen looks up between a grey and a red sports car under a starry night sky, signs in many languages",
   "note": "Did you know? Receipts, royalties, B2B invoices, a payments bridge, a simulator and a devnet run. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/night-racing-crypto-cat-wen-solana-memecoin-3.html",
   "series": "Image story"
  },
  {
   "file": "night-racing-crypto-cat-wen-solana-memecoin-4.jpeg",
-  "alt": "Smart Wen meme on Solana",
+  "alt": "Wen stands between two orange and white racing cars on a neon street, arms open, looking into the camera",
   "note": "Did you know? @wenwencoin is the official account for Wen updates. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/night-racing-crypto-cat-wen-solana-memecoin-4.html",
   "series": "Image story"
@@ -4327,7 +4327,7 @@
  },
  {
   "file": "phantom-coin-ovols.jpeg",
-  "alt": "Smart Wen treasure",
+  "alt": "A narrow dark strip with the logos of supporters of Wen: wallets, markets and infrastructure companies on Solana",
   "note": "Did you know? Phantom reported about 8,000 requests per second at the WEN peak and used the lessons for the JUP airdrop.",
   "link": "image-story/phantom-coin-ovols.html",
   "series": "Image story"
@@ -4341,21 +4341,21 @@
  },
  {
   "file": "planet-record.jpeg",
-  "alt": "Cosmic Wen future",
+  "alt": "A collage: a golden robot, a purple panel on Elevate Pictures, white boxes of memecoins, a small Wen with a purple light and a stone cat",
   "note": "Did you know? WEN launched on January 26, 2024; any record dated earlier is an error. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/planet-record.html",
   "series": "Image story"
  },
  {
   "file": "pokemon-wen-2026-back-future-1997-2.jpeg",
-  "alt": "Cozy Wen spirit",
+  "alt": "A loud poster: Wen falls through a crowd of yellow cartoon creatures with caps, a green frog and orange dragons, flames above",
   "note": "Did you know? Reports describe the SEC's March 2026 taxonomy placing SOL among digital commodities. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/pokemon-wen-2026-back-future-1997-2.html",
   "series": "Image story"
  },
  {
   "file": "pokemon-wen-2026-back-future-1997.jpeg",
-  "alt": "Rising Wen vibes with WNS",
+  "alt": "The same crowd in a calmer version: Wen in violet wool in the middle, yellow creatures with red caps and a green frog around him",
   "note": "Did you know? Jupiter's community members call themselves Catdets. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/pokemon-wen-2026-back-future-1997.html",
   "series": "Image story"
@@ -4383,14 +4383,14 @@
  },
  {
   "file": "reddit-crypto-about-wen.jpeg",
-  "alt": "Wen cat in orbit",
+  "alt": "A page of the Wen community on Reddit: a mission statement, a post about the new official site and a dark quote card",
   "note": "Did you know? Each WEN token is a fractional share of the poem NFT \"A Love Letter to Wen Bros\". A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/reddit-crypto-about-wen.html",
   "series": "Image story"
  },
  {
   "file": "reddit-use-for-wen.jpeg",
-  "alt": "Stellar Wen mood on Solana",
+  "alt": "A Reddit thread about wenSOL with a dark card of perks, a green frame around the goal of reducing the supply",
   "note": "Did you know? The open folders are culture: share freely, credit the community, keep prices out. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/reddit-use-for-wen.html",
   "series": "Image story"
@@ -4411,28 +4411,28 @@
  },
  {
   "file": "review-wen-coin-w-crypto-analog-btc.jpeg",
-  "alt": "Bright Wen coin",
+  "alt": "Three posts of a community page: plush cats as merchandise, partners that support WNS, and the state of version 0.3.2-alpha",
   "note": "Did you know? wen_royalty_distribution enforces royalty payouts for WNS assets through a transfer hook.",
   "link": "image-story/review-wen-coin-w-crypto-analog-btc.html",
   "series": "Image story"
  },
  {
   "file": "roadmap-wen-cat-wiki.jpeg",
-  "alt": "Lucky Wen treasure",
+  "alt": "The ecosystem map of Wen on IQ.wiki: a pink centre with branches to Jupiter, Solana and WNS, an information panel on the right",
   "note": "Did you know? IQ.Wiki introduced Ecosystem Map, a non-commercial relationship graph, starting with the Wen page.",
   "link": "image-story/roadmap-wen-cat-wiki.html",
   "series": "Image story"
  },
  {
   "file": "roadmap-wen-cat.jpeg",
-  "alt": "Rising Wen moon",
+  "alt": "A circular relationship map: Wen in the centre, coloured bubbles for people, chains and related tokens around him like a clock",
   "note": "Did you know? A burial at Shillourokambos, Cyprus, is among the earliest signs of cats living with people.",
   "link": "image-story/roadmap-wen-cat.html",
   "series": "Image story"
  },
  {
   "file": "satoshi-bts-yakovenko-jupiter-wen-crypto-meow.jpeg",
-  "alt": "Wen crew with WNS",
+  "alt": "A turquoise poster with a hooded coin holder, the Solana sign, a gold Wen coin and the half disc of an Egyptian eye",
   "note": "Did you know? Jupiter was founded by the pseudonymous Meow — the same person who wrote the Wen poem.",
   "link": "image-story/satoshi-bts-yakovenko-jupiter-wen-crypto-meow.html",
   "series": "Image story"
@@ -4460,7 +4460,7 @@
  },
  {
   "file": "sol-bsol-wen-bonk.jpeg",
-  "alt": "Bold Wen meme on Solana",
+  "alt": "A poster History crypto market of October 30, 2025: a notebook page with the New York Stock Exchange, Wen, the orange dog and a flag",
   "note": "Did you know? Devnet coins have no value. Anyone offering to sell them is a scammer. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/sol-bsol-wen-bonk.html",
   "series": "Image story"
@@ -4474,14 +4474,14 @@
  },
  {
   "file": "solana-memecoin-crypto-cat-wen.jpeg",
-  "alt": "Wen spirit",
+  "alt": "Rain at a forest bus stop: Wen with a red umbrella, a striped cat next to him and a huge grey creature",
   "note": "Did you know? Check the mint authority on an explorer: if it is revoked, the supply can never grow. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/solana-memecoin-crypto-cat-wen.html",
   "series": "Image story"
  },
  {
   "file": "solana-rap.jpeg",
-  "alt": "Electric Wen energy with WNS",
+  "alt": "An October 2025 poster in pink and violet: Solana, BSOL, Wen and a dog in a suit, arrows and a yellow sign",
   "note": "Did you know? One token per real share, held with a regulated custodian. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/solana-rap.html",
   "series": "Image story"
@@ -4495,7 +4495,7 @@
  },
  {
   "file": "solana-seeker-wen.jpeg",
-  "alt": "Happy Wen paws",
+  "alt": "A real cat in profile sends a turquoise beam from its eyes, a small Wen flies in it; the words believe wen, one more time",
   "note": "Did you know? Shipping went to customers in more than 50 countries. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/solana-seeker-wen.html",
   "series": "Image story"
@@ -4509,42 +4509,42 @@
  },
  {
   "file": "solana-western.jpeg",
-  "alt": "Happy Wen energy",
+  "alt": "The October 2025 poster without arrows: Wen and a dog in a suit laugh before a stock exchange facade and a car, a yellow money transfer sign",
   "note": "Did you know? USDPT is issued by Anchorage Digital Bank, a federally chartered crypto bank. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/solana-western.html",
   "series": "Image story"
  },
  {
   "file": "solana.jpeg",
-  "alt": "Smart Wen moon for builders",
+  "alt": "A poster It’s starting, new world, of October 30, 2025: a laptop with the exchange balcony, Wen and the orange dog with flags of several countries",
   "note": "Did you know? Holders of the Solana Saga phone's Genesis token were among the eligible wallets. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/solana.html",
   "series": "Image story"
  },
  {
   "file": "spl-wns-rwa-token-2022-1.jpeg",
-  "alt": "Smart Wen spirit",
+  "alt": "A dark page of the Almanac headed SPL, Token-2022, WNS, WEN, RWA: an almanac of one idea in motion",
   "note": "Did you know? Token-2022 adds extensions through a TLV structure at the mint or account level. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/spl-wns-rwa-token-2022-1.html",
   "series": "Image story"
  },
  {
   "file": "spl-wns-rwa-token-2022-2.jpeg",
-  "alt": "Smart Wen spark",
+  "alt": "A dark overview titled Solana with boxes for SPL Token, Token-2022, WNS, WEN and RWA, and a wenSOL card at the bottom",
   "note": "Did you know? The Transfer Hook calls a program on every transfer, so royalties travel with the token.",
   "link": "image-story/spl-wns-rwa-token-2022-2.html",
   "series": "Image story"
  },
  {
   "file": "spl-wns-rwa-token-2022-3.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "A dark course page: boxes with arrows from SPL Token to Token-2022, WNS and WEN, a sketch of RWA and short notes",
   "note": "Did you know? WNS is the Wen New Standard, an open NFT standard for Solana. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/spl-wns-rwa-token-2022-3.html",
   "series": "Image story"
  },
  {
   "file": "spl-wns-rwa-token-2022-4.jpeg",
-  "alt": "Stellar Wen cat",
+  "alt": "The dark sources page of the almanac SPL, Token-2022, WNS and WEN: links in two columns, grouped by kind",
   "note": "Did you know? WNS is a light layer on Solana's Token-2022, also called Token Extensions. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/spl-wns-rwa-token-2022-4.html",
   "series": "Image story"
@@ -4572,14 +4572,14 @@
  },
  {
   "file": "talk-about-wen-crypto.jpeg",
-  "alt": "Playful Wen kitty",
+  "alt": "A Reddit post that asks why the ticker is WEN: a dark picture full of slips with search results, each with the word wen and a number",
   "note": "Did you know? \"Wen\" is a playful misspelling of \"when\". \"Wen moon?\" asks when a coin's price will take off, a phrase born in the crypto community around 2017.",
   "link": "image-story/talk-about-wen-crypto.html",
   "series": "Image story"
  },
  {
   "file": "testing-jup-wen-solana.jpeg",
-  "alt": "Wen future",
+  "alt": "A dark map of requests by country from the Phantom wallet, violet dots over the continents, a list led by the United States",
   "note": "Did you know? Permanent Delegate is used by regulated issuers, for example to follow court orders. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/testing-jup-wen-solana.html",
   "series": "Image story"
@@ -4593,7 +4593,7 @@
  },
  {
   "file": "the-x-saying-users-about-wen-bonk-crypto-1.jpeg",
-  "alt": "Electric Wen spark",
+  "alt": "A collage about the Wen x Bonk drop: posts, a glowing sphere, boxes with top meme coin labels and Wen with a thumb up",
   "note": "Did you know? Wen and BONK are the Solana \"cat and dog\" duo; both grew from community airdrops. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/the-x-saying-users-about-wen-bonk-crypto-1.html",
   "series": "Image story"
@@ -4607,7 +4607,7 @@
  },
  {
   "file": "toly-sol-wen-crypto.jpeg",
-  "alt": "Playful Wen energy",
+  "alt": "A deep blue poster on the Jupiter event at Breakpoint 2025 in Abu Dhabi, a photo of two people, a small Wen on a green and red sphere",
   "note": "Did you know? The Wen validator attracted close to 100,000 SOL in delegated stake. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/toly-sol-wen-crypto.html",
   "series": "Image story"
@@ -4670,7 +4670,7 @@
  },
  {
   "file": "w-coin-cat-memes.jpeg",
-  "alt": "Rising Wen paws",
+  "alt": "A bronze coin with the face of Wen lies on a dark ornamental metal plate, black sand around it",
   "note": "Did you know? Bitso Onchain organized it; teams included WEN, MOG, Pudgy Penguins and others. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/w-coin-cat-memes.html",
   "series": "Image story"
@@ -4684,7 +4684,7 @@
  },
  {
   "file": "w-coin-wen-bonk-jupiter-1-why.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "A long collage: two film posters with Wen under a red storm beside a blog page about the market in November 2025",
   "note": "Did you know? Many crews believed a cat on board meant a safe voyage. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/w-coin-wen-bonk-jupiter-1-why.html",
   "series": "Image story"
@@ -4705,14 +4705,14 @@
  },
  {
   "file": "w-coin-wen-bonk-jupiter-first-coin.jpeg",
-  "alt": "Wen orbit in orbit",
+  "alt": "The same red poster with the end of the blog page: Wen with a raised arm and light in his paw, a stone cat at the bottom right",
   "note": "Did you know? Thanks to lessons from WEN, Phantom handled about 90,000 RPS during the JUP airdrop with far fewer errors.",
   "link": "image-story/w-coin-wen-bonk-jupiter-first-coin.html",
   "series": "Image story"
  },
  {
   "file": "w-coin-wen-bonk-jupiter-history.jpeg",
-  "alt": "Playful Wen mood",
+  "alt": "A dark red film poster: Wen sends two beams of blue light from his eyes, a storm beast above, children behind him, the title WEN",
   "note": "Did you know? Ethereum launched on July 30, 2015 and brought smart contracts — programmable money. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/w-coin-wen-bonk-jupiter-history.html",
   "series": "Image story"
@@ -4754,14 +4754,14 @@
  },
  {
   "file": "w-reddit-crypto.jpeg",
-  "alt": "Wen meme",
+  "alt": "A Reddit post Did you know with a meme: Wen wears pixel sunglasses and taps his forehead, the caption says That’s Wen Brain",
   "note": "Did you know? 温 (wēn) means warm or mild; 问 is to ask, 文 is writing, 闻 is to hear. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/w-reddit-crypto.html",
   "series": "Image story"
  },
  {
   "file": "wall-street.jpeg",
-  "alt": "Happy Wen cat",
+  "alt": "A photo collage at the New York Stock Exchange: people in suits below a BSOL sign, Wen and the orange dog above them",
   "note": "Did you know? Keeping the granary safe was keeping the family safe. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wall-street.html",
   "series": "Image story"
@@ -4775,7 +4775,7 @@
  },
  {
   "file": "web-crypto-today.jpeg",
-  "alt": "Wen meme",
+  "alt": "A yellow and turquoise poster Wen crypto when starting, of October 2, 2025, with a rocket, a coin and a block of news text",
   "note": "Did you know? A seed phrase is the key to everything in a wallet. No real team, support or event ever needs it.",
   "link": "image-story/web-crypto-today.html",
   "series": "Image story"
@@ -4796,7 +4796,7 @@
  },
  {
   "file": "wen-5.jpeg",
-  "alt": "Wen future",
+  "alt": "Wen looks up at a flying saucer over a stormy turquoise landscape, a beam of glowing orange light falls from the ship",
   "note": "Did you know? The library is open source under the Apache License 2.0. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-5.html",
   "series": "Image story"
@@ -4810,14 +4810,14 @@
  },
  {
   "file": "wen-about-crypto.jpeg",
-  "alt": "Rising Wen kitty",
+  "alt": "A Reddit thread with a dark quote card, that moment when you realize Wen is working towards something larger, and a crowd of toys around Wen",
   "note": "Did you know? 温 (wēn) means warm or mild. Other \"wen\" characters mean to ask (问) and culture or writing (文).",
   "link": "image-story/wen-about-crypto.html",
   "series": "Image story"
  },
  {
   "file": "wen-about-reddit-page.jpeg",
-  "alt": "Fearless Wen business",
+  "alt": "A Reddit page with a silver sports car, a question about other coins and a warning to beware of scams",
   "note": "Did you know? Per Meow's thread: 1% to LFG Launchpad, 0.75% to the future Jupiter DAO and 0.25% to the team.",
   "link": "image-story/wen-about-reddit-page.html",
   "series": "Image story"
@@ -4922,7 +4922,7 @@
  },
  {
   "file": "wen-anime-girl-choose-40alexwoogo-40olegt39484998-wen-cartoon-winner-crypto-coin70.jpeg",
-  "alt": "Brave Wen legend",
+  "alt": "An anime girl with dark hair smiles in a white shirt with the word WEN, above the roofs of a seaside town in summer",
   "note": "Did you know? Gwen is the feminine of gwyn — white, fair, blessed, holy. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-anime-girl-choose-40alexwoogo-40olegt39484998-wen-cartoon-winner-crypto-coin70.html",
   "series": "Image story"
@@ -4999,7 +4999,7 @@
  },
  {
   "file": "wen-bonk-2025-partners.jpeg",
-  "alt": "Stellar Wen treasure",
+  "alt": "A post about the Wen x Bonk plush whose proceeds go to charity, beside a gold coin in the dark",
   "note": "Did you know? Wen announced that 100% of the proceeds would go to charity with Buddies for Paws. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-bonk-2025-partners.html",
   "series": "Image story"
@@ -5027,21 +5027,21 @@
  },
  {
   "file": "wen-bonk-football-sport-games.jpeg",
-  "alt": "Bold Wen energy",
+  "alt": "A lilac poster for Copa de los Memes: a long box printed with charts, a flag, two footballs and a red ball",
   "note": "Did you know? No real event, airdrop or team page ever needs your seed phrase or private key. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-bonk-football-sport-games.html",
   "series": "Image story"
  },
  {
   "file": "wen-bonk-football-wen-winner.jpeg",
-  "alt": "Wen vibes in orbit",
+  "alt": "A green poster with cards on the format, the event details and the organiser of the Copa de los Memes, two footballs beside them",
   "note": "Did you know? On November 19, 2025, eight memecoin communities, WEN among them, played a single-elimination five-a-side football tournament.",
   "link": "image-story/wen-bonk-football-wen-winner.html",
   "series": "Image story"
  },
  {
   "file": "wen-bonk-nov-25.jpeg",
-  "alt": "Cheerful Wen spirit",
+  "alt": "A black poster with Wen and the orange dog under a flag, gold coins with the cat face flying in from the right",
   "note": "Did you know? Devcon 2024 was in Bangkok; Devconnect 2025 moved to Buenos Aires, hence the mix-up. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-bonk-nov-25.html",
   "series": "Image story"
@@ -5055,21 +5055,21 @@
  },
  {
   "file": "wen-cat-anime-crypto.jpeg",
-  "alt": "Bold Wen paws",
+  "alt": "Wen laughs and waves at a train window, a white high-speed train and green fields outside under a bright sky",
   "note": "Did you know? From Lewis Carroll's Alice's Adventures in Wonderland, 1865. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-cat-anime-crypto.html",
   "series": "Image story"
  },
  {
   "file": "wen-cat-crypto-egypt.jpeg",
-  "alt": "Wen kitty with WNS",
+  "alt": "A banner What is Wen cat: a golden Eye of Horus on dark hieroglyphs, a post, Wen below and a coin in a beam of light",
   "note": "Did you know? Bastet, often shown as a cat or cat-headed woman, protected homes and families. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-cat-crypto-egypt.html",
   "series": "Image story"
  },
  {
   "file": "wen-cat.jpeg",
-  "alt": "Wen energy with WNS",
+  "alt": "Wen flies with glowing eyes below a dark flying saucer that breaks apart over fire, wires and stones in turquoise air",
   "note": "Did you know? He has held it since 2011. A Wen Media photo with one checked fact from the Wen almanac and a link to read more. Wen Wen Wen",
   "link": "image-story/wen-cat.html",
   "series": "Image story"
@@ -5090,7 +5090,7 @@
  },
  {
   "file": "wen-coin-1.jpeg",
-  "alt": "Cozy Wen vibes on Solana",
+  "alt": "A stand of a trade fair floats in space: a white room with the word wen, two Wens on the wall, red planets behind it, the year 2025",
   "note": "Did you know? CoinDesk reported a burn of 27% of supply. Other texts say 300 billion; the trust chain shows both figures.",
   "link": "image-story/wen-coin-1.html",
   "series": "Image story"
@@ -5104,7 +5104,7 @@
  },
  {
   "file": "wen-coin-2027-mrfius-alexwoogo-pinterest-1-crypto-2.jpeg",
-  "alt": "Cosmic Wen moon",
+  "alt": "A large Wen in a spacesuit sits on a grey moon beside a small orange and white cat with a collar, planets behind them",
   "note": "Did you know? With Required Memo enabled, Token-2022 rejects a transfer that has no memo right before it.",
   "link": "image-story/wen-coin-2027-mrfius-alexwoogo-pinterest-1-crypto-2.html",
   "series": "Image story"
@@ -5118,7 +5118,7 @@
  },
  {
   "file": "wen-coin-best-crypto-2025-meme.jpeg",
-  "alt": "Wen business",
+  "alt": "Wen in heavy space armour flies between asteroids, red jets under him, a planet and a small ship above",
   "note": "Did you know? GENIUS passed the Senate on June 17 and the House on July 17, 2025, and was signed the next day.",
   "link": "image-story/wen-coin-best-crypto-2025-meme.html",
   "series": "Image story"
@@ -5132,28 +5132,28 @@
  },
  {
   "file": "wen-coin-best-crypto-world.jpeg",
-  "alt": "Brave Wen legend",
+  "alt": "Wen in a patched spacesuit stands beside a round robot on sand, an old spaceship and small figures behind him",
   "note": "Did you know? Wen partnered with Elevate Media to build an IP story world across animation, comics and products, announced in June 2025.",
   "link": "image-story/wen-coin-best-crypto-world.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-big.jpeg",
-  "alt": "Wen builder on Solana",
+  "alt": "Wen in his spacesuit stands in front of a black limousine on a city street between groups of people in suits",
   "note": "Did you know? Dave Minogue and Adventurverse bring the character to life in art and animation. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-big.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-crypto-token-1.jpeg",
-  "alt": "Bold Wen whiskers",
+  "alt": "A gold coin with Wen’s face stands upright on a wooden table, another coin under it, warm lights blurred behind",
   "note": "Did you know? The poem NFT was split into 1 trillion fungible WEN tokens. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-coin-crypto-token-1.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-crypto-token.jpeg",
-  "alt": "Wen moon",
+  "alt": "The gold Wen coin on its edge once more, in a slightly wider frame with a wooden table and evening lights",
   "note": "Did you know? WEN was the first project on Jupiter's LFG (Launch, Farm, Grow) Launchpad. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-crypto-token.html",
   "series": "Image story"
@@ -5174,14 +5174,14 @@
  },
  {
   "file": "wen-coin-new-gold-unifined0market.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Two overlapping cards of the Giant Unified Market Initiative, a map of token logos in black, and Wen who holds on to the corner",
   "note": "Did you know? Like all community material it can be used, copied and adapted freely. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-new-gold-unifined0market.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-one-usdt.jpeg",
-  "alt": "Wen paws",
+  "alt": "A furry white cat in a spacesuit waves a paw, behind him a dimmed news page on a partnership and a yellow winged badge",
   "note": "Did you know? Every article links to its own section of the sources page for open checking. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-one-usdt.html",
   "series": "Image story"
@@ -5209,14 +5209,14 @@
  },
  {
   "file": "wen-coin-screen-2025.jpeg",
-  "alt": "Fearless Wen energy",
+  "alt": "A small Wen walks down the middle of a long avenue at dusk, a skyscraper glows at the end, orange cars at the kerb",
   "note": "Did you know? One person can own many wallets, and airdrops create holders who never chose to hold. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-screen-2025.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-style-0.jpeg",
-  "alt": "Stellar Wen spark",
+  "alt": "A shiny gold Wen coin on white, a large cat face in relief with a W on the forehead and the words Wen coin around the rim",
   "note": "Did you know? Name, symbol and link live inside the token — a receipt or certificate that explains itself.",
   "link": "image-story/wen-coin-style-0.html",
   "series": "Image story"
@@ -5328,14 +5328,14 @@
  },
  {
   "file": "wen-coin-style-2024-2025.jpeg",
-  "alt": "Wen mood",
+  "alt": "The gold Wen coin on its edge in warm light, a little closer, on a second coin that lies on the table",
   "note": "Did you know? The allocation was 70% airdrop, 20% liquidity pool and 10% treasury. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-style-2024-2025.html",
   "series": "Image story"
  },
  {
   "file": "wen-coin-video-1.jpeg",
-  "alt": "Wen treasure on Solana",
+  "alt": "A frame of a short video: Wen in his spacesuit under a space station, green sky, the subtitle and passionate community",
   "note": "Did you know? The programs are built with the Anchor framework: yarn install, then anchor build. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-coin-video-1.html",
   "series": "Image story"
@@ -5356,14 +5356,14 @@
  },
  {
   "file": "wen-contract-id-search-official.jpeg",
-  "alt": "Sunny Wen energy",
+  "alt": "A start page of a search engine, white and empty, with the word wen and the cat’s head at the top left and a winking Wen below",
   "note": "Did you know? The WEN mint is WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk. Always verify it before use.",
   "link": "image-story/wen-contract-id-search-official.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-08-october-25.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "A laptop with a price chart on a grey shelf between vases, a small Wen with a flag on top, a round Wen badge in front",
   "note": "Did you know? Wen and Elevate Pictures met the community in an X Space on October 16, 2025. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-08-october-25.html",
   "series": "Image story"
@@ -5377,35 +5377,35 @@
  },
  {
   "file": "wen-crypto-2024-2025.jpeg",
-  "alt": "Bright Wen spark",
+  "alt": "A collage on a cabin background: a dark Wen helmet with the words wen crypto and two blog columns about the poem and its pieces",
   "note": "Did you know? USDC led with 974 programs; WEN was eighth with 345, beside JitoSOL, PYTH and mSOL. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-2024-2025.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-2025-memecoin.jpeg",
-  "alt": "Wen treasure",
+  "alt": "A tall banner in violet: a seal of the U.S. securities regulator, a seal with a Bitcoin sign, a post by Wen, an owl and a stone cat",
   "note": "Did you know? Shift4 converts card money, zerohash handles compliance, Chainlink verifies the order.",
   "link": "image-story/wen-crypto-2025-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-5.jpeg",
-  "alt": "Wen moon for builders",
+  "alt": "A black poster: Wen in his spacesuit before white triangles made of smaller triangles, the line when reality turned out to be different, with Ovols NFT",
   "note": "Did you know? The largest liquidation weekend in crypto history — a lesson about borrowed money. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-5.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-about-nft.jpeg",
-  "alt": "Wen spark",
+  "alt": "A profile card with a turquoise banner Rhetor, a pixel portrait and a violet label that announces a talk about Wen",
   "note": "Did you know? Minting on WNS costs around 0.01 SOL, much of it recoverable as rent. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-about-nft.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-alien-ship.jpeg",
-  "alt": "Cheerful Wen business",
+  "alt": "Wen in a spacesuit marked wen stands on a dusty square between vehicles and soldiers in white armour",
   "note": "Did you know? Each program has autogenerated JavaScript and Rust clients. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-alien-ship.html",
   "series": "Image story"
@@ -5454,7 +5454,7 @@
  },
  {
   "file": "wen-crypto-bonk.jpeg",
-  "alt": "Cozy Wen builder",
+  "alt": "A banner Wen crypto and Bonk: a cat and a dog share one thread of spaghetti at night, posts and small pictures on the right",
   "note": "Did you know? 10% went to the WEN treasury for liquidity, culture and moving WNS forward. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-bonk.html",
   "series": "Image story"
@@ -5475,14 +5475,14 @@
  },
  {
   "file": "wen-crypto-cat-travel-japan-train.jpeg",
-  "alt": "Bold Wen vibes",
+  "alt": "A child in a white spacesuit with a red backpack stands at a train window with a small cat, a high-speed train passes outside",
   "note": "Did you know? The visitors she drew are credited with helping to save the railway line. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-cat-travel-japan-train.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-catlumpur-2026.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Three small Wens, two light and one black, sing with raised arms in front of pink fireworks on a neon street at night",
   "note": "Did you know? The Planetary Call is Jupiter's recurring community series; Meow returned on Planetary Call #60.",
   "link": "image-story/wen-crypto-catlumpur-2026.html",
   "series": "Image story"
@@ -5510,14 +5510,14 @@
  },
  {
   "file": "wen-crypto-coin-meme-solana-best-4.jpeg",
-  "alt": "Stellar Wen mood",
+  "alt": "A winter poster: a huge laughing Wen with helmet, fir branches with golden balls, flags and pink fireworks; the words Magic believe",
   "note": "Did you know? BSOL debuted on the NYSE in October 2025 as the first U.S. spot Solana staking ETF. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-coin-meme-solana-best-4.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-coin-meme-solana-best-5.jpeg",
-  "alt": "Rising Wen spirit",
+  "alt": "The winter poster by night: Wen with one ear forward under a big screen between racing cars, fir branches and flags on the left",
   "note": "Did you know? Close to JitoSOL, PYTH and mSOL; USDC led with 974. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-coin-meme-solana-best-5.html",
   "series": "Image story"
@@ -5538,28 +5538,28 @@
  },
  {
   "file": "wen-crypto-compare-history-1.jpeg",
-  "alt": "Cosmic Wen moon",
+  "alt": "A violet poster with a table of crypto eras from 2009 to 2015, Wen in a real spacesuit and a rocket on a price chart below",
   "note": "Did you know? The Wayback Machine keeps copies of pages that may later vanish. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-compare-history-1.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-compare-history-2.jpeg",
-  "alt": "Stellar Wen spark",
+  "alt": "A violet poster with the crypto eras from 2017 to 2022, columns for innovation and for the tie to WEN, a rocket at the edge",
   "note": "Did you know? \"Wen moon?\" and \"wen lambo?\" — impatient questions that gave a cat coin its name. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-compare-history-2.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-compare-history-3.jpeg",
-  "alt": "Wen crew",
+  "alt": "A violet poster with the crypto eras 2022 to 2024, the row on the WEN launch at the end, Wen in a dusty spacesuit and a rocket",
   "note": "Did you know? A mike-neko on board was thought to bring a safe voyage. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-compare-history-3.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-compare-history-4.jpeg",
-  "alt": "Active Wen meme",
+  "alt": "A violet poster with the narrow columns of the year 2025 in a crypto timeline, a small Wen with a stone cat, a cat in a dusty suit and a rocket",
   "note": "Did you know? One simple, joyful internet image: a dog in a pink knitted hat. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-compare-history-4.html",
   "series": "Image story"
@@ -5580,7 +5580,7 @@
  },
  {
   "file": "wen-crypto-conferece-about-best-meme.jpeg",
-  "alt": "Wen whiskers in orbit",
+  "alt": "A profile card of a producer with a blue banner, a round portrait and a violet label that announces a talk about Wen",
   "note": "Did you know? WEN absorbed the first wave of chaos just days before the JUP rollout. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-conferece-about-best-meme.html",
   "series": "Image story"
@@ -5650,28 +5650,28 @@
  },
  {
   "file": "wen-crypto-luxury-solana-memecoin.jpeg",
-  "alt": "Shiny Wen future with WNS",
+  "alt": "Wen stands on a paved drive in front of a villa with columns and a black limousine, trees and summer light",
   "note": "Did you know? Bitcoin finality is probabilistic; about six confirmations, roughly an hour, is the usual rule.",
   "link": "image-story/wen-crypto-luxury-solana-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-luxury-style-lambo-memecoin.jpeg",
-  "alt": "Active Wen builder",
+  "alt": "Wen with soft light around him stands before a grey villa with a great door, a black car parked beside him",
   "note": "Did you know? Verified, primary source, reported, opinion, unverified, figures differ. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-luxury-style-lambo-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-luxury-style-life-memecoin.jpeg",
-  "alt": "Happy Wen legend",
+  "alt": "Wen holds a paw to his helmet as in a greeting, behind him a light villa with balconies and a black limousine",
   "note": "Did you know? In the 1820s — a city grown swollen; a reminder that growth should serve people. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-luxury-style-life-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-luxury-style-life-solana-wallet.jpeg",
-  "alt": "Wen vibes",
+  "alt": "Wen in the sun before a stone villa with a pointed gable, a black limousine on the left, garden and trees behind",
   "note": "Did you know? Each xStock is backed by a real share held with a regulated custodian. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-luxury-style-life-solana-wallet.html",
   "series": "Image story"
@@ -5706,14 +5706,14 @@
  },
  {
   "file": "wen-crypto-memecoin-nyc.jpeg",
-  "alt": "Cosmic Wen energy",
+  "alt": "Wen with a red striped scarf and open mouth in a snowy street with coloured lights and Christmas trees",
   "note": "Did you know? Their classic order is still called the King Wen sequence. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-memecoin-nyc.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-catlumpur-2026.jpeg",
-  "alt": "Bright Wen future on Solana",
+  "alt": "Wen spreads his arms under red and turquoise fireworks, children and adults look up around him in the dark",
   "note": "Did you know? CatLumpurr ran from January 30 to February 1, 2026, with an unconference format where attendees shaped the sessions. A Wen",
   "link": "image-story/wen-crypto-memecoin-solana-catlumpur-2026.html",
   "series": "Image story"
@@ -5734,7 +5734,7 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-girl.jpeg",
-  "alt": "Shiny Wen spark",
+  "alt": "Wen waves between racing cars on a night street, a blonde and a pink-haired young woman beside him, neon signs",
   "note": "Did you know? Every swap, pool or game has a program ID; counting programs that use a token shows how widely it is built in.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-girl.html",
   "series": "Image story"
@@ -5755,42 +5755,42 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-japanese.jpeg",
-  "alt": "Cosmic Wen mood",
+  "alt": "Wen stands beside a turquoise sports car in a street full of upright signs under a blue sky with white clouds",
   "note": "Did you know? Unclaimed WEN was burned after the claim window — a real supply cut, not just a promise.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-japanese.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-jupiter-mobile.jpeg",
-  "alt": "Playful Wen moon",
+  "alt": "Wen with large white wings floats through swirling dark blue space clouds in the manner of an oil painting",
   "note": "Did you know? Jupiter finds the best token swaps across Solana and has grown into a broad DeFi platform.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-jupiter-mobile.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-lambo-meme.jpeg",
-  "alt": "Shiny Wen spirit",
+  "alt": "Wen between a red and a white racing car at night, six children with helmets behind him, neon signs under a dark sky",
   "note": "Did you know? The KRW fund pilot follows the structure of BlackRock's BUIDL, the largest tokenized treasury fund.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-lambo-meme.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-live-happy.jpeg",
-  "alt": "Wen coin",
+  "alt": "Wen in front of turquoise and red fireworks in a lane of lanterns, girls with pink and blue hair around him",
   "note": "Did you know? WEN is a Solana token, launched on Jupiter, the leading Solana DEX aggregator. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-live-happy.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-bonk.jpeg",
-  "alt": "Bold Wen orbit",
+  "alt": "Wen sits on a snowy old street and laughs, bare trees, red awnings and tall buildings blurred behind him",
   "note": "Did you know? The poem was minted as an NFT and fractionalized into one trillion tokens. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-bonk.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-catlumpur.jpeg",
-  "alt": "Cozy Wen builder",
+  "alt": "Wen waves in a sunny street of a big city, a tall broadcasting tower between glass buildings behind him",
   "note": "Did you know? In his launch thread Meow joked that the NFT standard did not need adoption because \"we are gonna break this NFT into a trillion pieces anyway\".",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-catlumpur.html",
   "series": "Image story"
@@ -5804,7 +5804,7 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-happy.jpeg",
-  "alt": "Brave Wen business",
+  "alt": "Wen lifts both paws and laughs under pink and turquoise fireworks between bright advertising screens",
   "note": "Did you know? Model 4 of the Lab builds a payment bridge on the open Solana Pay standard. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-happy.html",
   "series": "Image story"
@@ -5832,35 +5832,35 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-jup.jpeg",
-  "alt": "Cozy Wen kitty",
+  "alt": "Wen laughs and waves in front of a huge white and turquoise banded planet, small stars around",
   "note": "Did you know? The Jupiter Group published it as \"Meow is Back on the Planetary Call #60\". A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-jup.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-jupiter-mobile.jpeg",
-  "alt": "Wen business",
+  "alt": "Wen in a dark spacesuit stretches a paw up to pink and blue fireworks over a wide city at night",
   "note": "Did you know? Before Catlumpur came Catstanbul, held in Istanbul. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-jupiter-mobile.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-lambo.jpeg",
-  "alt": "Active Wen vibes",
+  "alt": "Wen sits on the pavement of a financial district with stone columns and a flag, a white sports car parks across the street",
   "note": "Did you know? Solana kept 100% uptime under the WEN launch traffic, as reported by SolanaFloor. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-lambo.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-meow.jpeg",
-  "alt": "Wen mood",
+  "alt": "Wen in a spacesuit covered with patches stands before a row of racing cars in a floodlit stadium at night",
   "note": "Did you know? SolanaFloor reported a peak above 2,300 TPS while the network stayed up. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-meow.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-nyc.jpeg",
-  "alt": "Sunny Wen mood for builders",
+  "alt": "Wen laughs and waves on a snowy shopping street, trees wrapped in pink fairy lights on both sides",
   "note": "Did you know? AssetDash minted its 10,000-piece Elements collection on the Wen New Standard. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-nyc.html",
   "series": "Image story"
@@ -5874,14 +5874,14 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-super-cat.jpeg",
-  "alt": "Mighty Wen kitty",
+  "alt": "Wen sits on a snowy pavement with his mouth open, red awnings, bare trees and high buildings behind him",
   "note": "Did you know? .wen domains are human-readable names on Solana; thousands were created and used as wallet addresses.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-super-cat.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-ecosystem-weremeow-wns.jpeg",
-  "alt": "Sunny Wen builder",
+  "alt": "Wen in dark light raises a paw under many pink and blue fireworks, a city and power lines below",
   "note": "Did you know? Confidential Transfers hide balances and amounts using ElGamal encryption, with an optional auditor key.",
   "link": "image-story/wen-crypto-memecoin-solana-ecosystem-weremeow-wns.html",
   "series": "Image story"
@@ -5902,14 +5902,14 @@
  },
  {
   "file": "wen-crypto-memecoin-solana-jup-weremeow.jpeg",
-  "alt": "Wen vibes with WNS",
+  "alt": "Wen with white wings and a golden halo laughs beside a large banded planet in black space",
   "note": "Did you know? WNS uses Token-2022's Group and Member extensions instead of custom account links. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-jup-weremeow.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-memecoin-solana-jupiter.jpeg",
-  "alt": "Brave Wen vibes",
+  "alt": "Three Wens stand arm in arm in a street with pink fireworks and the neon word yeah, the middle one with a turquoise glow",
   "note": "Did you know? WEN was the dress rehearsal; $JUP followed on January 31, 2024. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-memecoin-solana-jupiter.html",
   "series": "Image story"
@@ -5923,14 +5923,14 @@
  },
  {
   "file": "wen-crypto-miami-solana-memecoin-wallet.jpeg",
-  "alt": "Rising Wen cat",
+  "alt": "Wen in a white and pink spacesuit on a palm-lined promenade, a turquoise sports car and three young women behind him",
   "note": "Did you know? Every eligible wallet received the same amount, making WEN widely distributed from day one.",
   "link": "image-story/wen-crypto-miami-solana-memecoin-wallet.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-miami-style-game-gta-solana.jpeg",
-  "alt": "Epic Wen coin",
+  "alt": "Wen walks with a pink skateboard under his arm, seen from below, palms and two young women in pink shorts behind him",
   "note": "Did you know? Shared tools, standards and free archives make more pie — the sober meaning of PPP. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-miami-style-game-gta-solana.html",
   "series": "Image story"
@@ -5958,63 +5958,63 @@
  },
  {
   "file": "wen-crypto-rocket-moon.jpeg",
-  "alt": "Wen orbit",
+  "alt": "A yellow poster: Wen sits in an open blue box with a golden key, a small caped cat on the lid, a line about friends who integrate",
   "note": "Did you know? Wen grows up on Wen-9, an outer moon of forgotten airdrops. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-crypto-rocket-moon.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-sec.jpeg",
-  "alt": "Electric Wen spirit",
+  "alt": "A card on sparkling violet ground: the text on a tax notice for companies, two seals, a coin, an owl, a stone cat and Wen",
   "note": "Did you know? CFTC for digital commodities, SEC for restricted digital assets — passed by the House, stalled in the Senate in 2026. A Wen",
   "link": "image-story/wen-crypto-sec.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-bonk-1.jpeg",
-  "alt": "Mighty Wen coin in orbit",
+  "alt": "The round light blue Wen badge in high resolution: a wink, a thumbs up, two yellow stars",
   "note": "Did you know? Bonk arrived on December 25, 2022, with half of its supply airdropped to the community.",
   "link": "image-story/wen-crypto-solana-bonk-1.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-bonk.jpeg",
-  "alt": "Golden Wen kitty",
+  "alt": "The Wen badge on a deeper blue with a dark band under the name, winking and giving a thumbs up",
   "note": "Did you know? WNS 0.0 started extremely simple, with only name, symbol and uri. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-solana-bonk.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-memecoin-bullrun.jpeg",
-  "alt": "Wen crew",
+  "alt": "Wen flies past a space station with one paw stretched out, a red jet of flame at his side and a planet below",
   "note": "Did you know? WEN was airdropped to more than a million Solana wallets — one of the largest airdrops the network had seen.",
   "link": "image-story/wen-crypto-solana-memecoin-bullrun.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-memecoin-space-travel.jpeg",
-  "alt": "Wen kitty",
+  "alt": "Wen floats with open arms above a blue planet, a small helper and a spaceship with a red beam behind him",
   "note": "Did you know? Halborn, Zellic, NCC, Trail of Bits and OtterSec audited Token-2022. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-solana-memecoin-space-travel.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-memecoin-space.jpeg",
-  "alt": "Wen spirit",
+  "alt": "Wen floats above a blue planet with one foot forward, a companion and the grey hull of a spaceship behind him",
   "note": "Did you know? The Wen Foundation's code lives under github.com/wen-community. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-solana-memecoin-space.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-solana-memecoin.jpeg",
-  "alt": "Mighty Wen business",
+  "alt": "Wen on the drive of a villa with columns holds out an open paw as if inviting, a black limousine behind him",
   "note": "Did you know? Western Union announced the U.S. Dollar Payment Token, USDPT, on October 28, 2025. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-solana-memecoin.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-space-coin-solana.jpeg",
-  "alt": "Golden Wen moon",
+  "alt": "Wen with dark round eyes flies close over the metal hull of a huge spaceship, a second ship blurred behind",
   "note": "Did you know? Each order gets a unique random reference; the shop looks for the transaction that includes it.",
   "link": "image-story/wen-crypto-space-coin-solana.html",
   "series": "Image story"
@@ -6049,21 +6049,21 @@
  },
  {
   "file": "wen-crypto-wallet-2.jpeg",
-  "alt": "Bright Wen cat",
+  "alt": "A silver parcel with the word Seeker lies on a grey card box for a phone case, three small Wens and a caped cat around it",
   "note": "Did you know? Every wallet got the same amount: 643,652 WEN. No whales on day one. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-crypto-wallet-2.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-web3-nft.jpeg",
-  "alt": "Lucky Wen treasure",
+  "alt": "A tall violet banner of October 2, 2025: official seals, a Bitcoin sign, a post by Wen, a stone cat, an owl and a black emblem",
   "note": "Did you know? The Wen Foundation grew out of the Ovols NFT community; Ovols helped turn Meow's poem into his first NFT.",
   "link": "image-story/wen-crypto-web3-nft.html",
   "series": "Image story"
  },
  {
   "file": "wen-crypto-wns-standart.jpeg",
-  "alt": "Happy Wen crew",
+  "alt": "A collage: white boxes labelled top meme coin, a list of links for developers of WNS, two cats with a shield and a lock, a flag",
   "note": "Did you know? AssetDash minted the first 10,000-NFT collection on WNS just 18 days after WEN launched.",
   "link": "image-story/wen-crypto-wns-standart.html",
   "series": "Image story"
@@ -6091,28 +6091,28 @@
  },
  {
   "file": "wen-culture-more.jpeg",
-  "alt": "Wen mood",
+  "alt": "A dark page headed WEN, when: the origin, meaning and use of the slang word wen, a small Wen on the left and a stone cat on the right",
   "note": "Did you know? Same rails, different promise: culture versus a claim on a company. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-culture-more.html",
   "series": "Image story"
  },
  {
   "file": "wen-culture.jpeg",
-  "alt": "Wen kitty",
+  "alt": "A black poster, Wen culture, what mean wen: a gold Wen coin in the centre over faint pictures from earlier posters, Chinese readings above",
   "note": "Did you know? 文化 is culture and 文明 is civilisation — both built on 文. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-culture.html",
   "series": "Image story"
  },
  {
   "file": "wen-docimentation-crypto-solana-memes1.jpeg",
-  "alt": "Sunny Wen coin",
+  "alt": "A GitHub page of the release plan, issue 54, WEN Rust SDK, with a gold coin at the top and Wen in violet wool on the right",
   "note": "Did you know? Validators vote on blocks through transactions, so total TPS is much higher than user TPS.",
   "link": "image-story/wen-docimentation-crypto-solana-memes1.html",
   "series": "Image story"
  },
  {
   "file": "wen-docimentation-crypto-solana-memes2.jpeg",
-  "alt": "Active Wen crew",
+  "alt": "A dark-framed GitHub page, issue 68, Remove Mint from Group, with labels, events and a side column of the release plan",
   "note": "Did you know? The Wen validator runs with zero commission and zero MEV fees. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-docimentation-crypto-solana-memes2.html",
   "series": "Image story"
@@ -6140,7 +6140,7 @@
  },
  {
   "file": "wen-eat-people.jpeg",
-  "alt": "Wen whiskers",
+  "alt": "A green poster: Wen in violet wool stands on a pyramid of many violet Wens in a beam of light, the orange dog beside them",
   "note": "Did you know? Tests live in the tests folder and run with anchor test. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-eat-people.html",
   "series": "Image story"
@@ -6161,7 +6161,7 @@
  },
  {
   "file": "wen-forming-crypto-solana.jpeg",
-  "alt": "Stellar Wen cat",
+  "alt": "A pink poster with an open booklet: Wen in beams of light on one page, a planet and a yellow winged badge on the other",
   "note": "Did you know? \"We did ok, but did not do that well on the bot mitigation front today\" — honest lessons made the next launch better. A Wen",
   "link": "image-story/wen-forming-crypto-solana.html",
   "series": "Image story"
@@ -6175,7 +6175,7 @@
  },
  {
   "file": "wen-forming-sep.jpeg",
-  "alt": "Fearless Wen builder",
+  "alt": "A pink poster full of brochures, falling gold Wen coins, orange balls and a red sports car with a cat at the wheel",
   "note": "Did you know? The one place where an analysis admits its own limits. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-forming-sep.html",
   "series": "Image story"
@@ -6217,21 +6217,21 @@
  },
  {
   "file": "wen-gif-new-world1.jpeg",
-  "alt": "Wen builder on Solana",
+  "alt": "A poster in light blue: Wall Street with columns and flags, a white and red sports car with a fox-like dog, Wen on the right, pink letters",
   "note": "Did you know? Lab code is free and educational but not audited: run the tests, use devnet, read the docs and get an audit.",
   "link": "image-story/wen-gif-new-world1.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world10.jpeg",
-  "alt": "Wen orbit",
+  "alt": "Wen laughs in a pink cap and a suit marked wwen on a palm beach street, two young women in pink behind him, the word wen at the edge",
   "note": "Did you know? npm replaced @wen-community/wen-new-standard with a security holding package. Build from official sources.",
   "link": "image-story/wen-gif-new-world10.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world11.jpeg",
-  "alt": "Mighty Wen legend",
+  "alt": "Wen in a spacesuit holds a steering wheel, a red cockpit around him, an orange sports car and trees flying past",
   "note": "Did you know? Wen plushies were made with Toymak3rs — including the Wen x Bonk charity plush. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world11.html",
   "series": "Image story"
@@ -6252,7 +6252,7 @@
  },
  {
   "file": "wen-gif-new-world14.jpeg",
-  "alt": "Stellar Wen vibes",
+  "alt": "Wen stands on a sunny palm-lined street beside an orange sports car, half turned, the word wen at the lower edge",
   "note": "Did you know? Instead of striking, Wen broadcasts one line: wen = now. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-gif-new-world14.html",
   "series": "Image story"
@@ -6280,21 +6280,21 @@
  },
  {
   "file": "wen-gif-new-world18.jpeg",
-  "alt": "Rising Wen crew on Solana",
+  "alt": "Wen stands with a gentle look on cobblestones, two anime dolls in sailor dresses blurred behind him, the word wen at the left",
   "note": "Did you know? A community-reported milestone, beside parties, contests and plush toys. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world18.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world19.jpeg",
-  "alt": "Playful Wen kitty",
+  "alt": "Wen between two black and two grey cats on sand-coloured ground with a golden statue, a queen’s head and an Eye of Horus, the word wen across",
   "note": "Did you know? Wen bros keep asking \"wen token? wen airdrop?\". Meow's poem was a love letter to exactly them.",
   "link": "image-story/wen-gif-new-world19.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world2.jpeg",
-  "alt": "Cozy Wen spirit",
+  "alt": "The Wall Street poster as a film frame, slightly shifted: a sports car with the orange dog on its roof, flags, Wen on the pavement",
   "note": "Did you know? A common mix-up corrected in the almanac. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-gif-new-world2.html",
   "series": "Image story"
@@ -6322,7 +6322,7 @@
  },
  {
   "file": "wen-gif-new-world23.jpeg",
-  "alt": "Cosmic Wen crew",
+  "alt": "A small Wen walks towards us down a city street at sunset, cars with their lights on, the word wen blurred at the top",
   "note": "Did you know? WNS uses Token-2022 metadata extensions, so the NFT carries its own name card on-chain.",
   "link": "image-story/wen-gif-new-world23.html",
   "series": "Image story"
@@ -6364,7 +6364,7 @@
  },
  {
   "file": "wen-gif-new-world29.jpeg",
-  "alt": "Sunny Wen builder",
+  "alt": "Wen points upwards in a crowd of cartoon beings, an old scientist with spiky blue hair next to him, the word wen across",
   "note": "Did you know? Also: urgency, promises of multiplied money, and nothing to use. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world29.html",
   "series": "Image story"
@@ -6378,28 +6378,28 @@
  },
  {
   "file": "wen-gif-new-world30.jpeg",
-  "alt": "Shiny Wen moon",
+  "alt": "Wen sits small on the pink ring of a giant planet in deep space, stars all around, the word wen at the lower left",
   "note": "Did you know? A transfer hook calls a royalty program whenever the token moves — royalties enforced by the token itself.",
   "link": "image-story/wen-gif-new-world30.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world31.jpeg",
-  "alt": "Electric Wen paws",
+  "alt": "A black helicopter flies low over green treetops under a blue sky, a few banknotes in the air, the word wen across the picture",
   "note": "Did you know? An elective, interim rule — not a general crypto tax exemption. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world31.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world32.jpeg",
-  "alt": "Wen paws",
+  "alt": "A grey tabby cat walks along a path between tall green grass towards distant hills under white clouds",
   "note": "Did you know? A song about a kind space cat who shares a piece of happiness with everyone. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world32.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world33.jpeg",
-  "alt": "Wen builder",
+  "alt": "Two figures in spacesuits, a tall one and one with cat’s ears, look from a rocky shore at a huge pastel moon in the evening sky",
   "note": "Did you know? wenSOL lets SOL be staked through a Wen validator while staying liquid (community-reported).",
   "link": "image-story/wen-gif-new-world33.html",
   "series": "Image story"
@@ -6427,14 +6427,14 @@
  },
  {
   "file": "wen-gif-new-world37.jpeg",
-  "alt": "Epic Wen future",
+  "alt": "The Wall Street poster in a third frame: Wen on the right, a white and red sports car with the orange dog, columns, flags, pink letters",
   "note": "Did you know? Automated trading and airdrop farming inflate activity counts. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world37.html",
   "series": "Image story"
  },
  {
   "file": "wen-gif-new-world4.jpeg",
-  "alt": "Cosmic Wen meme with WNS",
+  "alt": "Wen in his spacesuit sits at a cafe table with croissants, cookies and coffee, red awnings and the Eiffel Tower behind him",
   "note": "Did you know? WEN is identified by one Solana mint address; tickers can be copied. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif-new-world4.html",
   "series": "Image story"
@@ -6462,7 +6462,7 @@
  },
  {
   "file": "wen-gif-new-world8.jpeg",
-  "alt": "Shiny Wen mood",
+  "alt": "Close view of Wen at the wheel of a red racing car, helmet close to the glass, the blurred word wen at the lower left",
   "note": "Did you know? Often paid promotion; check the account's history. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-gif-new-world8.html",
   "series": "Image story"
@@ -6483,7 +6483,7 @@
  },
  {
   "file": "wen-gif.jpeg",
-  "alt": "Brave Wen kitty with WNS",
+  "alt": "A film frame: Wen in his spacesuit sits on moon ground and looks at a small orange and white cat, a blue planet behind them",
   "note": "Did you know? Circulating supply is a third party's estimate; total supply is on-chain. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gif.html",
   "series": "Image story"
@@ -6504,14 +6504,14 @@
  },
  {
   "file": "wen-gold-market-coin-crypto-2025.jpeg",
-  "alt": "Bright Wen paws",
+  "alt": "A violet poster of the Giant Unified Market Initiative with a dark map of token logos, two Wens, a stone cat and the words open your mind",
   "note": "Did you know? When it falls quickly, money is flowing into other coins — an \"alt season\". A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-gold-market-coin-crypto-2025.html",
   "series": "Image story"
  },
  {
   "file": "wen-history.jpeg",
-  "alt": "Golden Wen spirit",
+  "alt": "Two posts from January 25 and 26, 2024 on the launch of WEN, on the poem, the NFT, the standard and the token, Wen with a thumb up in front",
   "note": "Did you know? We corrected the original timeline, which placed DAOs in 2022. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-history.html",
   "series": "Image story"
@@ -6539,7 +6539,7 @@
  },
  {
   "file": "wen-jup-mobile.jpeg",
-  "alt": "Wen energy",
+  "alt": "A hand in a suit sleeve holds a phone with a wallet app, a chart blurred on a screen behind it, the word wen at the lower right",
   "note": "Did you know? The runic letter ƿ was named wynn or wen — the old name of W itself. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-jup-mobile.html",
   "series": "Image story"
@@ -6623,21 +6623,21 @@
  },
  {
   "file": "wen-logo-all.jpeg",
-  "alt": "Playful Wen paws",
+  "alt": "A dark card with the logos of supporters of Wen, falling gold coins on the left, and the question and do you understand?",
   "note": "Did you know? One trillion minus more than 271 billion burned; the explorer shows today's exact total.",
   "link": "image-story/wen-logo-all.html",
   "series": "Image story"
  },
  {
   "file": "wen-market-run.jpeg",
-  "alt": "Wen orbit",
+  "alt": "A small Wen runs across a green meadow with rows of young plants under a shining flying saucer, trees and hills behind him",
   "note": "Did you know? Reserves must match the coins one for one, with regular public disclosure. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-market-run.html",
   "series": "Image story"
  },
  {
   "file": "wen-market-wall-street.jpeg",
-  "alt": "Smart Wen legend",
+  "alt": "Wen in a bright spacesuit stands with open arms on the floor of a stock exchange, screens with red and green curves and a flag behind him",
   "note": "Did you know? An ETF like BSOL holds and stakes SOL; it does not buy meme coins. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-market-wall-street.html",
   "series": "Image story"
@@ -6672,14 +6672,14 @@
  },
  {
   "file": "wen-new-year-3.jpeg",
-  "alt": "Shiny Wen orbit",
+  "alt": "A Christmas poster: Wen with a red hat lies in the snow and makes an angel, the words Merry Christmas in red above him",
   "note": "Did you know? Art is a way into the story, not an advert: show the token address, never a trading link.",
   "link": "image-story/wen-new-year-3.html",
   "series": "Image story"
  },
  {
   "file": "wen-new-year-4.jpeg",
-  "alt": "Mighty Wen legend",
+  "alt": "A winter poster: a large Wen in a helmet laughs, fir branches with blue and golden balls beside him, green light on the right",
   "note": "Did you know? Sixty votes were needed; disputes over stablecoin yield and ethics rules stopped it. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-new-year-4.html",
   "series": "Image story"
@@ -6693,7 +6693,7 @@
  },
  {
   "file": "wen-new-year.jpeg",
-  "alt": "Cozy Wen legend",
+  "alt": "A winter poster in a snowy lane: Wen with a red striped scarf waves, coloured lights, a green beam on the right",
   "note": "Did you know? Always test with a throwaway devnet wallet and never reuse it on mainnet. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-new-year.html",
   "series": "Image story"
@@ -6742,28 +6742,28 @@
  },
  {
   "file": "wen-save-this-world.jpeg",
-  "alt": "Brave Wen spirit",
+  "alt": "A red film poster: a small Wen raises a glowing paw on a pedestal in a ruined street, a giant with red eyes in the storm, the words will save this world",
   "note": "Did you know? Folk belief held that the cat brings peace to the home and takes misfortune upon itself.",
   "link": "image-story/wen-save-this-world.html",
   "series": "Image story"
  },
  {
   "file": "wen-save-world-btc-solana.jpeg",
-  "alt": "Wen legend with WNS",
+  "alt": "The red storm poster with extra figures: the orange dog and a dog with a hat, a Catlumpurr card, Wen with a blue beam in the middle",
   "note": "Did you know? Bitcoin miners race to find SHA-256 hashes below a target. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-save-world-btc-solana.html",
   "series": "Image story"
  },
  {
   "file": "wen-screen-1.jpeg",
-  "alt": "Shiny Wen business",
+  "alt": "Wen with big dark eyes and a curled tail stands on a pale moon, a brown ringed planet and grey ships behind him",
   "note": "Did you know? Wen launched wenSOL with Sanctum, a liquid staking token that represents staked SOL. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-screen-1.html",
   "series": "Image story"
  },
  {
   "file": "wen-screen-2.jpeg",
-  "alt": "Sunny Wen mood",
+  "alt": "Wen stands on a moon in front of a ringed planet, a space vehicle and a second small cat in a helmet on the left",
   "note": "Did you know? The official X account is Wen's most active primary channel. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-screen-2.html",
   "series": "Image story"
@@ -6784,7 +6784,7 @@
  },
  {
   "file": "wen-social-news-crypto-world.jpeg",
-  "alt": "Fearless Wen kitty",
+  "alt": "The glittering violet card on a corporate tax notice: text with links, two seals, a gold coin, an owl, a stone cat and Wen with a thumb up",
   "note": "Did you know? A U.S.–Irish co-production; the first outputs were planned as a comic and an animation pilot.",
   "link": "image-story/wen-social-news-crypto-world.html",
   "series": "Image story"
@@ -6826,21 +6826,21 @@
  },
  {
   "file": "wen-space-crypto-cat.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "Wen with a bright blue glow shoots straight up on a golden jet of flame between dark asteroids",
   "note": "Did you know? So his servants would not resent the cat; Hodge's statue sits in London. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-space-crypto-cat.html",
   "series": "Image story"
  },
  {
   "file": "wen-star-wars-style.jpeg",
-  "alt": "Wen paws",
+  "alt": "Wen floats above the steel hull of a spaceship, a blue planet below, a small jet and a striped planet above him",
   "note": "Did you know? 问 (wèn) means \"to ask\" — a nice echo of everyone asking \"wen?\". A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-star-wars-style.html",
   "series": "Image story"
  },
  {
   "file": "wen-style-coin-2025.jpeg",
-  "alt": "Wen crew for builders",
+  "alt": "A post titled One to 4 with four photos of gold Wen coins, standing in warm light or between lumps of ice",
   "note": "Did you know? Wen and Elevate Pictures announced a story world of animation, comics and products. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-style-coin-2025.html",
   "series": "Image story"
@@ -6875,7 +6875,7 @@
  },
  {
   "file": "wen-up-seeker-3.jpeg",
-  "alt": "Wen future",
+  "alt": "A dark poster on the partnership with Elevate Media: a phone with a news page, a yellow winged badge, a board of brand logos",
   "note": "Did you know? Keys in protected hardware, with fingerprint confirmation for signing. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-up-seeker-3.html",
   "series": "Image story"
@@ -6889,14 +6889,14 @@
  },
  {
   "file": "wen-up-seeker.jpeg",
-  "alt": "Stellar Wen cat on Solana",
+  "alt": "A cat in a spacesuit is seen from behind looking at a planet, in front a large phone with a page of posts on the Seeker",
   "note": "Did you know? Shipping began on August 4, 2025. A Wen Media photo with one checked fact from the Wen almanac and a link to read more. Wen",
   "link": "image-story/wen-up-seeker.html",
   "series": "Image story"
  },
  {
   "file": "wen-up-song.jpeg",
-  "alt": "Cozy Wen spark",
+  "alt": "A song poster, Be Happy, Maneki: Wen sits with one paw raised like a lucky cat, music notes above, a gold coin beside him",
   "note": "Did you know? It cannot be sold on, so it proves what it says about its holder. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-up-song.html",
   "series": "Image story"
@@ -6924,7 +6924,7 @@
  },
  {
   "file": "wen-video-2.jpeg",
-  "alt": "Bold Wen spark on Solana",
+  "alt": "An orange and white cartoon cat stands on its hind legs in the snow and raises a paw with a pink pad, the wen mark above",
   "note": "Did you know? 20% of WEN went to the launch DLMM liquidity pool. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-video-2.html",
   "series": "Image story"
@@ -6945,14 +6945,14 @@
  },
  {
   "file": "wen-w-coin-matrix-btc.jpeg",
-  "alt": "Wen crew",
+  "alt": "A black poster: Wen before a triangle of ever smaller white triangles, an owl emblem above right, the line when reality turned out to be different, with Ovols NFT",
   "note": "Did you know? The first famous real-world Bitcoin purchase — now Bitcoin Pizza Day. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wen-w-coin-matrix-btc.html",
   "series": "Image story"
  },
  {
   "file": "wen-wall-street-july-2025.jpeg",
-  "alt": "Bold Wen whiskers",
+  "alt": "Wen walks ahead of a slow black limousine on a city avenue, rows of people in dark suits on both sides",
   "note": "Did you know? Phone backgrounds, post images, songs, photos, videos, GIFs and anime art, all free to reuse.",
   "link": "image-story/wen-wall-street-july-2025.html",
   "series": "Image story"
@@ -6966,7 +6966,7 @@
  },
  {
   "file": "wen-wen-crypto-coin-cats.jpeg",
-  "alt": "Wen orbit",
+  "alt": "Wen in a detailed spacesuit sits on the edge of a metal structure in deep blue space, bubbles and small stars around him",
   "note": "Did you know? With the fox's help he frightens off a wolf and a bear. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-wen-crypto-coin-cats.html",
   "series": "Image story"
@@ -6980,7 +6980,7 @@
  },
  {
   "file": "wen-wif-bonk-not-wendys-its-crypto.jpeg",
-  "alt": "Active Wen cat",
+  "alt": "A red and black poster: Wen in dark red wool between a dog with a hat and the orange dog, flames, a giant coin, the line risen from the ashes",
   "note": "Did you know? Wendy's is an American fast-food chain founded in 1969. \"Wen is not Wendy's\" — they have nothing to do with each other. A",
   "link": "image-story/wen-wif-bonk-not-wendys-its-crypto.html",
   "series": "Image story"
@@ -7001,7 +7001,7 @@
  },
  {
   "file": "wen-win-3.jpeg",
-  "alt": "Wen future",
+  "alt": "Wen screams with glowing red eyes and spread arms, above him a saucer explodes in red and yellow light, stones fly",
   "note": "Did you know? The cat rid a palace of rats far away. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wen-win-3.html",
   "series": "Image story"
@@ -7015,7 +7015,7 @@
  },
  {
   "file": "wen-wns-solana-jup-crypto.jpeg",
-  "alt": "Lucky Wen energy",
+  "alt": "A collage WNS adoption: a white box with top meme coin labels, a list of official developer links, two cats with shield and lock, a flag",
   "note": "Did you know? The four-party MOU was signed by Shinhan Asset Management, the Solana Foundation, Etherfuse and Orca.",
   "link": "image-story/wen-wns-solana-jup-crypto.html",
   "series": "Image story"
@@ -7043,28 +7043,28 @@
  },
  {
   "file": "wendys-wen-history-2026.jpeg",
-  "alt": "Wen vibes in orbit",
+  "alt": "A page of search results for Wendy’s: the red-haired girl logo, restaurant pictures and a small stock chart",
   "note": "Did you know? Dave Thomas named the restaurant after his daughter Melinda Lou, nicknamed Wendy. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wendys-wen-history-2026.html",
   "series": "Image story"
  },
  {
   "file": "wendys.jpeg",
-  "alt": "Wen kitty on Solana",
+  "alt": "A violet page on the history of Wendy’s with a list of facts, a photo of a man in front of a restaurant and rows of small pictures",
   "note": "Did you know? The Wendy's Company trades on Nasdaq as WEN — the same three letters as the Wen cat's token.",
   "link": "image-story/wendys.html",
   "series": "Image story"
  },
  {
   "file": "weremeov-jupiter-wen-crypto-cou-founder.jpeg",
-  "alt": "Wen spirit",
+  "alt": "A violet poster for Catlumpurr: Wen in a lilac knitted suit, a second large Wen in a helmet, fir branches, two people on a video card",
   "note": "Did you know? WEN was a deliberate, lower-stakes stress test of the launchpad and infrastructure before the JUP airdrop.",
   "link": "image-story/weremeov-jupiter-wen-crypto-cou-founder.html",
   "series": "Image story"
  },
  {
   "file": "weremeow-meow-co-founder-jup-wen.jpeg",
-  "alt": "Stellar Wen spark",
+  "alt": "A poster on the return to Planetary Call 60: two men smile at the camera, a video card meow is back, small Wen and the orange dog",
   "note": "Did you know? The poem was written by Meow, the pseudonymous founder of Jupiter Exchange, also known as weremeow.",
   "link": "image-story/weremeow-meow-co-founder-jup-wen.html",
   "series": "Image story"
@@ -7078,7 +7078,7 @@
  },
  {
   "file": "what-by-analog-btc-more-chipper-w-coin-wen.jpeg",
-  "alt": "Fearless Wen mood",
+  "alt": "A gold Wen coin stands on wet stone in the dark, warm light from the right, small reflections on the ground",
   "note": "Did you know? Unclaimed tokens were burned for good: nearly 39% of the airdrop allocation (Decrypt).",
   "link": "image-story/what-by-analog-btc-more-chipper-w-coin-wen.html",
   "series": "Image story"
@@ -7099,7 +7099,7 @@
  },
  {
   "file": "when-next-bitcoin.jpeg",
-  "alt": "Golden Wen vibes",
+  "alt": "A video cover: wen in white and Analysis in red letters over banknotes, a round Wen badge with little hearts, a play button",
   "note": "Did you know? Alt seasons are named afterwards — famous ones came at the end of 2017 and in early 2021.",
   "link": "image-story/when-next-bitcoin.html",
   "series": "Image story"
@@ -7113,42 +7113,42 @@
  },
  {
   "file": "wns-china-wen-crypto.jpeg",
-  "alt": "Active Wen orbit",
+  "alt": "A pink poster with the letters WNS: white boxes of memecoins, a small Wen with a violet light, a masked figure with a red flag",
   "note": "Did you know? WNS creates an NFT by locking supply at 1 with 0 decimals. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/wns-china-wen-crypto.html",
   "series": "Image story"
  },
  {
   "file": "wns-korea-crypto-world.jpeg",
-  "alt": "Wen future",
+  "alt": "A pink poster on WNS about Korea: Wen before the big letters WNS, flags, white boxes of memecoins, the words a magical meteorite will fall soon",
   "note": "Did you know? The docs say the WNS audit has not been formally completed and should be treated as such.",
   "link": "image-story/wns-korea-crypto-world.html",
   "series": "Image story"
  },
  {
   "file": "wns-sol-spl-token-2022.jpeg",
-  "alt": "Wen spark",
+  "alt": "A dark page From SPL to RWA: how one standard taught Solana to keep its own promises, a row of boxes with years and short notes",
   "note": "Did you know? Metadata lives inside the mint itself through Metadata Pointer and Token Metadata — no external metadata account. A Wen Wen",
   "link": "image-story/wns-sol-spl-token-2022.html",
   "series": "Image story"
  },
  {
   "file": "wns-wen-crypto-1.jpeg",
-  "alt": "Stellar Wen kitty",
+  "alt": "A white poster headed Wen crypto, WNS standard: a text on what the standard is good for over a faint Wen, a flag, a shield and a lock",
   "note": "Did you know? The wen_new_standard program ID is wns1gDLt8fgLcGhWi5MqAqgXpwEP1JftKE9eZnXS1HM. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wns-wen-crypto-1.html",
   "series": "Image story"
  },
  {
   "file": "wns-wen-crypto.jpeg",
-  "alt": "Wen cat artwork from the community archive",
+  "alt": "The same white poster on the WNS standard in a second copy: text over a faint Wen, a flag, a shield and a lock at the bottom",
   "note": "Did you know? Non-Transferable makes a token soulbound — used in Wen Open Lab's warranty receipts. A. Wen Media photo with a checked fact from the Wen almanac.",
   "link": "image-story/wns-wen-crypto.html",
   "series": "Image story"
  },
  {
   "file": "youtube-crypto-wen-about.jpeg",
-  "alt": "Wen builder",
+  "alt": "The red and white sign of a large video site on a white ground, without any cat",
   "note": "Did you know? WEN is the governance token of the Wen DAO. A Wen Media photo with one checked fact from the Wen almanac and a link to read more.",
   "link": "image-story/youtube-crypto-wen-about.html",
   "series": "Image story"
