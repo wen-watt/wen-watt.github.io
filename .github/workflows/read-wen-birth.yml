@@ -1,0 +1,17 @@
+name: Read the birth of the WEN mint
+on:
+  push:
+    branches: [wen-birth]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  birth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/read-wen-birth.mjs --write && cat wen-birth.json
