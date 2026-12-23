@@ -4,7 +4,7 @@
 
 > **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
-**Version 0.6, December 23, 2026. Status: published for review.** These are the rules that the project sets for its own releases. They become its adopted rules when an adoption record is added to [the record of decisions](PROVENANCE.md). Nothing here is a contract, and nobody has signed anything. This is a rule of the project and not legal advice.
+**Version 1.0, adopted by the project on December 23, 2026.** These are the rules that the project keeps for its own releases, and the names that its licences ask for. The adoption is a decision with a date and a fingerprint, like every other one: [P13](PROVENANCE.md). It binds the project from that day. It is not a contract with anybody else, and it is not legal advice.
 
 ## In one minute
 | You | What holds for you |
@@ -17,7 +17,7 @@
 | hold, use or build with **the WEN token** | Nothing here touches you. This protocol puts no condition on WEN |
 
 ## 1. The ground and the model
-**WEN** is the Solana mainnet token with the mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. It exists by itself. We did not make it, we do not own it, and we ask nothing of its holders. **QWS** is a model made here. It looks at what everyone can see in WEN, fixed facts with no key behind them, and builds a rule for records out of that. The observation belongs to nobody. The twelve decisions made from it have dates, bytes and fingerprints: [P1 to P12](PROVENANCE.md).
+**WEN** is the Solana mainnet token with the mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. It exists by itself. We did not make it, we do not own it, and we ask nothing of its holders. **QWS** is a model made here. It looks at what everyone can see in WEN, fixed facts with no key behind them, and builds a rule for records out of that. The observation belongs to nobody. The decisions made from it have dates, bytes and fingerprints: [the record of decisions](PROVENANCE.md).
 
 So the chain is always the same, and it is written in this order: **your work → the decisions of QWS that it uses → WEN, the ground.**
 
@@ -29,10 +29,10 @@ How strong a rule is stands in front of it. **Licence**: a duty under the licenc
 - **R3 · Name.** *Licence:* keep the NOTICE with the code; give the credit of A2 with the texts. *Project:* every act of schedule B carries the whole record of schedule A. *Request:* everyone else does the same where it is practical. A link to a repository alone does not meet the project rule.
 - **R4 · Extensions.** *Project:* an extension names the decisions it uses, by code and version, and says what it changes and what it adds. The chain goes on through a new name, a port to another language or ledger, a wrapper, a migration and a successor. *Request:* the same from independent work.
 - **R5 · Names.** No licence here gives a right in the names WEN, Wen Almanac, Wen Open Lab, Quantum Wen Save or QWS. Saying truthfully that a work is built on QWS is welcome. Passing for QWS, for WEN or for their successor is not.
-- **R6 · Patents.** *Proposed for adoption:* the project publishes what it makes and does not seek patents on P1 to P12 or on the method described in the specifications. The code comes with the patent grant of Apache-2.0, section 3. CC BY 4.0 grants no patent rights. Someone else's patent can still stand in the way of an implementation; see section 8.
+- **R6 · Patents.** *Project:* the project publishes what it makes. It does not seek patents on its decisions or on the method described in the specifications, and it asks nobody for a patent fee on its own work. The code comes with the patent grant of Apache-2.0, section 3. CC BY 4.0 grants no patent rights. Someone else's patent can still stand in the way of an implementation; see section 8.
 - **R7 · One door.** Questions, extensions, collaboration, "this looks alike": [issues of wen-watt/qws](https://github.com/wen-watt/qws/issues/new/choose). Weaknesses go through [private reporting](https://github.com/wen-watt/qws/security/advisories/new). An issue or an answer in it is not a contract, not a licence and not a promise.
 - **R8 · Four levels.** 0: use under the licences. 1: an issue that says "we extended this". 2: a pull request with tests and the record of schedule D. 3: joint work, only under a written agreement signed by both sides, with their real names and their authority to sign.
-- **R9 · Evidence.** The dates of writing, of publishing and of running are kept apart, each with its evidence. Earlier work of others is credited, also when we learn of it late. Naming WEN as the ground does not claim that an idea is new.
+- **R9 · Evidence.** The dates of writing, of publishing and of running are kept apart, each with its evidence. A decision that carries rights is also put between two clocks that the project does not control: section 9. Earlier work of others is credited, also when we learn of it late. Naming WEN as the ground does not claim that an idea is new.
 - **R10 · A missing name.** *Project:* an act without the record is stopped before it happens. If it has already happened, the original stays, and a correction is added that says so. A breach of a licence, a breach of an agreement and a request that was declined are three different things, and we name which one it is. We first write to the person and wait 30 days where the law allows it. A missing voluntary credit is no reason for a takedown.
 - **R11 · What this is not.** It creates no property in an idea and no right to exclude others, and it does not promise that an implementation is free of other people's rights.
 - **R12 · Versions.** Every change has a new version, a date and a line in the list below. What was granted before stays granted.
@@ -79,7 +79,7 @@ The issuer puts `name` into the **first** batch of a new registry and seals it w
 
 **B5. Late is late.** If the name came after the act, the record says `after`, and it stays that way. The devnet program of version 2 was deployed on December 22, 2026, one day before this protocol, so its own record says `after`.
 
-What was checked for B3: host tests in Rust and JavaScript, which give the same number. It has not been run on devnet yet.
+What was checked for B3: host tests in Rust and JavaScript, which give the same number, and the run described in section 9, step 5, when its record stands in [`qws/adoption`](qws/adoption/README.md).
 
 ## 5. Schedule C · Joint work
 Level 3 needs an agreement in writing. It names both sides with their legal names and their authority to sign; the work and its limits; the decisions that are kept, changed or replaced, and their tests; what each side brings and what happens to new work; patents; the time to repair a breach; the end of the agreement and what outlives it; the law and the court. It takes in schedules A, B and D, and each side binds the people who act for it.
@@ -112,7 +112,24 @@ A work that does not use QWS says so and does not name its decisions. A fork or 
 
 **We have not made a search that would clear the method for commercial use.** What we know about the building blocks stands in [`qws/RIGHTS.md`](qws/RIGHTS.md). Before a mainnet deployment or a product, that is a question for a patent attorney.
 
-## 9. The record of WEN
+## 9. Between two clocks: the time of a decision
+A date that we write ourselves proves little. So a decision that carries rights gets a record, and the record gets its time from others.
+
+| Step | What is done | What it shows |
+|---|---|---|
+| 1 | The record takes in values that nobody could know in advance: the latest pulse of the randomness beacon of NIST, the time service of the United States, and the hash of the latest block of Solana | **not earlier than** that minute |
+| 2 | Two timestamp servers in the United States, DigiCert and SSL.com, sign the SHA-256 of the record together with their own time (RFC 3161) | **not later than** that second, under their signatures |
+| 3 | The same SHA-256 goes into the block chain of Bitcoin through OpenTimestamps, and into the public log of Sigstore with the identity of this repository | the same, without trust in one company |
+| 4 | The record lies in git under its commit, and an outside archive keeps a copy | everyone can read the bytes |
+| 5 | The name of the record goes into two registries of QWS on Solana devnet, one sealed with Falcon-512 and one with ML-DSA-44 | entered once, and no instruction of the program takes it out again, not for the project either |
+
+Files, script and check: [`qws/adoption`](qws/adoption/README.md).
+
+**What nobody can do with it.** One changed byte gives another fingerprint, and no signature fits it any more. To give the same record an earlier date, one would have to break the keys of several independent services at the same time and turn back two block chains, or build a time machine.
+
+**What it does not show.** A timestamp proves that these bytes existed, not that an idea is new and not who had it first in his head. Whoever holds an older public record with the same rule has the older record, and rule R9 says that we then say so. Devnet can be reset by its operators; the transaction, its signature and its bytes stay in git and can be checked without the network.
+
+## 10. The record of WEN
 What is stated here is what the network shows. Each line has its own day.
 
 | What the network shows | When (UTC) | Where |
@@ -125,7 +142,8 @@ The public launch followed three days later, on January 26, 2024. An SPL Token a
 
 The poem, the character of the cat, the pictures of the community and the marks belong to their owners. No document that we know gives a general permission for them, so we claim none and pass none on. Links to the history of WEN: [sources](https://wen-watt.github.io/sources.html).
 
-## 10. Versions
+## 11. Versions
+- **1.0, December 23, 2026.** Adopted by the project. Rule R6 is in force. New: section 9, the time of a decision.
 - **0.6, December 23, 2026.** First version in git. From 0.5 it takes the rules, the schedules and the separation of licence, project and request. New: the check, the name under the seal, the record of rights, the record of WEN read from the network. Points that 0.5 listed as still to verify have their place in the repository: layouts, bytes and codes in the [specification](qws/specs/QWS-007-sealed-registry.md), fixed vectors in [`qws007-vectors.json`](qws/qws007-vectors.json), the order of failures in the [notes for integrators](qws-rs/qws-sealed/README.md), the run in [`sealed-devnet-keeper.json`](qws-rs/devnet/sealed-devnet-keeper.json).
 - **0.1 to 0.5, December 22 and 23, 2026.** Drafts outside git, put together by a biological mind and digital minds.
 

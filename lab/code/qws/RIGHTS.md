@@ -10,7 +10,7 @@ Reviewed on December 23, 2026, for version 2 (QWS-007, revision 4) and version 1
 | | |
 |---|---|
 | **Observed** | WEN has a fixed address and no mint or freeze key behind it. Anyone can read that. Nobody owns the observation |
-| **Made here** | The decisions [P1 to P12](../PROVENANCE.md): the rule, the order of the steps, the digest, the entry, the batch under one seal, the next registry, the name under the seal, the proofs about a model, the tests and the records |
+| **Made here** | The [recorded decisions](../PROVENANCE.md): the rule, the order of the steps, the digest, the entry, the batch under one seal, the next registry, the name under the seal, the proofs about a model, the tests and the records |
 | **Known before us** | One-way hashes and signatures over a hash; one signature over many items; lists of used marks, known from electronic cash, and the word *nullifier* from Zcash; programs without an upgrade key |
 | **Not claimed** | WEN, its poem, its character, its name; Solana; the algorithms; the verifiers |
 
