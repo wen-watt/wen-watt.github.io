@@ -23,6 +23,7 @@ block = f'''{CSS}
     <h2 id="rule">The whole in one line</h2>
     <p class="rule">{e(M['rule'])}</p>
     <p>The record is not older than the newest number inside it and not younger than the first signature after it. For all three decisions that leaves {seconds(M['records'][0])} seconds. Bitcoin comes hours later and does another job: it closes the door behind us.</p>
+    <p>It holds under three conditions, and we name them: {'; '.join(e(x) for x in M['holds_if'])}. So one honest name on each side is enough, and you may choose which one you believe.</p>
     {table(['Decision', 'Not before', 'Not after', 'Between them', 'In Bitcoin'], [[f'<strong>{r["id"]}</strong>', f'{r["solana"]} (Solana)', f'{r["digicert"]} (DigiCert, SSL.com)', f'{seconds(r)} seconds', ' and '.join(n(b) for b in r['bitcoin'])] for r in M['records']])}
     <p>Times are UTC, December 23, 2026. The four transactions of Bitcoin, to look up in any explorer:</p>
     <ul>{''.join(f'<li>block {n(int(b))}: <code>{t}</code></li>' for b, t in M['transactions'].items())}</ul>

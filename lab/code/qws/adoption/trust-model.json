@@ -2,6 +2,7 @@
  "format": "QWS/trust-model/v0",
  "title": "Who keeps us honest: the date of a decision as a model",
  "note": "One source for the tabs of the post and for any interactive drawing. Times are UTC, December 23, 2026. A date is proved and nothing else: no one named here has checked or approved a text.",
+ "base": "https://wen-watt.github.io/ (every link without https:// starts here)",
  "order": [
   "wen",
   "nist",
@@ -16,6 +17,16 @@
   "seals"
  ],
  "rule": "max(NIST, Solana) ≤ t(record) ≤ min(DigiCert, SSL.com)",
+ "holds_if": [
+  "at least one number inside was unknown before its time",
+  "at least one witness after it tells the truth",
+  "nobody finds a second text with the same SHA-256"
+ ],
+ "says_nothing_about": [
+  "whether the text is right",
+  "whether the idea is new",
+  "whether NIST, DigiCert, SSL.com, GitHub or Sigstore agree with it"
+ ],
  "nodes": [
   {
    "id": "bitcoin",
@@ -49,7 +60,7 @@
    "role": "after",
    "say": "The clock is not ours.",
    "plain": "We did not write the time ourselves. A company from the United States looked at its own clock and signed: this fingerprint was here at 15:19:38. It got the fingerprint and not the text. It is a witness of the hour and no judge of what we wrote.",
-   "engineer": "An RFC 3161 token over the SHA-256 of the record, signed with RSA of 4,096 bits; the certificate of the signer runs until November 4, 2037. It gives an upper bound: at that second the record was there. A false early date would betray itself, because the record holds the hash of a Solana block of 15:19:36. RSA is not post-quantum. For the decades after, the path to Bitcoin carries the date.",
+   "engineer": "An RFC 3161 token over the SHA-256 of the record, signed with RSA of 4,096 bits; the certificate of the signer runs until November 4, 2037. It gives an upper bound: at that second the record was there. An earlier date than 15:19:36 is impossible for this record, because the hash of a Solana block of that second stands inside it. RSA is not post-quantum. For the decades after, the path to Bitcoin carries the date.",
    "closes": "A date that we write ourselves.",
    "assumes": "An honest clock and a safe key at DigiCert.",
    "breaks": "A stolen key, or later a large quantum computer. For that day Bitcoin stands beside it.",
@@ -222,11 +233,11 @@
  "attacks": [
   [
    "We want an older date",
-   "DigiCert and SSL.com sign a false time, and the log and Bitcoin say the same. The Solana block inside would still contradict them."
+   "DigiCert, SSL.com, the log and Bitcoin all tell the same false time. One honest witness among them is enough to show it. And P15 can never be older than 15:19:36, because a Solana block of that second stands inside it."
   ],
   [
    "We show an old record as fresh",
-   "We know the numbers of NIST, Solana and Bitcoin in advance."
+   "We know the numbers of NIST, Solana and Bitcoin in advance. One number that nobody could know is enough to stop us."
   ],
   [
    "We put a nicer text in its place",
