@@ -74,7 +74,9 @@
   var qwsI18n = labAttr !== null ? QWS_I18N[docLang] : null;
   var qwsSub = '<ul class="lab-sub" id="qws-sub">'
     + '<li><a href="' + p + 'qws/">★ · QWS, the result, live</a></li>'
-    + '<li><a href="' + p + 'qws/key/">★ · The key and the message</a></li>';
+    + '<li><a href="' + p + 'qws/key/">★ · The key and the message</a></li>'
+    + '<li><a href="' + p + 'qws/protocol/">★ · The protocol: open rights, one duty</a></li>'
+    + '<li><a href="' + p + 'lab/graphs.html">★ · Graphs to copy</a></li>';
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];
     // Sections not yet translated are left out of a translated menu, so no link points nowhere
@@ -108,6 +110,7 @@
     + '      <li class="has-sub' + (inLab ? ' open' : '') + '"><a href="' + labBase + 'index.html"><strong>&#9733; Wen Open Lab</strong></a><button type="button" class="sub-toggle" aria-controls="lab-sub" aria-expanded="' + (inLab ? 'true' : 'false') + '" aria-label="Show Wen Open Lab stages"></button>' + labSub + '</li>'
     + '      <li class="has-sub' + (onQws ? ' open' : '') + '"><a href="' + qwsBase + '"><strong>&#9883; Q · Quantum Wen Save</strong></a><button type="button" class="sub-toggle" aria-controls="qws-sub" aria-expanded="' + (onQws ? 'true' : 'false') + '" aria-label="Show Quantum Wen Save sections"></button>' + qwsSub + '</li>'
     + '      <li><a href="' + p + 'qws/key/#message"><strong>&#9993; A message about WEN</strong></a></li>'
+    + '      <li><a href="' + p + 'lab/graphs.html"><strong>&#128200; Graphs you can put on your page</strong></a></li>'
     + '      <li><a href="' + p + 'quiz.html"><strong>&#10067; What do you know about Wen?</strong></a></li>'
     + '      <li><a href="' + p + 'compare-wen.html"><strong>&#9878; Compare WEN with any token</strong></a></li>'
     + '      <li><a href="' + p + 'about.html#wen-token">More about Wen ($Wen) token</a></li>'
@@ -141,6 +144,8 @@
     + '    <a href="' + p + 'about-wen-token-wen-coin-crypto.html#wen-crypto">What is Wen</a><span class="sep">○</span>'
     + '    <a href="' + p + 'index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none">Posts</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/key/#message">The message</a><span class="sep">○</span>'
+    + '    <a href="' + p + 'qws/protocol/">Rights: the QWS protocol</a><span class="sep">○</span>'
+    + '    <a href="' + p + 'lab/graphs.html">Graphs to copy</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/live/qws-proof-live.html">Proof, live</a><span class="sep">○</span>'
     + '    <a href="' + p + 'sources.html">Sources &amp; verification</a><span class="sep">○</span>'
     + '    <a href="' + p + 'wen-media.html">Wen Media</a>'

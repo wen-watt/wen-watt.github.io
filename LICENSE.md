@@ -18,6 +18,6 @@ The [NOTICE](lab/code/NOTICE) of the code names QWS and WEN. Under Apache-2.0, s
 
 The licences let you reuse. They do not let a copy present itself as WEN, as the Wen Almanac or as Quantum Wen Save: [AI-POLICY.md](AI-POLICY.md), [rights of use of QWS](https://wen-watt.github.io/lab/qws.html#qws-rights).
 
-How the names travel into a release and into an act that cannot be undone, and what is a duty and what is a request: [the protocol](lab/code/PROTOCOL.md). What the code is built from, and on what basis: [the record of rights](lab/code/qws/RIGHTS.md).
+How the names travel into a release and into an act that cannot be undone, and what is a duty and what is a request: [the protocol](lab/code/PROTOCOL.md), also [as a page](https://wen-watt.github.io/qws/protocol/). What the code is built from, and on what basis: [the record of rights](lab/code/qws/RIGHTS.md).
 
 The one WEN contract: `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`.

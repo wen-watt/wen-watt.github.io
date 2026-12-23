@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,indexifembedded,follow">
+<title>How a signature adds points on an elliptic curve · WEN · QWS</title>
+<meta name="description" content="The curve of secp256k1, y² = x³ + 7. First over the real numbers, where the rule is easy to see, then over a field of 97 numbers, where the jumps look random. Going back from the point to the number of jumps is the discrete logarithm that Shor’s algorithm solves.">
+<link rel="canonical" href="https://wen-watt.github.io/embed/elliptic-curve.html">
+<meta property="og:title" content="How a signature adds points on an elliptic curve"><meta property="og:description" content="The curve of secp256k1, y² = x³ + 7. First over the real numbers, where the rule is easy to see, then over a field of 97 numbers, where the jumps look random. Going back from the point to the number of jumps is the discrete logarithm that Shor’s algorithm solves."><meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/graphs/elliptic-curve.jpg"><meta property="og:url" content="https://wen-watt.github.io/embed/elliptic-curve.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0b0f1c;color:#e8ecf5;font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#e8ecf5;--ink-dim:#a4adc2;--panel-line:#2a3350;--teal:#5eeae0;--panel:#11172a}
+.w{display:flex;flex-direction:column;height:100vh;padding:14px 16px 10px;max-width:1100px;margin:0 auto}h1{font-size:clamp(16px,2.6vw,21px);line-height:1.2;margin:0 0 10px}.g{flex:1;min-height:0;display:flex;flex-direction:column}
+.g>figure{flex:1;min-height:0;margin:0!important;display:flex;flex-direction:column}.g canvas{flex:1 1 0;min-height:0;width:100%!important;object-fit:contain}figcaption,.note{color:var(--ink-dim);font-size:13px!important;margin:8px 0 0;max-height:7.4em;overflow:auto}
+.fit{flex:1;min-height:0;display:flex}.fit svg{width:100%!important;height:100%!important;max-width:none!important;margin:0!important}.scroll{overflow:auto;flex:1;min-height:0}a{color:#5eeae0}.src{font-size:12.5px;color:var(--ink-dim);margin:8px 0 0;border-top:1px solid var(--panel-line);padding-top:8px}
+.qg-btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--panel-line);background:transparent;color:inherit;cursor:pointer}.qg-btn[aria-pressed="true"]{border-color:#5eeae0;color:#5eeae0}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.view:not([hidden]){flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:0 0 10px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.s0{background:#1fb5a8}.s1{background:#d18a1f}.k0{background:#d18a1f}.k1{background:#3a4767}.bars{display:flex;flex-direction:column;gap:12px;justify-content:space-evenly;flex:1}.row{display:grid;grid-template-columns:minmax(92px,24%) 1fr;gap:12px;align-items:center}.lab{font-size:14px;line-height:1.25}.lab small,.sub{display:block;color:var(--ink-dim);font-size:12.5px}
+.b{display:flex;align-items:center;min-height:22px;border-radius:4px;outline-offset:2px}.b i{height:14px;border-radius:0 4px 4px 0;flex:none}.b i+i{margin-left:2px}.b span{margin-left:8px;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}.b:hover,.b:focus-visible{background:rgba(255,255,255,.06)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--panel-line)}th{color:var(--ink-dim);font-weight:600}
+.clock{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;position:relative}.clock li{display:grid;grid-template-columns:92px 1fr;gap:34px;align-items:center;position:relative}.clock time{font:600 14px/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:right}.clock small{display:block;color:var(--ink-dim)}
+.clock li::after{content:"";position:absolute;left:103px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#1fb5a8;box-shadow:0 0 0 3px #0b0f1c}.clock li.out::after{background:#d18a1f}.clock li.rec::after{width:18px;height:18px;left:100px;margin-top:-9px;background:#e8ecf5}.clock li.rec b{font-size:18px}.clock::before{content:"";position:absolute;left:108px;top:14px;bottom:14px;width:2px;background:var(--panel-line)}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:4px}.w{padding:10px 10px 8px}.clock li{grid-template-columns:74px 1fr}.clock li::after{left:85px}.clock li.rec::after{left:82px}.clock::before{left:90px}}</style>
+</head>
+<body><!-- built by tools/graphs/build.py --><main class="w">
+<h1>How a signature adds points on an elliptic curve</h1>
+<div class="g"><figure id="curve" style="margin:22px 0">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px" role="group" aria-label="Curve view">
+        <button type="button" class="ec-btn" data-mode="real" aria-pressed="true">Over real numbers: adding points</button>
+        <button type="button" class="ec-btn" data-mode="field" aria-pressed="false">Over a finite field: k · G</button>
+        <button type="button" class="ec-btn" data-act="pause" aria-pressed="false">Pause</button>
+      </div>
+      <canvas id="ec" width="960" height="560" role="img" aria-label="Animated elliptic curve y squared equals x cubed plus 7: two points, the line through them and their sum; then the same curve over a small finite field, where repeated addition of a point jumps between scattered points" style="width:100%;height:auto;border-radius:12px;background:#0b0f1c;display:block"></canvas>
+      <figcaption id="ec-cap" style="font-size:13px;color:var(--ink-dim);margin-top:6px">The curve of secp256k1, y&sup2; = x&sup3; + 7, drawn over the real numbers to show the rule. Real keys live on the same kind of curve over a field of about 2<sup>256</sup> numbers, where it looks like scattered points.</figcaption>
+    </figure><style>.ec-btn{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--panel-line,#2a3350);background:transparent;color:inherit;cursor:pointer}.ec-btn[aria-pressed="true"]{border-color:#5eeae0;color:#5eeae0}</style><script>
+(function(){
+  var cv=document.getElementById('ec'); if(!cv||!cv.getContext) return;
+  var cx=cv.getContext('2d'), W=cv.width, H=cv.height, cap=document.getElementById('ec-cap');
+  var TEAL='#5eeae0', AMBER='#ffcd6e', ROSE='#ff8a8a', INK='#e8ecf5', DIM='rgba(232,236,245,.28)', GRID='rgba(232,236,245,.08)';
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mode='real', paused=false, t0=null, raf=null;
+  var CAP={real:'Adding two points: draw the line through P and Q, find the third point where it meets the curve, reflect it. That is P + Q. Every elliptic-curve signature (Ed25519, P-256, secp256k1) is built from this one rule, repeated. The curve here is secp256k1’s, y² = x³ + 7, over the real numbers.',
+           field:'The same rule over a finite field (here only 97 numbers, so you can see it). Start at G and keep adding G: 2G, 3G, … The jumps look random. Going forward from k to k·G is fast; going back from a point to its k is the discrete logarithm, the problem Shor’s algorithm solves.'};
+  // ---- real view
+  var X0=-3.2, X1=4.2, Y0=-9, Y1=9;
+  function px(x){return (x-X0)/(X1-X0)*W} function py(y){return H-(y-Y0)/(Y1-Y0)*H}
+  function f(x){return x*x*x+7}
+  var xmin=-Math.cbrt(7);
+  var P={x:-1.85,y:Math.sqrt(f(-1.85))}, Qp={x:0,y:Math.sqrt(f(0))};
+  var sl=(Qp.y-P.y)/(Qp.x-P.x), x3=sl*sl-P.x-Qp.x, y3=sl*(P.x-x3)-P.y; var R3={x:x3,y:-y3}, S={x:x3,y:y3};
+  function axes(){cx.strokeStyle=GRID;cx.lineWidth=1;for(var gx=Math.ceil(X0);gx<=X1;gx++){cx.beginPath();cx.moveTo(px(gx),0);cx.lineTo(px(gx),H);cx.stroke()}for(var gy=Math.ceil(Y0/3)*3;gy<=Y1;gy+=3){cx.beginPath();cx.moveTo(0,py(gy));cx.lineTo(W,py(gy));cx.stroke()}
+    cx.strokeStyle=DIM;cx.beginPath();cx.moveTo(0,py(0));cx.lineTo(W,py(0));cx.moveTo(px(0),0);cx.lineTo(px(0),H);cx.stroke()}
+  function curve(frac){cx.strokeStyle=TEAL;cx.lineWidth=3;cx.lineCap='round';var n=600,end=Math.max(2,Math.floor(n*frac));
+    [1,-1].forEach(function(sg){cx.beginPath();for(var i=0;i<=end;i++){var x=xmin+(X1-xmin)*Math.pow(i/n,1.6);var y=sg*Math.sqrt(Math.max(0,f(x)));if(i===0)cx.moveTo(px(x),py(y));else cx.lineTo(px(x),py(y))}cx.stroke()})}
+  function dot(p,c,l,r){cx.fillStyle=c;cx.beginPath();cx.arc(px(p.x),py(p.y),r||7,0,7);cx.fill();if(l){cx.font='600 20px Inter,system-ui,sans-serif';cx.fillStyle=c;cx.fillText(l,px(p.x)+11,py(p.y)-11)}}
+  function seg(a,b,c,k,dash){cx.strokeStyle=c;cx.lineWidth=2;cx.setLineDash(dash||[]);cx.beginPath();cx.moveTo(px(a.x),py(a.y));cx.lineTo(px(a.x+(b.x-a.x)*k),py(a.y+(b.y-a.y)*k));cx.stroke();cx.setLineDash([])}
+  function title(txt){cx.font='600 22px Inter,system-ui,sans-serif';cx.fillStyle=INK;cx.fillText(txt,22,36)}
+  function drawReal(t){cx.clearRect(0,0,W,H);axes();var T=t%9;
+    curve(Math.min(1,T/1.4)); title('y² = x³ + 7');
+    if(T>1.4){dot(P,AMBER,'P');} if(T>1.9){dot(Qp,AMBER,'Q');}
+    var A={x:P.x-0.5,y:P.y-0.5*sl};
+    if(T>2.4){var k=Math.min(1,(T-2.4)/1.4);seg(A,{x:R3.x+0.4,y:R3.y+0.4*sl},'rgba(232,236,245,.55)',k)}
+    if(T>3.9){dot(R3,ROSE,'−(P+Q)',6)}
+    if(T>4.5){var k2=Math.min(1,(T-4.5)/1);seg(R3,S,ROSE,k2,[6,6])}
+    if(T>5.6){dot(S,'#ffffff','P + Q',8)}
+    if(T>6.2){cx.font='500 18px Inter,system-ui,sans-serif';cx.fillStyle=DIM;cx.fillText('line through P and Q → third point → reflect',22,H-22)}}
+  // ---- field view
+  var p=97, pts=[], G=null, mult=[];
+  for(var x=0;x<p;x++)for(var y=0;y<p;y++)if((y*y-(x*x*x+7))%p===0)pts.push([x,y]);
+  function inv(a){a=((a%p)+p)%p;var r=1,e=p-2,b=a;while(e){if(e&1)r=r*b%p;b=b*b%p;e>>=1}return r}
+  function add(A,B){if(!A)return B;if(!B)return A;if(A[0]===B[0]&&(A[1]+B[1])%p===0)return null;var m=A[0]===B[0]?(3*A[0]*A[0])*inv(2*A[1])%p:((B[1]-A[1])%p+p)*inv(((B[0]-A[0])%p+p))%p;var x3=((m*m-A[0]-B[0])%p+2*p)%p;var y3=((m*(A[0]-x3)-A[1])%p+p*p)%p;return [x3,y3]}
+  G=pts.filter(function(q){return q[1]!==0})[3]; var cur=G; while(cur&&mult.length<60){mult.push(cur);cur=add(cur,G)}
+  var M=34; function fx(x){return M+x*(W-2*M)/(p-1)} function fy(y){return H-M-y*(H-2*M-20)/(p-1)}
+  function drawField(t){cx.clearRect(0,0,W,H);title('y² = x³ + 7  (mod 97)');cx.fillStyle=DIM;pts.forEach(function(q){cx.beginPath();cx.arc(fx(q[0]),fy(q[1]),3,0,7);cx.fill()});
+    var n=Math.min(mult.length,Math.floor(t*1.6)%(mult.length+6));
+    cx.lineWidth=1.5;for(var i=1;i<n&&i<mult.length;i++){cx.strokeStyle='rgba(94,234,224,'+(0.15+0.6*i/n)+')';cx.beginPath();cx.moveTo(fx(mult[i-1][0]),fy(mult[i-1][1]));cx.lineTo(fx(mult[i][0]),fy(mult[i][1]));cx.stroke()}
+    for(var j=0;j<n&&j<mult.length;j++){var q=mult[j];cx.fillStyle=j===n-1?AMBER:TEAL;cx.beginPath();cx.arc(fx(q[0]),fy(q[1]),j===n-1?8:5,0,7);cx.fill()}
+    cx.font='600 20px Inter,system-ui,sans-serif';cx.fillStyle=AMBER;var k=Math.max(1,Math.min(n,mult.length));cx.fillText(k===1?'G':k+' · G',W-170,36);
+    cx.font='500 18px Inter,system-ui,sans-serif';cx.fillStyle=DIM;cx.fillText('k → k·G: fast.   k·G → k: the discrete logarithm.',22,H-12)}
+  function frame(ts){if(t0===null)t0=ts;var t=(ts-t0)/1000;(mode==='real'?drawReal:drawField)(t);if(!paused&&!reduce)raf=requestAnimationFrame(frame)}
+  function start(){cancelAnimationFrame(raf);t0=null;if(reduce){(mode==='real'?drawReal:drawField)(mode==='real'?8.5:200)}else raf=requestAnimationFrame(frame);cap.textContent=CAP[mode]}
+  [].forEach.call(document.querySelectorAll('.ec-btn[data-mode]'),function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');[].forEach.call(document.querySelectorAll('.ec-btn[data-mode]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});paused=false;var pb=document.querySelector('.ec-btn[data-act]');pb.textContent='Pause';pb.setAttribute('aria-pressed','false');start()})});
+  document.querySelector('.ec-btn[data-act]').addEventListener('click',function(e){paused=!paused;e.target.textContent=paused?'Play':'Pause';e.target.setAttribute('aria-pressed',paused?'true':'false');if(!paused&&!reduce){t0=null;raf=requestAnimationFrame(frame)}});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!paused){start()}else{cancelAnimationFrame(raf)}})}).observe(cv)}else start();
+  start();
+})();
+    </script></div>
+<p class="src"><a href="https://wen-watt.github.io/lab/graphs.html#elliptic-curve" target="_blank" rel="noopener">WEN · Quantum Wen Save (QWS)</a> · <a href="https://github.com/wen-watt/wen-watt.github.io/blob/main/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html" target="_blank" rel="noopener">source on GitHub</a> · on the ground of <a href="https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html" target="_blank" rel="noopener">WEN, Solana</a> · CC BY 4.0</p>
+</main></body>
+</html>

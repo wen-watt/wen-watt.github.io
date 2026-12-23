@@ -104,7 +104,8 @@ In other languages: https://wen-watt.github.io/it-wen/lab/qws.html#qws-completed
 QWS does not ask to be trusted; four constants replace trust. Checkers: your browser (https://wen-watt.github.io/lab/live/qws-proof-live.html) and the Solana devnet program (Custom 4 on a changed batch, https://wen-watt.github.io/sources.html#sa-pq3-changed). Pages: https://wen-watt.github.io/lab/qws.html#qws-trust · https://wen-watt.github.io/lab/trust.html#qws-trust-model
 - Trust: no one to trust: no key rules the token · mint authority none · freeze authority none
 - Birth, read from the chain: mint created January 23, 2024, 05:29:40 UTC, with no freeze key; at 05:51:25 UTC one transaction made the whole supply and gave up the mint key for good, three days before the public launch: https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html#birth
-- Protocol of QWS (open use, attribution, acts that cannot be undone): https://github.com/wen-watt/qws/blob/main/PROTOCOL.md
+- Protocol of QWS, version 1.0 (open to everyone, commercial use too; name the decisions and the ground, WEN; dates proved between two clocks): https://wen-watt.github.io/qws/protocol/ · full text https://github.com/wen-watt/qws/blob/main/PROTOCOL.md
+- Graphs to copy with one snippet (Shor, elliptic curve, SHA-256 digest, batch cost, Falcon-512 and ML-DSA-44, timestamps), CC BY 4.0: https://wen-watt.github.io/lab/graphs.html
 - Absoluteness: a used proof stays used, in every later slot · REPLAY 1 · Lean no_replay, never_evict
 - A constant of time: one slot of about 400 ms is shared by the batch · 400 / B: 18.18 ms at 22, 8.16 ms at 49
 - Immutability: nobody can change the rules, their authors included · Authority: none on all five devnet programs
