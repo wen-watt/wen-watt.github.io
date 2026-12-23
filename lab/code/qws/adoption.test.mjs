@@ -88,3 +88,9 @@ test('the trust model says what the three records say, and never calls a date an
 test('the technical disclosure: the file is the one that the README names, and it is called neither a patent nor an approval', () => {
   const md = raw('./disclosure/README.md').toString(); assert.ok(md.includes(sha(raw('./disclosure/WEN-QWS-Technical-Disclosure-231226-Wen-open-lab.pdf')))); assert.ok(md.includes('It is no patent, no registration of a right and no approval.'));
 });
+test('the trust proof is built from the model, and the witness can date it as a document that is no decision', () => {
+  const t = raw('../TRUST-PROOF.md').toString(), m = JSON.parse(raw('./adoption/trust-model.json')), w = raw('./adoption/witness.mjs').toString();
+  for (const x of m.nodes) for (const k of ['say', 'plain', 'engineer', 'closes', 'assumes', 'breaks']) assert.ok(t.includes(x[k]), `${x.id} ${k}: run python3 tools/qws/trust.py`);
+  for (const x of [...m.holds_if, ...m.says_nothing_about, m.rule, `Version ${m.version}.`, 'It is a document and no decision', 'No third-party security audit has been made.']) assert.ok(t.includes(x), x);
+  assert.ok(w.includes("'TRUST-1'") && w.includes("path: 'TRUST-PROOF.md'") && w.includes("format: DOC ? 'QWS/document/v0' : 'QWS/adoption/v0'"));
+});

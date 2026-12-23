@@ -63,6 +63,9 @@ The miner of a Bitcoin block writes its time himself, and his clock may run ahea
 
 P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P15 adds section 0, and neither takes anything back.
 
+## TRUST-1, the trust proof as a document
+[`TRUST-PROOF.md`](../../TRUST-PROOF.md) says who stands around a date, under which three conditions it holds and what it does not show. It is a document and no decision: it adds no right and takes none. It gets a date from the same workflow, and the record names the exact bytes of P13, P14, P15 and of all their signatures.
+
 ## What the clocks do not do
 NIST, DigiCert and SSL.com did not check, sign or approve a protocol. NIST publishes a new random number every minute for everyone, and we copied it. The two servers signed a fingerprint with their time, as they do for anyone who asks; the text was not sent to them. All this proves a date and nothing else.
 

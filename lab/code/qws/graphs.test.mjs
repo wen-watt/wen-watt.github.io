@@ -45,6 +45,11 @@ test('Falcon-512 and ML-DSA-44: the numbers of the page are those of the record,
   const alg = rd('lab/code/qws-rs/qws-sealed/src/lib.rs'); assert.ok(/FALCON[^\n]*u8 = 1/.test(alg) && /ML_?DSA[^\n]*u8 = 2/.test(alg), 'the numbers of the seals');
   for (const s of ['It is an assumption with a name.', 'No third-party security audit has been made', 'in development', 'sources.html#lat-1', 'sources.html#lat-3', '../protocol/#adopt', 'Ground: WEN']) assert.ok(html.includes(s), s);
 });
+test('the five lines: the page shows the words of the files, and the files hold them', (t) => {
+  if (!here) return t.skip('the page lives in the main repository');
+  const rd = (f) => readFileSync(new URL(f, root), 'utf8'), q = [...rd('qws/falcon-512-ml-dsa-44/index.html').matchAll(/<td data-quote="([^"]+)">([^<]+)<\/td>/g)]; assert.equal(q.length, 5);
+  for (const [, f, s] of q) assert.ok(rd('lab/code/' + f).replaceAll('**', '').includes(un(s)), `${f}: ${s.slice(0, 60)}`);
+});
 test('the door is on the home page and in the second line of the footer: the invitation and four places', (t) => {
   if (!here) return t.skip('the pages live in the main repository');
   const rd = (f) => readFileSync(new URL(f, root), 'utf8'), home = rd('index.html'), nav = rd('assets/js/nav.js'), box = home.slice(home.indexOf('id="invitation"'), home.indexOf('</section>', home.indexOf('id="invitation"'))), line = nav.slice(nav.indexOf('aria-label="Take and use"'), nav.indexOf('</nav>', nav.indexOf('aria-label="Take and use"')));

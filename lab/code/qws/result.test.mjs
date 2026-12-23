@@ -148,7 +148,7 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
 });
 test('every key document says what it is for, and leads to the home of Wen and to the one contract', () => {
-  const docs = ['PROVENANCE', 'PROTOCOL', 'qws/RIGHTS', 'RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws/notes/ours-and-theirs', 'qws-rs/qws-sealed/README', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
+  const docs = ['PROVENANCE', 'PROTOCOL', 'TRUST-PROOF', 'qws/RIGHTS', 'RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws/notes/ours-and-theirs', 'qws-rs/qws-sealed/README', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
     ...['001-nullifier', '002-threshold-update', '003-size-budget', '004-pq-batch-binding', '005-mldsa44-path-a', '006-pq-seal', '007-sealed-registry'].map((x) => `qws/specs/QWS-${x}`)];
   for (const d of docs) {
     const t = raw(`../${d}.md`);

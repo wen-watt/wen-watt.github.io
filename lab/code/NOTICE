@@ -10,6 +10,7 @@ Built on Solana and on open work by others, used under their licences:
 - solana-falcon512 (MIT), Copyright (c) 2026 Blueshift Labs Limited: the Falcon-512 verifier with a prepared key in qws-pq-seal and qws-sealed.
 - solana-ml-dsa (MIT), Copyright (c) 2026 Blueshift Labs Limited: the ML-DSA-44 verifier with a prepared key in qws-pq-mldsa, qws-pq-seal and qws-sealed.
 - solana-shake (MIT), Blueshift Labs Limited: the hash inside both verifiers.
+Neither Falcon-512 nor ML-DSA-44 was changed. The verifiers are used as published, at fixed versions.
 - fn-dsa, ml-dsa, pqcrypto-falcon and the Solana crates, under their own licences (see each Cargo.lock).
 Squads showed ML-DSA-44 and Falcon-512 signing a mainnet multisig approval on December 14, 2026; QWS is a parallel of use with no claimed connection.
 

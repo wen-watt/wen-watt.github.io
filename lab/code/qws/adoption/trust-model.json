@@ -1,5 +1,6 @@
 {
  "format": "QWS/trust-model/v0",
+ "version": "1.0",
  "title": "Who keeps us honest: the date of a decision as a model",
  "note": "One source for the tabs of the post and for any interactive drawing. Times are UTC, December 23, 2026. A date is proved and nothing else: no one named here has checked or approved a text.",
  "base": "https://wen-watt.github.io/ (every link without https:// starts here)",
