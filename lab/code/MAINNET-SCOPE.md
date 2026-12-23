@@ -16,7 +16,7 @@ One page, written before any mainnet deployment and kept as part of the gate in 
 - **Wallets.** Holders' wallets sign with Ed25519 until Solana's own migration. QWS does not change that.
 - **Prices, balances or value.** QWS moves no funds and promises no price. It protects a record from forgery, nothing more.
 - **Keys you lose or leak.** The key that signs a batch is the issuer's responsibility. A leaked signing key can seal false batches for its own registry; the pin cannot know intent.
-- **The cryptography itself.** QWS relies on SHA-256, Falcon-512 and ML-DSA-44 as published; the Lean binding names these assumptions instead of proving them. FIPS 206 (Falcon) is not final.
+- **The cryptography itself.** QWS relies on SHA-256, Falcon-512 and ML-DSA-44 as published; the Lean binding names these assumptions instead of proving them. FIPS 206 (Falcon) is not final. New results on structured lattices were published on November 30, 2026; at the size of ML-DSA-44 they are far out of reach ([CIRG](https://cirg.org/statements/1/)), and for Falcon a separate assessment was asked for and is open. The seal has a number so that it can be replaced: section 11.6 of [the protocol](PROTOCOL.md).
 - **Bugs that are already in the code.** Locked programs cannot be patched in place. This is why the proofs, the runs and the verifiable build come first.
 
 ## Before mainnet (the gate, QWS-006)

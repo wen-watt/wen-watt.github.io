@@ -4,7 +4,7 @@
 
 > **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
-Reviewed on December 23, 2026, for version 2 (QWS-007, revision 4) and version 1. Next review: a new dependency, a mainnet decision, or a commercial product. This page is a record, not legal advice. The form is schedule D of [the protocol](../PROTOCOL.md).
+Reviewed on December 23, 2026 (twice, the second time for section 11 of the protocol), for version 2 (QWS-007, revision 4) and version 1. Next review: a new dependency, a mainnet decision, or a commercial product. This page is a record, not legal advice. The form is schedule D of [the protocol](../PROTOCOL.md).
 
 ## What is whose
 | | |
@@ -26,6 +26,15 @@ What is ours is the model as a whole: which checks, in which order, over which b
 | Solana crates, SPL Token | the program and its accounts | Apache-2.0 | used unchanged |
 | All other Rust crates of `qws-sealed` | build and tests | every one of them offers MIT, Apache-2.0, BSD, Zlib, CC0, the Unlicense or a similar open licence, read from the metadata of the build | used unchanged. None of them forces a licence on our code |
 | `@noble/post-quantum`, LiteSVM, `tsx`, TypeScript | tests only | MIT, MIT, MIT, Apache-2.0 | not part of the program |
+
+## Falcon-512 and ML-DSA-44: what we took, what we added
+| Taken as it is | Added here, above it | Left alone |
+|---|---|---|
+| The two algorithms, as their authors and NIST describe them. ML-DSA is [FIPS 204](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf); Falcon will be published as [FIPS 206, in development](https://csrc.nist.gov/projects/post-quantum-cryptography/post_quantum_cryptography_standardization) | One seal over a whole batch, and a digest that names the program, the registry, the algorithm, the sender, the epoch and every record (P6, P10) | Every older patent on them. We ask for no right in one and describe none as ours |
+| The verifiers of Blueshift, MIT, at fixed versions, without a changed line, and their idea of a prepared key | The key known by the hash of its prepared bytes and bound to one registry (P8, P9); nothing written without a seal (P10); the next registry named under the old seal (P11) | The names of the algorithms and of their makers |
+| | The measurement that Falcon-512 has two prices on Solana, 8 or 9 Keccak permutations (P12); the name before the act (P13); the next algorithm takes the next number: 1 and 2 are used, 3 is free | |
+
+The same as a page with its sources: <https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/>
 
 ## Patents: what we know about the building blocks
 | Block | What is public | What it means here |

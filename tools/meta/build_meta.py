@@ -230,7 +230,7 @@ def story(f, t):
 # ---- topics.html ------------------------------------------------------------------------------------------
 def topics():
     src = T['navigation.html']; body = []
-    chips = ' '.join(f'<a class="chip" href="#{k}">{E(v["label"])}</a>' for k, v in TH.items())
+    chips = ' '.join(f'<a class="chip" href="#{k}">{E(v["label"])}</a>' for k, v in TH.items()) + ' <a class="chip" href="#rules">How we write</a>'
     pages = collections.defaultdict(list)
     for f in live:
         if '/' not in f and f not in ('topics.html',) or f.startswith(('lab/', 'qws/', 'skills/')) or f in ('wandering-wen/index.html', 'wen-says/index.html', 'image-story/index.html'): pages[THEME[f]].append(f)
@@ -244,6 +244,14 @@ def topics():
         if pages[k]: s += '<h3>Pages</h3><ul>' + ''.join(map(li, sorted(pages[k]))) + '</ul>'
         if pics[k]: s += f'<details><summary>Pictures with one checked fact: {len(pics[k])}</summary><ul>' + ''.join(map(li, pics[k])) + '</ul></details>'
         body.append(s + '</section>')
+    body.append('''<section id="rules" class="lab-box"><h2 style="margin-top:0">How we write titles, words and links</h2><p>These rules hold for every page here, and a test keeps them. Take them for your own site if they help.</p><ul>
+    <li><strong>Title.</strong> The topic stands first and WEN is in it. Up to 65 signs, never cut, and no two are the same.</li>
+    <li><strong>Description.</strong> Whole sentences that say what the page holds. Up to 160 signs, no two the same.</li>
+    <li><strong>Words.</strong> First the common ones: WEN, Wen coin, crypto, Solana. Then the words of the theme, then the words of the page. A post on SWIFT carries economy and SWIFT; a post on seals carries Falcon-512 and ML-DSA-44.</li>
+    <li><strong>Links.</strong> A link says where it leads. &ldquo;Read more&rdquo; alone is not used.</li>
+    <li><strong>Pictures.</strong> The description tells what is in the frame. It is no place for search words.</li>
+    <li><strong>What we leave out.</strong> Prices, forecasts, advice, and praise that nobody can check.</li>
+    </ul><p>The whole rule book with its script and test: <a href="tools/meta/README.md">the rule book</a>.</p></section>''')
     n = sum(map(len, posts.values()))
     a, z = src.index('<title>'), src.index('<!-- seo:end -->')
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": TITLE['topics.html'], "description": DESC['topics.html'], "url": SITE + 'topics.html', "inLanguage": "en",

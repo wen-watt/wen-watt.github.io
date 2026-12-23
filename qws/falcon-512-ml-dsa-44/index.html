@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Falcon-512 and ML-DSA-44 on Solana: What WEN QWS Adds</title>
+<link rel="canonical" href="https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/">
+<meta name="description" content="Falcon-512 and ML-DSA-44 under one rule on Solana devnet: what Quantum Wen Save (QWS) of WEN took, added and left alone, what is proved and what is assumed.">
+<!-- seo:start -->
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, FN-DSA, FIPS 204, FIPS 206, post-quantum signatures, Lean 4">
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Falcon-512 and ML-DSA-44 on Solana: What WEN QWS Adds">
+<meta property="og:description" content="Falcon-512 and ML-DSA-44 under one rule on Solana devnet: what Quantum Wen Save (QWS) of WEN took, added and left alone, what is proved and what is assumed.">
+<meta property="og:url" content="https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/graphs/batch-cost.jpg">
+<meta property="og:image:alt" content="Bar chart: compute units per record on Solana devnet for 1, 10 and 28 records under one seal, Falcon-512 beside ML-DSA-44; the bars shrink as the batch fills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/graphs/batch-cost.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Falcon-512 and ML-DSA-44 on Solana: What WEN QWS Adds", "description": "Falcon-512 and ML-DSA-44 under one rule on Solana devnet: what Quantum Wen Save (QWS) of WEN took, added and left alone, what is proved and what is assumed.", "image": "https://wen-watt.github.io/wen-media-f/qws/graphs/batch-cost.jpg", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "about": [{"@type": "Thing", "name": "Falcon-512"}, {"@type": "Thing", "name": "ML-DSA-44"}, {"@type": "Thing", "name": "Post-quantum signatures"}, {"@type": "Thing", "name": "Solana"}, {"@type": "Thing", "name": "Quantum Wen Save"}, {"@type": "Thing", "name": "WEN"}], "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, FN-DSA, FIPS 204, FIPS 206, post-quantum signatures, Lean 4", "articleSection": "Quantum and post-quantum"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Falcon-512 a NIST standard?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. NIST selected Falcon and will publish it as FIPS 206, under the name FN-DSA; its page said “in development” when we read it in December 2026. ML-DSA is a standard: FIPS 204, published on August 13, 2024. ML-DSA-44 is its smallest set of parameters."}}, {"@type": "Question", "name": "Did QWS change Falcon-512 or ML-DSA-44?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both algorithms and both verifiers are used as they are, at fixed versions. The work of QWS begins above them: which checks, in which order, over which bytes."}}, {"@type": "Question", "name": "May I use this in my own project?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, today and for commercial work too. The code is Apache-2.0, the texts are CC BY 4.0. Name QWS and its ground, WEN. You decide about your own use and carry the responsibility for it."}}, {"@type": "Question", "name": "Is it proved that nobody can forge the seal?", "acceptedAnswer": {"@type": "Answer", "text": "No, and nobody can say that about any signature in practical use. It is an assumption with a name. The theorems say what follows if it holds: nothing enters a registry that the holder of its key did not seal."}}, {"@type": "Question", "name": "What happens if one of the two algorithms falls?", "acceptedAnswer": {"@type": "Answer", "text": "A registry under that algorithm should take no new records. The other seal has its own registry. A new algorithm takes the next number in a new program. What was recorded before stays readable, with the date it has on the chain."}}, {"@type": "Question", "name": "Has it been audited?", "acceptedAnswer": {"@type": "Answer", "text": "No third-party security audit has been made. It runs on Solana devnet and not on mainnet."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Quantum Wen Save", "item": "https://wen-watt.github.io/qws/"}, {"@type": "ListItem", "position": 3, "name": "Falcon-512 and ML-DSA-44", "item": "https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/"}]}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261211">
+<style>.crd{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.crd li{border:1px solid var(--panel-line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02);min-width:0}.crd h3{margin:0 0 6px}.crd p{margin:0 0 8px}.crd .st{font-size:13px;color:var(--ink-dim)}.stp li{margin:6px 0}.qp h2,.qp h3{scroll-margin-top:90px}.qp pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.55;background:#0b0e18;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}.qp button{background:#14f195;color:#0b0e18;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}.qp [role=status]{color:#14f195;font-weight:600;margin-left:6px}.qp code,.qp p,.qp td{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article class="qp">
+    <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN &middot; QWS &middot; FACTS WITHOUT PAINT &middot; DECEMBER 23, 2026</p>
+    <h1>Falcon-512 and ML-DSA-44 on Solana: what we took, what we added, what holds</h1>
+    <p class="lede" style="font-size:19px">Two post-quantum signatures run under one rule on Solana devnet. The algorithms are the work of others, and we changed neither. What is ours begins above them. It is open to you, for commercial work too: <strong>name QWS and its ground, WEN, and use it</strong>.</p>
+
+    <h2 id="took">What we took, and what we left alone</h2>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse"><thead><tr><th></th><th>Falcon-512</th><th>ML-DSA-44</th></tr></thead><tbody>
+    <tr><td><strong>The algorithm</strong></td><td>selected by NIST, to be published as FIPS 206 (FN-DSA), <a href="../../sources.html#lat-5" title="Check the source: Post-quantum cryptography: the state of the standards">in development</a></td><td>FIPS 204, published on August 13, 2024</td></tr>
+    <tr><td><strong>The verifier</strong></td><td colspan="2">by Blueshift, MIT, at fixed versions and without a changed line; the idea of a prepared key is theirs too</td></tr>
+    <tr><td><strong>Signature, at most</strong></td><td>666 bytes</td><td>2,420 bytes</td></tr>
+    <tr><td><strong>28 records under one seal, devnet</strong></td><td>191,484 compute units</td><td>287,280 compute units</td></tr>
+    <tr><td><strong>Number of the seal</strong></td><td>1</td><td>2</td></tr>
+    <tr><td><strong>Older patents</strong></td><td colspan="2">not touched. We ask for no right in them and describe none as ours. What is publicly known about them stands in <a href="../../lab/code/qws/RIGHTS.md" title="Open the file: RIGHTS.md">the record of rights</a></td></tr>
+    </tbody></table></div>
+
+    <h2 id="added">What we added above them</h2>
+    <p>One cycle: a digest over the batch, one seal, one record, a repeat refused. Every part has the code of a decision, with its date and its fingerprint in <a href="../../lab/code/PROVENANCE.md" title="Open the file: PROVENANCE.md">the record of decisions</a>.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse"><thead><tr><th>Code</th><th>What it is</th><th>Measured or checked</th><th>Source</th></tr></thead><tbody><tr><td><strong>P6</strong></td><td><strong>One seal over a whole batch</strong><br>The signature covers one digest. It names the program, the registry, the algorithm, the sender, the epoch and every record. A seal for one batch opens no other.</td><td>28 records and one seal in a transaction of 1,221 bytes</td><td><a href="../../lab/code/qws/specs/QWS-007-sealed-registry.md" title="Open the file: QWS-007-sealed-registry.md">look</a></td></tr><tr><td><strong>P8, P9</strong></td><td><strong>The key is known by its bytes</strong><br>A registry carries the SHA-256 of the prepared key it was made for, and the key is hashed again in every write. Another key is refused.</td><td>code 0x51, before any signature work</td><td><a href="../../lab/code/qws/specs/QWS-006-pq-seal.md" title="Open the file: QWS-006-pq-seal.md">look</a></td></tr><tr><td><strong>P10</strong></td><td><strong>No seal, no write</strong><br>One program keeps the registry and checks the seal. Cheap checks come first, the signature last, and nothing is written before it holds.</td><td>42 of 42 bad attempts refused on devnet</td><td><a href="../../lab/code/qws-rs/devnet/sealed-on-chain.json" title="Open the file: sealed-on-chain.json">look</a></td></tr><tr><td><strong>P11</strong></td><td><strong>The next registry, under the old seal</strong><br>When a registry has to move, the old one records the address of the new one. The path from one to the next is itself a sealed record.</td><td>recorded on devnet</td><td><a href="../../lab/code/qws/specs/QWS-007-sealed-registry.md" title="Open the file: QWS-007-sealed-registry.md">look</a></td></tr><tr><td><strong>P12</strong></td><td><strong>Falcon-512 has two prices, not a range</strong><br>Its hash needs 8 or 9 Keccak permutations on Solana, 9,805 compute units each. ML-DSA-44 always needs 9.</td><td>37 signatures of each kind</td><td><a href="../../lab/code/qws/notes/keccak-share.md" title="Open the file: keccak-share.md">look</a></td></tr><tr><td><strong>P4</strong></td><td><strong>The rule as theorems</strong><br>No repeat, nothing thrown out, only a sealed batch. 73 theorems in Lean 4, helpers included, about a model of the program.</td><td>standard axioms only</td><td><a href="../../lab/code/qws-lean/README.md" title="Open the file: README.md">look</a></td></tr><tr><td><strong>P13</strong></td><td><strong>The name before the act</strong><br>Which decisions are used, and that the ground is WEN, can stand in the registry as its first record, under the seal.</td><td>a script refuses an incomplete record</td><td><a href="../protocol/#undone" title="Check the seal: Before something that cannot be undone · The QWS Protocol">look</a></td></tr></tbody></table></div>
+    <p>Single steps of this are old: one signature over many items, lists of used marks, programs without an upgrade key. We say so. The work is the whole: the order, the bytes and the proof that it holds.</p>
+
+    <h2 id="path">The path of proof</h2>
+    <iframe src="../../embed/proof-path.html" title="The path of proof: from Shor to your decision" loading="lazy" style="width:100%;height:860px;border:1px solid var(--panel-line);border-radius:12px;background:#0b0f1c"></iframe>
+    <p>What one record costs when the batch fills:</p>
+    <iframe src="../../embed/batch-cost.html" title="Fill the batch: what one record costs under a post-quantum seal" loading="lazy" style="width:100%;height:560px;border:1px solid var(--panel-line);border-radius:12px;background:#0b0f1c"></iframe>
+    <p>And why Falcon-512 has two prices:</p>
+    <iframe src="../../embed/keccak-share.html" title="The two prices of Falcon-512, and where the compute goes" loading="lazy" style="width:100%;height:520px;border:1px solid var(--panel-line);border-radius:12px;background:#0b0f1c"></iframe>
+    <p>All graphs can be put on your own page: <a href="../../lab/graphs.html" title="Check the seal: WEN Graphs to Copy: Shor, Post-Quantum Seals, Solana">graphs to copy</a>.</p>
+
+    <h2 id="lattices">The lattices, as things stand on December 23, 2026</h2>
+    <p>Both seals rest on structured lattices. On November 30, 2026 Anthropic <a href="../../sources.html#lat-4" title="Check the source: The lattice papers of November 30, 2026">published</a> a new quantum algorithm for that family. It is a real result, and it is asymptotic: it gains only at sizes far beyond the ones in use.</p>
+    <ul>
+    <li><strong>ML-DSA-44.</strong> The <a href="../../sources.html#lat-1" title="Check the source: Initial assessment of the new lattice results">Cryptography Incident Review Group</a> looked at the smallest sets of parameters, this one among them. Even 2<sup>1000</sup> quantum operations would fall short of the attack.</li>
+    <li><strong>Falcon-512.</strong> The paper does not treat its keys. On December 1 a question was put to NIST in <a href="../../sources.html#lat-3" title="Check the source: FN-DSA standardization after the lattice results">its public forum</a>: a separate assessment for FN-DSA. When we read the thread on December 23, there was no answer from NIST in it.</li>
+    <li><strong>Advice of people who break things for a living.</strong> <a href="../../sources.html#lat-2" title="Check the source: What the lattice results mean for ML-DSA and FN-DSA">Trail of Bits</a> recommends no immediate action for ML-DSA and FN-DSA, and systems whose algorithms can be exchanged.</li>
+    </ul>
+    <p>For QWS this means one thing. The strength of a lattice is an assumption. We keep it in the open, by name, and not hidden in a theorem. That is why the seal has a number.</p>
+
+    <h2 id="number">The number of the seal</h2>
+    <p>The number stands in the header of every registry and inside the digest that is signed. So a seal of one kind cannot pass for another.</p>
+    <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse"><thead><tr><th>Number</th><th>Algorithm</th><th>State</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>Falcon-512</td><td>on devnet</td></tr><tr><td><strong>2</strong></td><td>ML-DSA-44</td><td>on devnet</td></tr><tr><td><strong>3</strong></td><td>free</td><td>the next algorithm takes it, in a new program at a new address. An open place, not a promise</td></tr></tbody></table></div>
+
+    <h2 id="right">Your right, your decision</h2>
+    <p><strong>The right is already open.</strong> If your work uses this cycle, changes it or stands on it, you need no permission. You name QWS and WEN. If it came about on its own and only looks alike, you owe nothing; tell us, and we put the dates side by side.</p>
+    <p><strong>The proof is the expert opinion on the rule.</strong> It is public and it runs on your own machine. It is no certificate for your system. Whoever takes QWS into a product, an ecosystem or a bank checks it, has it certified where that is required, adapts the protocol by the law of the place, and carries the responsibility: <a href="../protocol/#adopt" title="Check the seal: Proof, decision, responsibility · The QWS Protocol">section 11 of the protocol</a>.</p>
+    <pre id="f1">Uses Quantum Wen Save (QWS), Wen Open Lab, https://github.com/wen-watt/qws
+Seals: Falcon-512 and ML-DSA-44. Decisions used: P6, P9, P10. Ground: WEN, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</pre><p><button type="button" data-from="f1">Copy the line for your code</button> <span role="status"></span></p>
+
+    <h2 id="check">Five lines to check</h2>
+    <p>Do not take our word for it. Give this to any digital mind, or check it by hand.</p>
+    <pre id="f2">Check these five lines against their sources. For each one say: matches, does not match, or cannot be seen. Bring no numbers of your own.
+1. 28 records under one seal took 191,484 CU with Falcon-512 and 287,280 CU with ML-DSA-44 on Solana devnet.
+2. 42 of 42 bad attempts were refused, and the program has no upgrade key.
+   Both, under "The run of December 22, 2026": https://raw.githubusercontent.com/wen-watt/qws/main/qws-rs/devnet/README.md
+3. The theorems speak about a model, and the unforgeability of the seal is an assumption.
+   https://raw.githubusercontent.com/wen-watt/qws/main/qws-lean/README.md
+4. Neither algorithm was changed; the verifiers are by Blueshift, MIT.
+   https://raw.githubusercontent.com/wen-watt/qws/main/NOTICE
+5. Commercial use is allowed; the one who adopts it decides and carries the responsibility.
+   https://raw.githubusercontent.com/wen-watt/qws/main/PROTOCOL.md
+Page: https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/</pre><p><button type="button" data-from="f2">Copy the five lines</button> <span role="status"></span></p>
+
+    <h2 id="questions">Questions</h2>
+    <h3>Is Falcon-512 a NIST standard?</h3><p>Not yet. NIST selected Falcon and will publish it as FIPS 206, under the name FN-DSA; its page said &ldquo;in development&rdquo; when we read it in December 2026. ML-DSA is a standard: FIPS 204, published on August 13, 2024. ML-DSA-44 is its smallest set of parameters.</p><h3>Did QWS change Falcon-512 or ML-DSA-44?</h3><p>No. Both algorithms and both verifiers are used as they are, at fixed versions. The work of QWS begins above them: which checks, in which order, over which bytes.</p><h3>May I use this in my own project?</h3><p>Yes, today and for commercial work too. The code is Apache-2.0, the texts are CC BY 4.0. Name QWS and its ground, WEN. You decide about your own use and carry the responsibility for it.</p><h3>Is it proved that nobody can forge the seal?</h3><p>No, and nobody can say that about any signature in practical use. It is an assumption with a name. The theorems say what follows if it holds: nothing enters a registry that the holder of its key did not seal.</p><h3>What happens if one of the two algorithms falls?</h3><p>A registry under that algorithm should take no new records. The other seal has its own registry. A new algorithm takes the next number in a new program. What was recorded before stays readable, with the date it has on the chain.</p><h3>Has it been audited?</h3><p>No third-party security audit has been made. It runs on Solana devnet and not on mainnet.</p>
+
+    <p><a href="../protocol/" title="Check the seal: The QWS Protocol: Open Rights, One Duty, on WEN"><strong>Your rights, the protocol 1.1</strong></a> &middot; <a href="../start/" title="Check the seal: You Are Invited: Start with QWS and Wen, Open to Everyone">You are invited: start today</a> &middot; <a href="../key/" title="Check the seal: The QWS Key: a Message for Engineers">The key and the message</a> &middot; <a href="../" title="Check the seal: Quantum Wen Save (QWS): Post-Quantum Records on Solana">QWS, live</a></p>
+    <p style="font-size:14px;color:var(--ink-dim)">Read on December 23, 2026; what changes later is written into <a href="../../lab/code/PROTOCOL.md" title="Open the file: PROTOCOL.md">git</a>. Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning. The one real WEN is the Solana mint <code>WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</code>. No prices, no forecasts, no legal or financial advice.</p>
+    <p><em>WEN &middot; nothing to trust, everything to check. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    <script>
+document.querySelectorAll('.qp [data-from]').forEach(function(b){b.addEventListener('click',function(){var o=b.nextElementSibling,t=document.getElementById(b.getAttribute('data-from')).textContent;function no(){o.textContent='Select the text above and copy it by hand.';}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){o.textContent='Copied.';},no);else no();});});
+    </script>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../../assets/js/main.js?v=20261027"></script>
+<script src="../../assets/js/nav.js?v=20261223c" data-prefix="../../"></script>
+<script src="../../assets/js/wen-float.js?v=20261106" data-watch="../../lab/videos.html" defer></script>
+<script src="../../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>

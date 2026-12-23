@@ -465,6 +465,7 @@
 "posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html": {"theme": "quantum", "title": "Zero Keys on Solana Devnet: A Batch No One Can Forge · WEN", "description": "QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key."},
 "privacy-policy-cookie-policy.html": {"theme": "almanac"},
 "quiz.html": {"theme": "culture"},
+"qws/falcon-512-ml-dsa-44/index.html": {"theme": "quantum"},
 "qws/index.html": {"theme": "quantum", "title": "Quantum Wen Save (QWS): Post-Quantum Records on Solana", "description": "QWS by WEN: one-time records on Solana devnet, sealed by Falcon-512 or ML-DSA-44. 17 records per sealed transaction, 30 Lean theorems, no upgrade key."},
 "qws/key/index.html": {"theme": "quantum", "title": "The QWS Key: a Message for Engineers · Quantum Wen Save", "description": "Nine short messages in signs and constants, and the key to them: what QWS by WEN writes on Solana devnet, how it is sealed and what was refused."},
 "qws/protocol/index.html": {"theme": "quantum"},

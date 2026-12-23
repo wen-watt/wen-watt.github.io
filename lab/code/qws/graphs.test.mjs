@@ -27,3 +27,26 @@ test('the invitation: three lines to copy, both names in them, the limits at the
   assert.ok(rd('assets/js/nav.js').includes('qws/start/'));
   for (const f of ['index.html', 'qws/protocol/index.html', 'llms.txt', 'README.md', 'sitemap.xml']) assert.ok(/(qws|\.\.)\/start\//.test(rd(f)), f);
 });
+
+test('the page of rights carries section 11 of the protocol word for word', (t) => {
+  if (!here) return t.skip('the page lives in the main repository');
+  const rd = (f) => readFileSync(new URL(f, root), 'utf8'), plain = (s) => un(s.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim(), page = plain(rd('qws/protocol/index.html').split('<!-- adopt:start -->')[1].split('<!-- adopt:end -->')[0].replaceAll('</h3><p>', ' '));
+  const md = rd('lab/code/PROTOCOL.md'), sec = md.slice(md.indexOf('## 11. Proof'), md.indexOf('## 12. Versions')).split('\n').filter((l) => l.startsWith('- **11.'));
+  assert.equal(sec.length, 8);
+  for (const l of sec) { const s = l.slice(2).replace(/\[((?:`[^`]*`|[^\]])*)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '').replace(/\*([^*]+)\*/g, '$1').replace(/^(11\.\d) · /, '$1 '); assert.ok(page.includes(s.replace(/\s+/g, ' ').trim()), l.slice(0, 60)); }
+  for (const s of ['No third-party security audit has been made, and no authority has certified QWS.', 'nothing here excludes it.', 'without warranty']) assert.ok(page.includes(s), s);
+});
+test('Falcon-512 and ML-DSA-44: the numbers of the page are those of the record, and what is only assumed is said', (t) => {
+  if (!here) return t.skip('the page lives in the main repository');
+  const rd = (f) => readFileSync(new URL(f, root), 'utf8'), html = rd('qws/falcon-512-ml-dsa-44/index.html'), k = JSON.parse(rd('lab/code/qws-rs/devnet/sealed-devnet-keeper.json')), n = (x) => x.toLocaleString('en-US');
+  for (const s of ['Falcon-512', 'ML-DSA-44']) assert.ok(html.includes(n(k.steps.find((x) => x.name === `${s}: 28 records, one seal`).cu)), s);
+  assert.ok(k.asExpected && html.includes(`${k.refused} of ${k.attempts} bad attempts refused`)); assert.ok(html.includes(n(k.steps.find((x) => x.name === 'Falcon-512: 28 records, one seal').bytes)));
+  const count = ['QWS', 'Binding', 'Sealed', 'Sorted'].reduce((a, f) => a + [...rd(`lab/code/qws-lean/${f}.lean`).matchAll(/^theorem /gm)].length, 0); assert.ok(html.includes(`${count} theorems in Lean 4`), String(count));
+  const alg = rd('lab/code/qws-rs/qws-sealed/src/lib.rs'); assert.ok(/FALCON[^\n]*u8 = 1/.test(alg) && /ML_?DSA[^\n]*u8 = 2/.test(alg), 'the numbers of the seals');
+  for (const s of ['It is an assumption with a name.', 'No third-party security audit has been made', 'in development', 'sources.html#lat-1', 'sources.html#lat-3', '../protocol/#adopt', 'Ground: WEN']) assert.ok(html.includes(s), s);
+});
+test('the door is on the home page and in the second line of the footer: the invitation and four places', (t) => {
+  if (!here) return t.skip('the pages live in the main repository');
+  const rd = (f) => readFileSync(new URL(f, root), 'utf8'), home = rd('index.html'), nav = rd('assets/js/nav.js'), box = home.slice(home.indexOf('id="invitation"'), home.indexOf('</section>', home.indexOf('id="invitation"'))), line = nav.slice(nav.indexOf('aria-label="Take and use"'), nav.indexOf('</nav>', nav.indexOf('aria-label="Take and use"')));
+  for (const u of ['qws/start/', 'qws/protocol/', 'lab/graphs.html', 'topics.html"', 'topics.html#rules']) { assert.ok(box.includes(u), `home: ${u}`); assert.ok(line.includes(u), `footer: ${u}`); }
+});

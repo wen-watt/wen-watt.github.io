@@ -4,7 +4,7 @@
 
 > **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
-**Version 1.0, adopted by the project on December 23, 2026.** These are the rules that the project keeps for its own releases, and the names that its licences ask for. The adoption is a decision with a date and a fingerprint, like every other one: [P13](PROVENANCE.md). It binds the project from that day. It is not a contract with anybody else, and it is not legal advice.
+**Version 1.1, December 23, 2026.** These are the rules that the project keeps for its own releases, and the names that its licences ask for. Version 1.0 was adopted on the same day as a decision with a date and a fingerprint, like every other one: [P13](PROVENANCE.md). Version 1.1 adds section 11: what the proof settles, and who decides the rest. It binds the project from that day. It is not a contract with anybody else, and it is not legal advice.
 
 ## In one minute
 | You | What holds for you |
@@ -14,6 +14,7 @@
 | use or change **the texts and specifications** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Give the credit in the form of schedule A2, link the source, say what you changed |
 | say that your work **follows this protocol** | Then the whole of schedules A and B holds. A work without the record of schedule A does not follow the protocol and may not say that it does |
 | release for this project, or work under a signed agreement | Schedules A, B and D hold for every release and every act that cannot be undone |
+| take it into **a product, an ecosystem or an institution** | The right is open. The decision, the check, the certificate that your place asks for and the responsibility are yours: [section 11](#11-proof-decision-responsibility) |
 | hold, use or build with **the WEN token** | Nothing here touches you. This protocol puts no condition on WEN |
 
 ## 1. The ground and the model
@@ -142,7 +143,33 @@ The public launch followed three days later, on January 26, 2024. An SPL Token a
 
 The poem, the character of the cat, the pictures of the community and the marks belong to their owners. No document that we know gives a general permission for them, so we claim none and pass none on. Links to the history of WEN: [sources](https://wen-watt.github.io/sources.html).
 
-## 11. Versions
+## 11. Proof, decision, responsibility
+QWS works with mathematics: from Shor's result of 1994 to theorems that a machine checks and bytes that anyone can compare. This section says what that settles, what it does not settle, and who decides the rest. It adds no condition to any licence.
+
+- **11.1 · The proof is the expert opinion on the rule.** If somebody asks you for one, hand over the proof. That no proof enters a registry twice, that nothing in it is thrown out, that only a sealed batch is written: these are theorems in Lean 4, and [the kernel checks them on your own machine](qws-lean/README.md). They need no title, no signature and no trust in us. Whoever doubts a line runs it again.
+- **11.2 · What the proof does not cover, we name.** The theorems speak about a model of the program. Four things stand outside it: the hash has no collision; nobody forges a signature of Falcon-512 or ML-DSA-44; the holder keeps the signing key; the network runs programs as it says. The program itself is tested, not proved: each of its 47 checks was taken out once, and a test noticed it every time; on devnet 42 of 42 bad attempts were refused. **No third-party security audit has been made, and no authority has certified QWS.** Nobody may say otherwise in our name.
+- **11.3 · The right is already open.** You use the method with its cycle: one digest over the batch, one seal, one record, a repeat refused. Or you change it, or build on it. You need no permission for that: the licence of the file gives the right in the moment you use it. You name QWS, with the codes of the decisions, and its ground, WEN. If your work came about on its own and only looks alike, rule R11 holds and you owe nothing. Tell us, and we put the dates side by side.
+- **11.4 · Older patents stay where they are.** We ask for no right in Falcon, ML-DSA, SHA-256 or any older patent, and we changed none of these algorithms. What is made here begins above them: the order of the checks, the digest, the entry, the key known by its hash, the registry, the next registry, the name before the act. Every one of them was studied, worked out and tested, and has its code and its date in [the record of decisions](PROVENANCE.md). Whether somebody's patent reaches your implementation is the question that section 8 leaves open.
+- **11.5 · The decision is yours.** Whoever takes QWS into a product, an ecosystem, an exchange, a bank or another institution decides that alone, by the rules of the place and of the house: the law of the country, the supervisor, the standards that apply there. You check it, have it certified where that is required, and adapt your own protocol to it. The road that we would take stands in the table below. *Request.*
+- **11.6 · The seal can be replaced, the rule stays.** The number of the algorithm stands in the header of the registry and in the digest: 1 is Falcon-512, 2 is ML-DSA-44. Another algorithm takes the next number, in a new program at a new address, and the old registry names the new one under its old seal. The reason is simple. The strength of an algorithm is an assumption, and an assumption can change. On November 30, 2026 a new quantum algorithm for structured lattices was published, the family that both seals belong to. The [Cryptography Incident Review Group](https://cirg.org/statements/1/) wrote on the same day that it stays far out of reach at the size of ML-DSA-44 and asked for systems whose algorithms can be exchanged. That statement does not speak about Falcon.
+- **11.7 · Responsibility.** The code and the texts are given as they are, without warranty: Apache-2.0, sections 7 and 8, and CC BY 4.0, section 5, say so, and they hold. The person or the institution that adopts QWS carries the decision, the way it is built in, the keys, the safety of the deployment, the compliance with the law and what follows from all of it. The project does not run, supervise or certify the systems of others, is no party to them, and gives no legal, financial or security advice. Where the law does not allow a liability to be excluded, nothing here excludes it.
+- **11.8 · The living record.** Git holds the current state. A document that is published somewhere else, for example as a technical disclosure, is a picture of its day and names the commit on which it stands. The work can be extended and improved: what git adds later completes that document and takes back nothing that was published or granted before. For what was known on a day, the document of that day counts. For what holds now, git counts.
+
+**The road from reading to adopting**
+
+| Step | What you do | Where to begin |
+|---|---|---|
+| 1 | Compare the bytes: the program on devnet, the release, your own build | [`qws-sealed`](qws-rs/qws-sealed/README.md) |
+| 2 | Run the proofs and the tests | `bash qws-lean/check.sh`, then the tests of the repository |
+| 3 | Write down which decisions you take and what you change | schedule A |
+| 4 | Run it on devnet with your own keys | [`qws-rs/devnet`](qws-rs/devnet/README.md) |
+| 5 | Let people who did not write your implementation review it | [REVIEW.md](REVIEW.md) shows where to press |
+| 6 | Ask about patents, licences, data and financial rules of your place | a lawyer there; section 8 |
+| 7 | Get the certificate or the approval that your place or your house asks for | the body that gives it |
+| 8 | Plan the bad day: a lost key, an algorithm that falls, a program that has to move | 11.6 and P11 |
+
+## 12. Versions
+- **1.1, December 23, 2026.** New: section 11. It says what the proofs settle and what they do not, that the decision and the responsibility lie with whoever adopts the work, that older patents are not touched, that the next algorithm takes the next number, and that git completes what is published elsewhere. Nothing that was granted before changes.
 - **1.0, December 23, 2026.** Adopted by the project. Rule R6 is in force. New: section 9, the time of a decision.
 - **0.6, December 23, 2026.** First version in git. From 0.5 it takes the rules, the schedules and the separation of licence, project and request. New: the check, the name under the seal, the record of rights, the record of WEN read from the network. Points that 0.5 listed as still to verify have their place in the repository: layouts, bytes and codes in the [specification](qws/specs/QWS-007-sealed-registry.md), fixed vectors in [`qws007-vectors.json`](qws/qws007-vectors.json), the order of failures in the [notes for integrators](qws-rs/qws-sealed/README.md), the run in [`sealed-devnet-keeper.json`](qws-rs/devnet/sealed-devnet-keeper.json).
 - **0.1 to 0.5, December 22 and 23, 2026.** Drafts outside git, put together by a biological mind and digital minds.
