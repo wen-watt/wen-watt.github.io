@@ -1,0 +1,16 @@
+name: First look at the origin of WEN
+on:
+  push:
+    branches: [wen-record]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/read-wen-origin.mjs
