@@ -1,0 +1,27 @@
+# Reads the record of WEN from Solana mainnet, read-only, and compares it with lab/code/qws/wen-record.json:
+# the NFT of the poem, the mint, the supply, the two keys that are gone, and what is there today.
+# Runs every day and by hand. A difference ends red. With "write" it prints a fresh record.
+name: The record of WEN
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: print a fresh record
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 4 * * *"
+  push:
+    branches: [origin-of-wen]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/read-wen-record.mjs --write
