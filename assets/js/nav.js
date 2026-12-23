@@ -118,6 +118,7 @@
     + '      <li><a href="' + p + 'quiz.html"><strong>&#10067; What do you know about Wen?</strong></a></li>'
     + '      <li><a href="' + p + 'compare-wen.html"><strong>&#9878; Compare WEN with any token</strong></a></li>'
     + '      <li><a href="' + p + 'about.html#wen-token">More about Wen ($Wen) token</a></li>'
+    + '      <li><a href="' + p + 'about.html#wen-record"><strong>&#10003; WEN, read from the network every day</strong></a></li>'
     + '      <li><a href="' + p + 'token-2022-wns-solana-wen.html">Token 2022 WNS Solana Wen</a></li>'
     + '      <li><a href="' + p + 'wen-coin-with-pinterest.html#wen">Wen coin with Pinterest</a></li>'
     + '      <li><a href="' + p + 'wen-coin-video.html#wen-video">Wen coin video</a></li>'

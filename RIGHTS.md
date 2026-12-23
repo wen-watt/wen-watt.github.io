@@ -71,7 +71,7 @@ Write the decisions that you really use. With code, keep the NOTICE file as well
 The exact words: [section 11 of the protocol](lab/code/PROTOCOL.md#11-proof-decision-responsibility).
 
 ## What the date proves
-Each version of the protocol has a fingerprint, and the fingerprint lies between two clocks. NIST did not check, sign or approve anything here: its beacon publishes a new random number every minute, for everyone, and we copied the number of that minute into the record, so the record is not older. DigiCert and SSL.com then signed the fingerprint with their own time, so it is not younger. This proves a date and nothing else. The exact words: [section 9](lab/code/PROTOCOL.md#9-between-two-clocks-the-time-of-a-decision).
+Each version of the protocol has a fingerprint, and the fingerprint lies between two clocks. NIST did not check, sign or approve anything here: its beacon publishes a new random number every minute, for everyone, and we copied the number of that minute into the record, so the record is not older. DigiCert and SSL.com then signed the fingerprint with their own time, so it is not younger. Bitcoin holds the fingerprints too: P13 and P14 in blocks 981,310 and 981,312, P15 in blocks 981,322 and 981,332. This proves a date and nothing else. The exact words: [section 9](lab/code/PROTOCOL.md#9-between-two-clocks-the-time-of-a-decision).
 
 ## The name stands under the seal
 On December 23, 2026 the name of decision P13, on the ground of WEN, went into two new registries on Solana devnet as their first record. No instruction of the program takes it out again.

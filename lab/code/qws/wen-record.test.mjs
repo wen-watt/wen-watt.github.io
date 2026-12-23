@@ -32,3 +32,8 @@ test('RIGHTS.md begins with WEN, then our place, then QWS and the rights of use'
   const s = readFileSync(f, 'utf8'), p = ['## Where WEN comes from', '**Our place.**', '## What holds for you', '## The line to copy', '## What belongs to the rights', '## Who decides', '## What the date proves'].map((x) => s.indexOf(x)); assert.ok(p.every((x, i) => x > 0 && (!i || x > p[i - 1])), p.join());
   for (const x of [units(step('burn').burned), '16:00:10', '05:03:37', '05:51:25', '16:32:11']) assert.ok(s.includes(x), x);
 });
+test('About Wen and the policy say how each link is confirmed, and that one does not vouch for the other', (t) => {
+  const root = at('../../../'), has = (f) => existsSync(fileURLToPath(new URL(f, root))); if (!has('about.html')) return t.skip('the pages live in the main repository');
+  for (const f of ['about.html', 'AI-POLICY.md']) { const s = readFileSync(new URL(f, root), 'utf8'); for (const x of ['check-wen-record.yml', 'devnet-programs.yml', 'wen-record.json', 'P1 to P15', 'WEN does not vouch for QWS, and QWS does not speak for WEN', 'none of them checked or approved a text', 'No third-party security audit has been made']) assert.ok(s.includes(x), `${f}: ${x}`); }
+  const a = readFileSync(new URL('about.html', root), 'utf8'); for (const x of ['16:00:10', '981,310', '981,312', '981,322', '981,332']) assert.ok(a.includes(x), x);
+});

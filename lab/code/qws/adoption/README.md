@@ -57,7 +57,7 @@ Before this record was made, the workflow read WEN from Solana mainnet and compa
 | **the record** | [`P15.json`](P15.json), SHA-256 `1fd909ea17b1204da956de6613a1c9268007252d556aabe41013ed319fb07ef0` | 10:19 in New York, 7:19 in California |
 | after | signed by DigiCert and by SSL.com | 15:19:38 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85875508), with the identity of this repository | the same minute |
-| after | Bitcoin, through OpenTimestamps | sent at 15:19, in a block some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 15:19, in blocks 981,322 and 981,332 |
 
 The miner of a Bitcoin block writes its time himself, and his clock may run ahead. Here it runs four minutes and two seconds ahead of the two signatures. The hash of the block was there, or it could not stand in the record. So the order is certain, and the time comes from the others.
 
