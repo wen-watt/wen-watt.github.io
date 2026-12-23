@@ -1,0 +1,35 @@
+# Asks Software Heritage, the public archive of source code, to visit this repository.
+# The archive sets the date of its visit and keeps the copy, so the record of decisions (lab/code/PROVENANCE.md) has a witness
+# that is neither this project nor GitHub. It runs on a release, when PROVENANCE.md changes, or by hand.
+name: Software Heritage
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  push:
+    branches: [main]
+    paths: [lab/code/PROVENANCE.md, lab/code/qws/provenance.json, .github/workflows/software-heritage.yml]
+permissions: {}
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Ask for a visit and wait for it
+        env:
+          ORIGIN: https://github.com/wen-watt/wen-watt.github.io
+          HEAD: ${{ github.sha }}
+        run: |
+          api=https://archive.softwareheritage.org/api/1
+          answer=$(curl -sS --retry 4 --retry-delay 20 --fail-with-body -X POST "$api/origin/save/git/url/$ORIGIN/") || { echo "$answer"; exit 1; }
+          echo "$answer"
+          for i in $(seq 1 110); do
+            state=$(curl -sS --retry 3 "$api/origin/save/git/url/$ORIGIN/" | jq "if type==\"array\" then .[0] else {} end") || state='{}'
+            task=$(echo "$state" | jq -r '.save_task_status // "unknown"')
+            echo "$(date -u +%FT%TZ) $task"
+            case "$task" in succeeded|failed) break;; esac
+            sleep 30
+          done
+          echo "$state" | jq '{save_request_date, visit_date, visit_status, save_task_status, snapshot_swhid}'
+          [ "$task" = succeeded ]
+          echo "::notice title=Software Heritage::visited $(echo "$state" | jq -r .visit_date), $(echo "$state" | jq -r .snapshot_swhid), revision swh:1:rev:$HEAD"
