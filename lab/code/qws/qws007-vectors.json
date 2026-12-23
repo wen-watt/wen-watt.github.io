@@ -1,4 +1,4 @@
-{
+{"format":"QWS-007/vectors/v0",
  "note": "QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key. Each hash is SHA-256 over the fields of its layout, in this order.",
  "layout": {
   "version": 0,

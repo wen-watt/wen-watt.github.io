@@ -26,6 +26,13 @@ export const LAYOUT = {
   nextProof: { fields: [['domain', 'text', 'QWS-007/next/v0'], ['registry', 'bytes32'], ['next', 'bytes32'], ['count', 'u32le'], ['sortedEntries', 'bytes32[]']] },
 };
 
+/** The first bytes of the vectors file, at a fixed place: a reader of version 0 compares them before it parses anything, and refuses another version there. */
+export const VECTORS_HEAD = '{"format":"QWS-007/vectors/v0",\n';
+export const readVectors = (file) => {
+  if (!Buffer.from(file).subarray(0, VECTORS_HEAD.length).equals(Buffer.from(VECTORS_HEAD))) throw new Error('not a vectors file of version 0');
+  return JSON.parse(file);
+};
+
 /** Read a version 2 registry account. Throws on anything that is not exactly the layout of the specification. */
 export const readRegistry = (data) => {
   const d = Buffer.from(data);
@@ -46,5 +53,5 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     return { ...c, digest: digest(c), entries, keyHash: keyHash(algorithm, hex(c.keySample)), nextProof: nextProof(c.registry, c.next, [...entries].sort()) };
   };
   const out = { note: 'QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key. Each hash is SHA-256 over the fields of its layout, in this order.', layout: LAYOUT, cases: [make(1, 1n, 1), make(1, 2027n, 28), make(2, 18446744073709551615n, 3), make(2, 2027n, 28)] };
-  writeFileSync(new URL('./qws007-vectors.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+  writeFileSync(new URL('./qws007-vectors.json', import.meta.url), VECTORS_HEAD + JSON.stringify(out, null, 1).slice(2) + '\n');
 }

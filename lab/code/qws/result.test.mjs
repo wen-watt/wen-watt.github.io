@@ -148,7 +148,7 @@ test('K14: version 2 says what its record, its code and its theorems say', () =>
   assert.ok(spec.includes(vm[0].cuMax.toLocaleString('en-US')) && spec.includes(vm[1].prepareCu.reduce((a, b) => a + b).toLocaleString('en-US')));
 });
 test('every key document says what it is for, and leads to the home of Wen and to the one contract', () => {
-  const docs = ['PROVENANCE', 'RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws/notes/ours-and-theirs', 'qws-rs/qws-sealed/README', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
+  const docs = ['PROVENANCE', 'PROTOCOL', 'qws/RIGHTS', 'RESULT', 'DEVNET-STAGE', 'MAINNET-SCOPE', 'REVIEW', 'RECORDS', 'qws/notes/keccak-share', 'qws/notes/ours-and-theirs', 'qws-rs/qws-sealed/README', 'qws-lean/README', 'qws-rs/README', 'qws-rs/devnet/README',
     ...['001-nullifier', '002-threshold-update', '003-size-budget', '004-pq-batch-binding', '005-mldsa44-path-a', '006-pq-seal', '007-sealed-registry'].map((x) => `qws/specs/QWS-${x}`)];
   for (const d of docs) {
     const t = raw(`../${d}.md`);
@@ -182,7 +182,7 @@ test('the notes for integrators say what the record, the program and the tests s
   const rs = raw('../qws-rs/qws-sealed/src/lib.rs'), host = raw('../qws-rs/qws-sealed/tests/host.rs');
   for (const [, code, name] of t.matchAll(/`0x([0-9A-F]{2})` `(\w+)`/g)) assert.ok(rs.includes(`pub const ${name}: u32 = 0x${code};`), name);
   const tests = (host.match(/^#\[test\]$/gm) ?? []).length - (host.match(/^#\[ignore\]$/gm) ?? []).length;
-  assert.equal(tests, 19);
+  assert.equal(tests, 20);
   for (const d of [t, raw('../qws-rs/README.md')]) assert.ok(d.includes(`${tests} host tests`));
   assert.ok(raw('./specs/QWS-007-sealed-registry.md').includes(`Host, ${tests} tests in Rust`));
   assert.ok(host.includes('258 * 15') && t.includes((258 * 15).toLocaleString('en-US')));

@@ -62,6 +62,8 @@ Decisions used: P1, P6, P10. Ground: WEN, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p
 ```
 In a paper or an article, the ready citation of [`CITATION.cff`](https://github.com/wen-watt/qws/blob/main/CITATION.cff) is enough.
 
+For a release, a deployment or a new registry the name comes before the act: [the protocol](PROTOCOL.md), with a check that refuses an incomplete record and a way to put the name under the seal.
+
 ## What is required, what is not granted, what we ask
 | | |
 |---|---|

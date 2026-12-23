@@ -1,0 +1,45 @@
+{
+ "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+ "network": "solana:mainnet",
+ "readOnly": true,
+ "read": "2026-12-23T09:03:35.125Z",
+ "oldestIsCreate": false,
+ "signaturesRead": 4,
+ "failedTransactions": 0,
+ "upTo": {
+  "slot": 243549015,
+  "time": "2024-01-23T06:04:18.000Z",
+  "signature": "6WWRdsiE7uk4Fd3vcm55cxXJMLyDJPQvzgJ1Woc6KzZSUF5neuuqzqgFUMmq8a6omoWMczWByhWVrWjA7kvnCnN"
+ },
+ "steps": [
+  {
+   "what": "initializeMint",
+   "slot": 243544015,
+   "time": "2024-01-23T05:29:40.000Z",
+   "signature": "4CStqeaN7N7dtfiTpMH9Q1eNjA93hTGQSvXDZKC4yTV5K4p7K5RWFvZaHJgutBuNphpkMUJdWcQQXmyANhxXKm2F",
+   "decimals": 5,
+   "mintAuthority": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx",
+   "freezeAuthority": null
+  },
+  {
+   "what": "mintTo",
+   "slot": 243547157,
+   "time": "2024-01-23T05:51:25.000Z",
+   "signature": "43PwSftLt6M24pLozkJfYsEN48F9X1kV4vG2Htw1RurFocEhAH2tmqRXsQQrFu9RPp1xfq65SFcTbNiQPYC4rk7p",
+   "amount": "100000000000000000"
+  },
+  {
+   "what": "setAuthority",
+   "slot": 243547157,
+   "time": "2024-01-23T05:51:25.000Z",
+   "signature": "43PwSftLt6M24pLozkJfYsEN48F9X1kV4vG2Htw1RurFocEhAH2tmqRXsQQrFu9RPp1xfq65SFcTbNiQPYC4rk7p",
+   "authorityType": "mintTokens",
+   "newAuthority": null
+  }
+ ],
+ "authorities": {
+  "mintTokens": null,
+  "freezeAccount": null
+ },
+ "run": "https://github.com/wen-watt/wen-watt.github.io/actions/runs/51293132061"
+}

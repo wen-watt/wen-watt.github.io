@@ -62,9 +62,14 @@ Two host tests hold this. One sends a call with every fault at once and repairs 
 
 **The file names its byte layout, version 0, field by field.** Each test suite, in Rust and in JavaScript, builds every hash twice: with the code, and by walking the fields of the layout in the file. Both also hold the SHA-256 of the whole file. A field that is added, moved or widened therefore shows as a changed file, never as a silent difference between two languages, and it needs a new layout version with vectors of its own. The program on devnet is locked, so it speaks layout 0 for good.
 
+**The version stands at the head of the file, at a fixed place.** The first line is `{"format":"QWS-007/vectors/v0",`. A reader compares these bytes before it parses anything, and a file of another version is refused there. The head was added on December 23, 2026, some hours after the layout, so the hash of the file changed once; the layout and the cases did not. On chain it has been so from the start: the first eight bytes of every account are its type and version, `QWS7REG1` for a registry, and the program looks at them before it reads any other field.
+
+## Name it first
+Before a release, a deployment or a new registry, write the record of [schedule A](../../PROTOCOL.md): which decisions of QWS you use, and that the ground is WEN. `node qws/naming.mjs check your-record.json` refuses an incomplete one. `node qws/naming.mjs name your-record.json REGISTRY` gives the proof that carries the name into the first batch of your registry.
+
 ## Check it
 ```bash
-cargo test --release                              # 19 host tests
+cargo test --release                              # 20 host tests
 node ../scripts/sealed-checks.mjs                 # takes one check out at a time; a test must fail: 47 of 47
 node --test ../../qws/qws007.test.mjs ../../qws/qws007-size.test.mjs ../../qws/result.test.mjs
 ```

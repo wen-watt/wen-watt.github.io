@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { LAYOUT, digest, entry, keyHash, nextProof, readRegistry } from './qws007.mjs';
-const file = readFileSync(new URL('./qws007-vectors.json', import.meta.url)), v = JSON.parse(file);
+import { LAYOUT, VECTORS_HEAD, readVectors, digest, entry, keyHash, nextProof, readRegistry } from './qws007.mjs';
+const file = readFileSync(new URL('./qws007-vectors.json', import.meta.url)), v = readVectors(file);
 
 test('every vector is what the specification gives', () => {
   assert.ok(v.cases.length >= 3);
@@ -27,12 +27,19 @@ test('the vectors name their byte layout: walking its fields gives every hash, a
   assert.deepEqual(v.layout, LAYOUT);
   assert.equal(v.layout.version, 0);
   // Any change of this file is a new layout version with vectors of its own; the Rust host test holds the same hash.
-  assert.equal(sha(file), 'b668b24af4673c39a9fc1677868c2c30aa10fda5b18f815cde4411ec3079ee7e');
+  assert.equal(sha(file), 'f7aabb91b7fd4d82a99cf1341ef332c2932433d4ac051e67c07ca28fd9a30bf3');
   for (const c of v.cases) {
     const value = { ...c, count: c.proofs.length, sortedEntries: [...c.entries].sort() };
     for (const name of ['digest', 'keyHash', 'nextProof']) assert.equal(sha(lay(v.layout[name], value)), c[name], name);
     c.proofs.forEach((proof, i) => assert.equal(sha(lay(v.layout.entry, { ...value, proof })), c.entries[i]));
   }
+});
+test('the version of the vectors stands at the head, and another version is refused before anything is parsed', () => {
+  assert.equal(file.subarray(0, VECTORS_HEAD.length).toString(), '{"format":"QWS-007/vectors/v0",\n');
+  const s = file.toString();
+  for (const other of [s.replace('/vectors/v0', '/vectors/v1'), s.replace('/vectors/v0', '/vectors/v00'), ' ' + s, JSON.stringify(v), s.slice(VECTORS_HEAD.length), '', VECTORS_HEAD.slice(0, -2), '{"format":"QWS-007/vectors/v2",\n and no JSON at all']) assert.throws(() => readVectors(other), /not a vectors file of version 0/);
+  assert.throws(() => readVectors(VECTORS_HEAD), SyntaxError);
+  assert.throws(() => readRegistry(Buffer.concat([Buffer.from('QWS7REG2'), Buffer.alloc(200)])), /not a version 2 registry/);
 });
 test('every field of the batch changes the digest', () => {
   const c = v.cases[1], other = 'ab'.repeat(32), seen = new Set([c.digest]);

@@ -4,10 +4,12 @@ Main site and canonical home: https://wen-watt.github.io/lab/qws.html
 
 This product includes the model of Quantum Wen Save (QWS), put together by the Wen Open Lab on the ground of WEN, a token without a mint key or a freeze key.
 The record of its decisions, with dates, bytes, fingerprints and slots: https://github.com/wen-watt/qws/blob/main/PROVENANCE.md
+How the names travel with a release and into a registry: https://github.com/wen-watt/qws/blob/main/PROTOCOL.md
 
 Built on Solana and on open work by others, used under their licences:
 - solana-falcon512 (MIT), Copyright (c) 2026 Blueshift Labs Limited: the Falcon-512 verifier with a prepared key in qws-pq-seal and qws-sealed.
 - solana-ml-dsa (MIT), Copyright (c) 2026 Blueshift Labs Limited: the ML-DSA-44 verifier with a prepared key in qws-pq-mldsa, qws-pq-seal and qws-sealed.
+- solana-shake (MIT), Blueshift Labs Limited: the hash inside both verifiers.
 - fn-dsa, ml-dsa, pqcrypto-falcon and the Solana crates, under their own licences (see each Cargo.lock).
 Squads showed ML-DSA-44 and Falcon-512 signing a mainnet multisig approval on December 14, 2026; QWS is a parallel of use with no claimed connection.
 

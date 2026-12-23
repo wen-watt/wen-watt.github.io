@@ -1,0 +1,20 @@
+# Reads from Solana mainnet, read-only, when the WEN mint was created and when its two authorities went.
+# Run by hand: Actions -> Read the birth of the WEN mint -> Run workflow. The record is lab/code/qws/wen-birth.json.
+name: Read the birth of the WEN mint
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  birth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/read-wen-birth.mjs --write && git diff --stat && cat lab/code/qws/wen-birth.json

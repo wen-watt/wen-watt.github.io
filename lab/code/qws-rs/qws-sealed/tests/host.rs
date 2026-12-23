@@ -539,6 +539,22 @@ fn the_first_fault_in_the_order_of_the_steps_answers() {
     }
 }
 
+/// The name of the protocol and of its ground goes into a registry as an ordinary proof of the first batch (PROTOCOL.md, schedule B):
+/// it takes one place, it stands for good, and it is not taken twice. naming.test.mjs computes the same number.
+#[test]
+fn the_name_is_an_ordinary_proof_and_stands_once() {
+    let name = |registry: &[u8], manifest: &[u8]| solana_program::hash::hashv(&[b"QWS-007/name/v0", registry, &solana_program::hash::hash(manifest).to_bytes()]).to_bytes();
+    assert_eq!(hex::encode(name(&[1; 32], b"manifest")), "09f19d57da32ac3b0f8f9c6f9eebc7ee1155a8d68e742a41c6407a16a6cb1bc0");
+    for mut i in both() {
+        let mut reg = i.create(3, 4); let mut a = sender(8);
+        let named = [name(&reg.key.to_bytes(), b"manifest")]; let rest = proofs(1, 2);
+        let mut s = i.seal(&reg.key, &a.key, &named); record(&mut reg, &mut a, &mut i, &mut s, &named).unwrap();
+        let mut s = i.seal(&reg.key, &a.key, &rest); record(&mut reg, &mut a, &mut i, &mut s, &rest).unwrap();
+        let mut s = i.seal(&reg.key, &a.key, &named); assert_eq!(record(&mut reg, &mut a, &mut i, &mut s, &named), Err(REPLAY));
+        assert_eq!(Registry::read(reg.data()).unwrap().len(), 3);
+    }
+}
+
 /// The vectors file is what this code computes; qws007.test.mjs recomputes the same values in JavaScript.
 #[test]
 fn vectors_match() {
@@ -588,9 +604,11 @@ fn laid_out(rule: &serde_json::Value, value: &dyn Fn(&str) -> serde_json::Value)
 fn the_vectors_name_their_byte_layout_and_layout_0_is_frozen() {
     let file = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../qws/qws007-vectors.json")).unwrap();
     let sha = |b: &[u8]| hex::encode(solana_program::hash::hash(b).to_bytes());
+    // the version stands at a fixed place, before the parser: a file of another version is refused by its first bytes
+    assert!(file.starts_with(b"{\"format\":\"QWS-007/vectors/v0\",\n"));
     let v: serde_json::Value = serde_json::from_slice(&file).unwrap();
     assert_eq!(v["layout"]["version"], 0);
-    assert_eq!(sha(&file), "b668b24af4673c39a9fc1677868c2c30aa10fda5b18f815cde4411ec3079ee7e");
+    assert_eq!(sha(&file), "f7aabb91b7fd4d82a99cf1341ef332c2932433d4ac051e67c07ca28fd9a30bf3");
     for c in v["cases"].as_array().unwrap() {
         let mut sorted: Vec<String> = c["entries"].as_array().unwrap().iter().map(|e| e.as_str().unwrap().into()).collect(); sorted.sort();
         let of = |name: &str| match name { "count" => c["proofs"].as_array().unwrap().len().into(), "sortedEntries" => sorted.clone().into(), n => c[n].clone() };
