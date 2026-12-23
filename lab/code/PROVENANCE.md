@@ -42,6 +42,8 @@ From strong to weak:
 3. **A copy in an independent archive.** The archive sets the time of its visit.
 4. **A commit date.** Its author writes it, so alone it proves little.
 
+**The witness.** Software Heritage, the public archive of source code, visited [wen-watt/qws](https://github.com/wen-watt/qws) on December 23, 2026 at 00:16:30 UTC. It keeps the copy under a number of its own: [`swh:1:snp:e3f1159ef217a6c327a295bbc0d9ff302ea52ec8`](https://archive.softwareheritage.org/swh:1:snp:e3f1159ef217a6c327a295bbc0d9ff302ea52ec8). The copy holds this page and `provenance.json`, and through them the fingerprints of the older files of the main repository. Each new release asks for a new visit.
+
 Devnet is a test network and can be reset. That is why the bytes of the transactions are kept in the repository too, [113 of them for version 2](qws-rs/devnet/sealed-devnet-keeper.json), and can be checked without the network.
 
 ## When two works look alike
