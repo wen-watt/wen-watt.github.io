@@ -94,3 +94,13 @@ test('the trust proof is built from the model, and the witness can date it as a 
   for (const x of [...m.holds_if, ...m.says_nothing_about, m.rule, `Version ${m.version}.`, 'It is a document and no decision', 'No third-party security audit has been made.']) assert.ok(t.includes(x), x);
   assert.ok(w.includes("'TRUST-1'") && w.includes("path: 'TRUST-PROOF.md'") && w.includes("format: DOC ? 'QWS/document/v0' : 'QWS/adoption/v0'"));
 });
+test('TRUST-1: the trust proof has its date, one second wide, and version 1.0 stays the text that was signed', () => {
+  const b = raw('./adoption/TRUST-1.json'), j = JSON.parse(b), h = '61b9728f310d4c8c517bb94cc2c6c65cc9f57cab74af5f9fc487171edfc17185', at = new Date('2026-12-23T21:28:48Z'), f = (p) => j.files.find((x) => x.path === p).sha256; assert.equal(sha(b), h);
+  assert.deepEqual([j.format, j.document, j.version, j.decision], ['QWS/document/v0', 'TRUST-1', '1.0', undefined]); assert.deepEqual(j.foundation, FOUNDATION); assert.ok(j.statement.startsWith('This is a document and no decision'));
+  for (const v of Object.values(j.notBefore)) assert.ok(new Date(v.time) <= at); assert.equal((at - new Date(j.notBefore.solana.time)) / 1000, 1);
+  for (const s of ['digicert', 'sslcom']) { const x = raw(`./adoption/TRUST-1.${s}.tsr`); assert.ok(x.includes(Buffer.from(h, 'hex')), s); assert.ok(x.toString('latin1').includes('20261223212848Z'), s); }
+  assert.ok(raw('./adoption/TRUST-1.json.ots').includes(Buffer.from(h, 'hex'))); assert.equal(JSON.parse(Buffer.from(JSON.parse(raw('./adoption/TRUST-1.sigstore.json')).dsseEnvelope.payload, 'base64')).subject[0].digest.sha256, h);
+  if (JSON.parse(raw('./adoption/trust-model.json')).version === '1.0') for (const [p, x] of [['TRUST-PROOF.md', '../TRUST-PROOF.md'], ['qws/adoption/trust-model.json', './adoption/trust-model.json']]) assert.equal(sha(raw(x)), f(p), `${p} has changed: give it version 1.1 and a record of its own`);
+  for (const p of ['P13', 'P14', 'P15']) for (const x of ['json', 'digicert.tsr', 'sslcom.tsr', 'sigstore.json']) assert.equal(sha(raw(`./adoption/${p}.${x}`)), f(`qws/adoption/${p}.${x}`), p + x);
+  assert.ok(raw('./adoption/README.md').toString().includes(h));
+});

@@ -64,7 +64,19 @@ The miner of a Bitcoin block writes its time himself, and his clock may run ahea
 P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P15 adds section 0, and neither takes anything back.
 
 ## TRUST-1, the trust proof as a document
-[`TRUST-PROOF.md`](../../TRUST-PROOF.md) says who stands around a date, under which three conditions it holds and what it does not show. It is a document and no decision: it adds no right and takes none. It gets a date from the same workflow, and the record names the exact bytes of P13, P14, P15 and of all their signatures.
+[`TRUST-PROOF.md`](../../TRUST-PROOF.md) says who stands around a date, under which three conditions it holds and what it does not show. It is a document and no decision: it adds no right and takes none. Its date was made by the same workflow, and the record names the exact bytes of P13, P14, P15 and of all their signatures, and the technical disclosure of that day.
+
+| Clock | Value | Time (UTC) |
+|---|---|---|
+| before | [pulse 2,076,649](https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2076649) of NIST | December 23, 2026, 21:27:00 |
+| before | block 981,349 of Bitcoin | 21:27:36 by the clock of its miner |
+| before | final block of Solana mainnet, slot 485,148,657 | 21:28:47 |
+| **the record** | [`TRUST-1.json`](TRUST-1.json), SHA-256 `61b9728f310d4c8c517bb94cc2c6c65cc9f57cab74af5f9fc487171edfc17185` | 16:28 in New York, 13:28 in California |
+| after | signed by DigiCert and by SSL.com | 21:28:48 |
+| after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/86043773), with the identity of this repository | 21:28:54 |
+| after | Bitcoin, through OpenTimestamps | sent at 21:28; the block follows some hours later |
+
+Version 1.0 of the text and of [its model](trust-model.json) stays as it is. A change is version 1.1, with a record of its own.
 
 ## What the clocks do not do
 NIST, DigiCert and SSL.com did not check, sign or approve a protocol. NIST publishes a new random number every minute for everyone, and we copied it. The two servers signed a fingerprint with their time, as they do for anyone who asks; the text was not sent to them. All this proves a date and nothing else.
