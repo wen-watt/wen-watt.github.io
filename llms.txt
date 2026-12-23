@@ -95,6 +95,7 @@ In other languages: https://wen-watt.github.io/it-wen/lab/qws.html#qws-completed
 
 - Articles No. 16: dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 - Articles No. 17: dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
+- Article No. 19, Nine Cards and One Key: dev.to https://dev.to/wen-cat/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-59e0 · Hashnode https://wen-cat.hashnode.dev/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-published-true
 - Articles No. 20: dev.to https://dev.to/wen-cat/no-seal-no-write-one-solana-program-falcon-512-and-ml-dsa-44-and-a-test-behind-every-check-4455 · Hashnode https://wen-cat.hashnode.dev/no-seal-no-write-one-solana-program-falcon-512-and-ml-dsa-44-and-a-test-behind-every-check
 - Articles No. 18: dev.to https://dev.to/wen-cat/we-just-completed-falcon-512-ml-dsa-44-over-one-batch-on-solana-keys-pinned-2222-forgeries-3jaf · Hashnode https://wen-cat.hashnode.dev/a-message-for-engineers-two-post-quantum-seals-one-rule-on-solana-and-where-it-ends
 
