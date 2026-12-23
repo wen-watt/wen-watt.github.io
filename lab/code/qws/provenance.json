@@ -1,0 +1,217 @@
+{
+ "name": "Quantum Wen Save (QWS): the record of decisions",
+ "repository": "https://github.com/wen-watt/wen-watt.github.io",
+ "mirror": "https://github.com/wen-watt/qws",
+ "ground": {
+  "token": "WEN",
+  "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+  "mintAuthority": "none",
+  "freezeAuthority": "none"
+ },
+ "network": "solana:devnet",
+ "state": {
+  "commit": "4f6b8f5028e930a8c0ed81dc8a05e1d73218763b",
+  "tree": "57812b34da40de03a55435baea644595833120c8",
+  "files": 1978,
+  "bytes": 330772022
+ },
+ "decisions": [
+  {
+   "code": "P1",
+   "decision": "One proof, one record: a used proof is not taken again, and a full registry removes nothing",
+   "path": "lab/code/qws/specs/QWS-001-nullifier.md",
+   "pullRequest": 57,
+   "mergedAt": "2026-12-04T12:50:15Z",
+   "commit": "ae785e9a7185a201e77544357568f6b924541185",
+   "date": "2026-12-04T15:50:15+03:00",
+   "bytes": 917,
+   "kb": 0.9,
+   "sha256": "a1781c42dc5e4819aabf3eb1d3a6146e2e69ffc5dad735cd2c1832a2c3b5320a",
+   "swhid": "swh:1:cnt:00760e21e45f09d817dabcfdeb80ece4b78190b8",
+   "onChain": {
+    "program": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+    "slot": 532754108,
+    "deploy": "jWPGohDEy4xxMb7pDszibuo5zqAQy9GDxEngF4vfRmpUxXiEhtddamhRexsoho5W44xLzBcEmyKxXbmLYMiue7B",
+    "bytes": 40000
+   }
+  },
+  {
+   "code": "P2",
+   "decision": "The ground is WEN: fixed facts with no key behind them, checked by code",
+   "path": "lab/code/qws-rs/qws-core/src/wen_custody.rs",
+   "pullRequest": 59,
+   "mergedAt": "2026-12-04T13:12:52Z",
+   "commit": "15eb59b33ff5bcbfa53749b3770fef88d2ab8a24",
+   "date": "2026-12-04T16:12:52+03:00",
+   "bytes": 7833,
+   "kb": 7.6,
+   "sha256": "5b1f01059a5221c54df498afa165e4d15b27b8d06fc3d38be38fde92c238f7b9",
+   "swhid": "swh:1:cnt:ee609e35001e408f31b178097b49c07a1dbf81be"
+  },
+  {
+   "code": "P3",
+   "decision": "The batch constant: how many proofs one signature carries, computed from real bytes",
+   "path": "lab/code/qws/batch-constant.mjs",
+   "pullRequest": 119,
+   "mergedAt": "2026-12-10T20:35:38Z",
+   "commit": "6a5a688e6be98501efdfccaa2fe242c80f7f8c35",
+   "date": "2026-12-10T20:34:56+00:00",
+   "bytes": 5444,
+   "kb": 5.3,
+   "sha256": "8ba3003e7abadd4e085a0b9f18573f7bb3c496c6c7f2b8e97b6f4c5e4a24c347",
+   "swhid": "swh:1:cnt:8e59703355150503c9ba5d9143e30efaa80d818e"
+  },
+  {
+   "code": "P4",
+   "decision": "The rule as theorems about a model: no repeat, nothing evicted, one success is one new entry",
+   "path": "lab/code/qws-lean/QWS.lean",
+   "pullRequest": 131,
+   "mergedAt": "2026-12-11T00:16:42Z",
+   "commit": "11924d6b18dbdbea1a0409d4e8ef0de0b2b5b606",
+   "date": "2026-12-11T00:16:05+00:00",
+   "bytes": 3192,
+   "kb": 3.1,
+   "sha256": "1e5c72cfe782c22b64f83ef22dcae884f7525f5ec738841a336716f16a73c134",
+   "swhid": "swh:1:cnt:765c054b502ea962caed7515c351b040c660accb"
+  },
+  {
+   "code": "P5",
+   "decision": "From TT to NN: a proof is used in one moment, and that moment becomes the past once",
+   "path": "lab/qws.html",
+   "pullRequest": 141,
+   "mergedAt": "2026-12-11T08:47:37Z",
+   "commit": "d989019c2e53a2e082665fe73f6f5376b11735b3",
+   "date": "2026-12-11T08:47:01+00:00",
+   "bytes": 381917,
+   "kb": 373,
+   "sha256": "8fa1a5d22169266f749a67ae847de731eb8e57ca03ff92b341478e14d3a933de",
+   "swhid": "swh:1:cnt:2dabfe742b43988986ad824bda208231f0b26e1f"
+  },
+  {
+   "code": "P6",
+   "decision": "One post-quantum seal over the whole batch: the digest names the program, the registry and every proof",
+   "path": "lab/code/qws/specs/QWS-004-pq-batch-binding.md",
+   "pullRequest": 186,
+   "mergedAt": "2026-12-13T22:36:51Z",
+   "commit": "7d46fdb4783380e1872b4239473edd7a17cb893e",
+   "date": "2026-12-13T22:36:14+00:00",
+   "bytes": 4109,
+   "kb": 4,
+   "sha256": "4b59479a73653ba025a629c02823ed9c23ad0d26841bd1a9bffe09285265af27",
+   "swhid": "swh:1:cnt:4ccff7c90f27b170a1f2ede33f6c7efd55ce5d12",
+   "onChain": {
+    "program": "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+    "slot": 532754362,
+    "deploy": "2gVPumEwD4jxJxgTtnzWSVfpE1T9SuvSJ5DxT5QBjmKFWeuDFpUoM1EASoB4ZB7h9v1dbukmTokZhnh2HRwrTSv",
+    "bytes": 130000
+   }
+  },
+  {
+   "code": "P7",
+   "decision": "Two layers: who acts, and what is written",
+   "path": "posts/two-layers-of-one-future-who-acts-and-what-is-written.html",
+   "pullRequest": 194,
+   "mergedAt": "2026-12-15T22:27:44Z",
+   "commit": "64c91f07a045a112e02701e0d89a19e76de79e3b",
+   "date": "2026-12-15T22:26:50+00:00",
+   "bytes": 27381,
+   "kb": 26.7,
+   "sha256": "cfd27ded69a77cd2fa9717ded9c4a354f413622ff1b1e8030860238a7e744bb4",
+   "swhid": "swh:1:cnt:2eb234ca7421d9a2e1dc80f3fe38710db2cd52d8"
+  },
+  {
+   "code": "P8",
+   "decision": "The same rule under ML-DSA-44 with a prepared key",
+   "path": "lab/code/qws/specs/QWS-005-mldsa44-path-a.md",
+   "pullRequest": 222,
+   "mergedAt": "2026-12-21T09:05:25Z",
+   "commit": "d63fc482431138df05b9b3492503ca4510214976",
+   "date": "2026-12-21T09:04:45+00:00",
+   "bytes": 4592,
+   "kb": 4.5,
+   "sha256": "eccb7985c44a560fca61b38f6e1f0ebe9f63420ca7e5ea7bee4436c1cd44809a",
+   "swhid": "swh:1:cnt:125d33ccbdec6fc1df899b57177ad857f73e351f",
+   "onChain": {
+    "program": "BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k",
+    "deploy": "3CgsM6CX4bjbmzN73xM1UuJ1UE61vaWf1AWEEcdQKvNsmR7B8rGjnsbE5S3fcQ5wrJLgbtDyQqUVTosYN9Exw1ek"
+   }
+  },
+  {
+   "code": "P9",
+   "decision": "Two lattices under one rule, and the key pinned to its registry",
+   "path": "lab/code/qws/specs/QWS-006-pq-seal.md",
+   "pullRequest": 227,
+   "mergedAt": "2026-12-21T12:07:53Z",
+   "commit": "2a17b60eaad2f33f9609d16aa8c1ebc8d9336bfc",
+   "date": "2026-12-21T12:06:59+00:00",
+   "bytes": 6773,
+   "kb": 6.6,
+   "sha256": "dab41dcd7ab819d6f9722f6a78168c5523f8e26bb220edee05e34be5562b11b2",
+   "swhid": "swh:1:cnt:2caf6cd5025befc51b95c0f87ce4db12b632b741",
+   "onChain": {
+    "program": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+    "slot": 535618904,
+    "deploy": "4eTxB2NjrEbe34eJQ3tvcMbcZpKJFuoeh9qbwEBv3a5rBMxr1YUnx4dAoRX5hViN3UJhtMmZ2pXSFSriheprnddM",
+    "bytes": 375856,
+    "hash": "1d9f6df9d13af61e120d739718255109e482e26ff91cd91e9d8b31ee7e60b396"
+   }
+  },
+  {
+   "code": "P10",
+   "decision": "No seal, no write: one program keeps the registry and checks the seal over this batch and this sender",
+   "path": "lab/code/qws/specs/QWS-007-sealed-registry.md",
+   "pullRequest": 250,
+   "mergedAt": "2026-12-22T06:57:05Z",
+   "commit": "5e5e729a1f73e2b0fb65f9c0a8ab6127f78c753e",
+   "date": "2026-12-22T06:54:55+00:00",
+   "bytes": 4134,
+   "kb": 4,
+   "sha256": "3ddd852aac1166bab043ce52ebe820a3ad5d6702be4c1632ac676ba81c42e1a7",
+   "swhid": "swh:1:cnt:8c4db5fd0f770c17b8ccaf109559866fc7cc6b9a",
+   "onChain": {
+    "program": "Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3",
+    "slot": 535900660,
+    "bytes": 339185,
+    "hash": "64facbc8395e5dc03595bcd9fca00d559b9744aaa649ce3b3b1b1afe484956e2",
+    "transactions": 113,
+    "transactionBytes": 91319,
+    "release": {
+     "url": "https://github.com/wen-watt/qws/releases/tag/qws-sealed-devnet",
+     "publishedAt": "2026-12-22T13:41:51Z"
+    }
+   }
+  },
+  {
+   "code": "P11",
+   "decision": "The next registry is named inside the old one, under the old seal",
+   "path": "lab/code/qws/specs/QWS-007-sealed-registry.md",
+   "pullRequest": 253,
+   "mergedAt": "2026-12-22T11:03:24Z",
+   "commit": "c0c6fcec6d583877456bebb5831f4b7d928f0186",
+   "date": "2026-12-22T11:03:23+00:00",
+   "bytes": 12314,
+   "kb": 12,
+   "sha256": "dab31759918c87052d948c1b7880ef7ae18230c862fb15077c8ba6cc8d2969f8",
+   "swhid": "swh:1:cnt:d879c980edb08a6d93b5a7582173067aa8a63a81",
+   "onChain": {
+    "program": "Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3",
+    "slot": 535903437,
+    "transaction": "43Siop6EGN9Yk3xhi5yxVDPQfHgfXTEQJHQMB2vSxH1Ctr3cNt4tgxmXFPVD3adDD8HykcU7vrjVsPRvD4rEgPRx",
+    "bytes": 356
+   }
+  },
+  {
+   "code": "P12",
+   "decision": "Falcon-512 has two prices on Solana: 8 or 9 Keccak permutations",
+   "path": "lab/code/qws/notes/keccak-share.md",
+   "pullRequest": 259,
+   "mergedAt": "2026-12-22T15:09:37Z",
+   "commit": "34cc934ad3c5cddb58ca72c39632934adc7358c7",
+   "date": "2026-12-22T15:09:36+00:00",
+   "bytes": 4265,
+   "kb": 4.2,
+   "sha256": "9ef7305e59efd56c79f53cd24fb6c69231a6ac0f60f218aa37c68f3e11a9aeaa",
+   "swhid": "swh:1:cnt:f6f1445591e143c18f23eb38b377207c4d87f7c4"
+  }
+ ]
+}

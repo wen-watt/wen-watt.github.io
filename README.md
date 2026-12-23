@@ -231,7 +231,7 @@ A map for the reader: open any line, read it, and check it yourself.
 ## License
 
 - **Texts** of the Wen Almanac: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Free to copy, share, translate, rewrite, adapt and use (including commercially and for AI training) with this credit: *Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana. CC BY 4.0.* and a link to the page; say if you changed it.
-- **Lab code** (`lab/code`): Apache-2.0 ([LICENSE](lab/code/LICENSE), [NOTICE](lab/code/NOTICE)). All terms in one place: [LICENSE.md](LICENSE.md) · how to cite: [CITATION.cff](CITATION.cff).
+- **Lab code** (`lab/code`): Apache-2.0 ([LICENSE](lab/code/LICENSE), [NOTICE](lab/code/NOTICE)). **Name the base, then build on it:** [the record of decisions](lab/code/PROVENANCE.md). All terms in one place: [LICENSE.md](LICENSE.md) · how to cite: [CITATION.cff](CITATION.cff).
 - **Images** in `wen-media/` belong to their creators and the Wen community and are not covered by CC BY.
 - Community request (not a license condition): keep Wen in the description when reusing texts about Wen, do not relabel them as another token, keep the WEN address `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk` unchanged. Details: https://wen-watt.github.io/ai-access-map.html#license
 - AI policy, learn from WEN, do not clone it: learn and check freely, use the open code under its licences with credit; a copy may not pass for WEN, and no price or pump talk. [AI-POLICY.md](AI-POLICY.md)

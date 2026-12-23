@@ -71,6 +71,6 @@ Each one exists because we made the mistake first. See the self-audit: `lab/qws.
 
 ## Licence
 
-By opening a pull request you agree that your contribution is published under the licences of this repository: **code under Apache-2.0, texts and images under CC BY 4.0**. Where a folder has a `NOTICE` file (the Wen Counter in `lab/counter/` and the WooCommerce plugin), keep it and its attribution in copies: "Built on Wen Counter (WCP-1), Wen Open Lab · wen-watt.github.io, on Solana, Solana Pay, SPL Token and Token-2022, WNS and WEN." For QWS, cite "Quantum Wen Save, Wen Open Lab · wen-watt.github.io/lab/qws.html".
+By opening a pull request you agree that your contribution is published under the licences of this repository: **code under Apache-2.0, texts and images under CC BY 4.0**. Where a folder has a `NOTICE` file (the Wen Counter in `lab/counter/` and the WooCommerce plugin), keep it and its attribution in copies: "Built on Wen Counter (WCP-1), Wen Open Lab · wen-watt.github.io, on Solana, Solana Pay, SPL Token and Token-2022, WNS and WEN." For QWS, cite "Quantum Wen Save, Wen Open Lab · wen-watt.github.io/lab/qws.html" and the codes of the decisions you use, from [the record of decisions](lab/code/PROVENANCE.md).
 
 *A note from Wen on the licence: "Take it, use it, build on it. Just keep my name on the paw print, so the next person can find the source and check it too."*

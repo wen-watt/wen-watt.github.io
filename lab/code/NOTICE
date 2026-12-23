@@ -2,6 +2,9 @@ Quantum Wen Save (QWS)
 Copyright 2026 the Wen Open Lab (wen-watt). Code under the Apache License 2.0; texts under CC BY 4.0.
 Main site and canonical home: https://wen-watt.github.io/lab/qws.html
 
+This product includes the model of Quantum Wen Save (QWS), put together by the Wen Open Lab on the ground of WEN, a token without a mint key or a freeze key.
+The record of its decisions, with dates, bytes, fingerprints and slots: https://github.com/wen-watt/qws/blob/main/PROVENANCE.md
+
 Built on Solana and on open work by others, used under their licences:
 - solana-falcon512 (MIT), Copyright (c) 2026 Blueshift Labs Limited: the Falcon-512 verifier with a prepared key in qws-pq-seal and qws-sealed.
 - solana-ml-dsa (MIT), Copyright (c) 2026 Blueshift Labs Limited: the ML-DSA-44 verifier with a prepared key in qws-pq-mldsa, qws-pq-seal and qws-sealed.

@@ -40,12 +40,14 @@ We do not say that nobody else has done this. On December 23 we searched the 153
 ## Dates that others can check
 | Date | What | Where the date comes from |
 |---|---|---|
-| December 10, 2026 | The rule QWS-001 and its first program | commit `2adf4ba4` of the [main repository](https://github.com/wen-watt/wen-watt.github.io) |
+| December 4, 2026 | The rule QWS-001 and its first program | commits `ae785e9a` and `15eb59b3` of the [main repository](https://github.com/wen-watt/wen-watt.github.io), merged by GitHub at 12:50 and 13:12 UTC |
 | December 14, 2026 | QWS-001 and the Falcon-512 check on devnet | the deploy transactions in [`pq3-devnet-keeper.json`](../../qws-rs/devnet/pq3-devnet-keeper.json) |
 | December 21, 2026 | Both seals, prepared and pinned | slot 535,618,904, [`pq6-verified-deploy.json`](../../qws-rs/devnet/pq6-verified-deploy.json) |
 | December 22, 2026 | Version 2, locked | slot 535,900,660 and the program hash, [`sealed-on-chain.json`](../../qws-rs/devnet/sealed-on-chain.json); release [`qws-sealed-devnet`](https://github.com/wen-watt/qws/releases/tag/qws-sealed-devnet) |
 
-They do not all weigh the same. The author of a commit writes its date, so alone it proves little. GitHub sets the date of a release, and the network sets a slot. Devnet can be reset, so the bytes of the transactions are kept here as well.
+*Corrected on December 23: the first line said December 10. That was the oldest commit in a shortened copy of the history. The whole history shows December 4.* All twelve decisions with their bytes and fingerprints: [PROVENANCE.md](../../PROVENANCE.md).
+
+They do not all weigh the same. The author of a commit writes its date, so alone it proves little. GitHub sets the time of a merge and of a release, and the network sets a slot. Devnet can be reset, so the bytes of the transactions are kept here as well.
 
 ## If somebody copies it
 - **The code may be copied.** That is what Apache-2.0 is for, also in a product. The licence and the [NOTICE](https://github.com/wen-watt/qws/blob/main/NOTICE) have to stay, and changed files have to say that they were changed.
@@ -53,6 +55,6 @@ They do not all weigh the same. The author of a commit writes its date, so alone
 - **An idea is not covered by a licence.** What protects it here is that it is public, dated and complete. A copy without the source can be compared with this page, and whoever asks for a patent later has to deal with work that was already published. This is a plain description, not legal advice.
 - **What a copy cannot take along:** the addresses, the slots and the history on the chain, and the one WEN contract.
 
-To name the source: *Quantum Wen Save (QWS), Wen Open Lab, wen-watt.github.io*. GitHub shows a ready citation in [wen-watt/qws](https://github.com/wen-watt/qws).
+To name the source: *Quantum Wen Save (QWS), Wen Open Lab, wen-watt.github.io*. GitHub shows a ready citation in [wen-watt/qws](https://github.com/wen-watt/qws), and the codes of the decisions are in [PROVENANCE.md](../../PROVENANCE.md).
 
 **WEN · nothing to trust, everything to check.**

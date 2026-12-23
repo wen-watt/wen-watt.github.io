@@ -623,3 +623,6 @@ a.src-ref::after{content:"\2197";font-size:.75em;margin-left:2px;opacity:.7;}
 @media (max-width:900px){.side-more{display:none;}}
 @keyframes sideNudge{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
 @media (prefers-reduced-motion:reduce){.side-more button{animation:none;}}
+/* long addresses, hashes and links may break on a narrow screen */
+.wrap p code,.wrap li code,.wrap td code,.wrap a.src-ref{overflow-wrap:anywhere}
+@media (max-width:640px){.wrap code{overflow-wrap:anywhere;word-break:break-word}.wrap .qd>li{min-width:0}.wrap .qd>li *{overflow-wrap:anywhere}.wrap .cw-list li{overflow-wrap:anywhere}.wrap .cw-list *{max-width:100%}}

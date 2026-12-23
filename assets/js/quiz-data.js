@@ -2703,15 +2703,15 @@ window.WEN_QUIZ = [
  },
  {
   "lv": "world",
-  "q": "In Slavic villages, who stepped into a new house first?",
+  "q": "Which cryptography is made to stay safe even against a quantum computer?",
   "o": [
-   "The cat",
-   "The youngest child",
-   "The priest",
-   "The dog"
+   "Post-quantum cryptography",
+   "Elliptic-curve cryptography",
+   "RSA",
+   "The Caesar cipher"
   ],
-  "f": "Folk belief held that the cat brings peace to the home and takes misfortune upon itself.",
-  "l": "posts/hello-world.html#cat-tale"
+  "f": "NIST published its first three post-quantum standards on August 13, 2024.",
+  "l": "lab/qws.html"
  },
  {
   "lv": "world",
@@ -2727,15 +2727,15 @@ window.WEN_QUIZ = [
  },
  {
   "lv": "world",
-  "q": "What could Kot Bayun of Russian fairy tales do with his songs?",
+  "q": "Who is Wen?",
   "o": [
-   "Lull travellers to sleep — or heal the sick",
-   "Make it rain gold",
-   "Turn into a dog",
-   "Fly to the Moon"
+   "A cat on Solana, born from a poem",
+   "A wallet app",
+   "An exchange",
+   "A programming language"
   ],
-  "f": "A cat as the keeper of stories.",
-  "l": "posts/compared-wen-btc-solana.html#cat-tale"
+  "f": "The poem became an NFT, the NFT was split into a trillion parts, and the parts became $WEN.",
+  "l": "about.html"
  },
  {
   "lv": "world",
@@ -2883,15 +2883,15 @@ window.WEN_QUIZ = [
  },
  {
   "lv": "fun",
-  "q": "In the Russian tale The Cat and the Fox, what name does the cat give himself?",
+  "q": "What does Quantum Wen Save do with a proof it has already written down?",
   "o": [
-   "Kotofey Ivanovich",
-   "Kot Bayun",
-   "Vaska",
-   "Murzik"
+   "Refuses it",
+   "Writes it a second time",
+   "Sells it",
+   "Deletes the older one"
   ],
-  "f": "With the fox's help he frightens off a wolf and a bear.",
-  "l": "posts/wen-crypto-gears-up-for-global-expansion-partnership-with-elevate-pictures-signals-multimedia-revolution.html#cat-tale"
+  "f": "One proof counts once in a registry. A repeat gets the code REPLAY.",
+  "l": "qws/index.html"
  },
  {
   "lv": "fun",
