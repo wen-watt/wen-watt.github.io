@@ -35,3 +35,14 @@ test('the record for the registries on devnet names this adoption before the act
   assert.deepEqual(check(j, JSON.parse(raw('./provenance.json'))), []); assert.equal(j.implementation.artifactSha256, H);
   assert.equal(sha(m), 'f1b44066dbec5fe98a38b4ee3c11fe0776702a09a999a5b92a271b39767aa6ee', 'the name under the seal is a hash of these exact bytes');
 });
+
+test('P14, section 11 of the protocol: the same two clocks, two seconds apart, and the text of version 1.1', (t) => {
+  const b = raw('./adoption/P14.json'), j = JSON.parse(b), h = 'cff143fd251d73aa1422c978e2715177d82407d4a324e790382e7139adeecd75', p = JSON.parse(raw('./provenance.json')); assert.equal(sha(b), h);
+  assert.deepEqual(j.foundation, FOUNDATION); assert.equal(j.decision, 'P14'); assert.equal(j.protocol.revision, '1.1');
+  assert.deepEqual(j.decisions, p.decisions.slice(0, 14).map(({ code: id, mergedAt, commit, sha256 }) => ({ id, mergedAt, commit, sha256 })));
+  for (const f of ['digicert', 'sslcom']) { const x = raw(`./adoption/P14.${f}.tsr`); assert.ok(x.includes(Buffer.from(h, 'hex')), f); assert.ok(x.toString('latin1').includes('20261223124117Z'), f); }
+  for (const v of Object.values(j.notBefore)) assert.ok(new Date(v.time) <= new Date('2026-12-23T12:41:17Z'));
+  assert.ok(raw('./adoption/P14.json.ots').includes(Buffer.from(h, 'hex'))); const s = JSON.parse(raw('./adoption/P14.sigstore.json')); assert.equal(JSON.parse(Buffer.from(s.dsseEnvelope.payload, 'base64')).subject[0].digest.sha256, h);
+  for (const x of ['theorems settle the rule', 'Older patents', 'carries the responsibility', 'Git completes what is published elsewhere']) assert.ok(j.statement.includes(x), x);
+  const f = j.files.find((x) => x.path === 'PROTOCOL.md').sha256; assert.equal(f, p.decisions.find((d) => d.code === 'P14').sha256, 'the text in the record is the text of the decision');
+});

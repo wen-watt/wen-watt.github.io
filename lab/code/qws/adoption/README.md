@@ -35,12 +35,25 @@ The record is not younger than the oldest of these.
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85751665), with the identity of this repository | 10:49:11 |
 | after | Bitcoin, through OpenTimestamps | sent at 10:49, in a block some hours later |
 
+## P14, section 11 of the protocol: proof, decision, responsibility
+| Clock | Value | Time (UTC) |
+|---|---|---|
+| before | block 981,307 of Bitcoin | December 23, 2026, 12:36:25 |
+| before | [pulse 2,076,122](https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2076122) of NIST | 12:40:00 |
+| before | final block of Solana mainnet, slot 485,002,323 | 12:41:15 |
+| **the record** | [`P14.json`](P14.json), SHA-256 `cff143fd251d73aa1422c978e2715177d82407d4a324e790382e7139adeecd75` | 7:41 in New York, 4:41 in California |
+| after | signed by DigiCert and by SSL.com | 12:41:17 |
+| after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85801324), with the identity of this repository | 12:41:23 |
+| after | Bitcoin, through OpenTimestamps | sent at 12:41, in a block some hours later |
+
+P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11 and takes nothing back.
+
 One more witness is QWS itself: the name of P13 goes into two new registries on Solana devnet, one sealed with Falcon-512 and one with ML-DSA-44, by [`name.ts`](../../qws-rs/devnet/name.ts). The record that is named there is fixed already: [`adoption-devnet.json`](../naming/adoption-devnet.json).
 
 ## Check it yourself
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption
-sha256sum P13.json
+sha256sum P13.json P14.json
 openssl ts -verify -data P13.json -in P13.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
 openssl ts -reply -in P13.digicert.tsr -text | grep "Time stamp"
 node --test ../adoption.test.mjs
