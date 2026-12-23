@@ -27,7 +27,7 @@ cd .. && npx tsx qws-rs/scripts/read-mints.ts             # read-only: program, 
 `qws-sealed` — version 2, one program for the registry and the seal ([QWS-007](../qws/specs/QWS-007-sealed-registry.md)). A workspace of its own. On devnet at `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3`, locked. [Notes for integrators](qws-sealed/README.md): what an entry costs, which transaction to build, what a key is.
 
 ```bash
-cd qws-sealed && cargo test --release          # 17 host tests
+cd qws-sealed && cargo test --release          # 19 host tests
 node ../scripts/sealed-checks.mjs               # takes one check out at a time; a test must fail: 47 of 47
 # in the Solana VM, from the folder that holds qws/ and qws-rs/:
 node qws-rs/tests-svm/qws.sealed-vm.env.mjs                                              # the digests to sign

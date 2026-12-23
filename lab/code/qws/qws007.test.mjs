@@ -2,8 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { digest, entry, keyHash, nextProof, readRegistry } from './qws007.mjs';
-const v = JSON.parse(readFileSync(new URL('./qws007-vectors.json', import.meta.url), 'utf8'));
+import { createHash } from 'node:crypto';
+import { LAYOUT, digest, entry, keyHash, nextProof, readRegistry } from './qws007.mjs';
+const file = readFileSync(new URL('./qws007-vectors.json', import.meta.url)), v = JSON.parse(file);
 
 test('every vector is what the specification gives', () => {
   assert.ok(v.cases.length >= 3);
@@ -13,6 +14,24 @@ test('every vector is what the specification gives', () => {
     assert.deepEqual(e, c.entries);
     assert.equal(keyHash(c.algorithm, Buffer.from(c.keySample, 'hex')), c.keyHash);
     assert.equal(nextProof(c.registry, c.next, [...e].sort()), c.nextProof);
+  }
+});
+test('the vectors name their byte layout: walking its fields gives every hash, and the file of layout 0 is frozen', () => {
+  const sha = (b) => createHash('sha256').update(b).digest('hex'), le = (n, size) => { const b = Buffer.alloc(size); let x = BigInt(n); for (let i = 0; i < size; i++, x >>= 8n) b[i] = Number(x & 255n); assert.equal(x, 0n); return b; };
+  const hex = (s, size) => { const b = Buffer.from(s, 'hex'); assert.equal(b.length, size ?? b.length); return b; };
+  const kinds = { text: (s) => Buffer.from(s), bytes: (s) => hex(s), bytes32: (s) => hex(s, 32), 'bytes32[]': (a) => Buffer.concat(a.map((s) => hex(s, 32))), u8: (n) => le(n, 1), u16le: (n) => le(n, 2), u32le: (n) => le(n, 4), u64le: (n) => le(n, 8) };
+  const lay = ({ lengthBefore, fields }, value) => Buffer.concat(fields.flatMap(([name, kind, text]) => {
+    const b = kinds[kind](text ?? value[name]); if (!lengthBefore) return [b];
+    assert.equal(lengthBefore, 'u32be'); return [le(b.length, 4).reverse(), b];
+  }));
+  assert.deepEqual(v.layout, LAYOUT);
+  assert.equal(v.layout.version, 0);
+  // Any change of this file is a new layout version with vectors of its own; the Rust host test holds the same hash.
+  assert.equal(sha(file), 'b668b24af4673c39a9fc1677868c2c30aa10fda5b18f815cde4411ec3079ee7e');
+  for (const c of v.cases) {
+    const value = { ...c, count: c.proofs.length, sortedEntries: [...c.entries].sort() };
+    for (const name of ['digest', 'keyHash', 'nextProof']) assert.equal(sha(lay(v.layout[name], value)), c[name], name);
+    c.proofs.forEach((proof, i) => assert.equal(sha(lay(v.layout.entry, { ...value, proof })), c.entries[i]));
   }
 });
 test('every field of the batch changes the digest', () => {

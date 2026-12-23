@@ -105,24 +105,26 @@ The cheap checks come first, so `REPLAY` or `FULL` says nothing about the seal. 
 ## 6. Codes
 One range that no other QWS program uses.
 
-| Code | Name | Meaning |
-|---|---|---|
-| 0x50 | `BAD_DIGEST` | the seal does not verify over D2 of this batch and this sender |
-| 0x51 | `BAD_KEY` | not the key of this registry |
-| 0x52 | `BAD_ALG` | unknown algorithm or kind, or not the registry's |
-| 0x53 | `BAD_PREPARED` | the key is not ready, cannot be prepared this way, or is an ML-DSA-44 key and cannot be written |
-| 0x54 | `BAD_SIG` | the payload has the wrong size for this algorithm, or is not an ML-DSA-44 encoding. Falcon-512 bytes of the right size that are no signature get 0x50 |
-| 0x55 | `BAD_OWNER` | the account belongs to another program |
-| 0x56 | `BAD_TYPE` | the account is of another type or too short to have one, or one account stands in two places |
-| 0x57 | `BAD_LENGTH` | wrong size of data or account, or an account is missing |
-| 0x58 | `EMPTY` | no proofs |
-| 0x59 | `DUPLICATE` | one proof twice in the batch |
-| 0x5A | `REPLAY` | a proof is already in the registry |
-| 0x5B | `FULL` | no room for the whole batch |
-| 0x5C | `EXISTS` | the first eight bytes are not zero: the account is not new |
-| 0x5D | `SIGNER` | a signature is missing, or the signer is not the opener |
-| 0x5E | `BAD_MINT` | not an initialized mint of a token program |
-| 0x5F | `UNKNOWN` | no such instruction, or no data |
+| Code | Name | Step of `record` | Meaning |
+|---|---|---|---|
+| 0x50 | `BAD_DIGEST` | 8 | the seal does not verify over D2 of this batch and this sender |
+| 0x51 | `BAD_KEY` | 3 | not the key of this registry |
+| 0x52 | `BAD_ALG` | 3 | unknown algorithm or kind, or not the registry's |
+| 0x53 | `BAD_PREPARED` | – | the key is not ready, cannot be prepared this way, or is an ML-DSA-44 key and cannot be written |
+| 0x54 | `BAD_SIG` | 8 | the payload has the wrong size for this algorithm, or is not an ML-DSA-44 encoding. Falcon-512 bytes of the right size that are no signature get 0x50 |
+| 0x55 | `BAD_OWNER` | 1 | the account belongs to another program |
+| 0x56 | `BAD_TYPE` | 1 | the account is of another type or too short to have one, or one account stands in two places |
+| 0x57 | `BAD_LENGTH` | 0, 4 | wrong size of data or account, or an account is missing |
+| 0x58 | `EMPTY` | 4 | no proofs |
+| 0x59 | `DUPLICATE` | 5 | one proof twice in the batch |
+| 0x5A | `REPLAY` | 6 | a proof is already in the registry |
+| 0x5B | `FULL` | 7 | no room for the whole batch |
+| 0x5C | `EXISTS` | – | the first eight bytes are not zero: the account is not new |
+| 0x5D | `SIGNER` | 2 | a signature is missing, or the signer is not the opener |
+| 0x5E | `BAD_MINT` | – | not an initialized mint of a token program |
+| 0x5F | `UNKNOWN` | 0 | no such instruction, or no data |
+
+**The step is the number in the order of section 5,** where the code is decided when `record` returns it. Step 0 comes before that list: an instruction byte and four accounts must be there. A dash means that `record` does not return the code. `0x5B` belongs to step 7: the data was decoded, the entries were hashed and looked up, and the seal was not looked at yet.
 
 A changed batch and a false seal give one answer, `BAD_DIGEST`: the program cannot tell them apart.
 
@@ -136,7 +138,7 @@ Each proof takes 32 bytes; version 1 needs 46. With two compute-budget instructi
 | v0 with a lookup table, the sender pays | **30** | 1,228 | 1,260 |
 | v0 with a lookup table, another account pays | **27** | 1,228 | 1,260 |
 
-The lookup table holds the registry, the key and the signature account; the program and the signers cannot be in it. A heap request adds 8 bytes: 28 and 25 still fit, 30 and 27 do not. The program does not need one.
+The lookup table holds the registry, the key and the signature account; the program and the signers cannot be in it. A heap request adds 8 bytes: 28 and 25 still fit, 30 and 27 do not. The program does not need one. **The two rows with a table come from serialization only:** no such transaction has been run on devnet, and the client does not build one.
 
 Compute of the whole transaction in the Solana VM (LiteSVM):
 
@@ -165,7 +167,7 @@ next = SHA-256( "QWS-007/next/v0" ‖ old registry ‖ new registry ‖ n u32 LE
 What this does not do: the program does not know about it. A batch that was sealed earlier and recorded later breaks the link, so cancel or record such batches first. If `next` takes the last free place, nothing can follow it. A holder of a leaked key can name a successor too.
 
 ## 9. How it was checked
-- **Host, 17 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order; 3,870 pairs of count and length per seal, each with its one answer; old proofs sealed into a new registry under a new key. After each refusal the accounts are compared with what they were.
+- **Host, 19 tests in Rust.** Both seals through the whole path; the registry rebuilt byte by byte from this text; every code returned at least once; 1,000 entries in mixed order; 3,870 pairs of count and length per seal, each with its one answer; old proofs sealed into a new registry under a new key. After each refusal the accounts are compared with what they were.
 - **One seal against thousands of changes.** For each seal one batch of 28 is signed. Then every bit of every proof and of the sender is changed, every two proofs are swapped, every proof is left out, and every byte of the signature is changed: 8,496 refused with Falcon-512, 10,250 with ML-DSA-44, and in each case only the signed batch is recorded.
 - **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
@@ -185,6 +187,8 @@ Two sheets of questions, one about revision 2 and one about the code of revision
 - **Done on December 22, 2026:** the verifiable build, the run on devnet and `--final`, in this order. The program on chain has the bytes of the build, and nobody can change it. The run is [`sealed.ts`](../../qws-rs/devnet/sealed.ts): for each seal 21 bad attempts, four sealed batches up to a full registry of 64 places, and the next registry named under the old seal. It was rehearsed whole, with the lock, on a local validator first.
 - **Open:** Lean proves the model. It follows the Rust text line by line for `place`, `merge` and the checks of `record`, but the link from one to the other is reading and tests, not a proof.
 - **Open:** a theorem about `next`, and a run of version 2 in larger transactions.
+
+The vectors name their byte layout, version 0, field by field; both test suites walk it and hold the hash of the file.
 
 Notes for integrators, with the cost of one entry and the choice of the transaction: [`qws-sealed/README.md`](../../qws-rs/qws-sealed/README.md).
 

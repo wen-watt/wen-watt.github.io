@@ -1,5 +1,113 @@
 {
- "note": "QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key.",
+ "note": "QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key. Each hash is SHA-256 over the fields of its layout, in this order.",
+ "layout": {
+  "version": 0,
+  "digest": {
+   "fields": [
+    [
+     "domain",
+     "text",
+     "QWS-007/batch/v0"
+    ],
+    [
+     "program",
+     "bytes32"
+    ],
+    [
+     "mint",
+     "bytes32"
+    ],
+    [
+     "registry",
+     "bytes32"
+    ],
+    [
+     "algorithm",
+     "u8"
+    ],
+    [
+     "sender",
+     "bytes32"
+    ],
+    [
+     "epoch",
+     "u64le"
+    ],
+    [
+     "count",
+     "u16le"
+    ],
+    [
+     "proofs",
+     "bytes32[]"
+    ]
+   ]
+  },
+  "entry": {
+   "lengthBefore": "u32be",
+   "fields": [
+    [
+     "domain",
+     "text",
+     "QWS-007/entry/v0"
+    ],
+    [
+     "proof",
+     "bytes32"
+    ],
+    [
+     "mint",
+     "bytes32"
+    ],
+    [
+     "epoch",
+     "u64le"
+    ]
+   ]
+  },
+  "keyHash": {
+   "fields": [
+    [
+     "domain",
+     "text",
+     "QWS-007/key/v0"
+    ],
+    [
+     "algorithm",
+     "u8"
+    ],
+    [
+     "keySample",
+     "bytes"
+    ]
+   ]
+  },
+  "nextProof": {
+   "fields": [
+    [
+     "domain",
+     "text",
+     "QWS-007/next/v0"
+    ],
+    [
+     "registry",
+     "bytes32"
+    ],
+    [
+     "next",
+     "bytes32"
+    ],
+    [
+     "count",
+     "u32le"
+    ],
+    [
+     "sortedEntries",
+     "bytes32[]"
+    ]
+   ]
+  }
+ },
  "cases": [
   {
    "program": "1310ca2c8932dbd118668bd97442558a3e1f546b5e15c69699dfbd6024f548d8",

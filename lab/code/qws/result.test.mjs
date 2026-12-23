@@ -182,10 +182,25 @@ test('the notes for integrators say what the record, the program and the tests s
   const rs = raw('../qws-rs/qws-sealed/src/lib.rs'), host = raw('../qws-rs/qws-sealed/tests/host.rs');
   for (const [, code, name] of t.matchAll(/`0x([0-9A-F]{2})` `(\w+)`/g)) assert.ok(rs.includes(`pub const ${name}: u32 = 0x${code};`), name);
   const tests = (host.match(/^#\[test\]$/gm) ?? []).length - (host.match(/^#\[ignore\]$/gm) ?? []).length;
-  assert.equal(tests, 17);
+  assert.equal(tests, 19);
   for (const d of [t, raw('../qws-rs/README.md')]) assert.ok(d.includes(`${tests} host tests`));
   assert.ok(raw('./specs/QWS-007-sealed-registry.md').includes(`Host, ${tests} tests in Rust`));
   assert.ok(host.includes('258 * 15') && t.includes((258 * 15).toLocaleString('en-US')));
+  // the table of steps: the codes stand in the order that the host test proves, the same numbers stand in the specification, and the compute is that of the devnet record
+  const spec = raw('./specs/QWS-007-sealed-registry.md'), codes = Object.fromEntries([...rs.matchAll(/pub const (\w+): u32 = 0x(5[0-9A-F]);/g)].map(([, name, c]) => [name, c]));
+  const order = [...host.match(/let steps: \[\(u8, u32\); 13\] = \[([\s\S]*?)\];/)[1].matchAll(/\((\d), (\w+)\)/g)].map(([, s, name]) => [s, name]);
+  assert.equal(order.length, 13); order.splice(order.findIndex(([, name]) => name === 'DUPLICATE'), 0, ['4', 'EMPTY']);
+  const table = t.split('\n').filter((l) => /^\| \d \| /.test(l) && l.includes('`0x5')).flatMap((l) => [...l.matchAll(/`0x(5[0-9A-F])` `(\w+)`/g)].map(([, c, name]) => { assert.equal(codes[name], c, name); return [l[2], name]; }));
+  assert.deepEqual(table, order);
+  for (const [name, c] of Object.entries(codes)) {
+    const s = [...new Set(order.filter(([, x]) => x === name).map(([x]) => x))].join(', ') || '–';
+    assert.ok(spec.includes(`| 0x${c} | \`${name}\` | ${s} |`), name);
+  }
+  const steps = j('../qws-rs/devnet/sealed-devnet-keeper.json').steps, cu = (c) => ['Falcon-512', 'ML-DSA-44'].map((s) => n(steps.find((x) => x.name === `${s} refusal: ${c}`).cu)).join(' / ');
+  for (const c of ['a sender who did not sign', 'the key of the other algorithm', 'a foreign key with its own seal', 'no proofs', 'one proof twice in the batch', 'a recorded proof, sealed again for another sender', 'the same batch again', 'one proof more than the registry holds', 'the signature account of the other algorithm']) assert.ok(t.includes(cu(c)), c);
+  const seal = ['Falcon', 'ML-DSA'].map((s) => steps.filter((x) => x.code === '0x50' && x.name.startsWith(s)).map((x) => x.cu)).map((x) => `${n(Math.min(...x))} to ${n(Math.max(...x))}`).join(' / ');
+  assert.ok(t.includes(seal), seal);
+  for (const d of [t, spec]) assert.ok(d.includes('client') && /serializ/.test(d) && /(has been run|been run) on devnet/.test(d), 'the lookup table is measured, not run');
   assert.ok(!/VersionedTransaction|LookupTable/.test(raw('../qws-rs/devnet/sealed.ts')), 'the client builds legacy transactions only');
   const v = j('./qws007-vectors.json').cases.map((c) => [c.algorithm, c.proofs.length]);
   assert.deepEqual(v, [[1, 1], [1, 28], [2, 3], [2, 28]]);

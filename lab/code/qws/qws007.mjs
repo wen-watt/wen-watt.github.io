@@ -16,6 +16,16 @@ export const keyHash = (algorithm, prepared) => sha(t('QWS-007/key/v0'), Buffer.
 /** entries: sorted, as they stand in the old registry before this proof is recorded. */
 export const nextProof = (old, next, entries) => sha(t('QWS-007/next/v0'), hex(old), hex(next), u32le(entries.length), ...entries.map(hex)).toString('hex');
 
+/** The byte layout of the vectors, field by field. A field that is added, moved or widened is a new version with vectors of its own.
+ *  The program on devnet is locked, so it speaks layout 0 for good. */
+export const LAYOUT = {
+  version: 0,
+  digest: { fields: [['domain', 'text', 'QWS-007/batch/v0'], ['program', 'bytes32'], ['mint', 'bytes32'], ['registry', 'bytes32'], ['algorithm', 'u8'], ['sender', 'bytes32'], ['epoch', 'u64le'], ['count', 'u16le'], ['proofs', 'bytes32[]']] },
+  entry: { lengthBefore: 'u32be', fields: [['domain', 'text', 'QWS-007/entry/v0'], ['proof', 'bytes32'], ['mint', 'bytes32'], ['epoch', 'u64le']] },
+  keyHash: { fields: [['domain', 'text', 'QWS-007/key/v0'], ['algorithm', 'u8'], ['keySample', 'bytes']] },
+  nextProof: { fields: [['domain', 'text', 'QWS-007/next/v0'], ['registry', 'bytes32'], ['next', 'bytes32'], ['count', 'u32le'], ['sortedEntries', 'bytes32[]']] },
+};
+
 /** Read a version 2 registry account. Throws on anything that is not exactly the layout of the specification. */
 export const readRegistry = (data) => {
   const d = Buffer.from(data);
@@ -35,6 +45,6 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop()
     const entries = c.proofs.map((proof) => entry({ proof, mint: c.mint, epoch }));
     return { ...c, digest: digest(c), entries, keyHash: keyHash(algorithm, hex(c.keySample)), nextProof: nextProof(c.registry, c.next, [...entries].sort()) };
   };
-  const out = { note: 'QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key.', cases: [make(1, 1n, 1), make(1, 2027n, 28), make(2, 18446744073709551615n, 3), make(2, 2027n, 28)] };
+  const out = { note: 'QWS-007 version 2 test vectors. All byte strings in hex, 32 bytes each; epoch is a decimal u64. keyHash is taken over keySample as if it were the prepared key. Each hash is SHA-256 over the fields of its layout, in this order.', layout: LAYOUT, cases: [make(1, 1n, 1), make(1, 2027n, 28), make(2, 18446744073709551615n, 3), make(2, 2027n, 28)] };
   writeFileSync(new URL('./qws007-vectors.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 }

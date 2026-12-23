@@ -505,6 +505,40 @@ fn every_count_and_length_of_record_has_one_answer() {
     }
 }
 
+/// The order of the steps, as section 5 of the specification numbers them: a call with every fault at once gets the code of the
+/// first step, and each repaired fault moves the answer to the next one. So a code names the step that a call has reached.
+#[test]
+fn the_first_fault_in_the_order_of_the_steps_answers() {
+    let steps: [(u8, u32); 13] = [(0, UNKNOWN), (0, BAD_LENGTH), (1, BAD_OWNER), (1, BAD_TYPE), (2, SIGNER), (3, BAD_ALG), (3, BAD_KEY),
+        (4, BAD_LENGTH), (5, DUPLICATE), (6, REPLAY), (7, FULL), (8, BAD_SIG), (8, BAD_DIGEST)];
+    assert!(steps.windows(2).all(|w| w[0].0 <= w[1].0));
+    let ([f, m], [f2, m2]) = (both(), [Issuer::falcon(0x40), Issuer::mldsa(0x50)]);
+    for (mut i, mut same, mut other) in [(f, f2, Issuer::mldsa(0x60)), (m, m2, Issuer::falcon(0x70))] {
+        let mut reg = i.create(3, 4); let mut a = sender(8); let old = proofs(1, 1);
+        let mut s = i.seal(&reg.key, &a.key, &old); record(&mut reg, &mut a, &mut i, &mut s, &old).unwrap();
+        // room for three more. Faults from number `first` on are present, those before it are repaired
+        for first in 0..=steps.len() {
+            let bad = |n: usize| n >= first;
+            let mut p = proofs(10, if bad(10) { 4 } else { 3 });
+            if bad(9) { p[1] = old[0]; }
+            if bad(8) { p[2] = p[0]; }
+            let mut data = rdata(&p); if bad(7) { data.push(0); } if bad(0) { data.clear(); }
+            let mut sig = if bad(11) { other.seal(&reg.key, &a.key, &p) } else if bad(12) { i.seal(&reg.key, &pk(9), &p) } else { i.seal(&reg.key, &a.key, &p) };
+            if bad(3) { sig.data_mut()[..8].copy_from_slice(RAW); }
+            let mut key = if bad(5) { other.key.clone() } else if bad(6) { same.key.clone() } else { i.key.clone() };
+            let mut r = reg.clone(); if bad(2) { r = r.owned(pk(0x99)); }
+            let mut who = a.clone().signs(!bad(4));
+            let got = if bad(1) { run(&mut [&mut r, &mut who, &mut key], &data) } else { run(&mut [&mut r, &mut who, &mut key, &mut sig], &data) };
+            assert_eq!(got, steps.get(first).map_or(Ok(()), |x| Err(x.1)), "fault {first}");
+            assert_eq!(Registry::read(r.data()).unwrap().len(), if first == steps.len() { 4 } else { 1 });
+        }
+        // no proofs at all: the same step as a wrong length, so a wrong key answers before it, and it answers before a false seal
+        let mut wrong = i.seal(&reg.key, &pk(9), &old);
+        assert_eq!(record(&mut reg, &mut a, &mut same, &mut wrong, &[]), Err(BAD_KEY));
+        assert_eq!(record(&mut reg, &mut a, &mut i, &mut wrong, &[]), Err(EMPTY));
+    }
+}
+
 /// The vectors file is what this code computes; qws007.test.mjs recomputes the same values in JavaScript.
 #[test]
 fn vectors_match() {
@@ -521,6 +555,50 @@ fn vectors_match() {
         es.sort();
         assert_eq!(next_proof(&h(&c["registry"]), &h(&c["next"]), &es.concat()), h(&c["nextProof"]));
         assert_eq!(key_hash(a, &h(&c["keySample"])), h(&c["keyHash"]));
+    }
+}
+
+/// The bytes that go under SHA-256, put together from the layout in the vectors file and from nothing else.
+fn laid_out(rule: &serde_json::Value, value: &dyn Fn(&str) -> serde_json::Value) -> Vec<u8> {
+    let mut out = vec![];
+    for f in rule["fields"].as_array().unwrap() {
+        let (name, kind) = (f[0].as_str().unwrap(), f[1].as_str().unwrap());
+        let v = if kind == "text" { f[2].clone() } else { value(name) };
+        let num = || v.as_str().map_or_else(|| v.as_u64().unwrap(), |s| s.parse::<u64>().unwrap());
+        let h = |x: &serde_json::Value| hex::decode(x.as_str().unwrap()).unwrap();
+        let b = match kind {
+            "text" => v.as_str().unwrap().as_bytes().to_vec(),
+            "bytes32" => { let b = h(&v); assert_eq!(b.len(), 32); b }
+            "bytes" => h(&v),
+            "bytes32[]" => v.as_array().unwrap().iter().flat_map(h).collect(),
+            "u8" => vec![u8::try_from(num()).unwrap()],
+            "u16le" => u16::try_from(num()).unwrap().to_le_bytes().to_vec(),
+            "u32le" => u32::try_from(num()).unwrap().to_le_bytes().to_vec(),
+            "u64le" => num().to_le_bytes().to_vec(),
+            other => panic!("no such type: {other}"),
+        };
+        match rule["lengthBefore"].as_str() { None => (), Some("u32be") => out.extend((b.len() as u32).to_be_bytes()), Some(o) => panic!("{o}") }
+        out.extend(b);
+    }
+    out
+}
+/// Layout 0, field by field, gives the same hashes as the program, and the file of layout 0 is frozen: a field that is added, moved
+/// or widened needs a new version with vectors of its own. The program on devnet is locked and speaks layout 0 for good.
+#[test]
+fn the_vectors_name_their_byte_layout_and_layout_0_is_frozen() {
+    let file = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../qws/qws007-vectors.json")).unwrap();
+    let sha = |b: &[u8]| hex::encode(solana_program::hash::hash(b).to_bytes());
+    let v: serde_json::Value = serde_json::from_slice(&file).unwrap();
+    assert_eq!(v["layout"]["version"], 0);
+    assert_eq!(sha(&file), "b668b24af4673c39a9fc1677868c2c30aa10fda5b18f815cde4411ec3079ee7e");
+    for c in v["cases"].as_array().unwrap() {
+        let mut sorted: Vec<String> = c["entries"].as_array().unwrap().iter().map(|e| e.as_str().unwrap().into()).collect(); sorted.sort();
+        let of = |name: &str| match name { "count" => c["proofs"].as_array().unwrap().len().into(), "sortedEntries" => sorted.clone().into(), n => c[n].clone() };
+        for name in ["digest", "keyHash", "nextProof"] { assert_eq!(sha(&laid_out(&v["layout"][name], &of)), c[name], "{name}"); }
+        for (i, p) in c["proofs"].as_array().unwrap().iter().enumerate() {
+            let one = |name: &str| if name == "proof" { p.clone() } else { of(name) };
+            assert_eq!(sha(&laid_out(&v["layout"]["entry"], &one)), c["entries"][i]);
+        }
     }
 }
 
