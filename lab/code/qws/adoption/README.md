@@ -33,7 +33,7 @@ The record is not younger than the oldest of these.
 | **the record** | [`P13.json`](P13.json), SHA-256 `3c23c02b3248a454e388810117d863f0b9c8cbb7eb1c4f4f34c4d92df17a3fb0` | 5:49 in New York, 2:49 in California |
 | after | signed by DigiCert and by SSL.com | 10:49:03 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85751665), with the identity of this repository | 10:49:11 |
-| after | Bitcoin, through OpenTimestamps | sent at 10:49, in a block some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 10:49, in blocks 981,310 and 981,312 |
 
 ## P14, section 11 of the protocol: proof, decision, responsibility
 | Clock | Value | Time (UTC) |
@@ -44,7 +44,7 @@ The record is not younger than the oldest of these.
 | **the record** | [`P14.json`](P14.json), SHA-256 `cff143fd251d73aa1422c978e2715177d82407d4a324e790382e7139adeecd75` | 7:41 in New York, 4:41 in California |
 | after | signed by DigiCert and by SSL.com | 12:41:17 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85801324), with the identity of this repository | 12:41:23 |
-| after | Bitcoin, through OpenTimestamps | sent at 12:41, in a block some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 12:41, in blocks 981,310 and 981,312 |
 
 ## P15, section 0 of the protocol: where WEN comes from
 Before this record was made, the workflow read WEN from Solana mainnet and compared it with [`wen-record.json`](../wen-record.json): the poem's NFT, the mint, the whole supply, the burn, the two keys that are gone. Only then it asked for the time.
