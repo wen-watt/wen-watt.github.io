@@ -4,7 +4,7 @@
 
 > **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
-**Version 1.1, December 23, 2026.** These are the rules that the project keeps for its own releases, and the names that its licences ask for. Version 1.0 was adopted on the same day as a decision with a date and a fingerprint, like every other one: [P13](PROVENANCE.md). Version 1.1 adds section 11: what the proof settles, and who decides the rest. It binds the project from that day. It is not a contract with anybody else, and it is not legal advice.
+**Version 1.2, December 23, 2026.** These are the rules that the project keeps for its own releases, and the names that its licences ask for. Every version is a decision with a date and a fingerprint, like every other one: [P13, P14 and P15](PROVENANCE.md). Version 1.1 added section 11: what the proof settles, and who decides the rest. Version 1.2 adds section 0: where WEN comes from. It binds the project from that day. It is not a contract with anybody else, and it is not legal advice.
 
 ## In one minute
 | You | What holds for you |
@@ -17,8 +17,37 @@
 | take it into **a product, an ecosystem or an institution** | The right is open. The decision, the check, the certificate that your place asks for and the responsibility are yours: [section 11](#11-proof-decision-responsibility) |
 | hold, use or build with **the WEN token** | Nothing here touches you. This protocol puts no condition on WEN |
 
+## 0. Where WEN comes from
+WEN is older than everything here, and it is not ours. This stands first, because all that follows stands on it.
+
+**The poem.** On December 23, 2023, at 16:00:10 UTC, [@weremeow](https://x.com/weremeow/status/1738590330805719289) published "A Love Letter to Wen Bros". In [his own account](https://x.com/weremeow/status/1750539400076021972) of January 25, 2024 he says that he donated the poem to the team of Ovols and made it into his first NFT together with them. When it was written, we do not know.
+
+**What the network shows.** Four transactions of one morning, January 23, 2024, all by one signer:
+
+| Time (UTC) | What happened | Slot |
+|---|---|---|
+| 05:03:37 | The poem becomes an NFT with the name "Wen Poem": Token-2022, one unit, its mint key given up in the same transaction | [243,540,252](https://explorer.solana.com/tx/4TtELu6862SNqxSeLecfNUwqSxA1AZ9E3JA4QUpjT6ZzqVvCxd8L3HUb1XRkXRjj5UCt7Rx4nBYZj5n9t4ratzK5) |
+| 05:25:43 | The NFT goes into an account of a program. The transaction names both, the NFT and WEN | [243,543,442](https://explorer.solana.com/tx/2qsonpP4w9x9sndXEL7BNuL5P3jrQdshRCTtJP2pUWRJUN4xVLTeEB2TJSNUKB5q7e4Wmk2thjHkxJQ54trYkf65) |
+| 05:29:40 | The mint of WEN is created: SPL Token, 5 decimals, no freeze key | [243,544,015](https://explorer.solana.com/tx/4CStqeaN7N7dtfiTpMH9Q1eNjA93hTGQSvXDZKC4yTV5K4p7K5RWFvZaHJgutBuNphpkMUJdWcQQXmyANhxXKm2F) |
+| 05:51:25 | One transaction makes the whole supply, 1,000,000,000,000 WEN, and gives up the mint key for good. Its instruction is called `FractionalizeWenft` | [243,547,157](https://explorer.solana.com/tx/43PwSftLt6M24pLozkJfYsEN48F9X1kV4vG2Htw1RurFocEhAH2tmqRXsQQrFu9RPp1xfq65SFcTbNiQPYC4rk7p) |
+
+The NFT is `FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1`. On December 23, 2026 it was still in that account, one unit, and the account had seen no other transaction.
+
+**The people.** On January 25, 2024 [Jupiter](https://x.com/JupiterExchange/status/1750592681598947483) announced the launch, managed by Ovols and based on the poem. On January 26 WEN went out to the people. On January 29 the claim closed, and at 16:32:11 UTC the part that nobody had claimed, 271,673,868,955.15 WEN, was burned in one transaction, [slot 244,885,537](https://explorer.solana.com/tx/5RYZKA3SfpDh7oboumkY6fpms7AdmHiqwxEc3nbTdHxoNxZYPPuHYyhx7wL6WunmXBpZfMA4r5ZWJtq3XdJdN6Yg).
+
+**What this means for the rights.**
+- The poem was published by @weremeow. He says that he donated it. We have not seen a document that says which rights went with the gift.
+- [The makers](https://x.com/TheSwervor/status/1750655933045187064) say that each WEN stands for proportional ownership of the poem. The network shows the NFT and the pieces. What that means in law is not for us to decide.
+- For the poem, the character, the name and the pictures we found no general licence. They belong to their owners, and nobody gets a right in them from us.
+- The code of the Wen New Standard (WNS) is open under Apache-2.0, by its own authors.
+- No licence of ours covers anything in this section.
+
+**Our place.** We came later. We read WEN, learn from it, name it and leave it as it is. What is ours begins with QWS in section 1, and after it come the rights of use.
+
+The record with every signature: [`wen-record.json`](qws/wen-record.json). A script reads it from the network again every day, without a key: [the runs](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-record.yml).
+
 ## 1. The ground and the model
-**WEN** is the Solana mainnet token with the mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. It exists by itself. We did not make it, we do not own it, and we ask nothing of its holders. **QWS** is a model made here. It looks at what everyone can see in WEN, fixed facts with no key behind them, and builds a rule for records out of that. The observation belongs to nobody. The decisions made from it have dates, bytes and fingerprints: [the record of decisions](PROVENANCE.md).
+**WEN** is the Solana mainnet token with the mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. It exists by itself and has a history of its own: [section 0](#0-where-wen-comes-from). We did not make it, we do not own it, and we ask nothing of its holders. **QWS** is a model made here. It looks at what everyone can see in WEN, fixed facts with no key behind them, and builds a rule for records out of that. The observation belongs to nobody. The decisions made from it have dates, bytes and fingerprints: [the record of decisions](PROVENANCE.md).
 
 So the chain is always the same, and it is written in this order: **your work → the decisions of QWS that it uses → WEN, the ground.**
 
@@ -126,22 +155,26 @@ A date that we write ourselves proves little. So a decision that carries rights 
 
 Files, script and check: [`qws/adoption`](qws/adoption/README.md).
 
+**What the clocks do, and what they do not.** NIST did not check, sign or approve this protocol. Its beacon publishes a new random number every minute, for everyone, and we copied the number of that minute into the record. Nobody could have known it earlier, so the record is not older than that minute. The hashes of the latest blocks of Solana and Bitcoin stand in it for the same reason. DigiCert and SSL.com then signed the fingerprint of the record together with their own time, so it is not younger than that second. They sign for anyone who asks, and the text itself was not sent to them. All this proves a date. It is no approval by any of them.
+
 **What nobody can do with it.** One changed byte gives another fingerprint, and no signature fits it any more. To give the same record an earlier date, one would have to break the keys of several independent services at the same time and turn back two block chains, or build a time machine.
 
 **What it does not show.** A timestamp proves that these bytes existed, not that an idea is new and not who had it first in his head. Whoever holds an older public record with the same rule has the older record, and rule R9 says that we then say so. Devnet can be reset by its operators; the transaction, its signature and its bytes stay in git and can be checked without the network.
 
 ## 10. The record of WEN
-What is stated here is what the network shows. Each line has its own day.
+How WEN began stands in [section 0](#0-where-wen-comes-from). Here is what the network shows today. Each line has its own day.
 
 | What the network shows | When (UTC) | Where |
 |---|---|---|
-| The mint is created: SPL Token, 5 decimals. No freeze key is given, so there never was one | January 23, 2024, 05:29:40 | slot 243,544,015, [transaction](https://explorer.solana.com/tx/4CStqeaN7N7dtfiTpMH9Q1eNjA93hTGQSvXDZKC4yTV5K4p7K5RWFvZaHJgutBuNphpkMUJdWcQQXmyANhxXKm2F) |
-| **One transaction makes the whole supply, 1,000,000,000,000 WEN, and gives up the mint key for good** | January 23, 2024, 05:51:25 | slot 243,547,157, [transaction](https://explorer.solana.com/tx/43PwSftLt6M24pLozkJfYsEN48F9X1kV4vG2Htw1RurFocEhAH2tmqRXsQQrFu9RPp1xfq65SFcTbNiQPYC4rk7p) |
-| Both keys are still none, and so is every extension | November 11, 2026 | slot 468,049,071, [the check](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-mint.yml) |
+| The mint key and the freeze key are none, and so is every extension. The original SPL Token program, 5 decimals | December 23, 2026, 14:36:01 | slot 485,034,161 |
+| 727,549,917,896.63106 WEN exist, of the 1,000,000,000,000 that were made. The other 272,450,082,103.36894 no longer exist | the same | the same |
+| The NFT of the poem: one unit, no mint key, in the account of January 23, 2024 | the same | the same |
 
-The public launch followed three days later, on January 26, 2024. An SPL Token authority that is given up cannot be set again, so nobody has been able to print or freeze WEN since 21 minutes and 45 seconds after its creation. We read this from the network on December 23, 2026, without a key: [`wen-birth.json`](qws/wen-birth.json), [the script](https://github.com/wen-watt/wen-watt.github.io/blob/main/tools/read-wen-birth.mjs), [the run](https://github.com/wen-watt/wen-watt.github.io/actions/runs/51293132061). It says what happened on chain. It does not say who holds a right in a name, a poem or a picture.
+An SPL Token authority that is given up cannot be set again. So the number of WEN can fall and cannot grow, and nobody has been able to print or freeze WEN since 21 minutes and 45 seconds after its creation. Read without a key: [`wen-record.json`](qws/wen-record.json) and [the run](https://github.com/wen-watt/wen-watt.github.io/actions/runs/51357692000), first read as [`wen-birth.json`](qws/wen-birth.json). It says what happened on chain. It does not say who holds a right in a name, a poem or a picture.
 
-The poem, the character of the cat, the pictures of the community and the marks belong to their owners. No document that we know gives a general permission for them, so we claim none and pass none on. Links to the history of WEN: [sources](https://wen-watt.github.io/sources.html).
+**What a regulated paper says.** A trading platform in the European Union wrote a white paper on WEN under the MiCA regulation, dated March 24, 2026. It was written to admit WEN to trading, two years after the launch, and it says itself that no authority has approved it. It names the poem, @weremeow and a proportional ownership of the poem, and it names no licence for the poem. Its energy figures are those of the whole Solana network, not of WEN. We cite it as a source about WEN. It gives us no right, and nothing in QWS rests on it.
+
+Links to the history of WEN: [sources](https://wen-watt.github.io/sources.html).
 
 ## 11. Proof, decision, responsibility
 QWS works with mathematics: from Shor's result of 1994 to theorems that a machine checks and bytes that anyone can compare. This section says what that settles, what it does not settle, and who decides the rest. It adds no condition to any licence.
@@ -169,6 +202,7 @@ QWS works with mathematics: from Shor's result of 1994 to theorems that a machin
 | 8 | Plan the bad day: a lost key, an algorithm that falls, a program that has to move | 11.6 and P11 |
 
 ## 12. Versions
+- **1.2, December 23, 2026.** New: section 0, where WEN comes from. It stood in the draft 0.5 and was missing in 1.0 and 1.1; it is back, and now read from the network, with the NFT of the poem. Section 9 says what the clocks do and what they do not. Section 10 shows WEN today. Nothing that was granted before changes.
 - **1.1, December 23, 2026.** New: section 11. It says what the proofs settle and what they do not, that the decision and the responsibility lie with whoever adopts the work, that older patents are not touched, that the next algorithm takes the next number, and that git completes what is published elsewhere. Nothing that was granted before changes.
 - **1.0, December 23, 2026.** Adopted by the project. Rule R6 is in force. New: section 9, the time of a decision.
 - **0.6, December 23, 2026.** First version in git. From 0.5 it takes the rules, the schedules and the separation of licence, project and request. New: the check, the name under the seal, the record of rights, the record of WEN read from the network. Points that 0.5 listed as still to verify have their place in the repository: layouts, bytes and codes in the [specification](qws/specs/QWS-007-sealed-registry.md), fixed vectors in [`qws007-vectors.json`](qws/qws007-vectors.json), the order of failures in the [notes for integrators](qws-rs/qws-sealed/README.md), the run in [`sealed-devnet-keeper.json`](qws-rs/devnet/sealed-devnet-keeper.json).

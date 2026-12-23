@@ -1,0 +1,127 @@
+{
+ "format": "WEN/record/v0",
+ "network": "solana:mainnet",
+ "readOnly": true,
+ "mints": {
+  "wen": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+  "nft": "FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1"
+ },
+ "said": [
+  {
+   "who": "@weremeow",
+   "time": "2023-12-23T16:00:10.967Z",
+   "post": "https://x.com/weremeow/status/1738590330805719289",
+   "what": "publishes the poem \"A Love Letter to Wen Bros\""
+  },
+  {
+   "who": "@weremeow",
+   "time": "2024-01-25T15:21:31.084Z",
+   "post": "https://x.com/weremeow/status/1750539400076021972",
+   "what": "introduces WEN: he donated the poem to the team of @OvolsNFT and made it into his first NFT with them; version 0.0 of WNS; one NFT in a trillion pieces"
+  },
+  {
+   "who": "@JupiterExchange",
+   "time": "2024-01-25T18:53:14.389Z",
+   "post": "https://x.com/JupiterExchange/status/1750592681598947483",
+   "what": "announces the launch: managed by @OvolsNFT, based on the poem of @weremeow, 70 % of the supply set aside for claiming"
+  },
+  {
+   "who": "@TheSwervor",
+   "time": "2024-01-25T23:04:34.709Z",
+   "post": "https://x.com/TheSwervor/status/1750655933045187064",
+   "what": "for the makers: each WEN stands for proportional ownership of the poem"
+  }
+ ],
+ "saidIs": "the words of others, retold; the time is read from the number of the post",
+ "oneSigner": true,
+ "steps": [
+  {
+   "id": "nft",
+   "what": "The poem becomes an NFT: Token-2022, one unit, its mint key given up in the same transaction",
+   "slot": 243540252,
+   "time": "2024-01-23T05:03:37.000Z",
+   "signature": "4TtELu6862SNqxSeLecfNUwqSxA1AZ9E3JA4QUpjT6ZzqVvCxd8L3HUb1XRkXRjj5UCt7Rx4nBYZj5n9t4ratzK5",
+   "names": [
+    "FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1"
+   ],
+   "instructions": [
+    "CreateMintAccount"
+   ],
+   "name": "Wen Poem",
+   "symbol": "WEN",
+   "decimals": 0,
+   "made": "1",
+   "mintAuthorityAfter": null
+  },
+  {
+   "id": "deposit",
+   "what": "The NFT goes into an account of a program. The transaction names both, the NFT and WEN",
+   "slot": 243543442,
+   "time": "2024-01-23T05:25:43.000Z",
+   "signature": "2qsonpP4w9x9sndXEL7BNuL5P3jrQdshRCTtJP2pUWRJUN4xVLTeEB2TJSNUKB5q7e4Wmk2thjHkxJQ54trYkf65",
+   "names": [
+    "FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1",
+    "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"
+   ],
+   "instructions": [
+    "DepositWenft"
+   ],
+   "moved": "1",
+   "into": "B4mrcqzQoScTXHBVkhV1mDbWA4SUpL1XerBUyqVQAbCg",
+   "heldBy": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx"
+  },
+  {
+   "id": "mint",
+   "what": "The mint of WEN is created: SPL Token, 5 decimals, no freeze key",
+   "slot": 243544015,
+   "time": "2024-01-23T05:29:40.000Z",
+   "signature": "4CStqeaN7N7dtfiTpMH9Q1eNjA93hTGQSvXDZKC4yTV5K4p7K5RWFvZaHJgutBuNphpkMUJdWcQQXmyANhxXKm2F",
+   "names": [
+    "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"
+   ],
+   "instructions": [],
+   "decimals": 5,
+   "mintAuthority": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx",
+   "freezeAuthority": null
+  },
+  {
+   "id": "supply",
+   "what": "One transaction makes the whole supply and gives up the mint key for good",
+   "slot": 243547157,
+   "time": "2024-01-23T05:51:25.000Z",
+   "signature": "43PwSftLt6M24pLozkJfYsEN48F9X1kV4vG2Htw1RurFocEhAH2tmqRXsQQrFu9RPp1xfq65SFcTbNiQPYC4rk7p",
+   "names": [
+    "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"
+   ],
+   "instructions": [
+    "FractionalizeWenft"
+   ],
+   "made": "100000000000000000",
+   "by": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx",
+   "authorityType": "mintTokens",
+   "mintAuthorityAfter": null
+  }
+ ],
+ "now": {
+  "slot": 485034161,
+  "time": "2026-12-23T14:36:01.000Z",
+  "wen": {
+   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "supply": "72754991789663106",
+   "decimals": 5,
+   "mintAuthority": null,
+   "freezeAuthority": null
+  },
+  "nft": {
+   "supply": "1",
+   "mintAuthority": null,
+   "name": "Wen Poem",
+   "inAccount": "B4mrcqzQoScTXHBVkhV1mDbWA4SUpL1XerBUyqVQAbCg",
+   "heldBy": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx",
+   "amount": "1",
+   "transactionsOfTheAccount": 1
+  }
+ },
+ "gone": "27245008210336894",
+ "run": "https://github.com/wen-watt/wen-watt.github.io/actions/runs/51357692000"
+}

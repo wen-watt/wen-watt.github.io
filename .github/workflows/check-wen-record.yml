@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: "41 4 * * *"
   push:
-    branches: [origin-of-wen]
+    branches: [origin-of-wen]   # first run
 permissions:
   contents: read
 jobs:
