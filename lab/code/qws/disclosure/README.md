@@ -17,7 +17,7 @@
 ## What happened, by date
 | Date | Event |
 |---|---|
-| December 23, 2026 | Handed in to Technical Disclosure Commons, Defensive Publications Series. The upload was confirmed; the posting is up to the archive |
+| December 23, 2026 | Handed in to Technical Disclosure Commons, Defensive Publications Series. The archive confirmed it by mail on the same day and gave it the number **15747**. The posting is up to the archive |
 | open | The address of the posted document. When it is there, its file is compared with the one here and the address is added |
 
 ## What it is, and what it is not
