@@ -81,6 +81,7 @@ Programs on devnet, all with Authority: none:
 - qws-pq-seal from the verifiable build: 6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni
 
 The road to this result, in posts:
+- How a Decision Gets Its Date: the Open Process Behind QWS (nine steps, what it proves and what not, the whole group of technologies): https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html
 - Seven Riddles: Guess First, Then Check It on the Chain: https://wen-watt.github.io/posts/seven-riddles-guess-first-then-check-it-on-the-chain.html
 - We Just Completed: Two Post-Quantum Seals, One Rule, 22 of 22 Refused: https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html
 - The Weight of Every Line: Ten Technologies That Seal What Is Written: https://wen-watt.github.io/posts/the-weight-of-every-line-ten-technologies-that-seal-what-is-written.html

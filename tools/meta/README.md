@@ -28,3 +28,9 @@ Run the command after any other generator (`tools/graphs`, `tools/media`). A sec
 - `build_meta.py`: the engine. It writes `<title>`, the description, the keywords, the Open Graph copy, the keywords in JSON-LD, the box of the theme, the titles of links, and `topics.html`.
 
 The heading of a page (`h1`) stays the name of the article. The title may be shorter than the name.
+
+## Dates of the sitemap, and what goes to IndexNow
+- `node tools/meta/dates.mjs` runs last, after `build_meta.py`. A page gets today's date only when its own words or pictures changed. A new menu, title, keyword or theme box does not count.
+- Google uses `lastmod` only while it is accurate, and IndexNow asks not to submit pages whose content is the same. On December 23, 2026 a rebuild had given all 526 pages one day; the true dates are back, and a test holds them.
+- `nav.js?v=` stays as it is when only the menu changes. The browser keeps a file from GitHub Pages for ten minutes, and a new number would touch every page.
+- Titles and descriptions of old pages are not rewritten in bulk. One page at a time, with a reason.

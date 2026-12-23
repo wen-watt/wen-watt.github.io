@@ -1,4 +1,6 @@
 # Sends changed pages to IndexNow (Bing, Yandex, Seznam, Naver and others share it) after each update of main.
+# A page is sent only when its own words or pictures changed (tools/meta/dates.mjs). A new menu or a new title does not send the whole site:
+# IndexNow asks not to submit addresses whose content is the same.
 # Uses the public key file in the site root; no secrets. Manual run: Actions → IndexNow → Run workflow (optional list of URLs).
 name: IndexNow
 on:
@@ -29,18 +31,9 @@ jobs:
           SITE="https://wen-watt.github.io"
           KEY_FILE="eb3892c4f3d77297493bd02f6a4a5ed2.txt"
           : > urls.txt
-          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
-            RANGE="$BEFORE $GITHUB_SHA"
-          else
-            RANGE="HEAD~1 HEAD"
-          fi
-          git diff --name-only --diff-filter=AM $RANGE | grep -E '\.(html|txt|xml|md|zip)$' | grep -v -E '^(\.github/|README\.md$|protocol/)' | grep -v "$KEY_FILE" | while read -r f; do
-            case "$f" in
-              index.html) echo "$SITE/" ;;
-              */index.html) echo "$SITE/${f%index.html}" ;;
-              *) echo "$SITE/$f" ;;
-            esac
-          done >> urls.txt
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then BASE="$BEFORE"; else BASE="HEAD~1"; fi
+          node tools/meta/dates.mjs --changed "$BASE" >> urls.txt
+          git diff --name-only --diff-filter=AM "$BASE" "$GITHUB_SHA" | grep -E '\.(txt|xml|md|zip)$' | grep -v -E '^(\.github/|README\.md$|protocol/|tools/)' | grep -v "$KEY_FILE" | while read -r f; do echo "$SITE/$f"; done >> urls.txt || true
           for u in $EXTRA; do echo "$u" >> urls.txt; done
           sort -u urls.txt -o urls.txt
           echo "count=$(wc -l < urls.txt)" >> "$GITHUB_OUTPUT"

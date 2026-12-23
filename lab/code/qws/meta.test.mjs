@@ -60,3 +60,13 @@ test('links in the text carry a title, and the titles are not cut in the middle 
 test('no stuffed text is left in the picture archive', () => {
   for (const f of ['wen-media.html', 'tools/media/media.json']) if (existsSync(join(root, f))) assert.ok(!/A( Wen){3,}/.test(readFileSync(join(root, f), 'utf8')), f);
 });
+test('the dates of the sitemap follow the content of a page, not its menu or its title', async () => {
+  const { content, mark, pages: listed, file, plan } = await import('../../../tools/meta/dates.mjs'), rd = (f) => readFileSync(join(root, f), 'utf8'), book = JSON.parse(rd('tools/meta/dates.json')), map = rd('sitemap.xml');
+  assert.deepEqual(plan(book, map, rd, 'today').changed, [], 'content changed: run node tools/meta/dates.mjs'); for (const { url, date } of listed(map)) assert.equal(date, book[file(url)][1], url);
+  const page = '<head><title>A</title></head><body><main><p>Wen</p><!-- theme:start --><p>box</p><!-- theme:end --></main><script src="nav.js?v=1"></script></body>', other = page.replace('>A<', '>B<').replace('box', 'another box').replace('v=1', 'v=2');
+  assert.equal(mark(page), mark(other)); assert.notEqual(mark(page), mark(page.replace('Wen<', 'Wen the cat<'))); assert.equal(content(page).trim(), 'Wen');
+  const days = new Map(); for (const { date } of listed(map)) days.set(date, (days.get(date) ?? 0) + 1); assert.ok(Math.max(...days.values()) < listed(map).length / 2, 'one day for the whole site says nothing');
+});
+test('IndexNow gets only pages with new content', () => {
+  const y = readFileSync(join(root, '.github', 'workflows', 'indexnow.yml'), 'utf8'); assert.ok(y.includes('node tools/meta/dates.mjs --changed "$BASE"')); assert.ok(!/grep -E '\\\.\(html\|/.test(y));
+});
