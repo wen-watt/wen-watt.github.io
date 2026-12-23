@@ -44,7 +44,7 @@ export function onChain() {
 /** The first version of the file, read from git: bytes, SHA-256 and the git object, which is also its Software Heritage identifier. */
 export function firstVersion(commit, path) {
   const full = git('rev-parse', `${commit}^{commit}`).toString().trim(), b = git('show', `${full}:${path}`);
-  return { commit: full, date: git('show', '-s', '--format=%cI', full).toString().trim(), bytes: b.length, kb: +(b.length / 1024).toFixed(1),
+  return { commit: full, date: new Date(1000 * +git('show', '-s', '--format=%ct', full).toString()).toISOString().replace('.000', ''), bytes: b.length, kb: +(b.length / 1024).toFixed(1),
     sha256: createHash('sha256').update(b).digest('hex'), swhid: `swh:1:cnt:${createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex')}` };
 }
 const n = (x) => x.toLocaleString('en-US');
