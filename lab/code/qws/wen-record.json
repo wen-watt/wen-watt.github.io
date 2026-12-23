@@ -30,6 +30,12 @@
    "time": "2024-01-25T23:04:34.709Z",
    "post": "https://x.com/TheSwervor/status/1750655933045187064",
    "what": "for the makers: each WEN stands for proportional ownership of the poem"
+  },
+  {
+   "who": "@wenwencoin",
+   "time": "2024-01-29T16:40:52.161Z",
+   "post": "https://x.com/wenwencoin/status/1752008920942428451",
+   "what": "reports the burn transaction"
   }
  ],
  "saidIs": "the words of others, retold; the time is read from the number of the post",
@@ -100,11 +106,23 @@
    "by": "Hd7tQ6JUPaKPid8tiqyhLfWEaivRnf7YJDyMi4abmsvx",
    "authorityType": "mintTokens",
    "mintAuthorityAfter": null
+  },
+  {
+   "id": "burn",
+   "what": "After the claim has closed, the part that nobody claimed is burned",
+   "slot": 244885537,
+   "time": "2024-01-29T16:32:11.000Z",
+   "signature": "5RYZKA3SfpDh7oboumkY6fpms7AdmHiqwxEc3nbTdHxoNxZYPPuHYyhx7wL6WunmXBpZfMA4r5ZWJtq3XdJdN6Yg",
+   "names": [
+    "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"
+   ],
+   "instructions": [],
+   "burned": "27167386895515000"
   }
  ],
  "now": {
-  "slot": 485034161,
-  "time": "2026-12-23T14:36:01.000Z",
+  "slot": 485044439,
+  "time": "2026-12-23T15:13:14.000Z",
   "wen": {
    "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
    "supply": "72754991789663106",
@@ -123,5 +141,5 @@
   }
  },
  "gone": "27245008210336894",
- "run": "https://github.com/wen-watt/wen-watt.github.io/actions/runs/51357692000"
+ "run": "https://github.com/wen-watt/wen-watt.github.io/actions/runs/51365598837"
 }

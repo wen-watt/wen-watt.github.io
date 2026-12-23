@@ -16,6 +16,6 @@ test('no freeze key from the first instruction, and the mint key went in the tra
 });
 test('the protocol says the same', () => {
   const t = raw('../PROTOCOL.md'), n = (x) => x.toLocaleString('en-US');
-  for (const s of [born, gone]) assert.ok(t.includes(s.signature) && t.includes(`slot ${n(s.slot)}`) && t.includes(s.time.slice(11, 19)));
+  for (const s of [born, gone]) assert.ok(t.includes(s.signature) && t.includes(n(s.slot)) && t.includes(s.time.slice(11, 19)));
   assert.ok(t.includes('21 minutes and 45 seconds'));
 });

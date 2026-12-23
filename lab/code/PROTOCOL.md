@@ -166,11 +166,11 @@ How WEN began stands in [section 0](#0-where-wen-comes-from). Here is what the n
 
 | What the network shows | When (UTC) | Where |
 |---|---|---|
-| The mint key and the freeze key are none, and so is every extension. The original SPL Token program, 5 decimals | December 23, 2026, 14:36:01 | slot 485,034,161 |
+| The mint key and the freeze key are none, and so is every extension. The original SPL Token program, 5 decimals | December 23, 2026, 15:13:14 | slot 485,044,439 |
 | 727,549,917,896.63106 WEN exist, of the 1,000,000,000,000 that were made. The other 272,450,082,103.36894 no longer exist | the same | the same |
 | The NFT of the poem: one unit, no mint key, in the account of January 23, 2024 | the same | the same |
 
-An SPL Token authority that is given up cannot be set again. So the number of WEN can fall and cannot grow, and nobody has been able to print or freeze WEN since 21 minutes and 45 seconds after its creation. Read without a key: [`wen-record.json`](qws/wen-record.json) and [the run](https://github.com/wen-watt/wen-watt.github.io/actions/runs/51357692000), first read as [`wen-birth.json`](qws/wen-birth.json). It says what happened on chain. It does not say who holds a right in a name, a poem or a picture.
+An SPL Token authority that is given up cannot be set again. So the number of WEN can fall and cannot grow, and nobody has been able to print or freeze WEN since 21 minutes and 45 seconds after its creation. Read without a key: [`wen-record.json`](qws/wen-record.json) and [the run](https://github.com/wen-watt/wen-watt.github.io/actions/runs/51365598837), first read as [`wen-birth.json`](qws/wen-birth.json). It says what happened on chain. It does not say who holds a right in a name, a poem or a picture.
 
 **What a regulated paper says.** A trading platform in the European Union wrote a white paper on WEN under the MiCA regulation, dated March 24, 2026. It was written to admit WEN to trading, two years after the launch, and it says itself that no authority has approved it. It names the poem, @weremeow and a proportional ownership of the poem, and it names no licence for the poem. Its energy figures are those of the whole Solana network, not of WEN. We cite it as a source about WEN. It gives us no right, and nothing in QWS rests on it.
 

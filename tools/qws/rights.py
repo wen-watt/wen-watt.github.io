@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds the parts of qws/protocol/index.html that must not differ from git:
+  origin  section 0 of lab/code/PROTOCOL.md, where WEN comes from, word for word;
   map     the table of documents, from RIGHTS.md;
   adopt   section 11 of lab/code/PROTOCOL.md, word for word;
   full    the whole protocol, section by section, word for word.
@@ -13,7 +14,7 @@ def target(u, base):
     if u.startswith('#'): return '#p' + re.match(r'#(\d+)', u)[1]                       # a section of the protocol, on this page
     if u.startswith('https://wen-watt.github.io/'): return '../../' + u[27:]
     if u.startswith(('https://github.com/wen-watt/', 'https://creativecommons.org/')): return u
-    if u.startswith('https://explorer.solana.com/'): return BIRTH
+    if u.startswith('https://explorer.solana.com/') and f'href="{u}"' not in SRC: return BIRTH
     if u.startswith('http'):                                                            # other outside links go through the page of sources
         i = SRC.index(f'href="{u}"'); return '../../sources.html#' + re.findall(r'id="([^"]+)"', SRC[:i])[-1]
     f, _, a = u.partition('#'); f = posixpath.normpath(posixpath.join(posixpath.dirname(base), f))
@@ -56,17 +57,20 @@ def adopt():
     for c, name, text in clauses: out.append(f'<div class="cl" id="s{c.replace(".", "-")}"><h3><span>{c}</span> {inline(name)}</h3><p>{inline(text)}</p></div>')
     out.append(f'<h3 id="road">{inline(rest[2:rest.index("**", 2)])}</h3>'); out.append(blocks(rest[rest.index('**', 2) + 2:]))
     return '\n    '.join(out)
+def origin():
+    s = blocks(next(b for n, _, b in sections() if n == 0))
+    return re.sub(r'<td>(\d\d:\d\d:\d\d|<a [^>]*>[\d,]+</a>)</td>', r'<td style="white-space:nowrap">\1</td>', s)
 def full():
     out = []
     for n, name, body in sections():
-        inner = '<p>It stands in full <a href="#adopt">above on this page</a>.</p>' if n == 11 else blocks(body.replace('**WEN · nothing to trust, everything to check.**', ''))
+        inner = f'<p>It stands in full <a href="#{"adopt" if n else "origin"}">above on this page</a>.</p>' if n in (0, 11) else blocks(body.replace('**WEN · nothing to trust, everything to check.**', ''))
         out.append(f'<details class="fp" id="p{n}"><summary>{n}. {inline(name)}</summary>\n    {inner}\n    </details>')
     return '\n    '.join(out)
 def docs():
     t = rd(R); a = t.index('## What belongs to the rights') + len('## What belongs to the rights'); return blocks(t[a:t.index('## Who decides', a)], R)
 if __name__ == '__main__':
     s = old = rd(OUT)
-    for k, f in (('map', docs), ('adopt', adopt), ('full', full)):
+    for k, f in (('origin', origin), ('map', docs), ('adopt', adopt), ('full', full)):
         a = s.index(f'<!-- {k}:start -->') + len(f'<!-- {k}:start -->'); s = s[:a] + '\n    ' + f() + '\n    ' + s[s.index(f'<!-- {k}:end -->'):]
     if s != old: open(OUT, 'w', encoding='utf8').write(s)
     print('documents:', docs().count('<tr>') - 1, '· clauses of section 11:', adopt().count('class="cl"'), '· sections of the protocol:', len(sections()))

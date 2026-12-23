@@ -1,6 +1,6 @@
 # Reads the record of WEN from Solana mainnet, read-only, and compares it with lab/code/qws/wen-record.json:
-# the NFT of the poem, the mint, the supply, the two keys that are gone, and what is there today.
-# Runs every day and by hand. A difference ends red. With "write" it prints a fresh record.
+# the NFT of the poem, the mint, the whole supply, the burn, the two keys that are gone, and what is there today.
+# Runs every day, by hand, and when the record changes. A difference ends red. With "write" it prints a fresh record.
 name: The record of WEN
 on:
   workflow_dispatch:
@@ -11,8 +11,8 @@ on:
         default: false
   schedule:
     - cron: "41 4 * * *"
-  push:
-    branches: [origin-of-wen]   # first run
+  pull_request:
+    paths: [lab/code/qws/wen-record.json, tools/read-wen-record.mjs, .github/workflows/check-wen-record.yml]
 permissions:
   contents: read
 jobs:
@@ -24,4 +24,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node tools/read-wen-record.mjs --write
+      - run: node tools/read-wen-record.mjs ${{ inputs.write && '--write' || '' }}

@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
+      - name: First WEN itself. If the network shows something else than the record, no time is asked for
+        run: node tools/read-wen-record.mjs
       - name: The record
         id: record
         run: |
