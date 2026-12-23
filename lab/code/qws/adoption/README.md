@@ -46,7 +46,25 @@ The record is not younger than the oldest of these.
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85801324), with the identity of this repository | 12:41:23 |
 | after | Bitcoin, through OpenTimestamps | sent at 12:41, in a block some hours later |
 
-P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11 and takes nothing back.
+## P15, section 0 of the protocol: where WEN comes from
+Before this record was made, the workflow read WEN from Solana mainnet and compared it with [`wen-record.json`](../wen-record.json): the poem's NFT, the mint, the whole supply, the burn, the two keys that are gone. Only then it asked for the time.
+
+| Clock | Value | Time (UTC) |
+|---|---|---|
+| before | [pulse 2,076,280](https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2076280) of NIST | December 23, 2026, 15:18:00 |
+| before | final block of Solana mainnet, slot 485,046,191 | 15:19:36 |
+| before | block 981,318 of Bitcoin | 15:23:40 by the clock of its miner, see below |
+| **the record** | [`P15.json`](P15.json), SHA-256 `1fd909ea17b1204da956de6613a1c9268007252d556aabe41013ed319fb07ef0` | 10:19 in New York, 7:19 in California |
+| after | signed by DigiCert and by SSL.com | 15:19:38 |
+| after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85875508), with the identity of this repository | the same minute |
+| after | Bitcoin, through OpenTimestamps | sent at 15:19, in a block some hours later |
+
+The miner of a Bitcoin block writes its time himself, and his clock may run ahead. Here it runs four minutes and two seconds ahead of the two signatures. The hash of the block was there, or it could not stand in the record. So the order is certain, and the time comes from the others.
+
+P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P15 adds section 0, and neither takes anything back.
+
+## What the clocks do not do
+NIST, DigiCert and SSL.com did not check, sign or approve a protocol. NIST publishes a new random number every minute for everyone, and we copied it. The two servers signed a fingerprint with their time, as they do for anyone who asks; the text was not sent to them. All this proves a date and nothing else.
 
 ## The witness that is QWS itself
 On December 23, 2026 the name of P13 went into two new registries on Solana devnet as their first record, by [`name.ts`](../../qws-rs/devnet/name.ts). The record that is named there is [`adoption-devnet.json`](../naming/adoption-devnet.json).
@@ -61,7 +79,7 @@ On December 23, 2026 the name of P13 went into two new registries on Solana devn
 ## Check it yourself
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption
-sha256sum P13.json P14.json
+sha256sum P13.json P14.json P15.json
 openssl ts -verify -data P13.json -in P13.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
 openssl ts -reply -in P13.digicert.tsr -text | grep "Time stamp"
 node --test ../adoption.test.mjs

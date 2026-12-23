@@ -47,6 +47,18 @@ test('P14, section 11 of the protocol: the same two clocks, two seconds apart, a
   const f = j.files.find((x) => x.path === 'PROTOCOL.md').sha256; assert.equal(f, p.decisions.find((d) => d.code === 'P14').sha256, 'the text in the record is the text of the decision');
 });
 
+test('P15, where WEN comes from: WEN is read first, then the time is asked for', (t) => {
+  const b = raw('./adoption/P15.json'), j = JSON.parse(b), h = '1fd909ea17b1204da956de6613a1c9268007252d556aabe41013ed319fb07ef0', p = JSON.parse(raw('./provenance.json')), at = new Date('2026-12-23T15:19:38Z'); assert.equal(sha(b), h);
+  assert.deepEqual(j.foundation, FOUNDATION); assert.equal(j.decision, 'P15'); assert.equal(j.protocol.revision, '1.2');
+  assert.deepEqual(j.decisions, p.decisions.slice(0, 15).map(({ code: id, mergedAt, commit, sha256 }) => ({ id, mergedAt, commit, sha256 })));
+  for (const f of ['digicert', 'sslcom']) { const x = raw(`./adoption/P15.${f}.tsr`); assert.ok(x.includes(Buffer.from(h, 'hex')), f); assert.ok(x.toString('latin1').includes('20261223151938Z'), f); }
+  for (const k of ['nist', 'solana']) assert.ok(new Date(j.notBefore[k].time) <= at, k); assert.equal((new Date(j.notBefore.bitcoin.time) - at) / 1000, 242, 'the clock of the miner runs ahead, and the README says so');
+  assert.ok(raw('./adoption/README.md').toString().includes('four minutes and two seconds ahead'));
+  assert.ok(raw('./adoption/P15.json.ots').includes(Buffer.from(h, 'hex'))); const s = JSON.parse(raw('./adoption/P15.sigstore.json')); assert.equal(JSON.parse(Buffer.from(s.dsseEnvelope.payload, 'base64')).subject[0].digest.sha256, h);
+  for (const x of ['WEN comes from stands first', '@weremeow', 'no right in the poem', 'They are no approval by those who give them']) assert.ok(j.statement.includes(x), x);
+  const f = (q) => j.files.find((x) => x.path === q).sha256; assert.equal(f('PROTOCOL.md'), p.decisions.find((d) => d.code === 'P15').sha256, 'the text in the record is the text of the decision'); assert.equal(f('qws/wen-record.json'), sha(raw('./wen-record.json')), 'the record of WEN that was read before the time was asked for');
+});
+
 test('the name of P13 stands under both seals on devnet: the keeper record, checked without the network', async () => {
   const { check: whole } = await import('../qws-rs/devnet/name-check.mjs'), rec = JSON.parse(raw('../qws-rs/devnet/name-devnet-keeper.json')), out = await whole(rec); assert.ok(out);
   assert.deepEqual([rec.steps.length, rec.refused, rec.attempts, rec.asExpected], [33, 6, 6, true]); const md = raw('./adoption/README.md').toString(), n = (x) => x.toLocaleString('en-US');
