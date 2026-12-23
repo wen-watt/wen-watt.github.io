@@ -34,3 +34,4 @@ The heading of a page (`h1`) stays the name of the article. The title may be sho
 - Google uses `lastmod` only while it is accurate, and IndexNow asks not to submit pages whose content is the same. On December 23, 2026 a rebuild had given all 526 pages one day; the true dates are back, and a test holds them.
 - `nav.js?v=` stays as it is when only the menu changes. The browser keeps a file from GitHub Pages for ten minutes, and a new number would touch every page.
 - Titles and descriptions of old pages are not rewritten in bulk. One page at a time, with a reason.
+- The same tool names every page that may be indexed and does not stand in the map. On the gateway wen-crypto.com 26 pages had dropped out in silence; now such a thing ends red.

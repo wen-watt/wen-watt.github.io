@@ -2,7 +2,7 @@
 // The dates of the sitemap. A page gets a new date only when its own content changes: the words and the pictures inside <main>.
 // A new menu, a new title, a new keyword, the box "More on this theme" or a new version of a script are not a new page.
 //   node tools/meta/dates.mjs                  compares every page with tools/meta/dates.json, gives today's date to what changed, writes both files
-//   node tools/meta/dates.mjs --check          writes nothing, ends with 1 if something is out of date
+//   node tools/meta/dates.mjs --check          writes nothing, ends with 1 if something is out of date or a page is missing in the map
 //   node tools/meta/dates.mjs --changed COMMIT lists the addresses whose content changed since COMMIT: only these go to IndexNow
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -18,12 +18,20 @@ export function content(html) {
   return own.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() + '\n' + pictures.join('\n');
 }
 export const mark = (html) => createHash('sha256').update(content(html)).digest('hex').slice(0, 16);
-export const file = (url) => { const p = decodeURIComponent(url.slice(SITE.length)); return p === '' || p.endsWith('/') ? `${p}index.html` : p; };
+export const file = (url) => { if (!url.startsWith(SITE)) return null; const p = decodeURIComponent(url.slice(SITE.length)); return p === '' || p.endsWith('/') ? `${p}index.html` : p; };
 export const pages = (map) => [...map.matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)].map((m) => ({ url: m[1], date: m[0].match(/<lastmod>([^<]*)</)?.[1] ?? null }));
 export function plan(book, map, get, today) {
   const next = {}, changed = [];
   for (const { url } of pages(map)) { const f = file(url), m = mark(get(f)), old = book[f]; if (old?.[0] === m) next[f] = old; else { next[f] = [m, today]; changed.push(url); } }
   return { next, changed };
+}
+/** Pages that may be indexed and call themselves the original, but do not stand in the map. Must be an empty list. */
+export function missing(map) {
+  const have = new Set(pages(map).map((p) => p.url)), all = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files', '*.html'], { cwd: fileURLToPath(ROOT), encoding: 'utf8', maxBuffer: 1e8 }).split('\n').filter((f) => f);
+  return all.filter((f) => {
+    const html = read(f), tag = html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0], url = tag?.match(/href="([^"]+)"/)[1];
+    return !/<meta[^>]*name="robots"[^>]*noindex/.test(html) && !/http-equiv="refresh"/i.test(html) && url && file(url) === f && !have.has(url);
+  });
 }
 const dated = (map, book) => map.replace(/(<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?)(<\/url>)/g, (all, head, url, tail) => { const d = book[file(url)][1]; return (/<lastmod>/.test(head) ? head.replace(/<lastmod>[^<]*</, `<lastmod>${d}<`) : `${head}  <lastmod>${d}</lastmod>\n  `) + tail; });
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -35,6 +43,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const map = read(MAP), { next, changed } = plan(book, map, read, new Date().toISOString().slice(0, 10)), text = '{\n' + Object.keys(next).sort().map((k) => `${JSON.stringify(k)}: ${JSON.stringify(next[k])}`).join(',\n') + '\n}\n', wrong = dated(map, next) !== map;
   console.log(`${Object.keys(next).length} pages, ${changed.length} with new content${changed.length && changed.length < 30 ? ':\n  ' + changed.join('\n  ') : ''}`);
-  if (process.argv.includes('--check')) process.exit(changed.length || wrong ? 1 : 0);
+  const lost = missing(map); if (lost.length) console.log(`${lost.length} pages are not in ${MAP}:\n  ${lost.join('\n  ')}`);
+  if (process.argv.includes('--check')) process.exit(changed.length || wrong || lost.length ? 1 : 0);
   writeFileSync(new URL(BOOK, ROOT), text); writeFileSync(new URL(MAP, ROOT), dated(map, next));
 }

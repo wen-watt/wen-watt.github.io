@@ -67,6 +67,10 @@ test('the dates of the sitemap follow the content of a page, not its menu or its
   assert.equal(mark(page), mark(other)); assert.notEqual(mark(page), mark(page.replace('Wen<', 'Wen the cat<'))); assert.equal(content(page).trim(), 'Wen');
   const days = new Map(); for (const { date } of listed(map)) days.set(date, (days.get(date) ?? 0) + 1); assert.ok(Math.max(...days.values()) < listed(map).length / 2, 'one day for the whole site says nothing');
 });
+test('every page that may be indexed stands in the sitemap', async () => {
+  const { missing } = await import('../../../tools/meta/dates.mjs'), map = readFileSync(join(root, 'sitemap.xml'), 'utf8'); assert.deepEqual(missing(map), []);
+  assert.deepEqual(missing(map.replace(/<url>\s*<loc>https:\/\/wen-watt\.github\.io\/about\.html<\/loc>[\s\S]*?<\/url>/, '')), ['about.html'], 'the check itself must be able to fail');
+});
 test('IndexNow gets only pages with new content', () => {
   const y = readFileSync(join(root, '.github', 'workflows', 'indexnow.yml'), 'utf8'); assert.ok(y.includes('node tools/meta/dates.mjs --changed "$BASE"')); assert.ok(!/grep -E '\\\.\(html\|/.test(y));
 });
