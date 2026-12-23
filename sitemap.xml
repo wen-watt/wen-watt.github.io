@@ -3109,6 +3109,7 @@
   </url>
   <url>
     <loc>https://wen-watt.github.io/wen-media.html</loc>
+    <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg</image:loc><image:title>Between two clocks: how a date is proved</image:title><image:caption>Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.</image:caption></image:image>
     <image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/open-space/wen-over-the-station.jpg</image:loc><image:title>Open space, open code</image:title></image:image><lastmod>2026-12-23</lastmod>
     <image:image>
       <image:loc>https://wen-watt.github.io/wen-media-f/qws/proved/01-registry-64.jpg</image:loc>
@@ -10998,5 +10999,5 @@
 <url><loc>https://wen-watt.github.io/topics.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://wen-watt.github.io/qws/start/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/start/01-you-are-invited-1600x900.jpg</image:loc></image:image></url>
 <url><loc>https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/graphs/batch-cost.jpg</image:loc></image:image></url>
-<url><loc>https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/graphs/two-clocks.jpg</image:loc><image:title>Between two clocks: how a date is proved</image:title><image:caption>A vertical time line on a dark ground, titled Between two clocks: how a date is proved. Above the record P13.json stand Bitcoin, NIST and Solana, whose values are inside it; below it DigiCert and SSL.com, Sigstore and Bitcoin again.</image:caption></image:image></url>
+<url><loc>https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html</loc><lastmod>2026-12-23</lastmod><image:image><image:loc>https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg</image:loc><image:title>Between two clocks: how a date is proved</image:title><image:caption>Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.</image:caption></image:image></url>
 </urlset>
