@@ -1,6 +1,6 @@
 # Licences of this repository
 
-> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Every decision has its date, its bytes, its fingerprint and, where it ran, its slot: [the record of decisions](lab/code/PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other non-commercial use are welcome without a question.
+> **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Every decision has its date, its bytes, its fingerprint and, where it ran, its slot: [the record of decisions](lab/code/PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other use, commercial too, are welcome without a question.
 
 The same terms as in the [README](README.md#license), in one place. Each part has its own licence.
 

@@ -1,0 +1,28 @@
+# Finishes the OpenTimestamps proof of a decision: hours after the request the calendars know the block of Bitcoin, and the proof becomes complete.
+# Runs by hand, or when lab/code/qws/adoption/UPGRADE changes on main. It writes nothing back: the finished proof is printed and kept as an artifact.
+name: The block of Bitcoin for a decision
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [lab/code/qws/adoption/UPGRADE]
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          pip install -q opentimestamps-client
+          cd lab/code/qws/adoption
+          for f in *.ots; do
+            ots upgrade "$f" || echo "not in a block yet: $f"
+            ots info "$f" | grep -E "BitcoinBlockHeaderAttestation|PendingAttestation" | sort -u
+            sha256sum "$f"; echo "-----FILE $f"; base64 -w 160 "$f"; echo "-----END"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ots
+          path: lab/code/qws/adoption/*.ots

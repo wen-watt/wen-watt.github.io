@@ -71,7 +71,7 @@ For a release, a deployment or a new registry the name comes before the act: [th
 | **Required by the licence** | Code is under [Apache-2.0](LICENSE): keep the licence and the [NOTICE](NOTICE), which names QWS and WEN, and mark the files you changed. Texts are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): give the credit, link the source, say what you changed |
 | **Not granted by any licence** | The names. A copy may not present itself as WEN, as Quantum Wen Save, as the Wen Open Lab or as their successor |
 | **Asked of everyone who takes the model** | Build on top, not beside. An extension says what it extends. A work that uses the model and hides the source is not an extension of QWS. We will name it with the lines of this table next to it |
-| **Welcome without a question** | Learning, teaching, research and every other non-commercial use, with the source named |
+| **Welcome without a question** | Learning, teaching, research and every other use, commercial too, with the source named |
 
 An idea itself is not covered by a licence, here or anywhere. That is what this page is for: the date, the bytes and the fingerprint are public, and anyone can compare them. This page is evidence and a rule of the project, not a court decision and not legal advice.
 
