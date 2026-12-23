@@ -10,19 +10,14 @@ async function rpc(method, params, n = 0) {
 }
 const tx = (s) => rpc('getTransaction', [s, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'finalized' }]);
 const all = (t) => [...t.transaction.message.instructions, ...(t.meta?.innerInstructions || []).flatMap((x) => x.instructions)];
-const m = Buffer.from((await rpc('getAccountInfo', [META, { encoding: 'base64' }])).value.data[0], 'base64'); console.log('metadata of WEN', JSON.stringify(m.toString('latin1').replace(/[^\x20-\x7e]+/g, '|')));
-for (const programId of ['TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA', 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb']) {
-  const r = await rpc('getTokenAccountsByOwner', [PDA, { programId }, { encoding: 'jsonParsed' }]).catch((e) => ({ value: [], e: e.message })); console.log('held by the authority', programId.slice(0, 7), r.value.length, r.e || '');
-  for (const a of r.value) { const i = a.account.data.parsed.info; console.log('  ', a.pubkey, i.mint, i.tokenAmount.uiAmountString); const v = (await rpc('getAccountInfo', [i.mint, { encoding: 'jsonParsed' }]))?.value; console.log('   mint', JSON.stringify(v?.data?.parsed || v).slice(0, 1800)); }
-}
-for (const [name, a, max] of [['authority', PDA, 3], ['program', FRAC, 6]]) {
-  const sigs = []; let before; for (let k = 0; k < max; k++) { const p = await rpc('getSignaturesForAddress', [a, { limit: 1000, ...(before ? { before } : {}) }]); sigs.push(...p); if (p.length < 1000) break; before = p.at(-1).signature; }
+const NFT = 'FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1', HOLD = 'B4mrcqzQoScTXHBVkhV1mDbWA4SUpL1XerBUyqVQAbCg';
+for (const [name, a] of [['nft', NFT], ['holding account', HOLD]]) {
+  const sigs = []; let before; for (let k = 0; k < 60; k++) { const p = await rpc('getSignaturesForAddress', [a, { limit: 1000, ...(before ? { before } : {}) }]); sigs.push(...p); if (p.length < 1000) break; before = p.at(-1).signature; await wait(150); }
   console.log(`\n${name} ${a}: ${sigs.length} signatures, oldest ${iso(sigs.at(-1).blockTime)}`);
-  for (const s of sigs.reverse().slice(0, 14)) {
-    const t = s.err ? null : await tx(s.signature); console.log('--', s.signature, s.slot, iso(s.blockTime), s.err ? 'failed' : ''); if (!t) continue; await wait(250);
-    console.log('   accts', t.transaction.message.accountKeys.map((x) => x.pubkey).join(' '));
+  for (const s of sigs.reverse().slice(0, 12)) {
+    const t = s.err ? null : await tx(s.signature); console.log('--', s.signature, s.slot, iso(s.blockTime), s.err ? 'failed' : ''); if (!t) continue; await wait(300);
     for (const l of t.meta.logMessages || []) if (/Instruction:/.test(l)) console.log('   ', l.slice(0, 160));
-    for (const i of all(t)) if (i.parsed?.type && /mint|initialize|token|transfer|metadata/i.test(i.parsed.type)) console.log('   ix', i.program, JSON.stringify(i.parsed).slice(0, 500));
+    for (const i of all(t)) if (i.program !== 'system') console.log('   ix', i.program || i.programId, (i.parsed ? JSON.stringify(i.parsed) : (i.accounts || []).join(' ')).slice(0, 420));
     console.log('   post', JSON.stringify((t.meta.postTokenBalances || []).map((b) => [b.mint, b.owner, b.uiTokenAmount.uiAmountString, b.programId.slice(0, 7)])));
   }
 }
