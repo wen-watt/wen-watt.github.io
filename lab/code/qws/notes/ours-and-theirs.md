@@ -45,7 +45,7 @@ We do not say that nobody else has done this. On December 23 we searched the 153
 | December 21, 2026 | Both seals, prepared and pinned | slot 535,618,904, [`pq6-verified-deploy.json`](../../qws-rs/devnet/pq6-verified-deploy.json) |
 | December 22, 2026 | Version 2, locked | slot 535,900,660 and the program hash, [`sealed-on-chain.json`](../../qws-rs/devnet/sealed-on-chain.json); release [`qws-sealed-devnet`](https://github.com/wen-watt/qws/releases/tag/qws-sealed-devnet) |
 
-*Corrected on December 23: the first line said December 10. That was the oldest commit in a shortened copy of the history. The whole history shows December 4.* All twelve decisions with their bytes and fingerprints: [PROVENANCE.md](../../PROVENANCE.md).
+*Corrected on December 23: the first line said December 10. That was the oldest commit in a shortened copy of the history. The whole history shows December 4.* All decisions with their bytes and fingerprints: [PROVENANCE.md](../../PROVENANCE.md).
 
 They do not all weigh the same. The author of a commit writes its date, so alone it proves little. GitHub sets the time of a merge and of a release, and the network sets a slot. Devnet can be reset, so the bytes of the transactions are kept here as well.
 

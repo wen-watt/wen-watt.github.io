@@ -1,0 +1,62 @@
+# The time of a decision between two clocks (lab/code/PROTOCOL.md, section 9).
+# Makes the record with fresh values of NIST, Solana and Bitcoin in it, then has its SHA-256 signed by outside timestamp servers.
+# Runs when lab/code/qws/adoption/REQUEST changes on main, or by hand. It writes nothing back: the files are printed and kept as an artifact.
+name: The time of a decision
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [lab/code/qws/adoption/REQUEST]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The record
+        id: record
+        run: |
+          code=$(head -1 lab/code/qws/adoption/REQUEST) && mkdir -p out
+          node lab/code/qws/adoption/witness.mjs "$code" "out/$code.json"
+          echo "code=$code" >> "$GITHUB_OUTPUT"; cat "out/$code.json"
+      - name: Two timestamp servers in the United States
+        env:
+          CODE: ${{ steps.record.outputs.code }}
+        run: |
+          cd out && openssl ts -query -data "$CODE.json" -sha256 -cert -out q.tsq
+          for s in digicert=http://timestamp.digicert.com sslcom=http://ts.ssl.com; do
+            f="$CODE.${s%%=*}.tsr"
+            curl -sS --retry 4 --fail -H 'Content-Type: application/timestamp-query' --data-binary @q.tsq "${s#*=}" -o "$f" || { echo "no answer: $s"; rm -f "$f"; continue; }
+            openssl ts -reply -in "$f" -text | grep -E "Status:|Time stamp|TSA:"
+            openssl ts -verify -data "$CODE.json" -in "$f" -CAfile /etc/ssl/certs/ca-certificates.crt || echo "NOT VERIFIED: $s"
+          done
+          ls ./*.tsr
+      - name: Bitcoin, through OpenTimestamps
+        env:
+          CODE: ${{ steps.record.outputs.code }}
+        run: |
+          pip install -q opentimestamps-client && ots stamp "out/$CODE.json" && ots info "out/$CODE.json.ots" | head -20
+      - name: Sigstore, with the identity of this repository
+        id: sigstore
+        uses: actions/attest-build-provenance@v3
+        with:
+          subject-path: out/${{ steps.record.outputs.code }}.json
+      - name: Everything, to be put into git
+        env:
+          BUNDLE: ${{ steps.sigstore.outputs.bundle-path }}
+          URL: ${{ steps.sigstore.outputs.attestation-url }}
+          CODE: ${{ steps.record.outputs.code }}
+        run: |
+          rm -f out/q.tsq; cp "$BUNDLE" "out/$CODE.sigstore.json"; echo "attestation $URL"
+          sha256sum out/*; echo "-----FILES"; tar -C out -czf - . | base64 -w 160; echo "-----END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adoption-${{ steps.record.outputs.code }}
+          path: out/

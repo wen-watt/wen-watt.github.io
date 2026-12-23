@@ -10,10 +10,10 @@
  },
  "network": "solana:devnet",
  "state": {
-  "commit": "8da57d4ee84e74e081cc1064e2cf69b44979ea35",
-  "tree": "5a031ddb93fad80fbf749153b137b90d515a0251",
-  "files": 1983,
-  "bytes": 331294681
+  "commit": "2c10384d1aa51ab4eb8230e3fe972b8de8d4375d",
+  "tree": "5ca10053d0370c2b1ce199fcd6e4e3537ab81bdb",
+  "files": 1993,
+  "bytes": 331366624
  },
  "decisions": [
   {
@@ -212,6 +212,19 @@
    "kb": 4.2,
    "sha256": "9ef7305e59efd56c79f53cd24fb6c69231a6ac0f60f218aa37c68f3e11a9aeaa",
    "swhid": "swh:1:cnt:f6f1445591e143c18f23eb38b377207c4d87f7c4"
+  },
+  {
+   "code": "P13",
+   "decision": "The protocol: open to everyone, the name before an act that cannot be undone, and no patents sought by the project",
+   "path": "lab/code/PROTOCOL.md",
+   "pullRequest": 274,
+   "mergedAt": "2026-12-23T10:46:07Z",
+   "commit": "2c10384d1aa51ab4eb8230e3fe972b8de8d4375d",
+   "date": "2026-12-23T10:44:50Z",
+   "bytes": 18346,
+   "kb": 17.9,
+   "sha256": "d5e707e67d95534b97f8560806f336ff1dbe511103bc678933099f9137df9874",
+   "swhid": "swh:1:cnt:801275bb7909b27325487131e475e0140ee425c7"
   }
  ]
 }
