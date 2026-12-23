@@ -1,7 +1,7 @@
 name: First look at the origin of WEN
 on:
   push:
-    branches: [wen-record]
+    branches: [wen-record-two]
 permissions:
   contents: read
 jobs:
@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - run: node tools/read-wen-origin.mjs
+      - run: node tools/read-wen-origin.mjs --two

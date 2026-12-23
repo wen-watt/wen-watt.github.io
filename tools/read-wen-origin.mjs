@@ -21,6 +21,7 @@ for (const s of TWO) {
 // every other mint in those two transactions: what is it?
 const seen = new Set(); for (const s of TWO) { const t = await tx(s); for (const a of t.transaction.message.accountKeys) seen.add(a.pubkey); }
 for (const k of seen) { const a = (await rpc('getAccountInfo', [k, { encoding: 'jsonParsed' }]))?.value; if (a) console.log('now', k, a.owner, a.executable ? 'program' : '', a.data?.parsed ? JSON.stringify(a.data.parsed).slice(0, 1200) : `${(a.data?.[0] || '').length} b64`); await wait(200); }
+console.log('supply now', JSON.stringify(await rpc('getTokenSupply', [MINT, { commitment: 'finalized' }]))); if (process.argv.includes('--two')) process.exit(0);
 // the slot of a time, by halving
 async function slotAt(unix) { let lo = 243547157, hi = lo + 2_000_000; const time = async (s) => { for (let k = s; k < s + 200; k++) { const b = await rpc('getBlockTime', [k]).catch(() => null); if (b) return b; } }; while (hi - lo > 40) { const m = (lo + hi) >> 1; (await time(m)) < unix ? lo = m : hi = m; await wait(80); } return hi; }
 const anchor = async (slot) => { for (let s = slot; ; s++) { const b = await rpc('getBlock', [s, { transactionDetails: 'signatures', rewards: false, maxSupportedTransactionVersion: 0, commitment: 'finalized' }]).catch(() => null); if (b?.signatures?.length) return { slot: s, time: iso(b.blockTime), signature: b.signatures[0] }; } };
