@@ -50,3 +50,18 @@ test('the door is on the home page and in the second line of the footer: the inv
   const rd = (f) => readFileSync(new URL(f, root), 'utf8'), home = rd('index.html'), nav = rd('assets/js/nav.js'), box = home.slice(home.indexOf('id="invitation"'), home.indexOf('</section>', home.indexOf('id="invitation"'))), line = nav.slice(nav.indexOf('aria-label="Take and use"'), nav.indexOf('</nav>', nav.indexOf('aria-label="Take and use"')));
   for (const u of ['qws/start/', 'qws/protocol/', 'lab/graphs.html', 'topics.html"', 'topics.html#rules']) { assert.ok(box.includes(u), `home: ${u}`); assert.ok(line.includes(u), `footer: ${u}`); }
 });
+
+test('rights, one document: git and the web say the same, and every door leads there', (t) => {
+  if (!here) return t.skip('the pages live in the main repository');
+  const rd = (f) => readFileSync(new URL(f, root), 'utf8'), plain = (s) => un(s.replace(/<(?:\/)?(?:p|li|td|th|tr|summary|details|table|thead|tbody|ul|ol|pre|div|h\d)\b[^>]*>/g, ' ').replace(/<[^>]+>/g, '')).replace(/\s+/g, ' '), page = rd('qws/protocol/index.html'), text = plain(page), md = rd('lab/code/PROTOCOL.md'), one = rd('RIGHTS.md');
+  const words = (s) => s.replace(/\[((?:`[^`]*`|[^\]])*)\]\([^)]+\)/g, '$1').replace(/\*\*|`/g, '').replace(/(^|[^\w*])\*([^*]+)\*/g, '$1$2').replace(/<(https?:[^>]+)>/g, '$1').replace(/\s+/g, ' ').trim();
+  const body = md.slice(md.indexOf('## 1. ')).split('\n').filter((l) => l.trim() && !/^(#|\||```)/.test(l) && !l.includes('nothing to trust, everything to check'));
+  for (const l of body) { const s = words(l.replace(/^(- |\d+\. )/, '')).replace(/^(11\.\d) · /, '$1 '); assert.ok(text.includes(s), s.slice(0, 90)); }
+  for (let n = 1; n <= 12; n += 1) assert.ok(page.includes(`id="p${n}"`), `section ${n}`);
+  for (const r of one.matchAll(/^\| \d \| \[([^\]]+)\]\(([^)]+)\)/gm)) { assert.ok(page.includes(r[1]), r[1]); if (!r[2].startsWith('http')) assert.ok(existsSync(fileURLToPath(new URL(r[2], root))), r[2]); }
+  for (const s of ['the licence of the file comes first', 'Older patents stay where they are', 'No third-party security audit has been made', '5mTbfDV6pcvtfb2vir456gEWrEYAYqyusiEmqoqSbako', '85hiAxKysNXGupNTCm8yBziSeGrNzq2kf8GKpiMQvwHB']) assert.ok(one.includes(s), s);
+  const nav = rd('assets/js/nav.js'), readme = rd('README.md'); assert.ok(nav.split('Rights: one document').length >= 3 && nav.includes('all rights in one document'));
+  assert.ok(readme.indexOf('## Rights: one document') > 0 && readme.indexOf('## Rights: one document') < readme.indexOf('## Quantum Wen Save (QWS): the result'), 'the rights stand near the top of the README');
+  for (const f of ['LICENSE.md', 'README.md']) assert.ok(rd(f).includes('(RIGHTS.md)'), f); assert.ok(rd('qws/index.html').includes('Rights: one document'));
+  const old = rd('lab/qws.html'), block = old.slice(old.indexOf('id="qws-rights"'), old.indexOf('id="pbqp2-open-mind"')); for (const w of ['network first', 'systemic violation', 'nobody can sign them away']) assert.ok(!block.includes(w), w);
+});

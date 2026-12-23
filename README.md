@@ -2,11 +2,25 @@
 
 [![Check WEN mint](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-mint.yml/badge.svg)](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-mint.yml) [![Check links](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-links.yml/badge.svg)](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-links.yml)
 
-**Site:** https://wen-watt.github.io/ · **Gateway:** https://wen-crypto.com/
+**Site:** https://wen-watt.github.io/ · **QWS, live:** https://wen-watt.github.io/qws/ · **Rights, one document:** [RIGHTS.md](RIGHTS.md), [as a page](https://wen-watt.github.io/qws/protocol/) · **Gateway:** https://wen-crypto.com/
 
 Wen began as a poem. Meow, co-founder of Jupiter, wrote "A Love Letter to Wen Bros"; it was minted as an NFT with WNS on Token-2022 and split into one trillion tokens on the original SPL Token program, airdropped to more than a million Solana wallets in January 2024, and grew into the **Wen New Standard (WNS)** — an open way to build NFTs on Token-2022. This repository is a community almanac of that story, kept as history and usefulness: no prices, no forecasts, no exchange links.
 
 The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`. Names and tickers can be copied; the address cannot.
+
+## Rights: one document
+
+**Open to everyone, for commercial work too. One duty: say which decisions of QWS you use, and that the ground is WEN.** You decide about your own use, and you carry the responsibility.
+
+| Where | What you find |
+|---|---|
+| [**RIGHTS.md**](RIGHTS.md) | all rights on one page: what holds for you, the line to copy, every document that belongs to it, and which one comes first if two differ |
+| [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.1, the path of proof and the questions |
+| [PROTOCOL.md](lab/code/PROTOCOL.md) | the rules, and [section 11](lab/code/PROTOCOL.md#11-proof-decision-responsibility): what the proof settles, who decides, who is responsible |
+| [PROVENANCE.md](lab/code/PROVENANCE.md) · [what it is built from](lab/code/qws/RIGHTS.md) · [the time of the decisions](lab/code/qws/adoption/README.md) | the evidence: fourteen decisions, P1 to P14, inputs and patents, two clocks |
+| [LICENSE.md](LICENSE.md) · [NOTICE](lab/code/NOTICE) · [AI-POLICY.md](AI-POLICY.md) | the licences, the names that travel with the code, learn and do not clone |
+
+The path: [wen-watt.github.io](https://wen-watt.github.io/) → [QWS, live](https://wen-watt.github.io/qws/) → [rights](https://wen-watt.github.io/qws/protocol/) → [start today](https://wen-watt.github.io/qws/start/).
 
 ## Quantum Wen Save (QWS): the result
 
@@ -189,7 +203,7 @@ A map for the reader: open any line, read it, and check it yourself.
 - [QWS-SQ · Self-quantization: the root model](https://wen-watt.github.io/lab/qws.html#qws-sq)
 - [4.13 · The human second](https://wen-watt.github.io/lab/qws.html#qws-hs)
 - [4.12 · Five posts, one set of questions](https://wen-watt.github.io/lab/qws.html#pbqp2-complex-faq)
-- [QWS · Rights of use](https://wen-watt.github.io/lab/qws.html#qws-rights)
+- [QWS · Rights, one document](https://wen-watt.github.io/qws/protocol/) · [the block in the model](https://wen-watt.github.io/lab/qws.html#qws-rights)
 - [4.12 · A note from the workbench](https://wen-watt.github.io/lab/qws.html#pbqp2-workbench-note)
 
 **Use and road map**
@@ -235,4 +249,4 @@ A map for the reader: open any line, read it, and check it yourself.
 - **Images** in `wen-media/` belong to their creators and the Wen community and are not covered by CC BY.
 - Community request (not a license condition): keep Wen in the description when reusing texts about Wen, do not relabel them as another token, keep the WEN address `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk` unchanged. Details: https://wen-watt.github.io/ai-access-map.html#license
 - AI policy, learn from WEN, do not clone it: learn and check freely, use the open code under its licences with credit; a copy may not pass for WEN, and no price or pump talk. [AI-POLICY.md](AI-POLICY.md)
-- Quantum Wen Save, rights of use: build on it freely, name WEN and QWS in your code, architecture and documents, and do not present a copy as the original. https://wen-watt.github.io/lab/qws.html#qws-rights
+- Quantum Wen Save, rights of use: build on it freely, name WEN and QWS in your code, architecture and documents, and do not present a copy as the original: [RIGHTS.md](RIGHTS.md)

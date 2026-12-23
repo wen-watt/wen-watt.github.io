@@ -236,7 +236,7 @@ npx tsx qws-rs/devnet/sealed.ts show
 ```bash
 node qws-rs/devnet/on-chain.mjs
 ```
-It needs no key and sends nothing. [`sealed-on-chain.json`](sealed-on-chain.json) is what it wrote after the lock: 113 transactions name the program, one is the deployment and 112 are steps of the run (one more step, the test mint, does not name it). Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).
+It needs no key and sends nothing. [`sealed-on-chain.json`](sealed-on-chain.json) is what it wrote after the lock: 113 transactions named the program then, one is the deployment and 112 are steps of the run (one more step, the test mint, does not name it). Since December 23 there are 32 more, from the run below. Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).
 
 ## The name under the seal: P13 in two registries
 
@@ -248,4 +248,4 @@ npm ci && npx tsx qws-rs/devnet/name.ts
 node qws-rs/devnet/name-check.mjs
 ```
 
-The script uses the locked program `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3` and refuses any other bytes. It checks the record first; if one field is missing, nothing is sent. Then it makes one registry per seal and tries three things that must fail: the name sealed by a foreign key (`0x50`), a record with one bit changed (`0x50`), and the same name twice (`0x5a`). Rehearsed on December 23, 2026 on a local validator with the same program: 33 transactions, 6 of 6 refused. The meaning: [the protocol, section 9](../../PROTOCOL.md#9-between-two-clocks-the-time-of-a-decision).
+The script uses the locked program `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3` and refuses any other bytes. It checks the record first; if one field is missing, nothing is sent. Then it makes one registry per seal and tries three things that must fail: the name sealed by a foreign key (`0x50`), a record with one bit changed (`0x50`), and the same name twice (`0x5a`). **The run of December 23, 2026:** 33 transactions, 6 of 6 refused, 0.072 SOL of devnet. The name stands in `5mTbfDV6pcvtfb2vir456gEWrEYAYqyusiEmqoqSbako` (Falcon-512, slot 536,226,735, 176,459 CU) and in `85hiAxKysNXGupNTCm8yBziSeGrNzq2kf8GKpiMQvwHB` (ML-DSA-44, slot 536,227,215, 272,407 CU). The record: [`name-devnet-keeper.json`](name-devnet-keeper.json). The meaning: [the protocol, section 9](../../PROTOCOL.md#9-between-two-clocks-the-time-of-a-decision).

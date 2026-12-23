@@ -2,6 +2,8 @@
 
 > **Key note. Name the base, then build on it.** If you take the model of Quantum Wen Save (QWS) into your own project, say so: **QWS, on the ground of WEN**, with the codes of the decisions you use. Every decision has its date, its bytes, its fingerprint and, where it ran, its slot: [the record of decisions](lab/code/PROVENANCE.md). Build on top, not beside. Learning, teaching, research and every other use, commercial too, are welcome without a question.
 
+**All rights in one document, with the protocol and who decides:** [RIGHTS.md](RIGHTS.md). This page holds the licences, file by file; they come first if two texts differ.
+
 The same terms as in the [README](README.md#license), in one place. Each part has its own licence.
 
 | Part | Licence | What it asks of you |
@@ -16,7 +18,7 @@ The same terms as in the [README](README.md#license), in one place. Each part ha
 
 The [NOTICE](lab/code/NOTICE) of the code names QWS and WEN. Under Apache-2.0, section 4, it travels with every copy and every work built on the code.
 
-The licences let you reuse. They do not let a copy present itself as WEN, as the Wen Almanac or as Quantum Wen Save: [AI-POLICY.md](AI-POLICY.md), [rights of use of QWS](https://wen-watt.github.io/lab/qws.html#qws-rights).
+The licences let you reuse. They do not let a copy present itself as WEN, as the Wen Almanac or as Quantum Wen Save: [AI-POLICY.md](AI-POLICY.md), [RIGHTS.md](RIGHTS.md).
 
 How the names travel into a release and into an act that cannot be undone, and what is a duty and what is a request: [the protocol](lab/code/PROTOCOL.md), also [as a page](https://wen-watt.github.io/qws/protocol/). What the code is built from, and on what basis: [the record of rights](lab/code/qws/RIGHTS.md).
 

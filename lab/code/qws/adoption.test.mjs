@@ -46,3 +46,11 @@ test('P14, section 11 of the protocol: the same two clocks, two seconds apart, a
   for (const x of ['theorems settle the rule', 'Older patents', 'carries the responsibility', 'Git completes what is published elsewhere']) assert.ok(j.statement.includes(x), x);
   const f = j.files.find((x) => x.path === 'PROTOCOL.md').sha256; assert.equal(f, p.decisions.find((d) => d.code === 'P14').sha256, 'the text in the record is the text of the decision');
 });
+
+test('the name of P13 stands under both seals on devnet: the keeper record, checked without the network', async () => {
+  const { check: whole } = await import('../qws-rs/devnet/name-check.mjs'), rec = JSON.parse(raw('../qws-rs/devnet/name-devnet-keeper.json')), out = await whole(rec); assert.ok(out);
+  assert.deepEqual([rec.steps.length, rec.refused, rec.attempts, rec.asExpected], [33, 6, 6, true]); const md = raw('./adoption/README.md').toString(), n = (x) => x.toLocaleString('en-US');
+  assert.deepEqual(rec.seals.map((s) => [s.seal, s.registry, s.slot, s.cu, s.named]), [['Falcon-512', '5mTbfDV6pcvtfb2vir456gEWrEYAYqyusiEmqoqSbako', 536226735, 176459, true], ['ML-DSA-44', '85hiAxKysNXGupNTCm8yBziSeGrNzq2kf8GKpiMQvwHB', 536227215, 272407, true]]);
+  for (const s of rec.seals) assert.ok(md.includes(s.registry) && md.includes(n(s.slot)) && md.includes(s.time.slice(11, 19)), s.seal);
+  assert.ok(new Date(rec.seals[0].time) > new Date('2026-12-23T10:49:03Z'), 'the name went in after the adoption was signed');
+});

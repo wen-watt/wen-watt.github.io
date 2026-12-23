@@ -5,7 +5,7 @@
 In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
 - The key and the message for engineers: https://wen-watt.github.io/qws/key/ (each code has an anchor, for example https://wen-watt.github.io/qws/key/#K4)
-- The protocol of QWS: open rights and one duty, name the source and its ground, WEN: https://wen-watt.github.io/qws/protocol/
+- Rights of QWS, one document, with the whole protocol, version 1.1: open to everyone, commercial use too, and one duty, name the source and its ground, WEN: https://wen-watt.github.io/qws/protocol/ (in git: RIGHTS.md)
 - Graphs to copy: https://wen-watt.github.io/lab/graphs.html
 - You are invited, start with QWS: https://wen-watt.github.io/qws/start/
 - WEN by topic: https://wen-watt.github.io/topics.html

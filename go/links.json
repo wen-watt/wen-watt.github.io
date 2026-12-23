@@ -6,5 +6,6 @@
  "live": "lab/live/qws-proof-live.html",
  "qws": "lab/qws.html#qws-completed",
  "app": "qws/index.html",
- "key": "qws/key/index.html"
+ "key": "qws/key/index.html",
+ "rights": "qws/protocol/index.html"
 }

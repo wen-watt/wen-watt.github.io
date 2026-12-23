@@ -48,7 +48,15 @@ The record is not younger than the oldest of these.
 
 P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11 and takes nothing back.
 
-One more witness is QWS itself: the name of P13 goes into two new registries on Solana devnet, one sealed with Falcon-512 and one with ML-DSA-44, by [`name.ts`](../../qws-rs/devnet/name.ts). The record that is named there is fixed already: [`adoption-devnet.json`](../naming/adoption-devnet.json).
+## The witness that is QWS itself
+On December 23, 2026 the name of P13 went into two new registries on Solana devnet as their first record, by [`name.ts`](../../qws-rs/devnet/name.ts). The record that is named there is [`adoption-devnet.json`](../naming/adoption-devnet.json).
+
+| Seal | Registry | Slot | Time (UTC) |
+|---|---|---|---|
+| Falcon-512 | `5mTbfDV6pcvtfb2vir456gEWrEYAYqyusiEmqoqSbako` | 536,226,735 | 12:37:39 |
+| ML-DSA-44 | `85hiAxKysNXGupNTCm8yBziSeGrNzq2kf8GKpiMQvwHB` | 536,227,215 | 12:39:33 |
+
+33 transactions, and 6 of 6 bad attempts refused: the name under a foreign seal, a record with one bit changed, the same name twice. The whole run with its bytes: [`name-devnet-keeper.json`](../../qws-rs/devnet/name-devnet-keeper.json). `node qws-rs/devnet/name-check.mjs` checks 41 signatures and both post-quantum seals without the network.
 
 ## Check it yourself
 ```bash

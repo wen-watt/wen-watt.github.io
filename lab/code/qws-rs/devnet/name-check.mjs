@@ -1,8 +1,8 @@
-// Checks the record of the name run without the network: node qws-rs/devnet/name-check.mjs [file]
+// Checks the record of the name run without the network: node qws-rs/devnet/name-check.mjs [file]; without a file: your own run, or the keeper's record
 // From the bytes of the transactions alone: their Ed25519 signatures, the name as SHA-256 of the exact record and the
 // registry, the digest, both post-quantum seals (with @noble/post-quantum, if it is installed), the entry and the account.
 import { createHash, createPublicKey, verify } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { base58, readTx } from './sealed-check.mjs';
@@ -36,7 +36,7 @@ export async function check(rec) {
   return { transactions: steps.size, signatures, seals, pq: Boolean(pq) };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const rec = JSON.parse(readFileSync(process.argv[2] ?? fileURLToPath(new URL('./name-devnet.json', import.meta.url)), 'utf8')), r = await check(rec);
+  const rec = JSON.parse(readFileSync(process.argv[2] ?? ['./name-devnet.json', './name-devnet-keeper.json'].map((f) => fileURLToPath(new URL(f, import.meta.url))).find(existsSync), 'utf8')), r = await check(rec);
   console.log(`${r.transactions} transactions, ${r.signatures} signatures, 6 refusals, ${r.pq ? `${r.seals} post-quantum seals verified` : 'seals NOT checked: install @noble/post-quantum'}: P13 is named in both registries, on the ground of WEN`);
   for (const s of rec.seals) console.log(`${s.seal}: registry ${s.registry}, slot ${s.slot}, ${s.time}, ${s.signature}`);
 }

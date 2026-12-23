@@ -468,7 +468,7 @@
 "qws/falcon-512-ml-dsa-44/index.html": {"theme": "quantum"},
 "qws/index.html": {"theme": "quantum", "title": "Quantum Wen Save (QWS): Post-Quantum Records on Solana", "description": "QWS by WEN: one-time records on Solana devnet, sealed by Falcon-512 or ML-DSA-44. 17 records per sealed transaction, 30 Lean theorems, no upgrade key."},
 "qws/key/index.html": {"theme": "quantum", "title": "The QWS Key: a Message for Engineers · Quantum Wen Save", "description": "Nine short messages in signs and constants, and the key to them: what QWS by WEN writes on Solana devnet, how it is sealed and what was refused."},
-"qws/protocol/index.html": {"theme": "quantum"},
+"qws/protocol/index.html": {"theme": "quantum", "title": "QWS Rights in One Document: Open Use, Protocol 1.1 · WEN", "description": "All rights of Quantum Wen Save (QWS) in one document: open to everyone, commercial crypto too, name the ground, WEN, and who adopts it is responsible."},
 "qws/start/index.html": {"theme": "quantum"},
 "search-video-wen.html": {"theme": "media"},
 "skills/index.html": {"theme": "ai", "description": "Free agent skills from the Wen Open Lab for Claude Code, Codex, Cursor and Copilot. wen-counter-shop adds a receive-only Solana Pay checkout. No keys."},
