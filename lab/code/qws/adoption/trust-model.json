@@ -1,0 +1,291 @@
+{
+ "format": "QWS/trust-model/v0",
+ "title": "Who keeps us honest: the date of a decision as a model",
+ "note": "One source for the tabs of the post and for any interactive drawing. Times are UTC, December 23, 2026. A date is proved and nothing else: no one named here has checked or approved a text.",
+ "order": [
+  "wen",
+  "nist",
+  "solana",
+  "bitcoin-before",
+  "record",
+  "digicert",
+  "ssl",
+  "sigstore",
+  "bitcoin",
+  "archive",
+  "seals"
+ ],
+ "rule": "max(NIST, Solana) ≤ t(record) ≤ min(DigiCert, SSL.com)",
+ "nodes": [
+  {
+   "id": "bitcoin",
+   "tab": "Bitcoin",
+   "role": "after",
+   "say": "We cannot take it back.",
+   "plain": "The fingerprint of our decision stands under blocks of Bitcoin, and we hold no key to them. If one day we dislike what we wrote, we cannot erase it, give it an older date or put a nicer text in its place. The lock holds for us exactly as it holds for you.",
+   "engineer": "The proof is a path of SHA-256 from the record to the Merkle root of a block. No signature stands in this path, neither ours nor that of the calendar server, so Shor’s algorithm has nothing to forge in it. To move the date one has to find a second record with the same SHA-256, or do the work of every block since then again. It is no fine clock: a block comes about every ten minutes, and its miner writes the time himself.",
+   "closes": "A later change of the text, and a date that we would like better.",
+   "assumes": "SHA-256 holds, and nobody rewrites the chain of blocks.",
+   "breaks": "A second record with the same SHA-256, or a rewritten Bitcoin.",
+   "proof": "P15: block 981,322, transaction 421609b24a38bbd263228858de06c8c199c466279661cdddec8b538b9f0fc56e, and block 981,332, transaction 0225f0ba2959d074b4bb876f2f0275320d24e5687a1f7b592e6d98e07f497d33",
+   "link": "lab/code/qws/adoption/P15.json.ots"
+  },
+  {
+   "id": "nist",
+   "tab": "NIST",
+   "role": "before",
+   "say": "We could not have made it earlier.",
+   "plain": "Every minute NIST, the National Institute of Standards and Technology of the United States, publishes a number that nobody can guess. The number of that minute stands inside our record. Think of a photograph with the newspaper of the day in the hand: the picture cannot be older than the paper. NIST publishes the number for everyone and approves nothing by it.",
+   "engineer": "A pulse is 512 random bits, signed by the beacon and chained to the pulse before it. It gives a lower bound: the record was put together after the pulse. The bound needs a pulse that nobody knew before its minute. So it does not stand alone: the hashes of a Solana block and of a Bitcoin block, made by other people, stand next to it, and each of them gives a bound of its own.",
+   "closes": "A record prepared in advance and shown as fresh.",
+   "assumes": "The number was not known before its minute.",
+   "breaks": "A leak of the number before it is published. Then the hashes of Solana and Bitcoin still hold.",
+   "proof": "P15: chain 2, pulse 2,076,280, December 23, 2026, 15:18:00 UTC",
+   "link": "https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2076280"
+  },
+  {
+   "id": "digicert",
+   "tab": "DigiCert",
+   "role": "after",
+   "say": "The clock is not ours.",
+   "plain": "We did not write the time ourselves. A company from the United States looked at its own clock and signed: this fingerprint was here at 15:19:38. It got the fingerprint and not the text. It is a witness of the hour and no judge of what we wrote.",
+   "engineer": "An RFC 3161 token over the SHA-256 of the record, signed with RSA of 4,096 bits; the certificate of the signer runs until November 4, 2037. It gives an upper bound: at that second the record was there. A false early date would betray itself, because the record holds the hash of a Solana block of 15:19:36. RSA is not post-quantum. For the decades after, the path to Bitcoin carries the date.",
+   "closes": "A date that we write ourselves.",
+   "assumes": "An honest clock and a safe key at DigiCert.",
+   "breaks": "A stolen key, or later a large quantum computer. For that day Bitcoin stands beside it.",
+   "proof": "P15: serial 5B01B260946FF901C66969E85370328B, 15:19:38 UTC",
+   "link": "lab/code/qws/adoption/P15.digicert.tsr"
+  },
+  {
+   "id": "ssl",
+   "tab": "SSL.com",
+   "role": "after",
+   "say": "And a second one, so that you need not believe the first.",
+   "plain": "One witness can be wrong. So we asked another company, with another key and another clock. Both name the same second. If they did not agree, you would see it, because both answers lie open in the same folder.",
+   "engineer": "An RFC 3161 token signed with ECDSA on the curve P-256, accuracy one second, certificate until June 9, 2036. Another company, another key and another kind of signature: RSA there, an elliptic curve here. A false early date needs both at once, and the public log and Bitcoin as well. Both signatures are classical; we say so and do not call this part post-quantum.",
+   "closes": "Trust in one single company.",
+   "assumes": "DigiCert and SSL.com do not make the same false statement.",
+   "breaks": "Both keys in the wrong hands at the same time.",
+   "proof": "P15: serial 731A8C4689388944, 15:19:38 UTC",
+   "link": "lab/code/qws/adoption/P15.sslcom.tsr"
+  },
+  {
+   "id": "solana",
+   "tab": "Solana",
+   "role": "before",
+   "say": "The network where WEN lives gives the closest second.",
+   "plain": "The newest finished block of the network on which WEN lives stands inside the record. Before anybody was asked for a date, the script read WEN there and compared it with what we say about it. If WEN had been different, there would be no date at all.",
+   "engineer": "The hash of the final block in slot 485,046,191, 15:19:36 UTC, is the closest lower bound. With the two signatures it leaves two seconds: 15:19:36 ≤ t ≤ 15:19:38. The time of a Solana block is an estimate from the votes of its validators in whole seconds, so read it as about two seconds and not as a stopwatch.",
+   "closes": "A record made long before its date, and a story about WEN that the network does not confirm.",
+   "assumes": "The hash of the block was not known before the block.",
+   "breaks": "Validators who make a block in advance and keep silent. NIST and Bitcoin stay.",
+   "proof": "P15: slot 485,046,191, block hash AbLPLC6muzv2mYFpPizYkFYeBtmuUAg6jDWSW7PU8wfp",
+   "link": "lab/code/qws/adoption/P15.json"
+  },
+  {
+   "id": "sigstore",
+   "tab": "Sigstore",
+   "role": "after",
+   "say": "You see which door it came through.",
+   "plain": "A signature tells when. The public log tells from where: out of a workflow in our open repository, at a commit that is named, and not from somebody’s laptop. Everybody can read the script that did it.",
+   "engineer": "A signed statement with the SHA-256 of the record, a short-lived certificate that carries the identity of the GitHub workflow, and an entry in an append-only Merkle log. For P15 it is entry 4567591470, 15:19:45 UTC. It needs GitHub and Sigstore to name the workflow honestly; whoever watches the log sees an entry that disappears.",
+   "closes": "The question who made it, and with which script.",
+   "assumes": "GitHub and Sigstore name the workflow honestly.",
+   "breaks": "A false identity at GitHub. The date stays, because it does not come from here.",
+   "proof": "P15: log entry 4567591470, attestation 85875508",
+   "link": "https://github.com/wen-watt/wen-watt.github.io/attestations/85875508"
+  },
+  {
+   "id": "archive",
+   "tab": "Software Heritage",
+   "role": "memory",
+   "say": "It stays, even if we go.",
+   "plain": "If our site, our repository and we ourselves were gone tomorrow, an independent archive would still have the files. It took them on December 23, 2026, 26 seconds before the two signatures.",
+   "engineer": "The archive names everything by its content. Its visit of 15:19:12 UTC holds the revision 1cb8572945c9c5ca49ef26cefe517439c315d8fd, the very commit that P15 names. So the files behind the fingerprints in P15 can be found without us.",
+   "closes": "A record whose files have disappeared.",
+   "assumes": "The archive goes on and keeps what it has.",
+   "breaks": "The loss of the archive, of GitHub and of every copy at the same time.",
+   "proof": "swh:1:snp:688b50aa43152bbb265f337df94516cf8a4abc39",
+   "link": "https://archive.softwareheritage.org/swh:1:snp:688b50aa43152bbb265f337df94516cf8a4abc39"
+  },
+  {
+   "id": "seals",
+   "tab": "Falcon-512 + ML-DSA-44",
+   "role": "seal",
+   "say": "We did to ourselves what we ask of others.",
+   "plain": "The protocol asks everybody to name the base before an act that cannot be undone. So we did it with our own decision: the name of P13 is the first record of two registries on the test network of Solana, one under each seal. Nobody can take it out again.",
+   "engineer": "Two registries of the locked program, slots 536,226,735 and 536,227,215, with 6 of 6 bad attempts refused: a foreign seal, one bit changed, the same name twice. The two seals are post-quantum signatures. That nobody can forge them is an assumption. It is devnet, it is no mainnet, and no third party has audited it.",
+   "closes": "A rule that its own authors do not keep.",
+   "assumes": "Falcon-512 and ML-DSA-44 cannot be forged; devnet keeps its state.",
+   "breaks": "A break of the lattice assumption for one of them. The rule stays and takes another seal.",
+   "proof": "P13: Falcon-512 5mTbfDV6pcvtfb2vir456gEWrEYAYqyusiEmqoqSbako, ML-DSA-44 85hiAxKysNXGupNTCm8yBziSeGrNzq2kf8GKpiMQvwHB",
+   "link": "qws/#live"
+  },
+  {
+   "id": "wen",
+   "tab": "WEN",
+   "role": "ground",
+   "say": "The ground asks for no trust, so neither may we.",
+   "plain": "WEN is a cat on Solana who came out to the people with nobody’s hand on the switch: nobody can print more of it, nobody can freeze it. Whoever builds on such a ground should not ask for more trust than the ground itself does. That is why every line here can be checked.",
+   "engineer": "Mint authority none, freeze authority none, read from mainnet every day at 04:41 UTC together with the NFT of the poem, the supply and the burn. A difference ends red, in public. WEN does not vouch for QWS: a green check of WEN says something about WEN and nothing about our programs.",
+   "closes": "A model that stands on a promise.",
+   "assumes": "Solana mainnet answers truthfully about its own state.",
+   "breaks": "A difference between the network and our record. Then the check is red, and no date is asked for.",
+   "proof": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+   "link": "about.html#wen-record"
+  }
+ ],
+ "record": {
+  "id": "record",
+  "role": "record",
+  "say": "One file, one fingerprint.",
+  "what": "The decision, the exact files with their SHA-256, every earlier decision, WEN as the ground, and the three numbers from outside."
+ },
+ "edges": [
+  [
+   "wen",
+   "record",
+   "read and compared first; a difference stops everything"
+  ],
+  [
+   "nist",
+   "record",
+   "its number goes inside"
+  ],
+  [
+   "solana",
+   "record",
+   "the hash of its newest final block goes inside"
+  ],
+  [
+   "bitcoin-before",
+   "record",
+   "the hash of its newest block goes inside"
+  ],
+  [
+   "record",
+   "digicert",
+   "only the SHA-256 goes out, a signed time comes back"
+  ],
+  [
+   "record",
+   "ssl",
+   "only the SHA-256 goes out, a signed time comes back"
+  ],
+  [
+   "record",
+   "sigstore",
+   "the SHA-256 with the identity of the workflow goes into the public log"
+  ],
+  [
+   "record",
+   "bitcoin",
+   "the SHA-256 goes under a block, some hours later"
+  ],
+  [
+   "record",
+   "archive",
+   "the files lie there under the names of their content"
+  ],
+  [
+   "record",
+   "seals",
+   "its name is the first record of two registries (P13)"
+  ]
+ ],
+ "states": [
+  [
+   "ground",
+   "WEN is read from the network. Equal: go on. Different: stop, red, no date."
+  ],
+  [
+   "before",
+   "The newest numbers of NIST, Solana and Bitcoin are taken in. From here on the record cannot be older than they are."
+  ],
+  [
+   "closed",
+   "The record is written, its SHA-256 is fixed. One changed letter gives another fingerprint."
+  ],
+  [
+   "signed",
+   "DigiCert and SSL.com sign the fingerprint with their time. From here on it cannot be younger than that."
+  ],
+  [
+   "public",
+   "The log of Sigstore names the workflow, the archive holds the files."
+  ],
+  [
+   "locked",
+   "A block of Bitcoin holds the fingerprint. From here on we have no way back."
+  ]
+ ],
+ "attacks": [
+  [
+   "We want an older date",
+   "DigiCert and SSL.com sign a false time, and the log and Bitcoin say the same. The Solana block inside would still contradict them."
+  ],
+  [
+   "We show an old record as fresh",
+   "We know the numbers of NIST, Solana and Bitcoin in advance."
+  ],
+  [
+   "We put a nicer text in its place",
+   "We find a second text with the same SHA-256."
+  ],
+  [
+   "We disappear",
+   "The archive, GitHub and every copy disappear with us."
+  ],
+  [
+   "A quantum computer comes",
+   "It can forge the signatures of DigiCert and SSL.com of that day. The path of hashes to Bitcoin stays, and it is older than that day."
+  ]
+ ],
+ "records": [
+  {
+   "id": "P13",
+   "sha256": "3c23c02b3248a454e388810117d863f0b9c8cbb7eb1c4f4f34c4d92df17a3fb0",
+   "nist": "10:47:00",
+   "solana": "10:49:01",
+   "digicert": "10:49:03",
+   "ssl": "10:49:03",
+   "sigstore": "10:49:11",
+   "bitcoin": [
+    981310,
+    981312
+   ]
+  },
+  {
+   "id": "P14",
+   "sha256": "cff143fd251d73aa1422c978e2715177d82407d4a324e790382e7139adeecd75",
+   "nist": "12:40:00",
+   "solana": "12:41:15",
+   "digicert": "12:41:17",
+   "ssl": "12:41:17",
+   "sigstore": "12:41:23",
+   "bitcoin": [
+    981310,
+    981312
+   ]
+  },
+  {
+   "id": "P15",
+   "sha256": "1fd909ea17b1204da956de6613a1c9268007252d556aabe41013ed319fb07ef0",
+   "nist": "15:18:00",
+   "solana": "15:19:36",
+   "digicert": "15:19:38",
+   "ssl": "15:19:38",
+   "sigstore": "15:19:45",
+   "bitcoin": [
+    981322,
+    981332
+   ]
+  }
+ ],
+ "transactions": {
+  "981310": "e18f68259d53a7ec3e5c12e0434b5599ba624955298ae7e2f5b1b80e805248be",
+  "981312": "2d5593a5934c72b11931b198021533c0b465560d51e0057632db3f8d56e7d56f",
+  "981322": "421609b24a38bbd263228858de06c8c199c466279661cdddec8b538b9f0fc56e",
+  "981332": "0225f0ba2959d074b4bb876f2f0275320d24e5687a1f7b592e6d98e07f497d33"
+ }
+}

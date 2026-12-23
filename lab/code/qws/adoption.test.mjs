@@ -73,3 +73,18 @@ test('P13, P14 and P15 stand in blocks of Bitcoin: the finished proofs name them
   assert.deepEqual(blocks('./adoption/P15.json.ots'), [981322, 981332], 'P15');
   assert.equal(raw('./adoption/README.md').toString().split('in blocks 981,310 and 981,312').length, 3); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,322 and 981,332'));
 });
+
+test('the trust model says what the three records say, and never calls a date an approval', () => {
+  const m = JSON.parse(raw('./adoption/trust-model.json')), ids = m.nodes.map((n) => n.id); assert.deepEqual(ids, ['bitcoin', 'nist', 'digicert', 'ssl', 'solana', 'sigstore', 'archive', 'seals', 'wen']);
+  for (const x of m.records) {
+    const b = raw(`./adoption/${x.id}.json`), j = JSON.parse(b), hms = (d) => new Date(d).toISOString().slice(11, 19), log = JSON.parse(raw(`./adoption/${x.id}.sigstore.json`)).verificationMaterial.tlogEntries[0];
+    assert.equal(sha(b), x.sha256); assert.equal(hms(j.notBefore.nist.time), x.nist); assert.equal(hms(j.notBefore.solana.time), x.solana); assert.equal(hms(Number(log.integratedTime) * 1000), x.sigstore);
+    for (const [k, f] of [['digicert', 'digicert'], ['ssl', 'sslcom']]) assert.ok(raw(`./adoption/${x.id}.${f}.tsr`).toString('latin1').includes(`20261223${x[k].replaceAll(':', '')}Z`), x.id + k);
+    assert.ok(x.solana <= x.digicert && x.nist <= x.ssl); for (const b2 of x.bitcoin) assert.match(m.transactions[b2], /^[0-9a-f]{64}$/);
+  }
+  const all = JSON.stringify(m); assert.ok(all.includes('no one named here has checked or approved a text')); for (const bad of ['audited by', 'certified by', 'approved by NIST', 'fastest', 'the only']) assert.ok(!all.includes(bad), bad);
+  for (const [a, b] of m.edges) for (const id of [a, b]) assert.ok(ids.includes(id) || ['record', 'bitcoin-before'].includes(id), id);
+});
+test('the technical disclosure: the file is the one that the README names, and it is called neither a patent nor an approval', () => {
+  const md = raw('./disclosure/README.md').toString(); assert.ok(md.includes(sha(raw('./disclosure/WEN-QWS-Technical-Disclosure-231226-Wen-open-lab.pdf')))); assert.ok(md.includes('It is no patent, no registration of a right and no approval.'));
+});

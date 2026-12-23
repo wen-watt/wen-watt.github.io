@@ -55,6 +55,7 @@ Write the decisions that you really use. With code, keep the NOTICE file as well
 | 6 | [The time of P13, P14 and P15](lab/code/qws/adoption/README.md) | public numbers of NIST, Solana and Bitcoin inside, signatures of DigiCert and SSL.com after. A date, and no approval by any of them | evidence |
 | 7 | [AI-POLICY.md](AI-POLICY.md) | learn from WEN, do not clone it; what an assistant should decline | a rule about names; the rest is a request |
 | 8 | [Falcon-512 and ML-DSA-44](https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/) | the two seals: taken, added, left alone, assumed | facts with sources |
+| 9 | [The technical disclosure](lab/code/qws/disclosure/README.md) | the work described in four pages, handed in to a public archive on December 23, 2026, so that it stays open to everyone | a dated public description; no patent, no registration, no approval |
 
 **If two texts differ,** the licence of the file comes first, then the protocol, then this page and everything else. A sentence somewhere that sounds stricter or wider does not change them. Tell us, and we correct it.
 
