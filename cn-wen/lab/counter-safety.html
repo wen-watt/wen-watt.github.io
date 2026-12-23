@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://wen-watt.github.io/cn-wen/lab/counter-safety.html"><link rel="alternate" hreflang="en" href="https://wen-watt.github.io/lab/counter-safety.html"><link rel="alternate" hreflang="it" href="https://wen-watt.github.io/it-wen/lab/counter-safety.html"><link rel="alternate" hreflang="zh-CN" href="https://wen-watt.github.io/cn-wen/lab/counter-safety.html"><link rel="alternate" hreflang="ko" href="https://wen-watt.github.io/ko-wen/lab/counter-safety.html"><link rel="alternate" hreflang="x-default" href="https://wen-watt.github.io/lab/counter-safety.html">
 <meta name="description" content="Wen Counter 如何保护商店：它只能读取链，从不接触钱包，不持有密钥，不接受注入的命令。57 项公开检查、如何重新运行，以及它们不覆盖什么。">
 <!-- seo:start -->
-<meta name="keywords" content="receive-only, non-custodial point of sale, Solana Pay safety, wallet security, CSP, read-only RPC, Wen Counter, open tests">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source, receive-only, non-custodial point of sale, Solana Pay safety, wallet security">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="website">
 <meta property="og:title" content="第 7.1 阶段：Wen Counter 的安全性，设计上仅收款">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="卡片：设计上仅收款，从不连接钱包，三种读取请求，57 项公开检查">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media/wen-counter-card-2-receive-only.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "第 7.1 阶段：Wen Counter 的安全性，设计上仅收款", "description": "Wen Counter 如何保护商店：它只能读取链，从不接触钱包，不持有密钥，不接受注入的命令。57 项公开检查、如何重新运行，以及它们不覆盖什么。", "image": "https://wen-watt.github.io/wen-media/wen-counter-card-2-receive-only.png", "url": "https://wen-watt.github.io/cn-wen/lab/counter-safety.html", "inLanguage": "zh-CN", "datePublished": "2026-11-11", "dateModified": "2026-11-12", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "isPartOf": {"@type": "WebPage", "url": "https://wen-watt.github.io/cn-wen/lab/counter.html"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/cn-wen/lab/"}, {"@type": "ListItem", "position": 3, "name": "第 7 阶段：Wen Counter", "item": "https://wen-watt.github.io/cn-wen/lab/counter.html"}, {"@type": "ListItem", "position": 4, "name": "第 7.1 阶段：Wen Counter 的安全性，设计上仅收款", "item": "https://wen-watt.github.io/cn-wen/lab/counter-safety.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "第 7.1 阶段：Wen Counter 的安全性，设计上仅收款", "description": "Wen Counter 如何保护商店：它只能读取链，从不接触钱包，不持有密钥，不接受注入的命令。57 项公开检查、如何重新运行，以及它们不覆盖什么。", "image": "https://wen-watt.github.io/wen-media/wen-counter-card-2-receive-only.png", "url": "https://wen-watt.github.io/cn-wen/lab/counter-safety.html", "inLanguage": "zh-CN", "datePublished": "2026-11-11", "dateModified": "2026-11-12", "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "isPartOf": {"@type": "WebPage", "url": "https://wen-watt.github.io/cn-wen/lab/counter.html"}, "keywords": "WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source, receive-only, non-custodial point of sale, Solana Pay safety, wallet security", "articleSection": "Wen Open Lab and Solana Pay"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/cn-wen/lab/"}, {"@type": "ListItem", "position": 3, "name": "第 7 阶段：Wen Counter", "item": "https://wen-watt.github.io/cn-wen/lab/counter.html"}, {"@type": "ListItem", "position": 4, "name": "第 7.1 阶段：Wen Counter 的安全性，设计上仅收款", "item": "https://wen-watt.github.io/cn-wen/lab/counter-safety.html"}]}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,8 +54,8 @@
 <main class="wrap">
 <article>
 <p class="meta">Wen Open Lab · 第 7 阶段 · 安全</p>
-<h1>第 7.1 阶段：仅收款的安全性<span class="lab-badge">57 项检查 · 公开</span></h1><p class="lang-switch" aria-label="语言" style="font-size:.92rem;margin:.1rem 0 1.1rem;opacity:.9"><span aria-hidden="true">🌐 </span><a href="../../lab/counter-safety.html" hreflang="en" lang="en">English</a> · <a href="../../it-wen/lab/counter-safety.html" hreflang="it" lang="it">Italiano</a> · <a href="counter-safety.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../ko-wen/lab/counter-safety.html" hreflang="ko" lang="ko">한국어</a></p><p class="meta tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../lab/counter-safety.html" hreflang="en" lang="en">英文页面</a>为准；欢迎指正。</p>
-<ul class="lab-strip" aria-label="Wen Open Lab 各阶段"><li><a href="index.html">0 · 路线图</a></li><li><a href="receipt-warranty-wns.html">1 · 收据与保修</a></li><li><a href="creator-royalties-wns.html">2 · 创作者版税</a></li><li><a href="b2b-invoices-token-2022.html">3 · B2B 发票</a></li><li><a href="payments-acquiring-bridge.html">4 · 支付桥</a></li><li><a href="payment-simulator.html">5 · 模拟器</a></li><li><a href="devnet.html">6 · Devnet：亲自复现</a></li><li><a href="counter.html">7 · 收银台</a></li><li><a aria-current="page" href="counter-safety.html">7.1 · 安全</a></li><li><a href="trust.html">✓ · 信任链</a></li><li><a href="benefits.html">★ · 益处与用途</a></li><li><a href="walkthroughs.html">✎ · 十篇导读</a></li><li><a href="videos.html">▶ · 视频</a></li><li><a href="findings.html">? · 读者发现</a></li><li><a href="qws.html">Q · Quantum Wen Save</a></li><li><a href="shop-integration.html">8 · 商店：插件与技能</a></li></ul>
+<h1>第 7.1 阶段：仅收款的安全性<span class="lab-badge">57 项检查 · 公开</span></h1><p class="lang-switch" aria-label="语言" style="font-size:.92rem;margin:.1rem 0 1.1rem;opacity:.9"><span aria-hidden="true">🌐 </span><a href="../../lab/counter-safety.html" hreflang="en" lang="en" title="查看：Stage 7.1: Wen Counter Safety, Receive-Only by Design">English</a> · <a href="../../it-wen/lab/counter-safety.html" hreflang="it" lang="it" title="查看：Fase 7.1: sicurezza di Wen Counter, solo ricezione per progetto">Italiano</a> · <a href="counter-safety.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../ko-wen/lab/counter-safety.html" hreflang="ko" lang="ko" title="查看：7.1단계: Wen Counter 안전, 설계부터 수신 전용">한국어</a></p><p class="meta tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../lab/counter-safety.html" hreflang="en" lang="en" title="查看：Stage 7.1: Wen Counter Safety, Receive-Only by Design">英文页面</a>为准；欢迎指正。</p>
+<ul class="lab-strip" aria-label="Wen Open Lab 各阶段"><li><a href="index.html" title="查看：Wen Open Lab：基于 WNS 和 Solana 的开放集成路线图">0 · 路线图</a></li><li><a href="receipt-warranty-wns.html" title="查看：第 1 阶段：WNS 布局的 NFT 收据与保修卡">1 · 收据与保修</a></li><li><a href="creator-royalties-wns.html" title="查看：第 2 阶段：WNS 转账钩子与创作者版税">2 · 创作者版税</a></li><li><a href="b2b-invoices-token-2022.html" title="查看：第 3 阶段：Solana Token-2022 B2B 发票">3 · B2B 发票</a></li><li><a href="payments-acquiring-bridge.html" title="查看：第 4 阶段：面向电商的 Solana Pay 桥">4 · 支付桥</a></li><li><a href="payment-simulator.html" title="查看：第 5 阶段：银行卡与链上支付模拟器">5 · 模拟器</a></li><li><a href="devnet.html" title="查看：第 6 阶段：在 Solana devnet 上运行 Wen 模型">6 · Devnet：亲自复现</a></li><li><a href="counter.html" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台">7 · 收银台</a></li><li><a aria-current="page" href="counter-safety.html">7.1 · 安全</a></li><li><a href="trust.html" title="查看：信任链：Wen Open Lab 如何核验关于 Wen 的每个论断">✓ · 信任链</a></li><li><a href="benefits.html" title="查看：Wen Open Lab 的益处：谁受益，模型适用于哪里">★ · 益处与用途</a></li><li><a href="walkthroughs.html" title="查看：Wen Open Lab 导读：十个 Token-2022 模型详解">✎ · 十篇导读</a></li><li><a href="videos.html" title="查看：Wen Open Lab 视频：Token-2022 与 Wen 的简短讲解">▶ · 视频</a></li><li><a href="findings.html" title="查看：Wen Open Lab 读者发现：问题、证明与修正">? · 读者发现</a></li><li><a href="qws.html" title="查看：Quantum Wen Save（QWS）：事实、不变与构建">Q · Quantum Wen Save</a></li><li><a href="shop-integration.html" title="查看：第 8 阶段：面向商店的 Wen Counter 与 AI 技能">8 · 商店：插件与技能</a></li></ul>
 <p class="intro">收款一直是一项成本：终端、合同、认证应用、中间有人。我们深入研究了这个市场，造出了相反的东西：一个<strong>只能收款</strong>的收银台。它不能转出、不能签名、也接触不到你的钱包，所以它身上没有可偷的东西，也无法通过它把钱拿回去。付款到账后，你的钱严格由你自己的钱包管理。</p>
 <figure style="max-width:420px;margin:24px auto"><img src="../../wen-media/wen-trip-everest-rope.jpg" alt="穿红色登山服的 Wen 系着安全绳攀登雪脊" width="415" height="414" loading="lazy" style="width:100%;height:auto;border-radius:12px"><figcaption>系着安全绳：收银台只能朝一个方向爬</figcaption></figure>
 <figure style="margin:24px auto;max-width:340px"><div style="position:relative;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#0a0c14"><button class="wv-btn" type="button" data-yt="fKwSTznVAp4" aria-label="播放：Useful Anomaly · 无法转出你的钱的收银台" style="position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#0a0c14 url(../../assets/media/wen-counter-09-poster.jpg) center/cover no-repeat"><span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(224,164,68,.95);color:#0a0c14;font-size:26px;line-height:64px;text-align:center">▶</span></button></div><figcaption>视频：25 秒看懂一个无法转出你的钱的收银台。播放器只会在你点击播放后才从 YouTube 加载。</figcaption></figure>
@@ -111,18 +111,18 @@ node counter-core.test.js        # 25 checks
 node counter-safety.test.js      # 13 checks
 python3 -m http.server 8771 &amp;
 node browser-safety.e2e.js http://localhost:8771/   # 19 checks, needs Playwright</code></pre>
-<p>同样的文件也包含在<a download href="../../lab/counter/wen-counter-kit.zip">套件</a>里，商店或开发者可以检查自己的副本。</p>
+<p>同样的文件也包含在<a download href="../../lab/counter/wen-counter-kit.zip" title="Open the file: wen-counter-kit.zip">套件</a>里，商店或开发者可以检查自己的副本。</p>
 <h2 id="setup-pin">设置 PIN：收银台的任何人都无法更换钱包</h2>
 <p>在共用设备上，真正的风险不是黑客，而是收银台的某个人换上自己的收款钱包。因此设置由 PIN 锁定。第一个 PIN 是 <code>counter-deploy.js</code> 中的部署参数（默认 <code>1111</code>，是公开的，所以请修改）；店主在设置中设定新 PIN。离开设置即锁定，连续五次输错暂停 30 秒，清空账本需要 PIN，PIN 只以加盐 SHA-256 保存。</p>
 <p><strong>忘记 PIN：</strong>在设备上重装应用，重新输入收款钱包，设定新 PIN。流程简单安全。重装后收银台没有钱包，收款地址显示在每个二维码上，营业款也不再进入公司钱包，因此任何更换都藏不住。PIN 锁的是界面；它不是钱包密钥，也不能转移资金，因为收银台根本不能转移资金。</p>
 <figure style="margin:20px 0"><img src="../../wen-media/wen-counter-card-4-setup-pin.png" alt="卡片：店主设定钱包；设置由 PIN 锁定；收银台的任何人都无法更换钱包" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
 <h2 id="open-audit">公开审计：检查并告诉我们</h2>
-<p>Wen Counter 的审计是公开的，永不结束。阅读代码，在你自己的机器上重新运行上面的检查，试着让收银台签名、转出或显示它不该显示的东西，然后告诉我们你的发现：在公共代码仓库中提交 issue（链接在<a href="../../sources.html#lab-counter-7">来源</a>中）。站得住脚的发现会变成一项新检查，并在<a href="findings.html">读者发现</a>中记上一笔，附上感谢。</p>
+<p>Wen Counter 的审计是公开的，永不结束。阅读代码，在你自己的机器上重新运行上面的检查，试着让收银台签名、转出或显示它不该显示的东西，然后告诉我们你的发现：在公共代码仓库中提交 issue（链接在<a href="../../sources.html#lab-counter-7" title="查看：Report what you find in Wen Counter (issue tracker)">来源</a>中）。站得住脚的发现会变成一项新检查，并在<a href="findings.html" title="查看：Wen Open Lab 读者发现：问题、证明与修正">读者发现</a>中记上一笔，附上感谢。</p>
 <figure style="margin:20px 0"><img src="../../wen-media/wen-counter-card-6-open-audit.png" alt="卡片：57 项公开检查；能弄坏就弄坏它，然后告诉我们" width="1200" height="676" loading="lazy" style="max-width:100%;height:auto;border-radius:12px"></figure>
 <h2 id="user-responsibility">用户的责任</h2>
 <p>你使用这个方案，责任自负。我们提供机制；我们不知道你用它做什么，也不知道你在副本中改了什么。我们所声明的、以及上面的检查为原始版本所证明的，是机制本身：它不拿钱、不持有钱、不收手续费。它严格遵循 Solana 网络的流程。钱包属于你，由你自己使用。收据、退款、记录和申报都在你这一侧；请与会计确认流程。</p>
-<p>整个方案的故事，附每一张卡片和图片：<a href="../../posts/wen-counter-free-open-till-for-every-shop.html">Wen Counter：给每家店的免费开放收银台</a>。</p>
-<p>完整文章：<a class="src-ref" href="../../sources.html#saf-19">dev.to 上的开发者版</a>（代码、五点核验、57 项检查）和 <a class="src-ref" href="../../sources.html#saf-20">Hashnode 上的商店与财务版</a>（谁掌控资金、扩大规模前的七个回答）。</p>
+<p>整个方案的故事，附每一张卡片和图片：<a href="../../posts/wen-counter-free-open-till-for-every-shop.html" title="查看：Wen Counter: A Free, Open Till for Every Shop">Wen Counter：给每家店的免费开放收银台</a>。</p>
+<p>完整文章：<a class="src-ref" href="../../sources.html#saf-19" title="查看：A receive-only point of sale on Solana Pay: 3 read requests, a 5-point check…">dev.to 上的开发者版</a>（代码、五点核验、57 项检查）和 <a class="src-ref" href="../../sources.html#saf-20" title="查看：A free, receive-only till on Solana Pay, and seven answers before a shop scales…">Hashnode 上的商店与财务版</a>（谁掌控资金、扩大规模前的七个回答）。</p>
 <h2 id="not-covered">这些检查没有覆盖什么</h2>
 <ul>
 <li>代码未经第三方审计。这些是我们的公开测试，不是证书。</li>
@@ -131,17 +131,17 @@ node browser-safety.e2e.js http://localhost:8771/   # 19 checks, needs Playwrigh
 <li>资金到账后的安全就是你钱包的安全：保护好助记词，团队请使用 Squads 这类多签。</li>
 <li>先用全新的空钱包在 devnet 上运行。不构成金融、税务或法律建议。</li>
 </ul>
-<p><a href="counter.html">← 返回第 7 阶段：Wen Counter</a> · <a href="counter/">打开收银台</a></p>
+<p><a href="counter.html" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台">← 返回第 7 阶段：Wen Counter</a> · <a href="counter/" title="查看：Wen Counter · 基于 Solana Pay 的开放收银台">打开收银台</a></p>
 <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="来源">
 <p class="src-callout-title">事件确认 · 来源</p>
-<p>收银台背后的来源汇集在一个页面上。<a href="../../sources.html#lab-counter">打开来源 →</a></p>
+<p>收银台背后的来源汇集在一个页面上。<a href="../../sources.html#lab-counter" title="查看：Merchant processing fees in the United States (Nilson Report)">打开来源 →</a></p>
 </aside><!-- /src:callout -->
 </article>
 <div id="footer-slot"></div>
 </main>
 </div>
 <script src="../../assets/js/main.js?v=20261027"></script>
-<script src="../../assets/js/nav.js?v=20261223a" data-prefix="../../" data-lab=""></script>
+<script src="../../assets/js/nav.js?v=20261223b" data-prefix="../../" data-lab=""></script>
 <script src="../../assets/js/wen-video.js?v=20261106" defer></script>
 </body>
 </html>

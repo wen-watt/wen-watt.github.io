@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wen says cards: cut square cards with a caption from a triptych (3 panels with white gaps).
+"""After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
+Wen says cards: cut square cards with a caption from a triptych (3 panels with white gaps).
 
 Usage:
   python3 tools/media/wen_says.py tools/media/wen-says-<batch>.json            # make cards into wen-media-f/

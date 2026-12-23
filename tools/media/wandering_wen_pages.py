@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wandering Wen: rebuild every place page, the index, the sources section, Wen Media entries and sitemap.
+"""After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
+Wandering Wen: rebuild every place page, the index, the sources section, Wen Media entries and sitemap.
 Data: tools/media/wandering-wen-items.json (slug, city, country, place) + tools/media/wandering-wen-content.json
 (hist, sol with [n] refs, src [[url,title,about]], wen = index in tools/compare/almanac-record.json (verified only), wish).
 Posters: wen-media-f/wandering-wen-<slug>.jpg (tools/media/wandering_wen_posters.py).

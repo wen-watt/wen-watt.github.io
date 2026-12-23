@@ -1,0 +1,62 @@
+// The rule book of titles, descriptions, keywords, themes and links: tools/meta/README.md
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const skip = new Set(['.git', 'node_modules', 'wen-media', 'embed', 'target', '.github']);
+const walk = (d) => readdirSync(d).flatMap((n) => { if (skip.has(n)) return []; const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : n.endsWith('.html') ? [p] : []; });
+const un = (s) => s.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const one = (t, r) => un((t.match(r) ?? ['', ''])[1]);
+const pages = walk(root).map((p) => ({ f: relative(root, p).replaceAll('\\', '/'), t: readFileSync(p, 'utf8') }))
+  .filter(({ t }) => t.includes('<title') && !t.includes('http-equiv="refresh"') && !/<meta name="robots" content="[^"]*noindex/.test(t))
+  .map((p) => ({ ...p, cjk: /<html[^>]*\blang="(zh|ko)/.test(p.t), title: one(p.t, /<title[^>]*>([\s\S]*?)<\/title>/), desc: one(p.t, /<meta name="description" content="([^"]*)"/), kw: one(p.t, /<meta name="keywords" content="([^"]*)"/) }));
+const len = (s) => [...s].length;
+const bad = (rule, f) => assert.deepEqual(pages.filter(f).map((p) => p.f), [], rule);
+
+test('titles: whole, short, with WEN, one of a kind', () => {
+  assert.ok(pages.length > 500, `${pages.length} pages`);
+  bad('title too long or too short', (p) => len(p.title) > (p.cjk ? 45 : 65) || len(p.title) < 12);
+  bad('title cut', (p) => /…|\.\.\.$/.test(p.title));
+  bad('no WEN in the title', (p) => !/wen/i.test(p.title));
+  const n = new Map(); for (const p of pages) n.set(p.title, (n.get(p.title) ?? 0) + 1);
+  bad('title used twice', (p) => n.get(p.title) > 1);
+});
+test('descriptions: whole, with WEN, one of a kind, no stuffing', () => {
+  bad('length', (p) => len(p.desc) > (p.cjk ? 110 : 160) || len(p.desc) < (p.cjk ? 30 : 68));
+  bad('no WEN', (p) => !/wen/i.test(p.desc));
+  bad('the same word in a row', (p) => /(\b\S+\b)( \1){2,}/i.test(p.desc.replace('Wen Wen Come', '')));
+  const n = new Map(); for (const p of pages) n.set(p.desc, (n.get(p.desc) ?? 0) + 1);
+  bad('description used twice', (p) => n.get(p.desc) > 1);
+});
+test('keywords: the common words first, then the theme; no prices, no repeats', () => {
+  bad('the beginning', (p) => !p.kw.startsWith('WEN, Wen coin, crypto, Solana, '));
+  bad('the number', (p) => { const k = p.kw.split(', '); return k.length < 7 || k.length > 14 || new Set(k.map((x) => x.toLowerCase())).size !== k.length; });
+  bad('words we do not use', (p) => /price|forecast|prediction|encryption|100x/i.test(p.kw));
+});
+test('Open Graph says the same as the page', () => {
+  bad('og:title', (p) => one(p.t, /<meta property="og:title" content="([^"]*)"/) !== p.title);
+  bad('og:description', (p) => one(p.t, /<meta property="og:description" content="([^"]*)"/) !== p.desc);
+});
+test('themes: every post has one, the box leads to it, and topics.html lists every post', () => {
+  const themes = Object.keys(JSON.parse(readFileSync(join(root, 'tools', 'meta', 'themes.json'), 'utf8')));
+  const topics = readFileSync(join(root, 'topics.html'), 'utf8');
+  for (const k of themes) assert.ok(topics.includes(`<section id="${k}"`), k);
+  for (const p of pages.filter((x) => x.f.startsWith('posts/'))) {
+    assert.equal((p.t.match(/<!-- theme:start -->/g) ?? []).length, 1, p.f);
+    assert.ok(themes.includes(p.t.match(/topics\.html#(\w+)"/)?.[1]), p.f);
+    assert.ok(topics.includes(`href="${p.f}"`), `${p.f} is not on topics.html`);
+  }
+});
+test('links in the text carry a title, and the titles are not cut in the middle of a page name', () => {
+  let all = 0, none = 0;
+  for (const p of pages) for (const m of p.t.slice(p.t.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>/g)) {
+    all += 1; if (!/\stitle="[^"]+"/.test(m[0])) none += 1;
+  }
+  assert.ok(none / all < 0.02, `${none} of ${all} links have no title`);
+  bad('"Read more" alone', (p) => /<a\b[^>]*>\s*(Read more|Click here|here|More)\s*(&rarr;|→)?\s*<\/a>/i.test(p.t));
+});
+test('no stuffed text is left in the picture archive', () => {
+  for (const f of ['wen-media.html', 'tools/media/media.json']) if (existsSync(join(root, f))) assert.ok(!/A( Wen){3,}/.test(readFileSync(join(root, f), 'utf8')), f);
+});

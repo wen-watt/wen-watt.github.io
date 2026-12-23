@@ -6,7 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wen Counter · 基于 Solana Pay 的开放收银台</title>
-<meta name="description" content="住在浏览器里的收银台：显示 Solana Pay 二维码、监听链、把销售标记为已付款。无服务器，无应用商店，无银行卡数据。先用 devnet。Apache-2.0。">
+<meta name="description" content="Wen Counter，住在浏览器里的收银台：显示 Solana Pay 二维码、监听链、把销售标记为已付款。无服务器，无应用商店，无银行卡数据。">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source">
+<meta property="og:title" content="Wen Counter · 基于 Solana Pay 的开放收银台">
+<meta property="og:description" content="Wen Counter，住在浏览器里的收银台：显示 Solana Pay 二维码、监听链、把销售标记为已付款。无服务器，无应用商店，无银行卡数据。">
 <meta name="theme-color" content="#0b0e18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../../../assets/icons/icon-192.png">
@@ -50,7 +53,7 @@
 <b data-i18n="rcpt.title">给买家的收据</b>
 <p class="dim">让买家留下最合适的：可扫描的二维码、文本，或交易链接。</p>
 <div class="row"><button class="btn ghost" id="rcptQr" type="button" data-i18n="rcpt.qr">显示收据二维码</button><button class="btn ghost" id="rcptCopy" type="button" data-i18n="rcpt.copy">复制收据</button></div>
-<p class="note">这不是税务收据：收银台只是简单的汇总工具，不是税控设备。请遵守你所在国家的收据规定。可以用<a href="../receipt-warranty-wns.html">第 1 阶段</a>从你的钱包发放收据 NFT。</p>
+<p class="note">这不是税务收据：收银台只是简单的汇总工具，不是税控设备。请遵守你所在国家的收据规定。可以用<a href="../receipt-warranty-wns.html" title="查看：第 1 阶段：WNS 布局的 NFT 收据与保修卡">第 1 阶段</a>从你的钱包发放收据 NFT。</p>
 </div>
 </div>
 </section>
@@ -171,7 +174,7 @@
 <p class="dim">Solana 网络是太阳；钱包是只听命于主人的行星；这个收银台是一架望远镜，看着付款到达并记录下来。它从不持有资金。所有权、退款、记录和税务都在你的钱包一侧处理，在你的手机或电脑上。收银台免费，什么都不拿；你按本国规定为自己的生意和税务负责。</p>
 <p class="dim"><b>在扩张？</b>给每个收银台配一个专属收银钱包。经理白天可以从中给买家退款，每晚把当天营业款转入公司钱包（例如 Squads 多签）。收银台始终仅收款。</p></div>
 <div class="card"><b data-i18n="set.install">安装</b><p class="dim">在手机浏览器中打开本页，选择“添加到主屏幕”。它会像应用一样打开，无需应用商店，并把账本保存在设备上。</p></div>
-<p class="note"><a href="../counter.html">工作原理、背后的数字和代码</a> · Wen Counter Protocol 1.0（WCP-1）· Wen Open Lab · Apache-2.0 · 免费，不收任何费用。你对自己的生意和税务负责。示例代码，未经审计。</p><p class="note lang-switch" aria-label="语言"><a href="../../../lab/counter/" hreflang="en" lang="en">English</a> · <a href="../../../it-wen/lab/counter/" hreflang="it" lang="it">Italiano</a> · <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../../ko-wen/lab/counter/" hreflang="ko" lang="ko">한국어</a></p><p class="note tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../../lab/counter/index.html" hreflang="en" lang="en">英文页面</a>为准；欢迎指正。</p>
+<p class="note"><a href="../counter.html" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台">工作原理、背后的数字和代码</a> · Wen Counter Protocol 1.0（WCP-1）· Wen Open Lab · Apache-2.0 · 免费，不收任何费用。你对自己的生意和税务负责。示例代码，未经审计。</p><p class="note lang-switch" aria-label="语言"><a href="../../../lab/counter/" hreflang="en" lang="en" title="查看：Wen Counter · open point of sale on Solana Pay">English</a> · <a href="../../../it-wen/lab/counter/" hreflang="it" lang="it" title="查看：Wen Counter · cassa aperta su Solana Pay">Italiano</a> · <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../../ko-wen/lab/counter/" hreflang="ko" lang="ko" title="查看：Wen Counter · Solana Pay 위의 오픈 계산대">한국어</a></p><p class="note tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../../lab/counter/index.html" hreflang="en" lang="en" title="查看：Wen Counter · open point of sale on Solana Pay">英文页面</a>为准；欢迎指正。</p>
 </section>
 </main>
 <script src="qrcode.js"></script>

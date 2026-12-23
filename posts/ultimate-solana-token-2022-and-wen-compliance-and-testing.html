@@ -16,18 +16,19 @@
 <link rel="canonical" href="https://wen-watt.github.io/posts/ultimate-solana-token-2022-and-wen-compliance-and-testing.html">
 <meta name="description" content="Transfer Hooks, Permanent Delegate, Default Account State and Memo Transfers explained, plus how the WEN airdrop brought WNS to a mass audience.">
 <!-- seo:start -->
-<meta name="keywords" content="Solana Token-2022, Token Extensions, compliance, Transfer Hooks, WEN airdrop, WNS, SPL vs Token-2022">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, Token-2022, SPL Token, WNS standard, NFT standard, crypto coins, Solana Token-2022, Token Extensions, compliance, Transfer Hooks, WEN airdrop">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Solana Token-2022 and WEN: Compliance and Testing Guide">
 <meta property="og:description" content="Transfer Hooks, Permanent Delegate, Default Account State and Memo Transfers explained, plus how the WEN airdrop brought WNS to a mass audience.">
+<meta property="article:section" content="Tokens, coins and Token-2022">
 <meta property="og:url" content="https://wen-watt.github.io/posts/ultimate-solana-token-2022-and-wen-compliance-and-testing.html">
 <meta property="og:image" content="https://wen-watt.github.io/wen-media/wen-crypto-main.jpeg">
 <meta property="og:image:alt" content="Wen cat artwork from the community archive">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media/wen-crypto-main.jpeg">
 <meta property="article:published_time" content="2026-09-02">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Solana Token-2022 and WEN: the Complete Guide to Compliance and Testing", "description": "Transfer Hooks, Permanent Delegate, Default Account State and Memo Transfers explained, plus how the WEN airdrop brought WNS to a mass audience.", "image": [{"@type": "ImageObject", "url": "https://wen-watt.github.io/wen-media/wen-crypto-main.jpeg", "caption": "Wen cat artwork from the community archive"}], "mainEntityOfPage": "https://wen-watt.github.io/posts/ultimate-solana-token-2022-and-wen-compliance-and-testing.html", "inLanguage": "en", "keywords": "Solana Token-2022, Token Extensions, compliance, Transfer Hooks, WEN airdrop, WNS, SPL vs Token-2022", "author": {"@type": "Organization", "name": "Wen", "description": "The voice of the Wen Almanac community", "url": "https://wen-watt.github.io/privacy-policy-cookie-policy.html"}, "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "datePublished": "2026-09-02"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Solana Token-2022 and WEN: the Complete Guide to Compliance and Testing", "description": "Transfer Hooks, Permanent Delegate, Default Account State and Memo Transfers explained, plus how the WEN airdrop brought WNS to a mass audience.", "image": [{"@type": "ImageObject", "url": "https://wen-watt.github.io/wen-media/wen-crypto-main.jpeg", "caption": "Wen cat artwork from the community archive"}], "mainEntityOfPage": "https://wen-watt.github.io/posts/ultimate-solana-token-2022-and-wen-compliance-and-testing.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, Token-2022, SPL Token, WNS standard, NFT standard, crypto coins, Solana Token-2022, Token Extensions, compliance, Transfer Hooks, WEN airdrop", "author": {"@type": "Organization", "name": "Wen", "description": "The voice of the Wen Almanac community", "url": "https://wen-watt.github.io/privacy-policy-cookie-policy.html"}, "publisher": {"@type": "Organization", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "datePublished": "2026-09-02", "articleSection": "Tokens, coins and Token-2022"}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +69,7 @@
 <hr/>
 <h2>Solana Token-2022 Architecture and Built-In Compliance</h2>
 <p>Before Token-2022, enforcing regulatory rules (such as geographic limits or KYC checks) meant developers had to build custom smart contract wrappers around standard SPL tokens. That added security risks and a fragmented user experience.</p>
-<p>The <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-1" class="src-ref">Solana Token Extensions specification</a> builds enterprise-grade compliance tools straight into the protocol layer through modular <strong>Type-Length-Value (TLV) data extensions</strong>. The main compliance extensions are:</p>
+<p>The <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-1" class="src-ref" title="Check the source: Solana Token Extensions specification">Solana Token Extensions specification</a> builds enterprise-grade compliance tools straight into the protocol layer through modular <strong>Type-Length-Value (TLV) data extensions</strong>. The main compliance extensions are:</p>
 <ul>
 <li><strong>Transfer Hooks:</strong> the cornerstone of automated compliance. Each time a transfer starts, a second verification program runs natively. The transfer goes through only if that program confirms set parameters, which allows on-chain, real-time KYC/AML checks, geographic whitelists or sanctions screening.</li>
 <li><strong>Permanent Delegate:</strong> this extension gives the issuer a fixed authority to manage token supply in any wallet. Issuers can freeze, seize or burn tokens without the owner's private keys. Regulated financial entities need this to follow court orders or reverse fraudulent hacks.</li>
@@ -80,7 +81,7 @@
 <p><strong>WEN ($WEN)</strong> is a cat-themed community token created by the core team behind Jupiter DEX, Solana's leading aggregator. Launched in January 2024, WEN served as a production-scale stress test of Solana and Jupiter's LFG Launchpad ahead of the huge JUP token distribution. The poem behind it was minted as an NFT with WNS on Token-2022, while the fungible WEN token itself lives on the original SPL Token program (checked on-chain on November 11, 2026).</p>
 <p>WEN's real-world rollout proved the standard through concrete technical milestones:</p>
 <ol>
-<li><strong>The WNS specification:</strong> the Wen Foundation designed <strong>WNS (Wen New Standard)</strong>, an optimized, light NFT standard built entirely on the <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-2" class="src-ref">Token-2022 program on GitHub</a>.</li>
+<li><strong>The WNS specification:</strong> the Wen Foundation designed <strong>WNS (Wen New Standard)</strong>, an optimized, light NFT standard built entirely on the <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-2" class="src-ref" title="Check the source: Token-2022 program on GitHub">Token-2022 program on GitHub</a>.</li>
 <li><strong>Native NFT fractionalization:</strong> founder <em>Meow</em> wrote a digital poem, <em>"A Love Letter to Wen Bros"</em>. It was minted as a WNS NFT and split into <strong>1 trillion fungible $WEN tokens</strong> using native Token-2022 logic. Each $WEN token stands for ownership of a tiny share of that founding digital asset.</li>
 <li><strong>Enterprise proof of concept:</strong> by airdropping to more than <strong>1 million active Solana wallets</strong> at once, WEN stress-tested Solana and Jupiter's launchpad under peak network load. The fungible WEN token uses the original SPL Token program; Token-2022 entered the story through WNS, the standard of the poem NFT behind it. This real-world run showed institutional token issuers (such as Paxos for the USDP stablecoin and GMO Trust) that Token-2022's compliance structures stay stable and efficient even in extreme traffic congestion.</li>
 </ol>
@@ -97,13 +98,13 @@
 </tbody>
 </table>
 </div>
-<p>Read more: <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-3" class="src-ref">Phantom Learn — what the Wen coin token is</a></p>
-<p><a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-4" class="src-ref">Solana docs — Token Extensions</a></p>
+<p>Read more: <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-3" class="src-ref" title="Check the source: Phantom Learn — what the Wen coin token is">Phantom Learn — what the Wen coin token is</a></p>
+<p><a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-4" class="src-ref" title="Check the source: Solana docs — Token Extensions">Solana docs — Token Extensions</a></p>
 <p>This document is a historical research note built only from public sources: official regulatory releases (SEC, CFTC), issuer registration filings on sec.gov (SEC EDGAR), and business and industry media. It holds no insider, confidential or non-public information, is not legal, investment or tax advice, and is not an offer to buy any asset. All facts are given as of the compilation date (September 2, 2026) and may change. Direct source links are included for checking; where anything differs, the primary source prevails.</p>
 <p lang="ko"><strong>KO:</strong> 본 문서는 공개적으로 이용 가능한 출처만을 근거로 작성된 역사적 사실 기록 노트(research note)입니다 — 규제기관의 공식 발표(SEC, CFTC), 발행사의 sec.gov(SEC EDGAR) 등록 서류, 그리고 업계·경제 언론 보도가 그 출처입니다. 본 문서는 내부자 정보, 기밀 정보 또는 비공개 정보를 포함하지 않으며, 법률·투자·세무 자문에 해당하지 않고, 어떠한 자산의 매수 제안도 아닙니다. 모든 사실은 작성일(2026년 9월 2일) 기준이며 향후 변경될 수 있습니다. 검증을 위해 원문 출처 링크를 제공하며, 내용이 상충할 경우 1차 출처가 우선합니다.</p>
-<p>TechTimes — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-5" class="src-ref">Shinhan bets on the Korean won with a Solana tokenized fund</a> SEC EDGAR, Bitwise Solana Staking ETF — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-6" class="src-ref">BSOL filing, August 13, 2026</a> SEC EDGAR, Grayscale Sui Staking ETF — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-7" class="src-ref">GSUI prospectus 424B3</a></p>
-<p>DL News — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-8" class="src-ref">https://www.dlnews.com/articles/defi/jupiter-wen-airdrop-introduces-new-solana-nft-standard/</a></p>
-<p>Gate Learn — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-9" class="src-ref">https://www.gate.com/learn/articles/what-is-wen-all-you-need-to-know-about-wen/5046</a></p>
+<p>TechTimes — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-5" class="src-ref" title="Check the source: Shinhan bets on the Korean won with a Solana tokenized fund">Shinhan bets on the Korean won with a Solana tokenized fund</a> SEC EDGAR, Bitwise Solana Staking ETF — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-6" class="src-ref" title="Check the source: BSOL filing, August 13, 2026">BSOL filing, August 13, 2026</a> SEC EDGAR, Grayscale Sui Staking ETF — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-7" class="src-ref" title="Check the source: GSUI prospectus 424B3">GSUI prospectus 424B3</a></p>
+<p>DL News — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-8" class="src-ref" title="Check the source: https://www.dlnews.com/articles/defi/jupiter-wen-airdrop-introduces-new-solana-n…">https://www.dlnews.com/articles/defi/jupiter-wen-airdrop-introduces-new-solana-nft-standard/</a></p>
+<p>Gate Learn — <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-9" class="src-ref" title="Check the source: https://www.gate.com/learn/articles/what-is-wen-all-you-need-to-know-about-wen/5…">https://www.gate.com/learn/articles/what-is-wen-all-you-need-to-know-about-wen/5046</a></p>
 
 
 
@@ -151,7 +152,7 @@
     <!-- wen-roller:start -->
     <section class="wen-roller" aria-label="Wen Media" itemscope itemtype="https://schema.org/ImageGallery" style="margin:36px 0 24px;">
       <h2 itemprop="name" style="margin-bottom:6px;">Wen Media</h2>
-      <p style="color:var(--ink-dim);font-size:13.5px;margin:0 0 12px;">Wen cat, Wen meme and the golden Wen coin: a few picks from the community archive. <a href="../wen-media.html" itemprop="url">Open all of Wen Media</a>.</p>
+      <p style="color:var(--ink-dim);font-size:13.5px;margin:0 0 12px;">Wen cat, Wen meme and the golden Wen coin: a few picks from the community archive. <a href="../wen-media.html" itemprop="url" title="Look and reuse: Wen Media: Wen Cat, Meme and Gold Coin Image Archive">Open all of Wen Media</a>.</p>
       <div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;">
         <figure itemprop="image" itemscope itemtype="https://schema.org/ImageObject" style="flex:0 0 150px;margin:0;scroll-snap-align:start;">
           <a href="../wen-media/new-crypto-standarts-wen-1.jpeg" title="Wen crew long term" style="display:block;aspect-ratio:1/1;overflow:hidden;border-radius:var(--radius);border:1px solid var(--panel-line);background:var(--panel);"><img src="../wen-media/new-crypto-standarts-wen-1.jpeg" alt="Wen crew long term" loading="lazy" width="150" height="150" style="width:100%;height:100%;object-fit:cover;display:block;"></a>
@@ -197,7 +198,7 @@
     </section>
     <!-- wen-roller:end -->
 
-<p><em>This page is the current, maintained version of this piece. It was originally published on wen-crypto.com and is reproduced here in full as part of migrating the $WEN almanac to this static archive.</em> Original page: <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-11" class="src-ref">wen-crypto.com</a>.</p>
+<p><em>This page is the current, maintained version of this piece. It was originally published on wen-crypto.com and is reproduced here in full as part of migrating the $WEN almanac to this static archive.</em> Original page: <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing-11" class="src-ref" title="Check the source: Original post on wen-crypto.com">wen-crypto.com</a>.</p>
 
     
     
@@ -207,13 +208,14 @@
     <!-- retro:n2 -->
     <aside class="wen-note" aria-label="Did you know?">
       <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
-      <p><span class="wen-note-kicker">Did you know? · Wen</span>There is exactly one WEN: mint WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk. Names and tickers can be copied; the address cannot. <a href="../lab/trust.html">The trust chain &rarr;</a></p>
+      <p><span class="wen-note-kicker">Did you know? · Wen</span>There is exactly one WEN: mint WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk. Names and tickers can be copied; the address cannot. <a href="../lab/trust.html" title="Check it yourself: Trust Chain: How Wen Open Lab Checks Every Claim About Wen">The trust chain &rarr;</a></p>
     </aside>
 <!-- /retro:n2 -->
     <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="Sources">
       <p class="src-callout-title">Confirmation of events · Sources</p>
-      <p>Every external source behind this post — for your own open study and checking — is collected on one page. <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing">Open the sources for this post &rarr;</a></p>
+      <p>Every external source behind this post — for your own open study and checking — is collected on one page. <a href="../sources.html#ultimate-solana-token-2022-and-wen-compliance-and-testing" title="Check the source: Solana Token Extensions specification">Open the sources for this post &rarr;</a></p>
     </aside><!-- /src:callout -->
+    <!-- theme:start --><section class="lab-box theme-next" aria-label="More on this theme"><h2 style="margin-top:0;font-size:1.1rem">More on this theme: <a href="../topics.html#token" title="Read the token: Tokens, coins and Token-2022 · WEN by Topic">Tokens, coins and Token-2022</a></h2><p style="margin:0 0 6px">What a coin on Solana is made of: the mint, the supply, the extensions and the Wen New Standard.</p><ul style="margin:0"><li><a href="solanas-wns-roadmap-how-a-meme-cat-poem.html" title="Read the token: Solana WNS Roadmap: the Wen Cat Poem and Real-World Assets">Solana WNS Roadmap: the Wen Cat Poem and Real-World Assets</a></li><li><a href="wen-program-library-review.html" title="Read the token: Wen Program Library Review: Open Code of the Space Cat">Wen Program Library Review: Open Code of the Space Cat</a></li><li><a href="verified-chain-wen-spl-token-wns-token-2022.html" title="Read the token: The Verified Chain: WEN Read On-Chain, from a Poem to a Token">The Verified Chain: WEN Read On-Chain, from a Poem to a Token</a></li><li><a href="circulation-of-coin-747-b-all-of-wen-today-april-2025.html" title="Read the token: WEN Supply Explained: Total, Burned, and How to Check">WEN Supply Explained: Total, Burned, and How to Check</a></li></ul></section><!-- theme:end -->
     </article>
 
   <div id="footer-slot"></div>
@@ -222,6 +224,6 @@
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261223a" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261223b" data-prefix="../"></script>
 </body>
 </html>

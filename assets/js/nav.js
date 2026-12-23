@@ -110,6 +110,7 @@
     + '      <li class="has-sub' + (inLab ? ' open' : '') + '"><a href="' + labBase + 'index.html"><strong>&#9733; Wen Open Lab</strong></a><button type="button" class="sub-toggle" aria-controls="lab-sub" aria-expanded="' + (inLab ? 'true' : 'false') + '" aria-label="Show Wen Open Lab stages"></button>' + labSub + '</li>'
     + '      <li class="has-sub' + (onQws ? ' open' : '') + '"><a href="' + qwsBase + '"><strong>&#9883; Q · Quantum Wen Save</strong></a><button type="button" class="sub-toggle" aria-controls="qws-sub" aria-expanded="' + (onQws ? 'true' : 'false') + '" aria-label="Show Quantum Wen Save sections"></button>' + qwsSub + '</li>'
     + '      <li><a href="' + p + 'qws/key/#message"><strong>&#9993; A message about WEN</strong></a></li>'
+    + '      <li><a href="' + p + 'topics.html"><strong>&#128218; WEN by topic: crypto, economy, quantum</strong></a></li>'
     + '      <li><a href="' + p + 'lab/graphs.html"><strong>&#128200; Graphs you can put on your page</strong></a></li>'
     + '      <li><a href="' + p + 'quiz.html"><strong>&#10067; What do you know about Wen?</strong></a></li>'
     + '      <li><a href="' + p + 'compare-wen.html"><strong>&#9878; Compare WEN with any token</strong></a></li>'
@@ -145,6 +146,7 @@
     + '    <a href="' + p + 'index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none">Posts</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/key/#message">The message</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/protocol/">Rights: the QWS protocol</a><span class="sep">○</span>'
+    + '    <a href="' + p + 'topics.html">Topics</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/graphs.html">Graphs to copy</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/live/qws-proof-live.html">Proof, live</a><span class="sep">○</span>'
     + '    <a href="' + p + 'sources.html">Sources &amp; verification</a><span class="sep">○</span>'
@@ -165,6 +167,11 @@
     var f = document.getElementById('footer-slot');
     if (s) s.outerHTML = sidebarHTML;
     if (f) f.outerHTML = footerHTML;
+    // every link of the menu says where it leads
+    document.querySelectorAll('.sidebar a:not([title]), .site-footer a:not([title])').forEach(function (a) {
+      var s = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      if (s) a.title = (/^https?:/.test(a.getAttribute('href')) && a.host !== location.host ? 'Go to the source: ' : 'Open in the Wen Almanac: ') + s;
+    });
     try { enhance(); } catch (e) { /* menu still works as plain links */ }
   }
 

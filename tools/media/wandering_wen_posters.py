@@ -1,3 +1,4 @@
+# After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import json
 U='/mnt/user-data/uploads/'

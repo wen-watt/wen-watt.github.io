@@ -13,14 +13,14 @@
 <link rel="manifest" href="../../site.webmanifest">
 <meta name="theme-color" content="#0b0e18">
 <!-- icons:end -->
-<title>第 5 阶段：银行卡与链上支付的成本和速度模拟器</title>
+<title>第 5 阶段：银行卡与链上支付模拟器 · Wen</title>
 <link rel="canonical" href="https://wen-watt.github.io/cn-wen/lab/payment-simulator.html"><link rel="alternate" hreflang="en" href="https://wen-watt.github.io/lab/payment-simulator.html"><link rel="alternate" hreflang="it" href="https://wen-watt.github.io/it-wen/lab/payment-simulator.html"><link rel="alternate" hreflang="zh-CN" href="https://wen-watt.github.io/cn-wen/lab/payment-simulator.html"><link rel="alternate" hreflang="ko" href="https://wen-watt.github.io/ko-wen/lab/payment-simulator.html"><link rel="alternate" hreflang="x-default" href="https://wen-watt.github.io/lab/payment-simulator.html">
 <meta name="description" content="Wen Open Lab 模型 5：用你自己的数字比较银行卡收单和 Solana Pay 的月成本与结算速度。公开公式，不做跟踪。">
 <!-- seo:start -->
-<meta name="keywords" content="payment cost calculator, card fees vs crypto, Solana Pay, settlement speed, simulator">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source, payment cost calculator, card fees vs crypto, settlement speed, simulator">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="website">
-<meta property="og:title" content="第 5 阶段：银行卡与链上支付的成本和速度模拟器">
+<meta property="og:title" content="第 5 阶段：银行卡与链上支付模拟器 · Wen">
 <meta property="og:description" content="Wen Open Lab 模型 5：用你自己的数字比较银行卡收单和 Solana Pay 的月成本与结算速度。公开公式，不做跟踪。">
 <meta property="og:url" content="https://wen-watt.github.io/cn-wen/lab/payment-simulator.html">
 <meta property="og:image" content="https://wen-watt.github.io/wen-media/wen-market-run.jpeg">
@@ -54,8 +54,8 @@
 <main class="wrap">
 <article>
 <p class="meta">Wen Open Lab · 开放集成</p>
-<h1>第 5 阶段：支付模拟器<span class="lab-badge">可交互</span></h1><p class="lang-switch" aria-label="语言" style="font-size:.92rem;margin:.1rem 0 1.1rem;opacity:.9"><span aria-hidden="true">🌐 </span><a href="../../lab/payment-simulator.html" hreflang="en" lang="en">English</a> · <a href="../../it-wen/lab/payment-simulator.html" hreflang="it" lang="it">Italiano</a> · <a href="payment-simulator.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../ko-wen/lab/payment-simulator.html" hreflang="ko" lang="ko">한국어</a></p><p class="meta tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../lab/payment-simulator.html" hreflang="en" lang="en">英文页面</a>为准；欢迎指正。</p>
-<ul class="lab-strip" aria-label="Wen Open Lab 各阶段"><li><a href="index.html">0 · 路线图</a></li><li><a href="receipt-warranty-wns.html">1 · 收据与保修</a></li><li><a href="creator-royalties-wns.html">2 · 创作者版税</a></li><li><a href="b2b-invoices-token-2022.html">3 · B2B 发票</a></li><li><a href="payments-acquiring-bridge.html">4 · 支付桥</a></li><li><a aria-current="page" href="payment-simulator.html">5 · 模拟器</a></li><li><a href="devnet.html">6 · Devnet：亲自复现</a></li><li><a href="counter.html">7 · 收银台</a></li><li><a href="counter-safety.html">7.1 · 安全</a></li><li><a href="trust.html">✓ · 信任链</a></li><li><a href="benefits.html">★ · 益处与用途</a></li><li><a href="walkthroughs.html">✎ · 十篇导读</a></li><li><a href="videos.html">▶ · 视频</a></li><li><a href="findings.html">? · 读者发现</a></li><li><a href="qws.html">Q · Quantum Wen Save</a></li><li><a href="shop-integration.html">8 · 商店：插件与技能</a></li></ul>
+<h1>第 5 阶段：支付模拟器<span class="lab-badge">可交互</span></h1><p class="lang-switch" aria-label="语言" style="font-size:.92rem;margin:.1rem 0 1.1rem;opacity:.9"><span aria-hidden="true">🌐 </span><a href="../../lab/payment-simulator.html" hreflang="en" lang="en" title="查看：Stage 5: Card or On-Chain Payment Simulator">English</a> · <a href="../../it-wen/lab/payment-simulator.html" hreflang="it" lang="it" title="查看：Fase 5: simulatore, carta o on-chain">Italiano</a> · <a href="payment-simulator.html" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a> · <a href="../../ko-wen/lab/payment-simulator.html" hreflang="ko" lang="ko" title="查看：5단계: 카드 대 온체인 결제 시뮬레이터">한국어</a></p><p class="meta tr-note">由 Wen 与 AI 一起从英文译出。以<a href="../../lab/payment-simulator.html" hreflang="en" lang="en" title="查看：Stage 5: Card or On-Chain Payment Simulator">英文页面</a>为准；欢迎指正。</p>
+<ul class="lab-strip" aria-label="Wen Open Lab 各阶段"><li><a href="index.html" title="查看：Wen Open Lab：基于 WNS 和 Solana 的开放集成路线图">0 · 路线图</a></li><li><a href="receipt-warranty-wns.html" title="查看：第 1 阶段：WNS 布局的 NFT 收据与保修卡">1 · 收据与保修</a></li><li><a href="creator-royalties-wns.html" title="查看：第 2 阶段：WNS 转账钩子与创作者版税">2 · 创作者版税</a></li><li><a href="b2b-invoices-token-2022.html" title="查看：第 3 阶段：Solana Token-2022 B2B 发票">3 · B2B 发票</a></li><li><a href="payments-acquiring-bridge.html" title="查看：第 4 阶段：面向电商的 Solana Pay 桥">4 · 支付桥</a></li><li><a aria-current="page" href="payment-simulator.html">5 · 模拟器</a></li><li><a href="devnet.html" title="查看：第 6 阶段：在 Solana devnet 上运行 Wen 模型">6 · Devnet：亲自复现</a></li><li><a href="counter.html" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台">7 · 收银台</a></li><li><a href="counter-safety.html" title="查看：第 7.1 阶段：Wen Counter 的安全性，设计上仅收款">7.1 · 安全</a></li><li><a href="trust.html" title="查看：信任链：Wen Open Lab 如何核验关于 Wen 的每个论断">✓ · 信任链</a></li><li><a href="benefits.html" title="查看：Wen Open Lab 的益处：谁受益，模型适用于哪里">★ · 益处与用途</a></li><li><a href="walkthroughs.html" title="查看：Wen Open Lab 导读：十个 Token-2022 模型详解">✎ · 十篇导读</a></li><li><a href="videos.html" title="查看：Wen Open Lab 视频：Token-2022 与 Wen 的简短讲解">▶ · 视频</a></li><li><a href="findings.html" title="查看：Wen Open Lab 读者发现：问题、证明与修正">? · 读者发现</a></li><li><a href="qws.html" title="查看：Quantum Wen Save（QWS）：事实、不变与构建">Q · Quantum Wen Save</a></li><li><a href="shop-integration.html" title="查看：第 8 阶段：面向商店的 Wen Counter 与 AI 技能">8 · 商店：插件与技能</a></li></ul>
 <figure><img src="../../wen-media/wen-market-run.jpeg" alt="Wen 市场竞速" width="1200" height="675"><figcaption>可以测量的速度</figcaption></figure>
 <p class="intro">模型在遇到真实数字时才变得有用。输入你店铺的交易量、银行卡条款和链上成本，模拟器会比较每月成本和等待结算的资金。每个公式都会展示，什么都不会被发送出去：计算在你的浏览器里进行。</p>
 <h2>你的数字</h2>
@@ -127,7 +127,7 @@
 <li>拒付对买家的保护价值，这对顾客来说是真实存在的。</li>
 <li>非稳定代币在付款与兑换之间的价格波动。</li>
 </ul>
-<p>重点不在于某条轨道总能获胜，而在于用你能核对的数字取代主观看法，然后用<a href="payments-acquiring-bridge.html">第 4 阶段</a>在 devnet 上测试胜出者。</p>
+<p>重点不在于某条轨道总能获胜，而在于用你能核对的数字取代主观看法，然后用<a href="payments-acquiring-bridge.html" title="查看：第 4 阶段：面向电商的 Solana Pay 桥">第 4 阶段</a>在 devnet 上测试胜出者。</p>
 <h2>图说 Wen</h2>
 <div class="lab-grid"><figure><a href="../../image-story/night-racing-crypto-cat-wen-solana-memecoin-1.html" title="夜间赛车的 Wen 猫"><img src="../../wen-media/night-racing-crypto-cat-wen-solana-memecoin-1.jpeg" alt="夜间赛车的 Wen 猫" loading="lazy" width="300" height="300"></a><figcaption>以秒计，而非以天计</figcaption></figure><figure><a href="../../image-story/night-racing-crypto-cat-wen-solana-memecoin-2.html" title="全速前进的 Wen 赛车手"><img src="../../wen-media/night-racing-crypto-cat-wen-solana-memecoin-2.jpeg" alt="全速前进的 Wen 赛车手" loading="lazy" width="300" height="300"></a><figcaption>实时结算</figcaption></figure><figure><a href="../../image-story/night-racing-crypto-cat-wen-solana-memecoin-3.html" title="冲过终点线的 Wen 猫"><img src="../../wen-media/night-racing-crypto-cat-wen-solana-memecoin-3.jpeg" alt="冲过终点线的 Wen 猫" loading="lazy" width="300" height="300"></a><figcaption>先建模，再决定</figcaption></figure><figure><a href="../../image-story/testing-jup-wen-solana.html" title="测试 Jupiter 和 Wen"><img src="../../wen-media/testing-jup-wen-solana.jpeg" alt="测试 Jupiter 和 Wen" loading="lazy" width="300" height="300"></a><figcaption>先测试，再信任</figcaption></figure><figure><a href="../../image-story/crypto-game-solana-memecoin-wen.html" title="Wen 数字游戏"><img src="../../wen-media/crypto-game-solana-memecoin-wen.jpeg" alt="Wen 数字游戏" loading="lazy" width="300" height="300"></a><figcaption>玩转数字</figcaption></figure></div>
 <div class="lab-box">
@@ -138,7 +138,7 @@
 <h3>Wen 的主线：一个合约，处处可见</h3>
 <p style="margin:0 0 8px;">实验室的每个模型都免费且开放，并带着同一个签名：$WEN 代币合约。复制它，在你自己的文档中重复它，使用前务必在浏览器上核验。</p>
 <p style="margin:0 0 8px;"><code style="word-break:break-all;">WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</code></p>
-<p style="margin:0;font-size:13.5px;color:var(--ink-dim);">核验：<a class="src-ref" href="../../sources.html#off-5">Solana Explorer</a> · <a class="src-ref" href="../../sources.html#off-6">如何找到合约 ID</a></p>
+<p style="margin:0;font-size:13.5px;color:var(--ink-dim);">核验：<a class="src-ref" href="../../sources.html#off-5" title="查看：Solana Explorer: the WEN mint">Solana Explorer</a> · <a class="src-ref" href="../../sources.html#off-6" title="查看：How to find the contract ID">如何找到合约 ID</a></p>
 </div>
 <div class="lab-box" id="open-use-policy">
 <h3>开放使用政策</h3>
@@ -149,13 +149,13 @@
 <li><strong>未经审计，不构成建议。</strong>这些是教学示例，不构成金融、法律或税务建议，也不是持牌的支付或银行产品。在大多数国家，支付、稳定币和收单都是受监管的活动。</li>
 <li><strong>安全。</strong>切勿把私钥粘贴到任何网站。不要安装 npm 包 <code>@wen-community/wen-new-standard</code>：npm 已因恶意将其移除。请从官方来源构建。</li>
 </ul>
-<p style="margin:0;font-size:13.5px;color:var(--ink-dim);">由 Wen 为社区讲述。更多内容见我们的<a href="../../privacy-policy-cookie-policy.html">编辑与数据政策</a>。</p>
+<p style="margin:0;font-size:13.5px;color:var(--ink-dim);">由 Wen 为社区讲述。更多内容见我们的<a href="../../privacy-policy-cookie-policy.html" title="查看：Who Speaks Here: Wen Almanac Editorial and Cookie Policy">编辑与数据政策</a>。</p>
 </div>
-<p style="font-size:13.5px;color:var(--ink-dim);">Wen Open Lab · <a href="index.html">路线图</a> · <a href="../../lab/code/README.md">全部代码</a> · <a class="src-ref" href="../../sources.html#lab-payment-simulator-1">GitHub 上的 Wen Program Library</a></p>
-<aside class="lab-box" id="wen-counter-callout" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="counter.html" style="flex:0 0 200px;max-width:100%"><img src="../../wen-media/wen-counter-card-3-today-you-kept.png" alt="卡片：今天你留下了，按已确认销售测量" width="1200" height="676" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></a><div style="flex:1 1 240px;min-width:0"><p style="margin:0 0 4px;font-weight:700;color:var(--teal)">新上线 · 第 7 阶段 · Wen Counter</p><p style="margin:0 0 6px">在浏览器中运行于 Solana Pay 的免费开放收银台：仅收款、每笔 0 费用、钱包由店主 PIN 锁定、57 项公开检查。</p><p style="margin:0"><a href="counter.html">查看方案</a> · <a href="counter/">打开收银台</a> · <a href="../../posts/wen-counter-free-open-till-for-every-shop.html">阅读新闻</a></p></div></aside>
+<p style="font-size:13.5px;color:var(--ink-dim);">Wen Open Lab · <a href="index.html" title="查看：Wen Open Lab：基于 WNS 和 Solana 的开放集成路线图">路线图</a> · <a href="../../lab/code/README.md" title="Open the file: README.md">全部代码</a> · <a class="src-ref" href="../../sources.html#lab-payment-simulator-1" title="查看：Wen Program Library on GitHub">GitHub 上的 Wen Program Library</a></p>
+<aside class="lab-box" id="wen-counter-callout" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a href="counter.html" style="flex:0 0 200px;max-width:100%" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台"><img src="../../wen-media/wen-counter-card-3-today-you-kept.png" alt="卡片：今天你留下了，按已确认销售测量" width="1200" height="676" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block"></a><div style="flex:1 1 240px;min-width:0"><p style="margin:0 0 4px;font-weight:700;color:var(--teal)">新上线 · 第 7 阶段 · Wen Counter</p><p style="margin:0 0 6px">在浏览器中运行于 Solana Pay 的免费开放收银台：仅收款、每笔 0 费用、钱包由店主 PIN 锁定、57 项公开检查。</p><p style="margin:0"><a href="counter.html" title="查看：第 7 阶段：Wen Counter，浏览器里的开放收银台">查看方案</a> · <a href="counter/" title="查看：Wen Counter · 基于 Solana Pay 的开放收银台">打开收银台</a> · <a href="../../posts/wen-counter-free-open-till-for-every-shop.html" title="查看：Wen Counter: A Free, Open Till for Every Shop">阅读新闻</a></p></div></aside>
 <!-- src:callout --><aside class="src-callout" id="sources-callout" aria-label="来源">
 <p class="src-callout-title">事件确认 · 来源</p>
-<p>本页背后的所有外部来源都汇集在一个页面上，供你自行公开研究和核验。<a href="../../sources.html#lab-payment-simulator">打开本页来源 →</a></p>
+<p>本页背后的所有外部来源都汇集在一个页面上，供你自行公开研究和核验。<a href="../../sources.html#lab-payment-simulator" title="查看：Wen Program Library on GitHub">打开本页来源 →</a></p>
 </aside><!-- /src:callout -->
 <!--wimg--><figure style="max-width:420px;margin:28px auto"><img src="../../wen-media/wen-lab-saga-08-snow-ride.jpeg" alt="Wen 骑着一只毛茸茸的大生物穿越雪山，头顶有飞船飞过" width="800" height="1202" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px"><figcaption>在冷冰冰的数字中保持稳定：五个公式比较银行卡费用与链上费用，并诚实列出局限。</figcaption></figure><!--/wimg-->
 </article>
@@ -163,6 +163,6 @@
 </main>
 </div>
 <script src="../../assets/js/main.js?v=20261027"></script>
-<script src="../../assets/js/nav.js?v=20261223a" data-prefix="../../" data-lab=""></script>
+<script src="../../assets/js/nav.js?v=20261223b" data-prefix="../../" data-lab=""></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add image-story pages in the same model as the first 250:
+"""After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
+Add image-story pages in the same model as the first 250:
 question title, the photo with a described caption, a "Did you know?" block
 with one checked fact and a "read more" link, the quiz button, prev/next ring.
 
@@ -70,8 +71,8 @@ def page(st, alt, prev, nxt):
                f'<section class="dyk" aria-label="Did you know?">\n      <p class="dyk-kicker">Did you know? · {E(st["kicker"])}</p>\n'
                f'      <p><strong>{E(st["bold"])}</strong> {E(st["f"])}</p>\n'
                f'      <p style="margin:0;"><a href="../{E(st["l"])}">Read more in the almanac &rarr;</a></p>\n    </section>', t, count=1, flags=re.S)
-    t = re.sub(r'<a href="[^"]*" rel="prev">', f'<a href="{prev}" rel="prev">', t, count=1)
-    t = re.sub(r'<a href="[^"]*" rel="next">', f'<a href="{nxt}" rel="next">', t, count=1)
+    t = re.sub(r'<a href="[^"]*" rel="prev"[^>]*>.*?</a>', f'<a href="{prev}" rel="prev">&larr; Previous photo</a>', t, count=1)
+    t = re.sub(r'<a href="[^"]*" rel="next"[^>]*>.*?</a>', f'<a href="{nxt}" rel="next">Next photo &rarr;</a>', t, count=1)
     return t
 
 
@@ -91,7 +92,7 @@ def main(batch):
     # relink the old ends of the ring
     for p, rel, target in [(last, 'next', names[0]), (first, 'prev', names[-1])]:
         s = open('image-story/' + p).read()
-        s = re.sub(r'<a href="[^"]*" rel="' + rel + '">', f'<a href="{target}" rel="{rel}">', s, count=1)
+        s = re.sub(r'<a href="[^"]*" rel="' + rel + '"', f'<a href="{target}" rel="{rel}"', s, count=1)
         open('image-story/' + p, 'w').write(s)
     # index: cards, hasPart, counts
     total = len(order) + len(new)
@@ -102,7 +103,7 @@ def main(batch):
         ww, hh = (300, round(300 * h / w)) if w >= h else (round(300 * w / h), 300)
         cards += (f'\n      <a class="story" href="{names[i]}"><img src="../wen-media/{E(st["file"])}" alt="{E(byfile[st["file"]]["alt"])}" '
                   f'loading="lazy" width="{ww}" height="{hh}"><span>{E(st["q"])}</span></a>')
-    last_card = re.search(r'<a class="story" href="' + re.escape(last) + r'">.*?</a>', idx, re.S)
+    last_card = re.search(r'<a class="story" href="' + re.escape(last) + r'"[^>]*>.*?</a>', idx, re.S)
     idx = idx[:last_card.end()] + cards + idx[last_card.end():]
     parts = ''.join(', ' + json.dumps({"@type": "WebPage", "name": st["q"], "url": f"{BASE}image-story/{names[i]}"}, ensure_ascii=False)
                     for i, st in enumerate(new))

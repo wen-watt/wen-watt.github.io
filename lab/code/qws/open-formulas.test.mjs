@@ -171,7 +171,7 @@ test('batch history: post, historical FAQ in QWS and the NN post, sources and NN
     if (m[2] && m[1].endsWith('sources.html')) assert.ok(sources.includes(`id="${m[2].slice(1)}"`), m[2]);
   }
   for (const s of ['Start from Shor', 'The proof of the batch, repeated', 'T2 replaced TARGET2', 'Checked before it was claimed']) assert.ok(post.includes(s), s);
-  assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<[^>]*>/g, ' ')));
+  assert.ok(!/\$|usd|dollar|lamport/i.test(post.slice(post.indexOf('<article>')).replace(/<!-- theme:start -->[\s\S]*?<!-- theme:end -->/, '').replace(/<[^>]*>/g, ' ')));
   assert.equal((page.match(/class="nn-link"/g) || []).length, 4);
 });
 

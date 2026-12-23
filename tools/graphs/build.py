@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the graphs that anyone may put on a page of their own: embed/*.html and the page lab/graphs.html with the code to copy.
+"""After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
+Builds the graphs that anyone may put on a page of their own: embed/*.html and the page lab/graphs.html with the code to copy.
 The drawing code of the older graphs is taken from the pages where they live, so there is one source for each. Run: python3 tools/graphs/build.py"""
 import html, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); S = 'https://wen-watt.github.io/'; GIT = 'https://github.com/wen-watt/qws'

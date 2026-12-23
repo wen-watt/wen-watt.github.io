@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wen Media builder.
+"""After this, run tools/meta/build_meta.py: it holds the titles, descriptions and links of every page.
+Wen Media builder.
 Source of truth: tools/media/media.json (file, alt, note, link, series).
 Writes the static grid, the ImageGallery JSON-LD and the notes section into
 wen-media.html, refreshes alt text on image-story pages and the image entries

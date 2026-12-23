@@ -205,7 +205,7 @@ test('translations carry both Tab 0 diagrams in the English order, and Tab 4.12 
     assert.deepEqual(order(html, 'utility-flow'), ['wen-facts', 'qws-001', 'qws-002', 'e2', 'holder', 'economy'], `${lang}: flow`);
     assert.deepEqual(order(html, 'road-map'), ['nist', 'solana', 'qws', 'target-2027'], `${lang}: road map`);
     for (const id of ['pbqp2', 'pbqp2-graph', 'pbqp2-terms', 'pbqp2-dynamics-note', 'pbqp2-uniqueness', 'pbqp2-formulas', 'pbqp2-batch']) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
-    assert.ok(html.includes('<li><a href="#pbqp2">'), `${lang}: Tab 4.12 is in the section menu`);
+    assert.ok(/<li><a href="#pbqp2"[^>]*>/.test(html), `${lang}: Tab 4.12 is in the section menu`);
     for (const [, id] of html.matchAll(/<a href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: link #${id} has no target`);
     assert.ok(!html.includes('class="qf"'), `${lang}: the old grid is gone`);
   }

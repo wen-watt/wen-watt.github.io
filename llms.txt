@@ -106,6 +106,7 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 - Birth, read from the chain: mint created January 23, 2024, 05:29:40 UTC, with no freeze key; at 05:51:25 UTC one transaction made the whole supply and gave up the mint key for good, three days before the public launch: https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html#birth
 - Protocol of QWS, version 1.0 (open to everyone, commercial use too; name the decisions and the ground, WEN; dates proved between two clocks): https://wen-watt.github.io/qws/protocol/ · full text https://github.com/wen-watt/qws/blob/main/PROTOCOL.md
 - Graphs to copy with one snippet (Shor, elliptic curve, SHA-256 digest, batch cost, Falcon-512 and ML-DSA-44, timestamps), CC BY 4.0: https://wen-watt.github.io/lab/graphs.html
+- WEN by topic, every post and page in 14 themes (crypto coins and Token-2022, economy and SWIFT, quantum and post-quantum signatures, Jupiter, safety, history, the cat): https://wen-watt.github.io/topics.html
 - Absoluteness: a used proof stays used, in every later slot · REPLAY 1 · Lean no_replay, never_evict
 - A constant of time: one slot of about 400 ms is shared by the batch · 400 / B: 18.18 ms at 22, 8.16 ms at 49
 - Immutability: nobody can change the rules, their authors included · Authority: none on all five devnet programs

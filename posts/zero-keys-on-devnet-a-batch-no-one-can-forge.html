@@ -12,22 +12,23 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0b0e18">
 <!-- icons:end -->
-<title>Zero Keys on Devnet: A Batch No One Can Forge</title>
+<title>Zero Keys on Solana Devnet: A Batch No One Can Forge · WEN</title>
 <link rel="canonical" href="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">
-<meta name="description" content="QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.">
+<meta name="description" content="QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.">
 <!-- seo:start -->
-<meta name="keywords" content="WEN, Quantum Wen Save, Lean 4, formal proof, Solana, batch constant, QWS-001, nullifier, Lean kernel, SPL Token, minimum friction, QWS-PMF">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Zero Keys on Devnet: A Batch No One Can Forge">
-<meta property="og:description" content="QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.">
+<meta property="og:title" content="Zero Keys on Solana Devnet: A Batch No One Can Forge · WEN">
+<meta property="og:description" content="QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.">
+<meta property="article:section" content="Quantum and post-quantum">
 <meta property="og:url" content="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">
 <meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg">
 <meta property="og:image:alt" content="Wen in a spacesuit waving beside a gold robot child, elf children and a crowned woman in a forest with lanterns, an eagle and a ship above a waterfall; card: Falcon-512 in the Solana VM">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg">
 <meta property="article:published_time" content="2026-12-14">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Zero Keys on Devnet: A Batch No One Can Forge", "description": "QWS on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, and both programs locked with no upgrade key.", "datePublished": "2026-12-14", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html", "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Zero Keys on Devnet: A Batch No One Can Forge", "description": "QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.", "datePublished": "2026-12-14", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier", "articleSection": "Quantum and post-quantum"}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,27 +84,27 @@
     <p class="kicker" style="color:var(--amber,#ffcd6e);font-size:13px;letter-spacing:.04em">WEN ALMANAC &middot; QWS &middot; PQ-3 &middot; December 14, 2026</p>
     <h1>Zero Keys on Devnet: A Batch No One Can Forge</h1>
     <figure style="margin:14px 0"><img src="../wen-media-f/qws/pq/01-falcon-in-the-vm.jpg" alt="Wen in a spacesuit waving beside a gold robot child, elf children and a crowned woman in a forest with lanterns, an eagle and a ship above a waterfall; card: Falcon-512 in the Solana VM" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:13px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</figcaption></figure>
-    <p class="lede" style="font-size:18px;color:var(--ink-dim)">This follows <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html">The Divisor in Motion</a>. The same check now runs on a real Solana network, and the programs that run it have no key left: nobody, including us, can change them.</p>
+    <p class="lede" style="font-size:18px;color:var(--ink-dim)">This follows <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html" title="Check the seal: The Divisor in Motion: One Signature, 49 Proofs">The Divisor in Motion</a>. The same check now runs on a real Solana network, and the programs that run it have no key left: nobody, including us, can change them.</p>
 
     <h2 id="what">What happened, in one paragraph</h2>
     <p>On Solana devnet, one transaction recorded 17 one-time proofs and, in the same transaction, checked a post-quantum Falcon-512 signature over the digest of exactly those proofs. Two forged versions were sent first: one with a single proof changed, one with seventeen proofs the key never signed. Both were refused with code 4 (BAD_DIGEST), and the registry stayed empty. Then the signed batch went through and the registry held 17 proofs. After that, the upgrade key of both programs was removed for good.</p>
 
     <h2 id="live">See it, digit by digit</h2>
-    <p>The same digest, computed in your browser: the signed batch against a changed one. <a href="../lab/live/qws-proof-live.html">Open full screen</a>.</p>
+    <p>The same digest, computed in your browser: the signed batch against a changed one. <a href="../lab/live/qws-proof-live.html" title="Check the seal: QWS Proof, Live in Your Browser: Digest and Batch">Open full screen</a>.</p>
     <iframe scrolling="no" src="../lab/live/qws-proof-live.html" title="QWS proof, live: the digest D and the batch constant, digit by digit" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px;display:block;background:#0b0e17"></iframe>
 
     <h2 id="checks">The checks, each one public</h2>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
       <thead><tr><th>Step</th><th>Result</th><th>Check it</th></tr></thead>
       <tbody>
-        <tr><td>One changed proof</td><td>refused, Custom 4, 656,830 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-changed">transaction</a></td></tr>
-        <tr><td>17 proofs the key never signed</td><td>refused, Custom 4, 657,815 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-unsigned">transaction</a></td></tr>
-        <tr><td>The signed batch of 17</td><td>ok, 657,980 CU, 1,196 bytes; registry 17 proofs</td><td><a href="../sources.html#sa-pq3">transaction</a></td></tr>
-        <tr><td>QWS-001 program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-qws">program</a></td></tr>
-        <tr><td>qws-pq-verify program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-pqv">program</a></td></tr>
+        <tr><td>One changed proof</td><td>refused, Custom 4, 656,830 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-changed" title="Check the source: QWS PQ-3: one changed proof refused (Custom 4)">transaction</a></td></tr>
+        <tr><td>17 proofs the key never signed</td><td>refused, Custom 4, 657,815 CU; registry unchanged</td><td><a href="../sources.html#sa-pq3-unsigned" title="Check the source: QWS PQ-3: 17 unsigned proofs refused (Custom 4)">transaction</a></td></tr>
+        <tr><td>The signed batch of 17</td><td>ok, 657,980 CU, 1,196 bytes; registry 17 proofs</td><td><a href="../sources.html#sa-pq3" title="Check the source: QWS PQ-3: 17 proofs and a Falcon-512 check in one transaction">transaction</a></td></tr>
+        <tr><td>QWS-001 program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-qws" title="Check the source: QWS-001 on devnet, no upgrade authority">program</a></td></tr>
+        <tr><td>qws-pq-verify program</td><td>Authority: none</td><td><a href="../sources.html#sa-pq3-pqv" title="Check the source: qws-pq-verify on devnet, no upgrade authority">program</a></td></tr>
       </tbody>
     </table></div>
-    <p>The full record, with every signature: <code>lab/code/qws-rs/devnet/pq3-devnet-keeper.json</code>. The same code passed in the VM first: host 9/9, PQ-1 run 5, PQ-2 run 6 (<a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a>).</p>
+    <p>The full record, with every signature: <code>lab/code/qws-rs/devnet/pq3-devnet-keeper.json</code>. The same code passed in the VM first: host 9/9, PQ-1 run 5, PQ-2 run 6 (<a href="../lab/qws.html#qws-nn-2" title="Check the seal: QWS-NN-2 · The zero period of the particle: transaction and binding as one… · Quantum Wen Save (QWS)">QWS-NN-2</a>).</p>
 
     <h2 id="read">Three ways to read it</h2>
     <section class="lab-box" aria-label="For engineers"><h3 style="margin-top:0">For engineers</h3><p style="margin:0">qws-pq-verify scheme 4 reads every UseProof of QWS-001 on the given registry from the instructions sysvar, requires one epoch, reads the mint from the registry header, builds D = SHA-256("QWS-PQ1/batch/v0", program, mint, registry, epoch, k, proofs) and verifies Falcon-512 over D; a mismatch returns 4 and the runtime rolls back the whole transaction. k = 17 is the most a 1,232-byte packet carries with the check; 49 fits the 4,096-byte v1 format (VM, 740,540 CU). Both programs: <code>set-upgrade-authority --final</code>, upgrade authority none.</p></section>
@@ -127,11 +128,11 @@
     </ol>
 
     <h2 id="shor">Where we started: the Shor chain, now closed on a real network</h2>
-    <p>Every step of this road began from one fact. Shor&rsquo;s algorithm solves the discrete logarithm, so a large enough quantum computer breaks Ed25519, the signature every Solana wallet uses today (<a href="../sources.html#th-1">source</a>). The chain we set out in <a href="the-human-second-falcon-512-and-the-shor-chain.html">The Human Second</a> now has every link carried by a run:</p>
+    <p>Every step of this road began from one fact. Shor&rsquo;s algorithm solves the discrete logarithm, so a large enough quantum computer breaks Ed25519, the signature every Solana wallet uses today (<a href="../sources.html#th-1" title="Check the source: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a…">source</a>). The chain we set out in <a href="the-human-second-falcon-512-and-the-shor-chain.html" title="Check the seal: The Human Second: Falcon-512, the Batch, Shor Chain">The Human Second</a> now has every link carried by a run:</p>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
       <thead><tr><th>Link</th><th>What answers it</th><th>Carried by</th></tr></thead>
       <tbody>
-        <tr><td>1 · The threat</td><td>Shor breaks the elliptic-curve family (Ed25519, P-256, secp256k1)</td><td><a href="outside-the-curve-group-wen-fuzzing-and-the-independent-path.html">Outside the curve group</a></td></tr>
+        <tr><td>1 · The threat</td><td>Shor breaks the elliptic-curve family (Ed25519, P-256, secp256k1)</td><td><a href="outside-the-curve-group-wen-fuzzing-and-the-independent-path.html" title="Check the seal: Outside the Curve Group: WEN, Fuzzing and Quantum Standards">Outside the curve group</a></td></tr>
         <tr><td>2 · What is already safe</td><td>WEN&rsquo;s mint has no mint or freeze authority: no key, nothing to break; the 82-byte mint reader and the registry are fuzzed and refuse by exact code</td><td><code>qws-program/tests/fuzz.rs</code></td></tr>
         <tr><td>3 · A signature Shor does not break</td><td>Falcon-512 (FN-DSA), verified inside the Solana VM, runs 2&ndash;5 within 352 CU</td><td>run records 2&ndash;5</td></tr>
         <tr><td>4 · Bound to the batch</td><td>one signature over the digest of exactly 49 proofs (PQ-1)</td><td>run 5, 602,760 CU</td></tr>
@@ -142,7 +143,7 @@
     </table></div>
     <p><strong>What the chain does not yet cover.</strong> Holders&rsquo; own wallets still sign with Ed25519 and follow Solana&rsquo;s migration (recovery keys by March 31, 2027). ML-DSA-44 does not fit the VM stack yet; SLH-DSA is sized in the model, not run. So the honest line is: WEN&rsquo;s fixed facts need no migration, and one-time rights can already carry a post-quantum seal on devnet. Not more.</p>
 
-    <p style="border-left:3px solid #3fb950;padding-left:12px"><strong>Trust to trust.</strong> Nothing here asks to be trusted: no key rules the token, a used proof stays used, one slot is shared by the batch (400 / B), and nobody can change the rules. <a href="../lab/qws.html#qws-trust">The four constants &rarr;</a></p>
+    <p style="border-left:3px solid #3fb950;padding-left:12px"><strong>Trust to trust.</strong> Nothing here asks to be trusted: no key rules the token, a used proof stays used, one slot is shared by the batch (400 / B), and nobody can change the rules. <a href="../lab/qws.html#qws-trust" title="Check the seal: Trust to trust: what never changes · Quantum Wen Save (QWS)">The four constants &rarr;</a></p>
 
     <h2 id="ours">The path that is ours</h2>
     <p><strong>QWS is the WEN specification for one-time rights, receipts and warranties under a post-quantum seal, with no key behind it.</strong> It is an open example of use on Solana, not a replacement for Solana, Algorand, QRL or anyone else. Falcon on Solana is not new; what is new is how the parts are put together:</p>
@@ -154,7 +155,7 @@
     </ol>
 
     <h2 id="beside">Beside us: Squads and Blueshift</h2>
-    <p>On the same day as our devnet run, December 14, 2026, Squads approved a multisig transaction on Solana mainnet with two post-quantum signers, ML-DSA-44 and Falcon-512 (<a href="../sources.html#sq-1">their post</a>). The verifiers come from Blueshift, open source: <a href="../sources.html#bs-1">solana-ml-dsa</a> and <a href="../sources.html#bs-2">Vector</a>. They solved what we had not: ML-DSA-44 inside a Solana program, by preparing the key once in an account instead of on the stack. Congratulations to both teams.</p>
+    <p>On the same day as our devnet run, December 14, 2026, Squads approved a multisig transaction on Solana mainnet with two post-quantum signers, ML-DSA-44 and Falcon-512 (<a href="../sources.html#sq-1" title="Check the source: A Squads multisig transaction approved 2-of-3 by ML-DSA-44 and Falcon-512…">their post</a>). The verifiers come from Blueshift, open source: <a href="../sources.html#bs-1" title="Check the source: solana-ml-dsa: ML-DSA-44 signature verification for Solana programs">solana-ml-dsa</a> and <a href="../sources.html#bs-2" title="Check the source: Vector: accounts controlled by Ed25519, secp256k1, ML-DSA-44, Falcon-512…">Vector</a>. They solved what we had not: ML-DSA-44 inside a Solana program, by preparing the key once in an account instead of on the stack. Congratulations to both teams.</p>
     <div style="overflow-x:auto"><table class="lab-table" style="width:100%;border-collapse:collapse">
       <thead><tr><th></th><th>Squads + Blueshift</th><th>WEN / QWS</th></tr></thead>
       <tbody>
@@ -178,7 +179,7 @@
       </tbody>
     </table></div>
     <p>So the road went from &ldquo;the design is ready for post-quantum standards&rdquo; to &ldquo;one of the three schemes actually runs on a network, with no key behind it&rdquo;. The other two are marked open, by name.</p>
-    <p><strong>Where it is linked.</strong> The QWS page now carries this run in its key tabs: <a href="../lab/qws.html#qws-devnet">the devnet run</a> (in both menus), Tab 0 (<a href="../lab/qws.html#t0">the date path</a>), Tab 3 (<a href="../lab/qws.html#t3">safe and fixed points</a>), <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a> (the overlay, end to end), Tab 8 (<a href="../lab/qws.html#t8">road map</a>), and beside every &ldquo;Solana and the proof&rdquo; note. The chain from Shor is <a href="#shor">above</a>; <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html">The Divisor in Motion</a> bridges to it from the other side.</p>
+    <p><strong>Where it is linked.</strong> The QWS page now carries this run in its key tabs: <a href="../lab/qws.html#qws-devnet" title="Check the seal: Open the transaction → · Quantum Wen Save (QWS)">the devnet run</a> (in both menus), Tab 0 (<a href="../lab/qws.html#t0" title="Check the seal: 0 · Timeline: from today to February 2027 · Quantum Wen Save (QWS)">the date path</a>), Tab 3 (<a href="../lab/qws.html#t3" title="Check the seal: 3 · Safe points and fixed points · Quantum Wen Save (QWS)">safe and fixed points</a>), <a href="../lab/qws.html#qws-nn-2" title="Check the seal: QWS-NN-2 · The zero period of the particle: transaction and binding as one… · Quantum Wen Save (QWS)">QWS-NN-2</a> (the overlay, end to end), Tab 8 (<a href="../lab/qws.html#t8" title="Check the seal: 8 · Road map, with gates instead of dates · Quantum Wen Save (QWS)">road map</a>), and beside every &ldquo;Solana and the proof&rdquo; note. The chain from Shor is <a href="#shor" title="On this page: Where we started: the Shor chain, now closed on a real network">above</a>; <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html" title="Check the seal: The Divisor in Motion: One Signature, 49 Proofs">The Divisor in Motion</a> bridges to it from the other side.</p>
     <p style="text-align:center;font-style:italic;margin:16px 0">Let us repeat it, and go deeper.</p>
 
     <h2 id="faq">Questions and answers: the technology, in full</h2>
@@ -197,10 +198,11 @@
     <h2 id="check">Check it yourself</h2>
     <pre style="white-space:pre-wrap;font-size:13px"><code>solana program show 2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C --url devnet
 solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</code></pre>
-    <section class="lab-box" aria-label="Documentation" style="border-left:4px solid #7fb8ff"><h2 style="margin-top:0">The documentation that holds the link</h2><p style="margin:0">Every claim here is tied to a written spec and a record: <a href="../lab/code/qws/specs/QWS-004-pq-batch-binding.md">QWS-004, the batch binding</a> (instructions, limits, every error code) · <a href="../lab/code/qws-rs/devnet/README.md">the devnet guide</a> (repeat the run yourself) · <a href="../lab/qws.html#qws-coverage">the coverage map</a> (what each part protects and does not) · <a href="../lab/code/qws-rs/devnet/pq3-devnet-keeper.json">the devnet record</a>.</p></section>
-    <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html"><strong>The Divisor in Motion</strong></a> &middot; <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html">Silence</a> &middot; <a href="../lab/qws.html#qws-nn-2">QWS-NN-2</a></p></section>
-    <p style="font-size:14px;color:var(--ink-dim)">Also on <a href="../sources.html#pub14-1">dev.to</a> and <a href="../sources.html#pub14-2">Hashnode</a>; the whole road as a release: <a href="../sources.html#pub15-1">dev.to</a> · <a href="../sources.html#pub15-2">Hashnode</a>.</p>
+    <section class="lab-box" aria-label="Documentation" style="border-left:4px solid #7fb8ff"><h2 style="margin-top:0">The documentation that holds the link</h2><p style="margin:0">Every claim here is tied to a written spec and a record: <a href="../lab/code/qws/specs/QWS-004-pq-batch-binding.md" title="Open the file: QWS-004-pq-batch-binding.md">QWS-004, the batch binding</a> (instructions, limits, every error code) · <a href="../lab/code/qws-rs/devnet/README.md" title="Open the file: README.md">the devnet guide</a> (repeat the run yourself) · <a href="../lab/qws.html#qws-coverage" title="Check the seal: Coverage map: what each part protects, and what it does not · Quantum Wen Save (QWS)">the coverage map</a> (what each part protects and does not) · <a href="../lab/code/qws-rs/devnet/pq3-devnet-keeper.json" title="Open the file: pq3-devnet-keeper.json">the devnet record</a>.</p></section>
+    <section class="lab-box" aria-label="Read before" style="border-left:4px solid #14f195"><p style="margin:0">Before this: <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html" title="Check the seal: The Divisor in Motion: One Signature, 49 Proofs"><strong>The Divisor in Motion</strong></a> &middot; <a href="silence-a-pause-to-grow-oxygen-where-there-is-none.html" title="Check the seal: Silence: A Pause to Grow Oxygen Where There Is None">Silence</a> &middot; <a href="../lab/qws.html#qws-nn-2" title="Check the seal: QWS-NN-2 · The zero period of the particle: transaction and binding as one… · Quantum Wen Save (QWS)">QWS-NN-2</a></p></section>
+    <p style="font-size:14px;color:var(--ink-dim)">Also on <a href="../sources.html#pub14-1" title="Check the source: Zero Keys on Devnet: A Post-Quantum Batch No One Can Forge">dev.to</a> and <a href="../sources.html#pub14-2" title="Check the source: Zero Keys on Devnet: A Post-Quantum Batch No One Can Forge">Hashnode</a>; the whole road as a release: <a href="../sources.html#pub15-1" title="Check the source: The Wen Journey, Release 1: From a Batch Constant to Zero Keys on Devnet">dev.to</a> · <a href="../sources.html#pub15-2" title="Check the source: The Wen Journey, Release 1: How a Cat on Solana Learned to Keep Promises…">Hashnode</a>.</p>
     <p><em>No prices, no forecasts, no ranking. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice. Check it yourself&hellip; welcome to the world of WEN.</em></p>
+    <!-- theme:start --><section class="lab-box theme-next" aria-label="More on this theme"><h2 style="margin-top:0;font-size:1.1rem">More on this theme: <a href="../topics.html#quantum" title="Check the seal: Quantum and post-quantum · WEN by Topic">Quantum and post-quantum</a></h2><p style="margin:0 0 6px">What a quantum computer changes for crypto keys, and how records of WEN on Solana are sealed.</p><ul style="margin:0"><li><a href="two-layers-of-one-future-who-acts-and-what-is-written.html" title="Check the seal: Two Layers of One Future: Who Acts, What Is Written">Two Layers of One Future: Who Acts, What Is Written</a></li><li><a href="nothing-to-trust-everything-to-check-the-proof-in-your-browser.html" title="Check the seal: Nothing to Trust, Everything to Check: the WEN Proof Live">Nothing to Trust, Everything to Check: the WEN Proof Live</a></li><li><a href="one-seal-two-lattices-falcon-512-and-ml-dsa-44-over-the-same-batch.html" title="Check the seal: One Seal, Two Lattices: Falcon-512 and ML-DSA-44">One Seal, Two Lattices: Falcon-512 and ML-DSA-44</a></li><li><a href="ten-proofs-anyone-can-check-the-weight-given-openly.html" title="Check the seal: Ten Proofs Anyone Can Check: The Weight, Given Openly">Ten Proofs Anyone Can Check: The Weight, Given Openly</a></li></ul></section><!-- theme:end -->
     </article>
 
   <div id="footer-slot"></div>
@@ -209,7 +211,7 @@ solana program show 55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG --url devnet</c
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261223a" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261223b" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 <script>(function(){document.querySelectorAll('iframe[src*="qws-proof-live"]').forEach(function(f){f.setAttribute("scrolling","no");function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}f.addEventListener("load",function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}});fit()})})();</script>

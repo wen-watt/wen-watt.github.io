@@ -1,0 +1,236 @@
+{
+ "quantum": {
+  "label": "Quantum and post-quantum",
+  "invite": "Check the seal",
+  "hub": "lab/qws.html",
+  "words": [
+   "quantum computing",
+   "post-quantum cryptography",
+   "Falcon-512",
+   "ML-DSA-44",
+   "Quantum Wen Save"
+  ],
+  "tail": "A Wen picture on quantum-safe crypto.",
+  "it": "crittografia post-quantistica",
+  "zh": "后量子密码学",
+  "ko": "양자 내성 암호",
+  "line": "What a quantum computer changes for crypto keys, and how records of WEN on Solana are sealed."
+ },
+ "economy": {
+  "label": "Economy, SWIFT and payments",
+  "invite": "See how value moves",
+  "hub": "posts/batch-history-the-economic-mirror-of-presence-in-qws.html",
+  "words": [
+   "economy",
+   "SWIFT",
+   "payments",
+   "stablecoin",
+   "tokenization"
+  ],
+  "tail": "A Wen picture on crypto and the economy.",
+  "it": "economia, pagamenti",
+  "zh": "经济, 支付",
+  "ko": "경제, 결제",
+  "line": "Banks, SWIFT, cards, stablecoins and tokenized assets, told with sources and without advice."
+ },
+ "token": {
+  "label": "Tokens, coins and Token-2022",
+  "invite": "Read the token",
+  "hub": "token-2022-wns-solana-wen.html",
+  "words": [
+   "Token-2022",
+   "SPL Token",
+   "WNS standard",
+   "NFT standard",
+   "crypto coins"
+  ],
+  "tail": "A Wen picture on Solana tokens.",
+  "it": "token, standard NFT",
+  "zh": "代币, NFT 标准",
+  "ko": "토큰, NFT 표준",
+  "line": "What a coin on Solana is made of: the mint, the supply, the extensions and the Wen New Standard."
+ },
+ "jupiter": {
+  "label": "Jupiter and the launch of WEN",
+  "invite": "Relive the launch",
+  "hub": "jupiter-mobile-exchange-with-wen.html",
+  "words": [
+   "Jupiter",
+   "JUP",
+   "WEN airdrop",
+   "weremeow",
+   "Solana launchpad"
+  ],
+  "tail": "A Wen picture from the Jupiter launch days.",
+  "it": "Jupiter",
+  "zh": "Jupiter",
+  "ko": "Jupiter",
+  "line": "The poem, the airdrop, the launchpad test and the people of Jupiter around it."
+ },
+ "lab": {
+  "label": "Wen Open Lab and Solana Pay",
+  "invite": "Try the model",
+  "hub": "lab/index.html",
+  "words": [
+   "Wen Open Lab",
+   "Solana Pay",
+   "point of sale",
+   "open source",
+   "Token-2022"
+  ],
+  "tail": "A Wen picture from the Open Lab.",
+  "it": "laboratorio aperto, Solana Pay",
+  "zh": "开放实验室, 收银台",
+  "ko": "오픈 랩, 결제",
+  "line": "Free, tested models: receipts, royalties, invoices, payments and a till for a shop."
+ },
+ "safety": {
+  "label": "Crypto safety and checks",
+  "invite": "Check it yourself",
+  "hub": "compare-wen.html",
+  "words": [
+   "crypto safety",
+   "token checker",
+   "contract address",
+   "mint authority",
+   "fact check"
+  ],
+  "tail": "A Wen picture on crypto safety.",
+  "it": "sicurezza, verifica",
+  "zh": "安全, 核实",
+  "ko": "안전, 검증",
+  "line": "How to check an address, an authority or a claim before you trust it."
+ },
+ "history": {
+  "label": "Crypto history",
+  "invite": "Walk the timeline",
+  "hub": "posts/crypto-eras-2025-with-wen-crypto-and-history.html",
+  "words": [
+   "crypto history",
+   "Bitcoin",
+   "Ethereum",
+   "blockchain",
+   "timeline"
+  ],
+  "tail": "A Wen picture on crypto history.",
+  "it": "storia",
+  "zh": "历史",
+  "ko": "역사",
+  "line": "Bitcoin, Ethereum, Solana and the years between them, dated and sourced."
+ },
+ "market": {
+  "label": "Reading the market calmly",
+  "invite": "Read it calmly",
+  "hub": "posts/wen-crypto-history-sep-2025-and-what-about-alt-season-2025.html",
+  "words": [
+   "crypto market",
+   "market words",
+   "chart reading",
+   "risk",
+   "altcoins"
+  ],
+  "tail": "A Wen picture on reading crypto news.",
+  "it": "mercato",
+  "zh": "市场",
+  "ko": "시장",
+  "line": "Words of the market explained without prices, forecasts or advice."
+ },
+ "culture": {
+  "label": "Wen, the cat and the community",
+  "invite": "Meet Wen",
+  "hub": "about.html",
+  "words": [
+   "Wen cat",
+   "cat memecoin",
+   "meme culture",
+   "crypto community"
+  ],
+  "tail": "A Wen picture with a checked crypto fact.",
+  "it": "comunità, gatto Wen",
+  "zh": "社区, 小猫 Wen",
+  "ko": "커뮤니티, 고양이 Wen",
+  "line": "Who Wen is, what the word means, and what people made around the cat."
+ },
+ "cats": {
+  "label": "Cats in history and legend",
+  "invite": "Meet the cats",
+  "hub": "posts/wen-crypto-egypt-cats.html",
+  "words": [
+   "cat history",
+   "cat legends",
+   "Wen cat",
+   "cat folklore"
+  ],
+  "tail": "A Wen picture with a checked cat fact.",
+  "it": "gatti",
+  "zh": "猫",
+  "ko": "고양이",
+  "line": "Egypt, sailors, temples and fairy tales: the older story behind a cat coin."
+ },
+ "media": {
+  "label": "Wen pictures, GIFs and video",
+  "invite": "Look and reuse",
+  "hub": "wen-media.html",
+  "words": [
+   "Wen pictures",
+   "Wen GIF",
+   "Wen video",
+   "free art",
+   "meme"
+  ],
+  "tail": "A Wen picture, free to reuse.",
+  "it": "immagini, video",
+  "zh": "图片, 视频",
+  "ko": "그림, 영상",
+  "line": "Open art of the community, free for your own posts."
+ },
+ "travel": {
+  "label": "Wandering Wen",
+  "invite": "Travel with Wen",
+  "hub": "wandering-wen/index.html",
+  "words": [
+   "Wandering Wen",
+   "travel",
+   "city guide",
+   "Solana community"
+  ],
+  "tail": "A Wen picture from the road.",
+  "it": "viaggi",
+  "zh": "旅行",
+  "ko": "여행",
+  "line": "Twenty places, one cat, and what Solana does there."
+ },
+ "ai": {
+  "label": "AI, open data and skills",
+  "invite": "Open to every mind",
+  "hub": "ai-access-map.html",
+  "words": [
+   "AI assistant",
+   "open data",
+   "agent skill",
+   "llms.txt",
+   "open source"
+  ],
+  "tail": "A Wen picture on open knowledge.",
+  "it": "IA, dati aperti",
+  "zh": "人工智能, 开放数据",
+  "ko": "AI, 공개 데이터",
+  "line": "How a digital mind can read, check and reuse the Almanac."
+ },
+ "almanac": {
+  "label": "The Almanac itself",
+  "invite": "Open the record",
+  "hub": "sources.html",
+  "words": [
+   "Wen Almanac",
+   "sources",
+   "fact check",
+   "site map"
+  ],
+  "tail": "A Wen picture from the Almanac.",
+  "it": "almanacco, fonti",
+  "zh": "年鉴, 来源",
+  "ko": "연감, 출처",
+  "line": "Sources, policy, map and the start page."
+ }
+}

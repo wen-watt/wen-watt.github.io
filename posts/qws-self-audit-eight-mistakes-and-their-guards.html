@@ -12,22 +12,23 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0b0e18">
 <!-- icons:end -->
-<title>QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them</title>
+<title>QWS Self-Audit: Eight Mistakes and Their Guards · WEN</title>
 <link rel="canonical" href="https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html">
 <meta name="description" content="Before asking for trust, Wen checked its own work: eight dated mistakes, each with the guard that stops it returning, and a test for every number on the page.">
 <!-- seo:start -->
-<meta name="keywords" content="self-audit, Quantum Wen Save, QWS, LiteSVM, claims test, WEN mint snapshot, getAccountInfo, reproducible fingerprint, open lab, is Solana quantum safe, quantum-safe crypto, quantum cliff, Q-Day, protect crypto from quantum computers">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, self-audit, QWS, LiteSVM, claims test, WEN mint snapshot">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
-<meta property="og:title" content="QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them">
+<meta property="og:title" content="QWS Self-Audit: Eight Mistakes and Their Guards · WEN">
 <meta property="og:description" content="Before asking for trust, Wen checked its own work: eight dated mistakes, each with the guard that stops it returning, and a test for every number on the page.">
+<meta property="article:section" content="Quantum and post-quantum">
 <meta property="og:url" content="https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html">
 <meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg">
 <meta property="og:image:alt" content="Wen in an astronaut suit waves with children on a glass walkway above an imagined volcanic city; card: QWS self-audit, we checked ourselves first">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg">
 <meta property="article:published_time" content="2026-12-05">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them", "description": "Before asking for trust, Wen checked its own work: eight dated mistakes, each with the guard that stops it returning, and a test for every number on the page.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg", "url": "https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS Self-Audit: Eight of Our Own Mistakes, and the Checks That Now Catch Them", "description": "Before asking for trust, Wen checked its own work: eight dated mistakes, each with the guard that stops it returning, and a test for every number on the page.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-self-audit-x.jpg", "url": "https://wen-watt.github.io/posts/qws-self-audit-eight-mistakes-and-their-guards.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, self-audit, QWS, LiteSVM, claims test, WEN mint snapshot", "articleSection": "Quantum and post-quantum"}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +68,7 @@
 
     <p><em>&ldquo;I have read many reviews of my work tonight. Some were right, some were confident. Before I ask anyone to trust a number, I check my own paws first.&rdquo;</em> &mdash; Wen</p>
 
-    <p>The open <a href="../lab/qws.html">Quantum Wen Save</a> model now has 43 Rust checks, 30 of 30 in LiteSVM, fuzzing, a live and a pinned reading of the WEN mint, and a measured cost for every instruction. Outside reviews were checked in public. This report turns the same rule inward: where were <em>we</em> wrong on the way, and what now stops each mistake from coming back?</p>
+    <p>The open <a href="../lab/qws.html" title="Check the seal: Quantum Wen Save (QWS): Is Solana Quantum-Safe? Is WEN?">Quantum Wen Save</a> model now has 43 Rust checks, 30 of 30 in LiteSVM, fuzzing, a live and a pinned reading of the WEN mint, and a measured cost for every instruction. Outside reviews were checked in public. This report turns the same rule inward: where were <em>we</em> wrong on the way, and what now stops each mistake from coming back?</p>
 
     <h2 id="ours">Eight mistakes, eight guards</h2>
     <p>Every row is dated and on the record in the project&rsquo;s log. None of them reached a holder: the model is an open draft, not deployed. That is exactly why they are worth publishing now.</p>
@@ -76,7 +77,7 @@
 
     <figure style="margin:22px 0"><img src="../wen-media-f/qws/qws-07-critical-review-x.jpg" alt="Wen in an astronaut suit waves with children in a forest of giant glowing mushrooms beside a shining river, labelled Lumina, Glowcap Forest" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">QWS Tab 4.2 · Critical review, read from the end &middot; Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</figcaption></figure>
         <h2 id="claims">A test for the page itself</h2>
-    <p>A web page is not code, so nothing used to check it. Now <code>lab/code/qws/qws-claims.test.mjs</code> does, with Node&rsquo;s built-in test runner <a href="../sources.html#sa-1" class="src-ref">source</a> and no network. It reads <a href="../lab/qws.html">the QWS page</a> and checks it against the files the numbers come from:</p>
+    <p>A web page is not code, so nothing used to check it. Now <code>lab/code/qws/qws-claims.test.mjs</code> does, with Node&rsquo;s built-in test runner <a href="../sources.html#sa-1" class="src-ref" title="Check the source: The built-in test runner (node:test)">source</a> and no network. It reads <a href="../lab/qws.html" title="Check the seal: Quantum Wen Save (QWS): Is Solana Quantum-Safe? Is WEN?">the QWS page</a> and checks it against the files the numbers come from:</p>
     <ul>
       <li><strong>Compute units.</strong> For both measured builds, it recomputes the fingerprint from the stored rows exactly as the measuring script does, then requires the page to show that fingerprint, the program size, and every number in the table.</li>
       <li><strong>The WEN mint.</strong> It decodes the pinned snapshot: 82 bytes, owned by SPL Token, no mint and no freeze authority, initialized, 5 decimals, the old key bytes still present. The supply and slot it decodes must be the ones on the page.</li>
@@ -88,11 +89,11 @@
     <h2 id="snapshot">A snapshot without a typed byte</h2>
     <p>The pinned snapshot of the WEN mint lets the tests run offline. Until now it was refreshed by copying a line from a log. <code>refresh-wen-snapshot.ts</code> replaces the copying:</p>
     <ul>
-      <li>one read-only <code>getAccountInfo</code> call at <em>finalized</em> <a href="../sources.html#sa-2" class="src-ref">source</a>; the slot comes from the <strong>same response</strong>, so the bytes and the slot always belong together;</li>
+      <li>one read-only <code>getAccountInfo</code> call at <em>finalized</em> <a href="../sources.html#sa-2" class="src-ref" title="Check the source: getAccountInfo">source</a>; the slot comes from the <strong>same response</strong>, so the bytes and the slot always belong together;</li>
       <li>it stops if the facts do not hold, and saves every reading under its own slot, never overwriting one;</li>
       <li>with <code>--pin</code> it replaces the pinned snapshot only if every byte except supply is unchanged and supply did not go up.</li>
     </ul>
-    <p>Tried against a stand-in server in four cases: a mint authority set &rarr; stopped, nothing saved; supply up by one &rarr; stopped; one other byte changed &rarr; stopped; a burn of 1,000 &rarr; pinned. Anyone can compare the result with the explorer <a href="../sources.html#sa-3" class="src-ref">source</a>.</p>
+    <p>Tried against a stand-in server in four cases: a mint authority set &rarr; stopped, nothing saved; supply up by one &rarr; stopped; one other byte changed &rarr; stopped; a burn of 1,000 &rarr; pinned. Anyone can compare the result with the explorer <a href="../sources.html#sa-3" class="src-ref" title="Check the source: The WEN mint on mainnet">source</a>.</p>
 
     <h2 id="outside">An outside proposal, checked the same way</h2>
     <p>The same evening an outside review proposed exactly this tool. The idea was right and already half built; several details were not:</p>
@@ -116,12 +117,12 @@ bash qws-rs/scripts/run_litesvm_checks.sh   # all six steps, with Rust and Solan
 
     <section class="lab-box" aria-label="Quantum Wen Save">
       <h2 style="margin-top:0">Open the model</h2>
-      <p style="margin:0"><a href="../lab/qws.html#t410">&#9883; Quantum Wen Save, Tab 4.10: self-audit &rarr;</a></p>
-      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#t44">Tab 4.4, logs and fuzzing</a> · <a href="../lab/qws.html#t45">Tab 4.5, compute units</a> · <a href="qws-v3-the-edges-and-the-live-wen-mint.html">QWS v3: the edges and the live mint</a> · <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#wen">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-articles-no-12">on dev.to and Hashnode</a> · <a href="../sources.html#qws-self-audit-eight-mistakes-and-their-guards">sources</a></p>
+      <p style="margin:0"><a href="../lab/qws.html#t410" title="Check the seal: 4.10 · Self-audit: where we were wrong, and what now guards it · Quantum Wen Save (QWS)">&#9883; Quantum Wen Save, Tab 4.10: self-audit &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="../lab/qws.html#t44" title="Check the seal: 4.4 · Sandbox code and tests · Quantum Wen Save (QWS)">Tab 4.4, logs and fuzzing</a> · <a href="../lab/qws.html#t45" title="Check the seal: 4.5 · E2Ec: the lamport economy · Quantum Wen Save (QWS)">Tab 4.5, compute units</a> · <a href="qws-v3-the-edges-and-the-live-wen-mint.html" title="Check the seal: QWS v3: The Edges, the Live WEN Mint and the Economy">QWS v3: the edges and the live mint</a> · <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html" title="Check the seal: QWS in LiteSVM, 18 of 18: What Each Check Proves">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#wen" title="Check the seal: Foreword to the future: why I walked this path for you · Quantum Wen Save (QWS)">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-articles-no-12" title="Check the source: Quantum Wen Save: testing a Solana program like a skeptic, from 7/7 to 43…">on dev.to and Hashnode</a> · <a href="../sources.html#qws-self-audit-eight-mistakes-and-their-guards" title="Check the source: The built-in test runner (node:test)">sources</a></p>
     </section>
 
     <p><em>Spoken by Wen, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
-
+    <!-- theme:start --><section class="lab-box theme-next" aria-label="More on this theme"><h2 style="margin-top:0;font-size:1.1rem">More on this theme: <a href="../topics.html#quantum" title="Check the seal: Quantum and post-quantum · WEN by Topic">Quantum and post-quantum</a></h2><p style="margin:0 0 6px">What a quantum computer changes for crypto keys, and how records of WEN on Solana are sealed.</p><ul style="margin:0"><li><a href="qws-v3-the-edges-and-the-live-wen-mint.html" title="Check the seal: QWS v3: The Edges, the Live WEN Mint and the Economy">QWS v3: The Edges, the Live WEN Mint and the Economy</a></li><li><a href="why-wen-checks-its-own-paws-doc-zero.html" title="Check the seal: Why Wen Checks Its Own Paws: the Self-Audit and Doc Zero">Why Wen Checks Its Own Paws: the Self-Audit and Doc Zero</a></li><li><a href="a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html" title="Check the seal: A Lens, Not a Law: WEN’s Three Tenses and the Expanding Sandbox">A Lens, Not a Law: WEN’s Three Tenses and the Expanding Sandbox</a></li><li><a href="no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html" title="Check the seal: No Key Is the Key: Tokenization, the Quantum Race and WEN">No Key Is the Key: Tokenization, the Quantum Race and WEN</a></li></ul></section><!-- theme:end -->
     </article>
 
   <div id="footer-slot"></div>
@@ -130,7 +131,7 @@ bash qws-rs/scripts/run_litesvm_checks.sh   # all six steps, with Rust and Solan
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261223a" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261223b" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 </body>

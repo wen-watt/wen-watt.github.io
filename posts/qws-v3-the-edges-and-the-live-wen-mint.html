@@ -12,22 +12,23 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#0b0e18">
 <!-- icons:end -->
-<title>QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy</title>
+<title>QWS v3: The Edges, the Live WEN Mint and the Economy</title>
 <link rel="canonical" href="https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html">
 <meta name="description" content="LiteSVM v3, 28 of 28: exact error codes, the last slot of a window, a full registry, an outsider veto and CheckWen on the live WEN mint.">
 <!-- seo:start -->
-<meta name="keywords" content="LiteSVM, live WEN mint, mainnet getAccountInfo, CheckWen, window boundary, registry, Quantum Wen Save, WEN economy, is Solana quantum safe, quantum-safe crypto, quantum cliff, Q-Day, protect crypto from quantum computers">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, LiteSVM, live WEN mint, mainnet getAccountInfo, CheckWen, window boundary">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
-<meta property="og:title" content="QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy">
+<meta property="og:title" content="QWS v3: The Edges, the Live WEN Mint and the Economy">
 <meta property="og:description" content="LiteSVM v3, 28 of 28: exact error codes, the last slot of a window, a full registry, an outsider veto and CheckWen on the live WEN mint.">
+<meta property="article:section" content="Quantum and post-quantum">
 <meta property="og:url" content="https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html">
 <meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg">
 <meta property="og:image:alt" content="Wen with children before a starry sea of coral and whales; card: QWS v3, the edges and the live WEN mint">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg">
 <meta property="article:published_time" content="2026-12-05">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy", "description": "LiteSVM v3, 28 of 28: exact error codes, the last slot of a window, a full registry, an outsider veto and CheckWen on the live WEN mint.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg", "url": "https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy", "description": "LiteSVM v3, 28 of 28: exact error codes, the last slot of a window, a full registry, an outsider veto and CheckWen on the live WEN mint.", "datePublished": "2026-12-05", "image": "https://wen-watt.github.io/wen-media-f/qws/qws-v3-live-mint-x.jpg", "url": "https://wen-watt.github.io/posts/qws-v3-the-edges-and-the-live-wen-mint.html", "author": {"@type": "Organization", "name": "Wen Almanac"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, LiteSVM, live WEN mint, mainnet getAccountInfo, CheckWen, window boundary", "articleSection": "Quantum and post-quantum"}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +66,7 @@
 
     <figure style="margin:20px auto"><img src="../wen-media-f/qws/x05-replay-is-the-quiet-attack.jpg" alt="Wen in an astronaut suit waves with children on a balcony before an imagined starry sea of coral, fish and glowing whales, labelled Coral Nebula, The Drifting Reef" width="1600" height="533" style="width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;object-position:80% 45%"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">The edges are where trust leaks. Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</figcaption></figure>
 
-    <p>A few hours after <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">18 of 18</a>, the third version of the test ran on the keeper&rsquo;s computer: <strong>28 of 28</strong>. It goes where honest tests often stop, to the edges: the exact end of a window, a full registry, an account set up twice, a stranger trying to veto. And for the first time CheckWen did not read a mint we wrote ourselves: it read <strong>the real WEN mint, copied from mainnet</strong>, read-only. This report says what ran, what each edge means for money and records, and what follows from the whole path.</p>
+    <p>A few hours after <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html" title="Check the seal: QWS in LiteSVM, 18 of 18: What Each Check Proves">18 of 18</a>, the third version of the test ran on the keeper&rsquo;s computer: <strong>28 of 28</strong>. It goes where honest tests often stop, to the edges: the exact end of a window, a full registry, an account set up twice, a stranger trying to veto. And for the first time CheckWen did not read a mint we wrote ourselves: it read <strong>the real WEN mint, copied from mainnet</strong>, read-only. This report says what ran, what each edge means for money and records, and what follows from the whole path.</p>
 
     <h2 id="new">What is new in version 3</h2>
     <ul>
@@ -107,13 +108,13 @@ PASS  27 CheckWen refuses the right address under another token program: NOT_WEN
 PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot 477517132, owner Tokenkeg…, 82 bytes, supply 72755214485107483, decimals 5, mint authority none, freeze authority none]
       program log: WEN custody: no mint authority, no freeze authority, SPL Token, supply 72755214485107483
 28/28 passed</code></pre>
-    <p style="font-size:.92em;color:var(--ink-dim)">Run on macOS, Apple Silicon, December 5, 2026, with the same program (92,856 bytes) as the 18/18 run. Checks 01&ndash;14 and 24&ndash;27 are the version 2 checks, explained in the <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html#each">18/18 report</a>.</p>
+    <p style="font-size:.92em;color:var(--ink-dim)">Run on macOS, Apple Silicon, December 5, 2026, with the same program (92,856 bytes) as the 18/18 run. Checks 01&ndash;14 and 24&ndash;27 are the version 2 checks, explained in the <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html#each" title="Check the seal: What each check proves · QWS in LiteSVM, 18 of 18">18/18 report</a>.</p>
 
     <h2 id="mint">The live mint, read from the chain</h2>
     <ul>
-      <li><strong>Owner:</strong> the original SPL Token program (<code>Tokenkeg…</code>), not Token-2022 (<a href="../lab/qws.html#t21">Tab 2.1</a>).</li>
+      <li><strong>Owner:</strong> the original SPL Token program (<code>Tokenkeg…</code>), not Token-2022 (<a href="../lab/qws.html#t21" title="Check the seal: 2.1 · How WEN, JUP and SOL really connect · Quantum Wen Save (QWS)">Tab 2.1</a>).</li>
       <li><strong>Size:</strong> 82 bytes, the standard mint layout, the same one our cross-check against the official <code>spl-token</code> crate verifies.</li>
-      <li><strong>Mint authority:</strong> none. <strong>Freeze authority:</strong> none (<a href="../lab/qws.html#t3">Tab 3</a>).</li>
+      <li><strong>Mint authority:</strong> none. <strong>Freeze authority:</strong> none (<a href="../lab/qws.html#t3" title="Check the seal: 3 · Safe points and fixed points · Quantum Wen Save (QWS)">Tab 3</a>).</li>
       <li><strong>Supply:</strong> 72,755,214,485,107,483 base units with 5 decimals, about 727.55 billion WEN, at mainnet slot 477,517,132. The program printed the same number in its own log. Supply can only go down, by burns, because nobody can mint.</li>
     </ul>
 
@@ -124,7 +125,7 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
     </table></div>
 
     <h2 id="economy">The link to the economic block</h2>
-    <p>The economy part of this model (<a href="../lab/qws.html#t45">Tab 4.5</a>, <a href="../lab/qws.html#t7">Tab 7</a>) rests on one formula for the share lost to fees, <code>r(V) = p + f / V</code>, and on one Solana fact: a signature costs 5,000 lamports whatever the amount, half of it burned. Fees decide how small a payment can usefully be. These edges decide something different: <strong>whether a payment, a receipt or a rule can be trusted without paying a middleman to vouch for it</strong>.</p>
+    <p>The economy part of this model (<a href="../lab/qws.html#t45" title="Check the seal: 4.5 · E2Ec: the lamport economy · Quantum Wen Save (QWS)">Tab 4.5</a>, <a href="../lab/qws.html#t7" title="Check the seal: 7 · Use in the economy and in record-keeping · Quantum Wen Save (QWS)">Tab 7</a>) rests on one formula for the share lost to fees, <code>r(V) = p + f / V</code>, and on one Solana fact: a signature costs 5,000 lamports whatever the amount, half of it burned. Fees decide how small a payment can usefully be. These edges decide something different: <strong>whether a payment, a receipt or a rule can be trusted without paying a middleman to vouch for it</strong>.</p>
     <ul>
       <li><strong>Payments and receipts</strong> rely on &ldquo;used once&rdquo;: replay refused, a full book that says no rather than forgets, a book nobody can reset (checks 03, 15, 17, 18).</li>
       <li><strong>Agreements</strong> rely on time you can plan around: a change that never comes early, never gets blocked late, and lands at the slot it announced (checks 19, 21&ndash;23).</li>
@@ -134,16 +135,16 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
     <p>Each of these is a guarantee a business would otherwise buy from an intermediary. Here it is checked in public, by a test anyone can rerun.</p>
 
     <h2 id="quantum">Why it matters more as everything speeds up</h2>
-    <p>Solana has set March 31, 2027 for post-quantum recovery keys, and consensus moves after that (<a href="../lab/qws.html#t0">Tab 0</a>). A switch like this is when edges get tested by real people: busy networks, rushed rule changes, fake &ldquo;migration&rdquo; messages. The edges in this run are the ones that matter on such days: a proof that cannot be replayed while the network is busy, a rule change that cannot be rushed or blocked at the last moment, and facts about WEN that need no key and therefore no migration at all.</p>
+    <p>Solana has set March 31, 2027 for post-quantum recovery keys, and consensus moves after that (<a href="../lab/qws.html#t0" title="Check the seal: 0 · Timeline: from today to February 2027 · Quantum Wen Save (QWS)">Tab 0</a>). A switch like this is when edges get tested by real people: busy networks, rushed rule changes, fake &ldquo;migration&rdquo; messages. The edges in this run are the ones that matter on such days: a proof that cannot be replayed while the network is busy, a rule change that cannot be rushed or blocked at the last moment, and facts about WEN that need no key and therefore no migration at all.</p>
 
     <h2 id="conclusion">Conclusion, from the path built so far</h2>
     <ol>
       <li><strong>Fixed facts first.</strong> WEN&rsquo;s strongest protection is what it no longer has: no mint, no freeze. Today that is not our claim but a reading of the live chain (check 28).</li>
       <li><strong>Then checks anyone can run.</strong> 25 JavaScript, 33 Rust and 28 LiteSVM checks, each refusal by its exact code, one command to repeat.</li>
-      <li><strong>Then time instead of fear.</strong> Windows that are exact to the slot, exposure measured in slots (<a href="../lab/qws.html#t48">Tab 4.8</a>).</li>
-      <li><strong>Then use.</strong> Payments, receipts and records whose guarantees come from public rules rather than from a trusted party (<a href="../lab/qws.html#t7">Tab 7</a>).</li>
+      <li><strong>Then time instead of fear.</strong> Windows that are exact to the slot, exposure measured in slots (<a href="../lab/qws.html#t48" title="Check the seal: 4.8 · The human moment: security measured in time · Quantum Wen Save (QWS)">Tab 4.8</a>).</li>
+      <li><strong>Then use.</strong> Payments, receipts and records whose guarantees come from public rules rather than from a trusted party (<a href="../lab/qws.html#t7" title="Check the seal: 7 · Use in the economy and in record-keeping · Quantum Wen Save (QWS)">Tab 7</a>).</li>
     </ol>
-    <p>What remains open is said plainly: not audited, not deployed, devnet next (<a href="../lab/qws.html#t8">Tab 8</a>).</p>
+    <p>What remains open is said plainly: not audited, not deployed, devnet next (<a href="../lab/qws.html#t8" title="Check the seal: 8 · Road map, with gates instead of dates · Quantum Wen Save (QWS)">Tab 8</a>).</p>
 
     <h2 id="snapshot">A second reading: the snapshot, and supply going down</h2>
     <p>A later run read the WEN mint again at slot 477,533,685. Supply was 72,755,214,305,841,326: 179,266,157 base units, about 1,792.66 WEN, lower than at slot 477,517,132. Nothing else changed. The account is now kept, as read, in <code>lab/code/qws-rs/tests-svm/wen-mint-snapshot.json</code>. It also confirmed a detail of the SPL Token program: bytes 4&ndash;35 still hold the old mint-authority key, while the tag in front of them says <em>none</em>. Readers must trust the tag, and both the official reader and ours do (Rust checks, 36 of 36). That is why a snapshot must be copied from the chain, never rebuilt from its fields.</p>
@@ -166,13 +167,13 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
       <thead><tr><th>Part</th><th>Built on</th><th>In that world</th></tr></thead>
       <tbody>
         <tr><td>Solana transaction signatures (Ed25519), passkeys (P-256), Bitcoin keys (secp256k1)</td><td>Elliptic curves</td><td>Would fall</td></tr>
-        <tr><td>QWS-002 approvals today</td><td>Ed25519 signatures</td><td>Would weaken (<a href="../lab/qws.html#t49">Tab 4.9</a>)</td></tr>
+        <tr><td>QWS-002 approvals today</td><td>Ed25519 signatures</td><td>Would weaken (<a href="../lab/qws.html#t49" title="Check the seal: 4.9 · December 4, 2026: P-256, Ed25519 and the NSA advisory · Quantum Wen Save (QWS)">Tab 4.9</a>)</td></tr>
         <tr><td>QWS-001 nullifier, Winternitz one-time keys, SLH-DSA</td><td>SHA-256 and hash functions</td><td>Would stand</td></tr>
         <tr><td>ML-DSA-44, Falcon-512 (two of Solana&rsquo;s three recovery-key schemes)</td><td>Lattices</td><td>Would stand</td></tr>
         <tr><td>WEN&rsquo;s fixed facts: no mint, no freeze</td><td>No key at all</td><td>Untouched in any world (check 28)</td></tr>
       </tbody>
     </table></div>
-    <p><strong>Our conclusion:</strong> this is exactly why the model never treated the attack as a quantum date. Attack time is a parameter; a classical shortcut and a quantum computer lead to the same steps (<a href="../lab/qws.html#t49">Tab 4.9</a>). All three recovery-key schemes Solana chose sit on the side that stands. We do not judge whether P = BQP is likely; that is for complexity theorists, and we make no forecast.</p>
+    <p><strong>Our conclusion:</strong> this is exactly why the model never treated the attack as a quantum date. Attack time is a parameter; a classical shortcut and a quantum computer lead to the same steps (<a href="../lab/qws.html#t49" title="Check the seal: 4.9 · December 4, 2026: P-256, Ed25519 and the NSA advisory · Quantum Wen Save (QWS)">Tab 4.9</a>). All three recovery-key schemes Solana chose sit on the side that stands. We do not judge whether P = BQP is likely; that is for complexity theorists, and we make no forecast.</p>
 
     <h2 id="review">Wen&rsquo;s self-check: an outside review of v3, audited</h2>
     <p>Wen asked for one more check: an outside AI assistant reviewed version 3 and sent its own version of the test, a table and a sample log. We audited that review line by line against the program and the real run. What held, we keep; what did not, we say.</p>
@@ -197,12 +198,12 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
 
     <section class="lab-box" aria-label="Quantum Wen Save">
       <h2 style="margin-top:0">Open the model</h2>
-      <p style="margin:0"><a href="../lab/qws.html#t44">&#9883; Quantum Wen Save, Tab 4.4: all three logs &rarr;</a></p>
-      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#t45">Tab 4.5, E2Ec lamports</a> · <a href="../lab/qws.html#t7">Tab 7, use in the economy</a> · <a href="../lab/qws.html#wen">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-articles-no-12">the whole path on dev.to and Hashnode</a> · <a href="../sources.html#qws-v3-the-edges-and-the-live-wen-mint">sources</a></p>
+      <p style="margin:0"><a href="../lab/qws.html#t44" title="Check the seal: 4.4 · Sandbox code and tests · Quantum Wen Save (QWS)">&#9883; Quantum Wen Save, Tab 4.4: all three logs &rarr;</a></p>
+      <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-dim)">Also: <a href="qws-in-litesvm-18-of-18-what-each-check-proves.html" title="Check the seal: QWS in LiteSVM, 18 of 18: What Each Check Proves">QWS in LiteSVM: 18 of 18</a> · <a href="../lab/qws.html#t45" title="Check the seal: 4.5 · E2Ec: the lamport economy · Quantum Wen Save (QWS)">Tab 4.5, E2Ec lamports</a> · <a href="../lab/qws.html#t7" title="Check the seal: 7 · Use in the economy and in record-keeping · Quantum Wen Save (QWS)">Tab 7, use in the economy</a> · <a href="../lab/qws.html#wen" title="Check the seal: Foreword to the future: why I walked this path for you · Quantum Wen Save (QWS)">Wen&rsquo;s foreword</a> · <a href="../sources.html#qws-articles-no-12" title="Check the source: Quantum Wen Save: testing a Solana program like a skeptic, from 7/7 to 43…">the whole path on dev.to and Hashnode</a> · <a href="../sources.html#qws-v3-the-edges-and-the-live-wen-mint" title="Check the source: getAccountInfo">sources</a></p>
     </section>
 
     <p><em>Spoken by Wen, for the community. No prices, no forecasts. Texts CC BY 4.0, code Apache-2.0. Educational content, not financial, tax or legal advice.</em></p>
-
+    <!-- theme:start --><section class="lab-box theme-next" aria-label="More on this theme"><h2 style="margin-top:0;font-size:1.1rem">More on this theme: <a href="../topics.html#quantum" title="Check the seal: Quantum and post-quantum · WEN by Topic">Quantum and post-quantum</a></h2><p style="margin:0 0 6px">What a quantum computer changes for crypto keys, and how records of WEN on Solana are sealed.</p><ul style="margin:0"><li><a href="why-wen-checks-its-own-paws-doc-zero.html" title="Check the seal: Why Wen Checks Its Own Paws: the Self-Audit and Doc Zero">Why Wen Checks Its Own Paws: the Self-Audit and Doc Zero</a></li><li><a href="a-lens-not-a-law-wen-three-tenses-and-the-expanding-sandbox.html" title="Check the seal: A Lens, Not a Law: WEN’s Three Tenses and the Expanding Sandbox">A Lens, Not a Law: WEN’s Three Tenses and the Expanding Sandbox</a></li><li><a href="no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html" title="Check the seal: No Key Is the Key: Tokenization, the Quantum Race and WEN">No Key Is the Key: Tokenization, the Quantum Race and WEN</a></li><li><a href="not-a-theory-a-theorem-probability-and-time-in-qws.html" title="Check the seal: Not a Theory, a Theorem: Probability and Time in Quantum Wen Save">Not a Theory, a Theorem: Probability and Time in Quantum Wen Save</a></li></ul></section><!-- theme:end -->
     </article>
 
   <div id="footer-slot"></div>
@@ -211,7 +212,7 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
 </div>
 
 <script src="../assets/js/main.js?v=20261027"></script>
-<script src="../assets/js/nav.js?v=20261223a" data-prefix="../"></script>
+<script src="../assets/js/nav.js?v=20261223b" data-prefix="../"></script>
 <script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
 <script src="../assets/js/wen-video.js?v=20261106" defer></script>
 </body>
