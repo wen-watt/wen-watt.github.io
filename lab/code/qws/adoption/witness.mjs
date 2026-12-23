@@ -19,13 +19,17 @@ async function get(url, body) {
   }
 }
 const sol = async (method, params) => (await get('https://api.mainnet-beta.solana.com', { jsonrpc: '2.0', id: 1, method, params }))?.result;
+// What is adopted. A decision that carries rights gets a line of its own here before its record is made.
+const SAY = { P13: { revision: '1.0', statement: 'Wen Open Lab adopts the protocol of QWS, version 1.0, for its own releases. The method is what the files below hold: which checks, in which order, over which bytes, with which proof. It is open to everyone. Whoever builds on it names the decisions and the ground, WEN. The project does not seek patents on its decisions or on the method. No condition is put on WEN.' },
+  P14: { revision: '1.1', statement: 'Wen Open Lab adopts section 11 of the protocol of QWS, version 1.1. The theorems settle the rule of the model and nothing beyond it; what they assume is named. The right to use the work is open to everyone, commercial use too, with QWS and its ground, WEN, named. Older patents on Falcon, ML-DSA and SHA-256 are not touched and no right in them is claimed. Whoever adopts the work decides, checks, certifies where the place asks for it, and carries the responsibility. The seal has a number: 1 is Falcon-512, 2 is ML-DSA-44, the next algorithm takes the next one in a new program. Git completes what is published elsewhere and takes nothing back.' } }[code];
+if (!SAY) { console.error(`say first what ${code} adopts`); process.exit(2); }
 const slot = await sol('getLatestBlockhash', [{ commitment: 'finalized' }]), time = slot && await sol('getBlockTime', [slot.context.slot]);
 const nist = (await get('https://beacon.nist.gov/beacon/2.0/pulse/last'))?.pulse, tip = await get('https://mempool.space/api/blocks/tip/height'), hash = tip && await get(`https://mempool.space/api/block-height/${tip}`), block = hash && await get(`https://mempool.space/api/block/${hash}`);
 const iso = (s) => new Date(1000 * s).toISOString(), now = new Date();
 const r = {
   format: 'QWS/adoption/v0', decision: code, what: d.decision,
-  statement: 'Wen Open Lab adopts the protocol of QWS, version 1.0, for its own releases. The method is what the files below hold: which checks, in which order, over which bytes, with which proof. It is open to everyone. Whoever builds on it names the decisions and the ground, WEN. The project does not seek patents on its decisions or on the method. No condition is put on WEN.',
-  foundation: FOUNDATION, protocol: { ...PROTOCOL, revision: '1.0', text: `${record.repository}/blob/${d.commit}/${d.path}` },
+  statement: SAY.statement,
+  foundation: FOUNDATION, protocol: { ...PROTOCOL, revision: SAY.revision, text: `${record.repository}/blob/${d.commit}/${d.path}` },
   repository: record.repository, commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root }).toString().trim(),
   files: FILES.map((path) => ({ path, sha256: sha(read(path)) })),
   decisions: record.decisions.map(({ code: id, mergedAt, commit, sha256 }) => ({ id, mergedAt, commit, sha256 })),

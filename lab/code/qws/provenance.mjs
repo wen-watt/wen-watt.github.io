@@ -25,6 +25,7 @@ export const DECISIONS = [
   ['P11', 'The next registry is named inside the old one, under the old seal', 'c0c6fcec', 'lab/code/qws/specs/QWS-007-sealed-registry.md', 253, '2026-12-22T11:03:24Z'],
   ['P12', 'Falcon-512 has two prices on Solana: 8 or 9 Keccak permutations', '34cc934a', 'lab/code/qws/notes/keccak-share.md', 259, '2026-12-22T15:09:37Z'],
   ['P13', 'The protocol: open to everyone, the name before an act that cannot be undone, and no patents sought by the project', '2c10384d', 'lab/code/PROTOCOL.md', 274, '2026-12-23T10:46:07Z'],
+  ['P14', 'Proof, decision, responsibility: what the mathematics settles, who decides the rest, and a number for the next seal', '1a0a4f26', 'lab/code/PROTOCOL.md', 280, '2026-12-23T12:37:05Z'],
 ];
 
 /** What Solana devnet holds for these decisions, taken from the records of the runs. */

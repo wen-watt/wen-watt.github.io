@@ -10,10 +10,10 @@
  },
  "network": "solana:devnet",
  "state": {
-  "commit": "2c10384d1aa51ab4eb8230e3fe972b8de8d4375d",
-  "tree": "5ca10053d0370c2b1ce199fcd6e4e3537ab81bdb",
-  "files": 1993,
-  "bytes": 331366624
+  "commit": "1a0a4f2602785503c794a907efdd4f89cb5556c5",
+  "tree": "fd1c6e2822d51cf669d55d9ea07e19f8e8e9dc1c",
+  "files": 2044,
+  "bytes": 334756323
  },
  "decisions": [
   {
@@ -225,6 +225,19 @@
    "kb": 17.9,
    "sha256": "d5e707e67d95534b97f8560806f336ff1dbe511103bc678933099f9137df9874",
    "swhid": "swh:1:cnt:801275bb7909b27325487131e475e0140ee425c7"
+  },
+  {
+   "code": "P14",
+   "decision": "Proof, decision, responsibility: what the mathematics settles, who decides the rest, and a number for the next seal",
+   "path": "lab/code/PROTOCOL.md",
+   "pullRequest": 280,
+   "mergedAt": "2026-12-23T12:37:05Z",
+   "commit": "1a0a4f2602785503c794a907efdd4f89cb5556c5",
+   "date": "2026-12-23T12:35:50Z",
+   "bytes": 24471,
+   "kb": 23.9,
+   "sha256": "540f2de0a5522a78e2f345340ea7f83b87019bcbb1fe4e4a1ceef552d6c632b2",
+   "swhid": "swh:1:cnt:5dbe23c80d4b0d9132a4846880c26725867910b2"
   }
  ]
 }
