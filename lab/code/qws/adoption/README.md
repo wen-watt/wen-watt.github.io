@@ -92,6 +92,12 @@ On December 23, 2026 the name of P13 went into two new registries on Solana devn
 33 transactions, and 6 of 6 bad attempts refused: the name under a foreign seal, a record with one bit changed, the same name twice. The whole run with its bytes: [`name-devnet-keeper.json`](../../qws-rs/devnet/name-devnet-keeper.json). `node qws-rs/devnet/name-check.mjs` checks 41 signatures and both post-quantum seals without the network.
 
 ## Check it yourself
+Everything at once, with Node 20 or newer and no package:
+```bash
+node qws/adoption/verify.mjs          # in the main repository: node lab/code/qws/adoption/verify.mjs
+node qws/adoption/verify.mjs --net    # and asks NIST, Solana mainnet and Bitcoin themselves
+```
+The same runs [once a week in public](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/verify-records.yml). Or step by step, with the tools of others:
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption
 sha256sum P13.json P14.json P15.json

@@ -1,0 +1,24 @@
+# Checks the date of every record (lab/code/qws/adoption) once a week and at every change, and asks NIST, Solana mainnet and Bitcoin
+# whether they still give the numbers that stand inside. Read-only: no key, no wallet.
+name: The dates of the records
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  push:
+    branches: [main]
+    paths: ['lab/code/qws/adoption/**', .github/workflows/verify-records.yml]
+  pull_request:
+    paths: ['lab/code/qws/adoption/**', .github/workflows/verify-records.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node lab/code/qws/adoption/verify.mjs --net
