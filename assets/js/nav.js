@@ -76,6 +76,7 @@
     + '<li><a href="' + p + 'qws/">★ · QWS, the result, live</a></li>'
     + '<li><a href="' + p + 'qws/key/">★ · The key and the message</a></li>'
     + '<li><a href="' + p + 'qws/protocol/">★ · The protocol: open rights, one duty</a></li>'
+    + '<li><a href="' + p + 'qws/start/">★ · You are invited: start</a></li>'
     + '<li><a href="' + p + 'lab/graphs.html">★ · Graphs to copy</a></li>';
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];
@@ -146,6 +147,7 @@
     + '    <a href="' + p + 'index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none">Posts</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/key/#message">The message</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/protocol/">Rights: the QWS protocol</a><span class="sep">○</span>'
+    + '    <a href="' + p + 'qws/start/">Start: you are invited</a><span class="sep">○</span>'
     + '    <a href="' + p + 'topics.html">Topics</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/graphs.html">Graphs to copy</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/live/qws-proof-live.html">Proof, live</a><span class="sep">○</span>'

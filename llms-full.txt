@@ -7,6 +7,7 @@ In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 
 - The key and the message for engineers: https://wen-watt.github.io/qws/key/ (each code has an anchor, for example https://wen-watt.github.io/qws/key/#K4)
 - The protocol of QWS: open rights and one duty, name the source and its ground, WEN: https://wen-watt.github.io/qws/protocol/
 - Graphs to copy: https://wen-watt.github.io/lab/graphs.html
+- You are invited, start with QWS: https://wen-watt.github.io/qws/start/
 - WEN by topic: https://wen-watt.github.io/topics.html
 - The nine cards of the message: https://wen-watt.github.io/wen-media.html#qws-message (each part has an anchor, https://wen-watt.github.io/qws/key/#m0 to #m8) · read in public, with what holds and what is open: https://wen-watt.github.io/sources.html#ext-message-check
 - Version 2 on devnet, read from devnet itself: https://wen-watt.github.io/lab/code/qws-rs/devnet/sealed-on-chain.json

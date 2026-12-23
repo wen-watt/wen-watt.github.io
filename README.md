@@ -14,7 +14,7 @@ The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk
 
 > In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
-[**The key and the message for engineers**](https://wen-watt.github.io/qws/key/) · [the protocol: open rights, one duty](https://wen-watt.github.io/qws/protocol/) · [graphs to copy](https://wen-watt.github.io/lab/graphs.html) · [everything by topic](https://wen-watt.github.io/topics.html) · [the result in one file](lab/code/RESULT.md) · [read devnet live](https://wen-watt.github.io/qws/) · [how it was checked](lab/code/DEVNET-STAGE.md)
+[**You are invited: start today**](https://wen-watt.github.io/qws/start/) · [**The key and the message for engineers**](https://wen-watt.github.io/qws/key/) · [the protocol: open rights, one duty](https://wen-watt.github.io/qws/protocol/) · [graphs to copy](https://wen-watt.github.io/lab/graphs.html) · [everything by topic](https://wen-watt.github.io/topics.html) · [the result in one file](lab/code/RESULT.md) · [read devnet live](https://wen-watt.github.io/qws/) · [how it was checked](lab/code/DEVNET-STAGE.md)
 
 | Code | Constant | In plain words |
 |---|---|---|
