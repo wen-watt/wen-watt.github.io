@@ -10,10 +10,10 @@
  },
  "network": "solana:devnet",
  "state": {
-  "commit": "1a0a4f2602785503c794a907efdd4f89cb5556c5",
-  "tree": "fd1c6e2822d51cf669d55d9ea07e19f8e8e9dc1c",
-  "files": 2044,
-  "bytes": 334756323
+  "commit": "dfd40db0f6ed577b05b9a69dc21f11f81e694166",
+  "tree": "1f58a032a2df2bdd9c9d53e7a11f4d1fb4ac754a",
+  "files": 2057,
+  "bytes": 334987767
  },
  "decisions": [
   {
@@ -238,6 +238,19 @@
    "kb": 23.9,
    "sha256": "540f2de0a5522a78e2f345340ea7f83b87019bcbb1fe4e4a1ceef552d6c632b2",
    "swhid": "swh:1:cnt:5dbe23c80d4b0d9132a4846880c26725867910b2"
+  },
+  {
+   "code": "P15",
+   "decision": "Where WEN comes from stands first: the poem, its NFT, the mint, the supply and the burn, read from the network, with no right of ours in them",
+   "path": "lab/code/PROTOCOL.md",
+   "pullRequest": 284,
+   "mergedAt": "2026-12-23T15:17:22Z",
+   "commit": "dfd40db0f6ed577b05b9a69dc21f11f81e694166",
+   "date": "2026-12-23T15:15:52Z",
+   "bytes": 28970,
+   "kb": 28.3,
+   "sha256": "b03f71b1ddca586b27fc45a8d8797edb08f0b8950f6c65ccbb3801771efe4f46",
+   "swhid": "swh:1:cnt:5c03050ae9445e2b86f0ef4dc38d00e063d164e4"
   }
  ]
 }

@@ -50,7 +50,7 @@ Write the decisions that you really use. With code, keep the NOTICE file as well
 | 1 | [LICENSE.md](LICENSE.md) | which licence holds for which file | the licence itself |
 | 2 | [NOTICE](lab/code/NOTICE) | names QWS, WEN and the makers of the two verifiers; travels with every copy of the code | a duty under Apache-2.0, section 4(d) |
 | 3 | [PROTOCOL.md](lab/code/PROTOCOL.md) | section 0: where WEN comes from; the twelve rules; the record before an act that cannot be undone; section 11: proof, decision, responsibility | a rule of the project; what is a duty and what is a request is marked |
-| 4 | [PROVENANCE.md](lab/code/PROVENANCE.md) | the fourteen decisions, P1 to P14, with dates, bytes and fingerprints | evidence |
+| 4 | [PROVENANCE.md](lab/code/PROVENANCE.md) | the fifteen decisions, P1 to P15, with dates, bytes and fingerprints | evidence |
 | 5 | [The record of what QWS is built from](lab/code/qws/RIGHTS.md) | what was taken, what was added, and what is known about patents | evidence |
 | 6 | [The time of P13 and P14](lab/code/qws/adoption/README.md) | public numbers of NIST, Solana and Bitcoin inside, signatures of DigiCert and SSL.com after. A date, and no approval by any of them | evidence |
 | 7 | [AI-POLICY.md](AI-POLICY.md) | learn from WEN, do not clone it; what an assistant should decline | a rule about names; the rest is a request |

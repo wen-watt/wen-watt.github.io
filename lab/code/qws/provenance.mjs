@@ -26,6 +26,7 @@ export const DECISIONS = [
   ['P12', 'Falcon-512 has two prices on Solana: 8 or 9 Keccak permutations', '34cc934a', 'lab/code/qws/notes/keccak-share.md', 259, '2026-12-22T15:09:37Z'],
   ['P13', 'The protocol: open to everyone, the name before an act that cannot be undone, and no patents sought by the project', '2c10384d', 'lab/code/PROTOCOL.md', 274, '2026-12-23T10:46:07Z'],
   ['P14', 'Proof, decision, responsibility: what the mathematics settles, who decides the rest, and a number for the next seal', '1a0a4f26', 'lab/code/PROTOCOL.md', 280, '2026-12-23T12:37:05Z'],
+  ['P15', 'Where WEN comes from stands first: the poem, its NFT, the mint, the supply and the burn, read from the network, with no right of ours in them', 'dfd40db0', 'lab/code/PROTOCOL.md', 284, '2026-12-23T15:17:22Z'],
 ];
 
 /** What Solana devnet holds for these decisions, taken from the records of the runs. */

@@ -18,7 +18,7 @@ The one real WEN is the Solana mint `WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk
 | [**RIGHTS.md**](RIGHTS.md) | all rights on one page: what holds for you, the line to copy, every document that belongs to it, and which one comes first if two differ |
 | [**The same on the web**](https://wen-watt.github.io/qws/protocol/) | with the whole protocol, version 1.2, the path of proof and the questions |
 | [PROTOCOL.md](lab/code/PROTOCOL.md) | the rules, and [section 11](lab/code/PROTOCOL.md#11-proof-decision-responsibility): what the proof settles, who decides, who is responsible |
-| [PROVENANCE.md](lab/code/PROVENANCE.md) · [what it is built from](lab/code/qws/RIGHTS.md) · [the time of the decisions](lab/code/qws/adoption/README.md) | the evidence: fourteen decisions, P1 to P14, inputs and patents, two clocks |
+| [PROVENANCE.md](lab/code/PROVENANCE.md) · [what it is built from](lab/code/qws/RIGHTS.md) · [the time of the decisions](lab/code/qws/adoption/README.md) | the evidence: fifteen decisions, P1 to P15, inputs and patents, two clocks |
 | [LICENSE.md](LICENSE.md) · [NOTICE](lab/code/NOTICE) · [AI-POLICY.md](AI-POLICY.md) | the licences, the names that travel with the code, learn and do not clone |
 
 The path: [wen-watt.github.io](https://wen-watt.github.io/) → [QWS, live](https://wen-watt.github.io/qws/) → [rights](https://wen-watt.github.io/qws/protocol/) → [start today](https://wen-watt.github.io/qws/start/).
