@@ -237,3 +237,15 @@ npx tsx qws-rs/devnet/sealed.ts show
 node qws-rs/devnet/on-chain.mjs
 ```
 It needs no key and sends nothing. [`sealed-on-chain.json`](sealed-on-chain.json) is what it wrote after the lock: 113 transactions name the program, one is the deployment and 112 are steps of the run (one more step, the test mint, does not name it). Spec: [`QWS-007`](../../qws/specs/QWS-007-sealed-registry.md).
+
+## The name under the seal: P13 in two registries
+
+**For QWS:** the first proof of a new registry says which protocol it follows. **For WEN:** the ground is named under both post-quantum seals.
+
+```bash
+# in lab/code; about 0.35 devnet SOL, a few minutes
+npm ci && npx tsx qws-rs/devnet/name.ts
+node qws-rs/devnet/name-check.mjs
+```
+
+The script uses the locked program `Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3` and refuses any other bytes. It checks the record first; if one field is missing, nothing is sent. Then it makes one registry per seal and tries three things that must fail: the name sealed by a foreign key (`0x50`), a record with one bit changed (`0x50`), and the same name twice (`0x5a`). Rehearsed on December 23, 2026 on a local validator with the same program: 33 transactions, 6 of 6 refused. The meaning: [the protocol, section 9](../../PROTOCOL.md#9-between-two-clocks-the-time-of-a-decision).

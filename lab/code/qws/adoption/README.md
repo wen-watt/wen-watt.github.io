@@ -24,6 +24,19 @@ The record cannot be older than the youngest of them.
 
 The record is not younger than the oldest of these.
 
+## P13, the adoption of the protocol
+| Clock | Value | Time (UTC) |
+|---|---|---|
+| before | block 981,302 of Bitcoin | December 23, 2026, 10:39:51 |
+| before | [pulse 2,076,009](https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2076009) of NIST | 10:47:00 |
+| before | final block of Solana mainnet, slot 484,971,168 | 10:49:01 |
+| **the record** | [`P13.json`](P13.json), SHA-256 `3c23c02b3248a454e388810117d863f0b9c8cbb7eb1c4f4f34c4d92df17a3fb0` | 5:49 in New York, 2:49 in California |
+| after | signed by DigiCert and by SSL.com | 10:49:03 |
+| after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/85751665), with the identity of this repository | 10:49:11 |
+| after | Bitcoin, through OpenTimestamps | sent at 10:49, in a block some hours later |
+
+One more witness is QWS itself: the name of P13 goes into two new registries on Solana devnet, one sealed with Falcon-512 and one with ML-DSA-44, by [`name.ts`](../../qws-rs/devnet/name.ts). The record that is named there is fixed already: [`adoption-devnet.json`](../naming/adoption-devnet.json).
+
 ## Check it yourself
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption

@@ -1,0 +1,94 @@
+{
+ "format": "QWS/naming/v0",
+ "foundation": {
+  "name": "WEN",
+  "network": "solana:mainnet",
+  "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+  "observed": "2026-12-23",
+  "evidence": "https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html#birth"
+ },
+ "protocol": {
+  "lab": "Wen Open Lab",
+  "model": "Quantum Wen Save (QWS)",
+  "source": "https://github.com/wen-watt/qws",
+  "home": "https://wen-watt.github.io/",
+  "revision": "1.0"
+ },
+ "decisions": [
+  {
+   "id": "P1",
+   "path": "lab/code/qws/specs/QWS-001-nullifier.md",
+   "commit": "ae785e9a7185a201e77544357568f6b924541185",
+   "sha256": "a1781c42dc5e4819aabf3eb1d3a6146e2e69ffc5dad735cd2c1832a2c3b5320a"
+  },
+  {
+   "id": "P2",
+   "path": "lab/code/qws-rs/qws-core/src/wen_custody.rs",
+   "commit": "15eb59b33ff5bcbfa53749b3770fef88d2ab8a24",
+   "sha256": "5b1f01059a5221c54df498afa165e4d15b27b8d06fc3d38be38fde92c238f7b9"
+  },
+  {
+   "id": "P5",
+   "path": "lab/qws.html",
+   "commit": "d989019c2e53a2e082665fe73f6f5376b11735b3",
+   "sha256": "8fa1a5d22169266f749a67ae847de731eb8e57ca03ff92b341478e14d3a933de"
+  },
+  {
+   "id": "P6",
+   "path": "lab/code/qws/specs/QWS-004-pq-batch-binding.md",
+   "commit": "7d46fdb4783380e1872b4239473edd7a17cb893e",
+   "sha256": "4b59479a73653ba025a629c02823ed9c23ad0d26841bd1a9bffe09285265af27"
+  },
+  {
+   "id": "P9",
+   "path": "lab/code/qws/specs/QWS-006-pq-seal.md",
+   "commit": "2a17b60eaad2f33f9609d16aa8c1ebc8d9336bfc",
+   "sha256": "dab41dcd7ab819d6f9722f6a78168c5523f8e26bb220edee05e34be5562b11b2"
+  },
+  {
+   "id": "P10",
+   "path": "lab/code/qws/specs/QWS-007-sealed-registry.md",
+   "commit": "5e5e729a1f73e2b0fb65f9c0a8ab6127f78c753e",
+   "sha256": "3ddd852aac1166bab043ce52ebe820a3ad5d6702be4c1632ac676ba81c42e1a7"
+  },
+  {
+   "id": "P11",
+   "path": "lab/code/qws/specs/QWS-007-sealed-registry.md",
+   "commit": "c0c6fcec6d583877456bebb5831f4b7d928f0186",
+   "sha256": "dab31759918c87052d948c1b7880ef7ae18230c862fb15077c8ba6cc8d2969f8"
+  },
+  {
+   "id": "P13",
+   "path": "lab/code/PROTOCOL.md",
+   "commit": "2c10384d1aa51ab4eb8230e3fe972b8de8d4375d",
+   "sha256": "d5e707e67d95534b97f8560806f336ff1dbe511103bc678933099f9137df9874"
+  }
+ ],
+ "implementation": {
+  "repository": "https://github.com/wen-watt/wen-watt.github.io",
+  "commit": "694c4cb48dfdf4edef7706180fe6accc957ad10d",
+  "artifactSha256": "3c23c02b3248a454e388810117d863f0b9c8cbb7eb1c4f4f34c4d92df17a3fb0",
+  "changes": "The adoption of the protocol, version 1.0: the record P13.json, whose SHA-256 stands here. Method, order and program are those of QWS."
+ },
+ "event": {
+  "type": "registry",
+  "environment": "solana:devnet",
+  "object": "two new registries of Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, one sealed with Falcon-512 and one with ML-DSA-44; the proof names each by its address",
+  "reference": "the adoption record of P13, lab/code/qws/adoption/P13.json",
+  "named": "before"
+ },
+ "rights": {
+  "record": "qws/RIGHTS.md",
+  "licences": [
+   "Apache-2.0 (our code)",
+   "CC BY 4.0 (texts)",
+   "MIT (solana-falcon512, solana-ml-dsa, solana-shake)"
+  ],
+  "notices": [
+   "NOTICE"
+  ],
+  "credits": [
+   "Blueshift Labs Limited: the verifiers of Falcon-512 and ML-DSA-44"
+  ]
+ }
+}

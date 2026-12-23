@@ -1,0 +1,37 @@
+// The adoption record P13 between its two clocks: exact bytes, the files it names, and the times that outside servers signed.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { FOUNDATION, check } from './naming.mjs';
+const at = (p) => fileURLToPath(new URL(p, import.meta.url)), raw = (p) => readFileSync(at(p)), sha = (b) => createHash('sha256').update(b).digest('hex');
+const bytes = raw('./adoption/P13.json'), r = JSON.parse(bytes), H = '3c23c02b3248a454e388810117d863f0b9c8cbb7eb1c4f4f34c4d92df17a3fb0';
+const stamp = (f) => { const b = raw(`./adoption/${f}`); assert.ok(b.includes(Buffer.from(H, 'hex')), f); const [, y, mo, d, h, mi, s] = b.toString('latin1').match(/(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)Z/); return new Date(`${y}-${mo}-${d}T${h}:${mi}:${s}Z`); };
+test('the record is the one that was signed, and it names the ground and every decision before it', () => {
+  assert.equal(sha(bytes), H); assert.deepEqual(r.foundation, FOUNDATION); assert.equal(r.decision, 'P13'); assert.equal(r.protocol.revision, '1.0');
+  const p = JSON.parse(raw('./provenance.json')); assert.deepEqual(r.decisions, p.decisions.slice(0, 13).map(({ code: id, mergedAt, commit, sha256 }) => ({ id, mergedAt, commit, sha256 })));
+});
+test('two clocks: the values inside came first, the signatures of others after, two minutes apart', () => {
+  const before = Object.values(r.notBefore).map((x) => new Date(x.time)), after = ['P13.digicert.tsr', 'P13.sslcom.tsr'].map(stamp);
+  assert.equal(before.length, 3); for (const a of after) for (const b of before) assert.ok(b <= a);
+  assert.ok(after[0] - new Date(r.notBefore.nist.time) <= 130_000); assert.equal(after[0].toISOString(), '2026-12-23T10:49:03.000Z');
+  const s = JSON.parse(raw('./adoption/P13.sigstore.json')), said = JSON.parse(Buffer.from(s.dsseEnvelope.payload, 'base64'));
+  assert.equal(said.subject[0].digest.sha256, H); assert.ok(JSON.stringify(said.predicate).includes('wen-watt/wen-watt.github.io'));
+  assert.ok(raw('./adoption/P13.json.ots').includes(Buffer.from(H, 'hex')));
+});
+test('openssl accepts both timestamps', (t) => {
+  const ca = '/etc/ssl/certs/ca-certificates.crt'; if (!existsSync(ca) || spawnSync('openssl', ['version']).status !== 0) return t.skip('no openssl or no list of certificates here');
+  for (const f of ['digicert', 'sslcom']) { const x = spawnSync('openssl', ['ts', '-verify', '-data', at('./adoption/P13.json'), '-in', at(`./adoption/P13.${f}.tsr`), '-CAfile', ca], { encoding: 'utf8' }); assert.match(x.stdout + x.stderr, /Verification: OK/, f); }
+});
+test('the files in the record are the files of its commit', (t) => {
+  const git = (...a) => execFileSync('git', a, { cwd: at('.'), maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+  try { git('cat-file', '-e', `${r.commit}^{commit}`); } catch { return t.skip('this clone does not hold the commit of the main repository'); }
+  assert.ok(r.files.length >= 19); for (const f of r.files) assert.equal(sha(git('show', `${r.commit}:lab/code/${f.path}`)), f.sha256, f.path);
+});
+test('the record for the registries on devnet names this adoption before the act, and its bytes are fixed', () => {
+  const m = raw('./naming/adoption-devnet.json'), j = JSON.parse(m);
+  assert.deepEqual(check(j, JSON.parse(raw('./provenance.json'))), []); assert.equal(j.implementation.artifactSha256, H);
+  assert.equal(sha(m), 'f1b44066dbec5fe98a38b4ee3c11fe0776702a09a999a5b92a271b39767aa6ee', 'the name under the seal is a hash of these exact bytes');
+});
