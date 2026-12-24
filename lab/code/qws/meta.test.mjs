@@ -116,3 +116,19 @@ test('the breadcrumb of a post: home, its theme on topics.html, the post itself;
   }
   assert.deepEqual(bad, []);
 });
+
+test('every page of the sitemap names its picture, and names it the same way in each place', () => {
+  const sm = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const SITE = 'https://wen-watt.github.io/';
+  const pages = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(SITE.length) || 'index.html').map((p) => (p.endsWith('/') ? p + 'index.html' : p)).filter((p) => p.endsWith('.html'));
+  const bad = [];
+  for (const p of pages) {
+    const t = readFileSync(join(root, p), 'utf8');
+    const meta = (key) => { for (const m of t.matchAll(/<meta\b[^>]*>/g)) { if (m[0].includes(`"${key}"`)) { const c = m[0].match(/content="([^"]*)"/); if (c) return c[1]; } } return undefined; };
+    const og = meta('og:image'), tw = meta('twitter:image');
+    if (!og) { bad.push(`${p}: no og:image`); continue; }
+    if (!og.startsWith(SITE) || !existsSync(join(root, og.slice(SITE.length)))) bad.push(`${p}: og:image file missing`);
+    if (tw !== og) bad.push(`${p}: twitter:image differs`);
+  }
+  assert.deepEqual(bad, []);
+});
