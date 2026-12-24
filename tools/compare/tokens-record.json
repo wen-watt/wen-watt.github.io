@@ -1,0 +1,168 @@
+{
+ "format": "WEN/compare-keys/v0",
+ "network": "solana:mainnet",
+ "readOnly": true,
+ "method": "getAccountInfo",
+ "slot": 485273366,
+ "time": "2026-12-24T04:58:13.252Z",
+ "run": "https://github.com/wen-watt/wen-watt.github.io/actions/runs/51513480552",
+ "programs": {
+  "SPL Token": {
+   "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "executable": true,
+   "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+   "changedInSlot": 419472000,
+   "upgradeKey": null
+  },
+  "Token-2022": {
+   "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+   "executable": true,
+   "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+   "changedInSlot": 460497271,
+   "upgradeKey": {
+    "address": "AeLmXCbPaQHGWRLr2saFsEVfmMNuKnxRAbWCT9P5twgz",
+    "kind": "address of a program"
+   }
+  },
+  "WNS": {
+   "address": "wns1gDLt8fgLcGhWi5MqAqgXpwEP1JftKE9eZnXS1HM",
+   "executable": true,
+   "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+   "changedInSlot": 278454256,
+   "upgradeKey": {
+    "address": "yaoYaopKcDsMxnjbT1jBdvYz6XRmjPdAPHczsCraERc",
+    "kind": "Ed25519 key"
+   }
+  },
+  "WNS royalties": {
+   "address": "diste3nXmK7ddDTs1zb6uday6j4etCa9RChD8fJ1xay",
+   "executable": true,
+   "loader": "BPFLoaderUpgradeab1e11111111111111111111111",
+   "changedInSlot": 278473428,
+   "upgradeKey": {
+    "address": "yaoYaopKcDsMxnjbT1jBdvYz6XRmjPdAPHczsCraERc",
+    "kind": "Ed25519 key"
+   }
+  }
+ },
+ "tokens": {
+  "WEN": {
+   "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+   "program": "SPL Token",
+   "decimals": 5,
+   "extensions": [],
+   "keys": {}
+  },
+  "BONK": {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "program": "SPL Token",
+   "decimals": 5,
+   "extensions": [],
+   "keys": {}
+  },
+  "JUP": {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "program": "SPL Token",
+   "decimals": 6,
+   "extensions": [],
+   "keys": {}
+  },
+  "WIF": {
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "program": "SPL Token",
+   "decimals": 6,
+   "extensions": [],
+   "keys": {}
+  },
+  "POPCAT": {
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "program": "SPL Token",
+   "decimals": 9,
+   "extensions": [],
+   "keys": {}
+  },
+  "MEW": {
+   "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+   "program": "SPL Token",
+   "decimals": 5,
+   "extensions": [],
+   "keys": {}
+  },
+  "USDC": {
+   "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "program": "SPL Token",
+   "decimals": 6,
+   "extensions": [],
+   "keys": {
+    "mint": {
+     "address": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+     "kind": "multisig of the token program",
+     "needs": "2 of 4"
+    },
+    "freeze": {
+     "address": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar",
+     "kind": "multisig of the token program",
+     "needs": "2 of 4"
+    }
+   }
+  },
+  "PYUSD": {
+   "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+   "program": "Token-2022",
+   "decimals": 6,
+   "extensions": [
+    "mintCloseAuthority",
+    "permanentDelegate",
+    "transferFeeConfig",
+    "confidentialTransferMint",
+    "confidentialTransferFeeConfig",
+    "transferHook",
+    "metadataPointer",
+    "tokenMetadata"
+   ],
+   "keys": {
+    "mint": {
+     "address": "DRXA1H9SjZPyPCEeuAWpfwk8GqVW6dZsKFAtdfpFwApX",
+     "kind": "multisig of the token program",
+     "needs": "1 of 6"
+    },
+    "freeze": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    },
+    "permanent delegate": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    },
+    "transfer fee": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    },
+    "transfer hook": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    },
+    "close": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    },
+    "metadata": {
+     "address": "2apBGMsS6ti9RyF5TwQTDswXBWskiJP2LD4cUEDqYJjk",
+     "kind": "Ed25519 key"
+    }
+   }
+  },
+  "JitoSOL": {
+   "mint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+   "program": "SPL Token",
+   "decimals": 9,
+   "extensions": [],
+   "keys": {
+    "mint": {
+     "address": "6iQKfEyhr3bZMotVkW6beNZz5CPAkiwvgV2CTje9pVSS",
+     "kind": "address of a program"
+    }
+   }
+  }
+ }
+}

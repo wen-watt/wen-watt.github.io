@@ -47,7 +47,7 @@ LANG = {f: (re.search(r'<html[^>]*\blang="(\w+)', T[f]) or ['', 'en'])[1] for f 
 H1 = {f: strip(re.sub(r'<span class="lab-badge.*?</span>', '', (re.search(r'<h1[^>]*>(.*?)</h1>', T[f], re.S) or ['', ''])[1])) for f in live}
 
 def fact_line(f):
-    """Description of a picture story: the checked fact, whole sentences only, then the theme if there is room."""
+    """Description of a picture story: the checked fact, whole sentences only, then what this one picture shows. No sentence that two pages share."""
     m = re.search(r'<p class="dyk-kicker">.*?</p>\s*<p><strong>(.*?)</strong>\s*(.*?)</p>', T[f], re.S)
     bold, fact = strip(m[1]), strip(m[2])
     fact = re.sub(r'\s*A( Wen){3,}\.?$', '', fact)
@@ -58,10 +58,43 @@ def fact_line(f):
             c = fact[:150].rfind(', ')
             fact = (fact[:c] if c > 60 else fact[:150].rsplit(' ', 1)[0]) + '.'
     if len(fact) < 60 and bold.lower().strip('.') not in fact.lower(): fact = bold.rstrip('.') + '. ' + fact
-    tail = TH[THEME[f]]['tail']
-    for s in (tail, 'From the Wen Almanac.', 'Wen Almanac.'):
-        if len(fact) + 1 + len(s) <= 158 and (len(fact) < 95 or not re.search('wen', fact, re.I)): return fact.rstrip() + ' ' + s
-    return fact
+    alt = STORY[os.path.basename(f)]['alt'] if os.path.basename(f) in STORY else ''
+    s = shown(alt, 158 - len(fact) - 1) if alt else ''
+    if not re.search('wen', fact + s, re.I):            # the fact does not speak of WEN: the sentence on the picture does, in as many words as there is room for
+        if len(fact) > 118:
+            cut = [i.end() for i in re.finditer(r'[.!?](?=\s)', fact) if 45 < i.end() <= 118]
+            if cut: fact = fact[:cut[-1]]
+        room = 158 - len(fact) - 1; s = shown(alt, room - 4, 'Wen picture') or brief(alt, room)
+    return (fact.rstrip() + ' ' + s).strip()
+
+STORY = json.load(open('tools/media/image-stories.json', encoding='utf-8'))
+def shown(alt, room, word='Picture'):
+    """The picture in a few words: its own description, cut where a clause ends."""
+    best = ''
+    for m in list(re.finditer(r'[,;:](?=\s)', alt)) + [None]:
+        s = alt[:m.start()] if m else alt
+        if len(s.split()) >= 5 and len(s) + 10 <= room and not re.search(r'\b(and|or|of|in|the|a|an|with|by|on|to|from)$', s): best = s
+    return f'{"Picture" if "wen" in best.lower() else word}: {best}.' if best else ''
+def brief(alt, room):
+    """The shortest fair name of the picture: its description, cut before a word that opens a new part."""
+    best = ''
+    for m in re.finditer(r' (?=(?:with|in|on|and|that|who|which|before|beside|under|over|above|at|from|of|by|around|between|behind|near|while|as|holds|stands|waves|sits|flies|looks|to)\b)|[,;:](?=\s)|$', alt):
+        s = alt[:m.start()]
+        if len(s.split()) >= 2 and len(s) + 14 <= room: best = s
+    return f'{"Picture" if "wen" in best.lower() else "Wen picture"}: {best}.' if best else ''
+def answer(f):
+    """The short answer of the story as a keyword, if it is short enough to be one."""
+    m = re.search(r'<p class="dyk-kicker">.*?</p>\s*<p><strong>(.*?)</strong>', T[f], re.S); a = strip(m[1]).strip(' .') if m else ''
+    a = re.split(r' [—–-] |, | \(|: ', a)[0]; return '' if a.lower() in ('no', 'yes', 'none', 'nothing', 'up', 'one', 'free') else a if 1 < len(a) and len(a.split()) <= 5 and len(a) < 40 else ''
+# what a frame can show; a picture story takes the first four that its own description names
+SEEN = ['bus stop', 'red umbrella', 'light sword', 'cat statue', 'Eye of Horus', 'sports car', 'racing car', 'limousine', 'skateboard', 'steering wheel', 'white van', 'rocket', 'flying saucer', 'spaceship', 'space station', 'cockpit', 'cabin', 'helicopter', 'high-speed train', 'train', 'fireworks', 'lanterns', 'neon signs', 'Eiffel Tower', 'croissants', 'broadcasting tower', 'stock exchange', 'Wall Street', 'skyscraper', 'villa', 'bedroom', 'beach', 'sandcastle', 'deck chair', 'coconut', 'palms', 'palm-lined', 'snow', 'fir branches', 'red hat', 'scarf', 'Mt. Everest', 'rope', 'prayer flags', 'mountain suit',
+ 'ice cream', 'pizza', 'grill', 'chef’s hat', 'teddy bear', 'tin robot', 'toy cars', 'toy shop', 'clothes shop', 'hoodie', 'shirt with a collar', 'dark cap', 'paper bag', 'price chart', 'bar chart', 'chart', 'phone', 'laptop', 'search field', 'GitHub', 'Reddit', 'Pinterest', 'profile card', 'news page', 'film poster', 'red storm', 'crypto timeline', 'crypto eras', 'cauldron', 'dinosaur', 'three eyes', 'robots', 'robot', 'owl', 'stone cat', 'black cats', 'orange dog', 'dog in a suit', 'yellow cartoon creatures', 'halo', 'wings', 'spaghetti', 'football', 'basketball', 'seal', 'parcel', 'gift box', 'golden key', 'music notes', 'moon', 'ringed planet', 'planet', 'asteroids', 'doughnuts', 'gold coin', 'gold Wen coin', 'bronze coin', 'coins',
+ 'badge', 'white triangles', 'map of requests', 'ecosystem map', 'relationship map', 'dictionary', 'Chinese characters', 'flags', 'lightning', 'desert', 'forest', 'meadow', 'green grass', 'anime girl', 'children', 'thumbs up', 'winks', 'sunglasses', 'red suit', 'violet knitted suit', 'space armour', 'helmet', 'lab card', 'banner', 'poster', 'collage', 'spacesuit']
+def picture_word(f):
+    a = STORY[os.path.basename(f)]['alt']; out = []
+    for w in SEEN:
+        if re.search(r'(?<![\w-])' + re.escape(w.rstrip('s')) + r's?(?![\w-])', a, re.I) and not any(w.lower() in o.lower() or o.lower() in w.lower() for o in out): out.append(w)
+    return ', '.join(sorted(out, key=lambda w: a.lower().find(w.rstrip('s').lower()))[:4])
 
 # names that a reader may search for; a picture story takes those that stand in its question or its fact
 NAMES = ['Token-2022', 'WNS', 'SPL Token', 'NFT', 'Falcon-512', 'SHA-256', 'Bitcoin', 'Ethereum', 'Jupiter', 'JUP', 'JupUSD', 'Bonk', 'MEW', 'WIF', 'Pengu', 'Phantom', 'Seeker', 'Seed Vault', 'Solana Pay', 'Wen Counter',
@@ -76,9 +109,10 @@ BAD = re.compile(r'price|forecast|prediction|\bbuy\b|100x|encryption|prices', re
 def words(f, old):
     th = TH[THEME[f]]; lg = LANG[f]; w = CORE + th['words'][:5]
     if lg in ('it', 'zh', 'ko'): w = CORE + re.split(r', ', th[lg]) + th['words'][:4]
-    if f.startswith('image-story/') and 'class="dyk"' in T[f]: w = w[:8] + names(f); old = 'Wen Media, Wen picture'
+    if f.startswith('image-story/') and 'class="dyk"' in T[f]: w = CORE + th['words'][:1] + [x for x in th['words'][1:2] if x.lower() in strip(T[f]).lower()] + [answer(f)] + names(f); old = picture_word(f) + ', Wen picture'
     if f.startswith('wen-says/'): old = 'kind words, wishes, ' + strip(H1[f])
-    if f.startswith('wandering-wen/') and 'index' not in f: old = H1[f].replace('Wandering Wen in ', '')
+    if f.startswith('wandering-wen/') and 'index' not in f: w = CORE + ['Wandering Wen']; old = H1[f].replace('Wandering Wen in ', '') + ', ' + PG.get(f, {}).get('words', '')
+    if PG.get(f, {}).get('words') and not f.startswith('wandering-wen/'): old = PG[f]['words']; w = w[:7 if lg in ('it', 'zh', 'ko') else 9]
     out, seen = [], set()
     for x in w + [i.strip() for i in (old or '').split(',')]:
         x = x.strip(' .'); k = x.lower().lstrip('$')
@@ -267,6 +301,14 @@ def topics():
     end = src[src.rindex('</article>'):]
     return (src[:a] + hd + top + f'<article>\n    <h1>WEN by Topic</h1>\n    <p>{n} posts and every page of the Wen Almanac in {len(TH)} themes: crypto, coins, economy, quantum and the cat. Pick a theme, then check what it says.</p>\n    <p>{chips}</p>\n    ' + '\n    '.join(body) + '\n    ' + end)
 
+def calm(t):
+    """The first two pictures of a page load at once; every later one waits until a reader comes near it."""
+    b = t.find('<body'); n = [0]
+    def one_(m):
+        if m[0].startswith('<script'): return m[0]
+        n[0] += 1; return m[0] if n[0] <= 2 or ' loading=' in m[0] else m[0].replace('<img ', '<img loading="lazy" ', 1)
+    return t[:b] + re.sub(r'<script\b.*?</script>|<img [^>]*>', one_, t[b:], flags=re.S)
+
 def main():
     if 'topics.html' not in T:
         T['topics.html'] = ''; live.append('topics.html'); THEME['topics.html'] = 'almanac'; LANG['topics.html'] = 'en'; H1['topics.html'] = 'WEN by Topic'; date['topics.html'] = ''
@@ -277,7 +319,7 @@ def main():
     for f in live:
         t = T[f]
         if f != 'topics.html': t = head(f, t)
-        t = links(f, box(f, story(f, t)))
+        t = calm(links(f, box(f, story(f, t))))
         if not os.path.exists(f) or open(f, encoding='utf8').read() != t: open(f, 'w', encoding='utf8').write(t); n += 1
     print(len(live), 'pages,', n, 'written;', dict(collections.Counter(THEME.values())))
 if __name__ == '__main__': main()

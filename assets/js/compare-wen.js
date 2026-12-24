@@ -1,5 +1,5 @@
-/* Compare WEN: reads two Solana mints with one read-only RPC method (getAccountInfo,
-   jsonParsed) and compares what the chain says. No prices, no wallet, no keys.
+/* Compare WEN: reads two Solana mints, the programs under them and the keys above them with one read-only
+   RPC method (getAccountInfo) and compares what the chain says. No prices, no wallet, no keys.
    Part of Wen Open Lab (Model 6, the mint inspector, in the browser). Apache-2.0. */
 (function () {
   'use strict';
@@ -7,7 +7,7 @@
   var SPL = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
   var T22 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
   /* Free public mainnet endpoints that answer browser requests, tried in order.
-     Only the two mint addresses are sent. Your own RPC in the field replaces this list. */
+     Only public addresses are sent: the two mints, and the programs and keys named in them. Your own RPC in the field replaces this list. */
   var RPCS = [['PublicNode', 'https://solana-rpc.publicnode.com'], ['dRPC', 'https://solana.drpc.org'], ['Solana Foundation', 'https://api.mainnet-beta.solana.com']];
   var B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
   var LABEL = {};
@@ -20,22 +20,22 @@
     $('cw-log').appendChild(li);
   }
 
-  function rpcOne(url, addr) {
+  function rpcOne(url, addr, opt) {
     return fetch(url, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [addr, { encoding: 'jsonParsed', commitment: 'confirmed' }] })
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [addr, opt || { encoding: 'jsonParsed', commitment: 'confirmed' }] })
     }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { if (j.error) throw new Error('RPC error: ' + (j.error.message || 'unknown')); if (!j.result) throw new Error('empty answer'); return j.result; });
   }
 
   /* Try the endpoints in order. The node that answers moves to the front for the next read,
      and the others stay behind it, so a later read can still fall back if that node rate-limits. */
-  function rpc(list, addr) {
+  function rpc(list, addr, opt) {
     var i = 0, errors = [];
     function next() {
       if (i >= list.length) return Promise.reject(new Error('No RPC answered (' + errors.join('; ') + ')'));
       var ep = list[i++];
-      return rpcOne(ep[1], addr).then(function (res) {
+      return rpcOne(ep[1], addr, opt).then(function (res) {
         if (list.indexOf(ep) > 0 || !list.used) log('Node: ' + ep[0] + ' answered.', 'ok');
         var at = list.indexOf(ep); if (at > 0) { list.splice(at, 1); list.unshift(ep); } list.used = true; return res;
       }, function (e) { errors.push(ep[0] + ': ' + e.message); log('Node: ' + ep[0] + ' did not answer (' + e.message + '), trying the next one.'); return next(); });
@@ -90,7 +90,84 @@
     if ((x = E('tokenMetadata'))) { out.name = [x.name, x.symbol].filter(Boolean).join(' · '); R.meta = { v: 'In the mint' + (x.updateAuthority ? ', editable by ' + short(x.updateAuthority) : ', fixed') }; }
     else R.meta = { v: v.owner === T22 && E('metadataPointer') ? 'Pointer to ' + short((E('metadataPointer') || {}).metadataAddress) : 'Kept outside the mint' };
     Object.keys(R).forEach(function (k) { if (R[k].power) out.powers.push(k); });
+    /* the addresses behind those powers, for the table of keys */
+    out.owner = v.owner; out.hook = (E('transferHook') || {}).programId || null; out.auth = [];
+    [['mint', i.mintAuthority], ['freeze', i.freezeAuthority], ['transfer fee', (E('transferFeeConfig') || {}).transferFeeConfigAuthority], ['permanent delegate', (E('permanentDelegate') || {}).delegate],
+      ['transfer hook', (E('transferHook') || {}).authority], ['close', (E('mintCloseAuthority') || {}).closeAuthority], ['pause', (E('pausableConfig') || {}).authority], ['metadata', (E('tokenMetadata') || {}).updateAuthority]]
+      .forEach(function (x) { if (x[1] && B58.test(x[1])) out.auth.push(x); });
     return out;
+  }
+
+  /* ---- Keys: what kind of key an address is, and who can replace a program ---- */
+  var LOADER = 'BPFLoaderUpgradeab1e11111111111111111111111', ALPHA = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  function big(s) { return BigInt(s); }
+  function b58dec(s) { var n = big(0), o = [], k; for (k = 0; k < s.length; k++) n = n * big(58) + big(ALPHA.indexOf(s[k])); while (n > big(0)) { o.unshift(Number(n % big(256))); n = n / big(256); } for (k = 0; k < s.length && s[k] === '1'; k++) o.unshift(0); return o; }
+  function b58enc(b) { var n = big(0), o = '', k; for (k = 0; k < b.length; k++) n = n * big(256) + big(b[k]); while (n > big(0)) { o = ALPHA[Number(n % big(58))] + o; n = n / big(58); } for (k = 0; k < b.length && b[k] === 0; k++) o = '1' + o; return o; }
+  /* A point of the curve can be an Ed25519 key. An address off the curve has no private key at all: only a program can act for it. */
+  function onCurve(addr) {
+    var P = big('57896044618658097711785492504343953926634992332820282019728792003956564819949'), D = big('37095705934669439343138083508754565189542113879843219016388785533085940283555'), one = big(1), z = big(0);
+    function pow(b, e) { var r = one; b = b % P; while (e > z) { if (e % big(2) === one) r = r * b % P; e = e / big(2); b = b * b % P; } return r; }
+    var b = b58dec(addr); if (b.length !== 32) return false; var y = z; for (var k = 31; k >= 0; k--) y = y * big(256) + big(k === 31 ? b[k] & 127 : b[k]);
+    if (y >= P) return false; var w = (y * y - one + P) % P * pow((D * (y * y % P) + one) % P, P - big(2)) % P; return w === z || pow(w, (P - one) / big(2)) === one;
+  }
+  var KIND = {}, PROG = {};
+  function readKind(list, k) {
+    if (KIND[k]) return Promise.resolve(KIND[k]);
+    return rpc(list, k).then(function (r) {
+      var v = r.value, p = v && v.data && v.data.parsed;
+      return (KIND[k] = p && p.type === 'multisig' ? 'multisig, ' + p.info.numRequiredSigners + ' of ' + p.info.numValidSigners : onCurve(k) ? 'one Ed25519 key' : 'an address of a program');
+    }, function () { return 'could not be read now'; });
+  }
+  /* The program account names a second account with the code; its first 45 bytes hold the slot of the last change and the upgrade key. */
+  function readProgram(list, k) {
+    if (PROG[k]) return Promise.resolve(PROG[k]);
+    return rpc(list, k).then(function (r) {
+      var v = r.value; if (!v || !v.executable) return { v: 'Not a program on mainnet' };
+      if (v.owner !== LOADER) return { v: 'No upgrade key', n: 'Its loader cannot replace a program.' };
+      return rpc(list, v.data.parsed.info.programData, { encoding: 'base64', commitment: 'confirmed', dataSlice: { offset: 0, length: 45 } }).then(function (d) {
+        var s = atob(d.value.data[0]), b = []; for (var i = 0; i < s.length; i++) b.push(s.charCodeAt(i));
+        if (!b[12]) return { v: 'No upgrade key', n: 'No key can replace it; only a change of the network itself, agreed by its validators, can.' };
+        var key = b58enc(b.slice(13, 45)); return readKind(list, key).then(function (kd) { return { v: 'Upgrade key: ' + short(key), n: kd.charAt(0).toUpperCase() + kd.slice(1) + '. It can replace the program.', power: true }; });
+      });
+    }).then(function (x) { PROG[k] = x; return x; }, function () { return { v: 'Could not be read now' }; });
+  }
+  function readKeys(list, a) {
+    var c = Promise.resolve(), seen = {}; a.keys = {};
+    a.auth.forEach(function (x) { c = c.then(function () { return readKind(list, x[1]); }).then(function (kd) { var g = seen[x[1]] || (seen[x[1]] = { k: x[1], kind: kd, n: [] }); g.n.push(x[0]); }); });
+    return c.then(function () { a.keys.act = Object.keys(seen).map(function (k) { return seen[k]; }); return readProgram(list, a.owner); })
+      .then(function (u) { a.keys.under = u; return a.hook ? readProgram(list, a.hook) : null; }).then(function (h) { a.keys.hook = h; return a; });
+  }
+  function keyData() { var n = document.getElementById('cw-keys'); try { return n ? JSON.parse(n.textContent) : { rows: [], cards: {} }; } catch (e) { return { rows: [], cards: {} }; } }
+  function srcLinks(list) {
+    var s = el('span', 'n cw-src', 'Source: ');
+    list.forEach(function (x, i) { if (i) s.appendChild(document.createTextNode(' \u00b7 ')); var a = el('a', '', x[0]); a.href = x[1].split('#')[0].indexOf('.') < 0 ? 'sources.html#' + x[1] : x[1]; s.appendChild(a); });
+    return s;
+  }
+  function liveCell(a, id) {
+    var td = el('td');
+    if (id === 'act') {
+      if (!a.keys.act.length) { td.appendChild(el('span', 'v', 'None')); td.appendChild(el('span', 'n', 'Read live now.')); return td; }
+      td.className = 'power'; a.keys.act.forEach(function (g) { td.appendChild(el('span', 'v', g.n.join(', ') + ': ' + short(g.k))); td.appendChild(el('span', 'n', g.kind.charAt(0).toUpperCase() + g.kind.slice(1) + '.')); }); return td;
+    }
+    var x = id === 'under' ? a.keys.under : a.keys.hook;
+    if (!x) { td.appendChild(el('span', 'v', 'No transfer hook')); return td; }
+    if (x.power) td.className = 'power';
+    td.appendChild(el('span', 'v', (id === 'under' ? a.program.replace(' (original)', '') + ': ' : short(a.hook) + ': ') + x.v.charAt(0).toLowerCase() + x.v.slice(1))); if (x.n) td.appendChild(el('span', 'n', x.n)); return td;
+  }
+  function keysTable(w, o) {
+    var box = el('div', 'cw-keys-live'); box.appendChild(el('h3', 'cw-h3', 'Keys that check, programs and proofs'));
+    box.appendChild(el('p', 'cw-foot', 'The first three rows are read live for both tokens. The others name open evidence with its source. \u201cNot checked here\u201d is no verdict: nobody has sent us a source yet.'));
+    var t = el('table', 'cw-table cw-keyt'), th = el('thead'), hr = el('tr'); ['The question', 'WEN', o.name || short(o.addr)].forEach(function (h) { hr.appendChild(el('th', '', h)); }); th.appendChild(hr); t.appendChild(th);
+    var tb = el('tbody');
+    keyData().rows.forEach(function (x) {
+      var tr = el('tr'), h = el('th', '', x.t); if (x.q) h.appendChild(el('span', 'n', x.q)); h.appendChild(srcLinks(x.src)); tr.appendChild(h);
+      if (x.both) { var both = el('td', '', x.both); both.colSpan = 2; tr.appendChild(both); }
+      else if (x.wen) { tr.appendChild(el('td', '', x.wen)); tr.appendChild(el('td', 'cw-none', 'Not checked here')); }
+      else { tr.appendChild(liveCell(w, x.id)); tr.appendChild(liveCell(o, x.id)); }
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); box.appendChild(t);
+    var m = el('p', 'cw-foot'), a = el('a', '', 'All keys, ecosystems and programs, with their sources \u2192'); a.href = '#keys'; m.appendChild(a); box.appendChild(m); return box;
   }
 
   /* What each row means, in plain words, with the image story that explains it (if there is one). */
@@ -269,14 +346,14 @@
     var ax5 = fee ? ['key', 'Read live now: a token transfer fee takes a share (' + a.rows.fee.v + '), on top of the network fee.']
       : ['live', 'Read live now: no token fee on transfers; only the fixed network fee per signature.' + (isWen ? ' One signature carries up to 22 QWS-001 proofs (B = 22, computed and checked).' : '')];
     if (isWen) return [ax1,
-      ['open', 'QWS-001 refuses a replay by name; QWS-002 needs t of n approvals, a public window and a veto; 30 of 30 in LiteSVM.'],
+      ['open', 'QWS version 2 refuses a replay by name and writes nothing without a post-quantum seal; it is locked on Solana devnet, 42 of 42 bad attempts refused.'],
       ['open', 'Wen Counter and the shop plugin: receive-only, a five-point payment check, receipts.'],
       ['open', 'Apache-2.0 code, CC BY 4.0 texts, a page test on every change.'], ax5];
     return [ax1, ['none', 'Not checked here. The QWS rules are open and fit any SPL token.'], ['none', 'Not checked here.'], ['none', 'Not checked here. We judge no team.'], ax5];
   }
   var STATE = { open: '● open evidence here', live: '◎ read live', key: '◆ a key or a fee is present', none: '○ not checked here' };
   function presenceTable(w, o) {
-    var wrap = el('div', 'cw-presence');
+    var wrap = el('div', 'cw-presence'), CARDS = keyData().cards || {};
     wrap.appendChild(el('h3', 'cw-h3', 'Technology present: five axes from Quantum Wen Save'));
     wrap.appendChild(el('p', 'cw-foot', 'Presence of open evidence, not a score and not a ranking. Axis 1 and axis 5 are read live from the chain for both tokens. An unchecked axis is unchecked, never absent. There is no single number for all five.'));
     var t = el('table', 'cw-table cw-ax'); var th = el('thead'); var hr = el('tr');
@@ -286,7 +363,7 @@
     AXES.forEach(function (A, i) {
       var tr = el('tr'); var h = el('th', '', (i + 1) + '. ' + A[0] + ' ');
       var lk = el('a', '', 'in QWS →'); lk.href = QWS + A[2]; h.appendChild(lk);
-      h.appendChild(el('span', 'n', A[1])); tr.appendChild(h);
+      h.appendChild(el('span', 'n', A[1])); if (CARDS['ax' + i]) h.appendChild(srcLinks([['card', CARDS['ax' + i]]])); tr.appendChild(h);
       [pw[i], po[i]].forEach(function (c) { var td = el('td', 'cw-ax-' + c[0]); td.appendChild(el('span', 'cw-st ax ax-' + c[0], STATE[c[0]])); td.appendChild(el('span', 'n', c[1])); tr.appendChild(td); });
       tb.appendChild(tr);
     });
@@ -299,7 +376,7 @@
   }
 
   function render(w, o) {
-    var box = $('cw-result'); box.textContent = '';
+    var box = $('cw-result'), SRC = keyData().cards || {}; box.textContent = '';
     var head = el('div', 'cw-cards'); head.appendChild(card('WEN', w)); head.appendChild(card('Compared token', o)); box.appendChild(head);
     var t = el('table', 'cw-table'); var th = el('thead'); var hr = el('tr');
     ['What the chain says', 'WEN', o.name || short(o.addr)].forEach(function (h) { hr.appendChild(el('th', '', h)); });
@@ -315,6 +392,7 @@
         var er = el('tr', 'cw-explain'); er.hidden = true; var ec = el('td'); ec.colSpan = 3;
         ec.appendChild(el('span', '', ex[0] + ' '));
         if (ex[1]) { var sl = el('a', '', 'See the picture story \u2192'); sl.href = 'image-story/' + ex[1]; ec.appendChild(sl); }
+        if (SRC[L[0]]) { ec.appendChild(document.createTextNode(' ')); var sc = el('a', '', 'Source \u2192'); sc.href = 'sources.html#' + SRC[L[0]]; ec.appendChild(sc); }
         er.appendChild(ec);
         q.addEventListener('click', (function (row, btn) { return function () { row.hidden = !row.hidden; btn.setAttribute('aria-expanded', String(!row.hidden)); }; })(er, q));
       }
@@ -328,6 +406,7 @@
       if (ex) tb.appendChild(er);
     });
     t.appendChild(tb); box.appendChild(t);
+    if (w.keys && o.keys) box.appendChild(keysTable(w, o));
     box.appendChild(presenceTable(w, o));
     if (w.iq || o.iq) {
       box.appendChild(el('h3', 'cw-h3', 'In the open crypto encyclopedia: IQ.wiki'));
@@ -356,6 +435,7 @@
         td.appendChild(meta);
         var links = el('span', 'n');
         var a1 = el('a', '', 'Source in the almanac'); a1.href = x.src; links.appendChild(a1);
+        if (x.cards) { links.appendChild(document.createTextNode(' \u00b7 ')); var ac = el('a', '', 'Source cards'); ac.href = 'sources.html#' + x.cards; links.appendChild(ac); }
         if (x.story) { links.appendChild(document.createTextNode(' \u00b7 ')); var a2 = el('a', '', 'Picture story'); a2.href = 'image-story/' + x.story; links.appendChild(a2); }
         td.appendChild(links); tr.appendChild(td);
         tr.appendChild(el('td', 'cw-none', 'No record in the Wen Almanac'));
@@ -391,14 +471,18 @@
       log('Step 2 · Read at slot ' + o.slot + ': ' + o.program + (o.name ? ', ' + o.name : '') + '.', 'ok');
       log('Step 3 · Checking the programs built around WEN (WNS and its royalty transfer hook)…');
       return checkAround(list).then(function () {
-        log('Step 4 · Looking for wiki pages on IQ.wiki…');
+        log('Step 4 · Reading the keys: what kind they are, and who can replace the programs under the tokens…');
+        return readKeys(list, w).then(function () { return readKeys(list, o); });
+      }).then(function () {
+        log('Step 4 · WEN: ' + (w.keys.act.length ? w.keys.act.length + ' key(s)' : 'no key') + '; compared token: ' + (o.keys.act.length ? o.keys.act.length + ' key(s)' : 'no key') + '.', 'ok');
+        log('Step 5 · Looking for wiki pages on IQ.wiki…');
         return Promise.all([iqCheck(WEN, 'Wen', 'wen'), iqCheckDb(addr, o.name, '', WIKI[addr] ? WIKI[addr].split(',') : [])]).then(function (rr) {
           w.iq = rr[0]; o.iq = rr[1];
           var say = function (r) { return r.state === 'found' || r.state === 'checked' ? 'page found (' + r.id + ')' : r.state === 'name' ? 'related page, address not on it (' + r.id + ')' : r.state === 'none' ? 'no page found' : 'IQ.wiki did not answer'; };
-          log('Step 4 · IQ.wiki: WEN ' + say(w.iq) + '; compared token ' + say(o.iq) + '.', rr[0].state === 'unreachable' ? 'bad' : 'ok');
+          log('Step 5 · IQ.wiki: WEN ' + say(w.iq) + '; compared token ' + say(o.iq) + '.', rr[0].state === 'unreachable' ? 'bad' : 'ok');
         });
       }).then(function () {
-        log('Step 5 · Comparing ' + LABELS.length + ' on-chain properties and ' + almanac().length + ' almanac facts: ' + w.powers.length + ' active key(s) on WEN, ' + o.powers.length + ' on the compared token.', 'ok');
+        log('Step 6 · Comparing ' + LABELS.length + ' on-chain properties and ' + almanac().length + ' almanac facts: ' + w.powers.length + ' active key(s) on WEN, ' + o.powers.length + ' on the compared token.', 'ok');
         render(w, o);
       });
     }).catch(function (e) {
@@ -426,5 +510,5 @@
     if (q && B58.test(q)) { $('cw-mint').value = q; run(); }
   });
 
-  window.__compareWen = { analyze: analyze, fmtSupply: fmtSupply, presence: presence };
+  window.__compareWen = { analyze: analyze, fmtSupply: fmtSupply, presence: presence, onCurve: onCurve, b58enc: b58enc, b58dec: b58dec };
 })();

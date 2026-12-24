@@ -1,0 +1,37 @@
+# Every pull request and every push to main, whatever it touches: a page, a picture, a map, a file for digital readers, a tool.
+# Until December 24, 2026 a change of pages alone started no check. On December 18 a script had cut llms.txt to 12 lines, and nothing said so.
+name: The whole site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: The builders have nothing left to write
+        run: |
+          python3 tools/qws/status.py && python3 tools/compare/build_compare.py && python3 tools/meta/build_meta.py && python3 tools/meta/llms.py
+          git diff --stat --exit-code || { echo "Run the builders of tools/meta/README.md and commit what they write."; exit 1; }
+          node tools/meta/dates.mjs --check
+      - name: Every test
+        run: |
+          mkdir -p /tmp/web3 && cd /tmp/web3 && npm init -y >/dev/null && npm install --no-audit --no-fund @solana/web3.js@1.99.0 @noble/post-quantum@0.7.1 >/dev/null
+          ln -s /tmp/web3/node_modules "$GITHUB_WORKSPACE/lab/code/node_modules"
+          cd "$GITHUB_WORKSPACE" && node --test lab/code/qws/*.test.mjs
+      - name: Compare WEN in a browser, with a Solana node that is played by the test
+        run: |
+          pip install -q playwright
+          python3 -m http.server 8790 >/dev/null 2>&1 &
+          sleep 2; python3 tools/compare/compare-wen.e2e.py

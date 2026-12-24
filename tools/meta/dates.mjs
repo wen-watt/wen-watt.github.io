@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The dates of the sitemap. A page gets a new date only when its own content changes: the words and the pictures inside <main>.
-// A new menu, a new title, a new keyword, the box "More on this theme" or a new version of a script are not a new page.
+// A new menu, a new title, a new keyword, the box "More on this theme", the line of status or a new version of a script are not a new page.
 //   node tools/meta/dates.mjs                  compares every page with tools/meta/dates.json, gives today's date to what changed, writes both files
 //   node tools/meta/dates.mjs --check          writes nothing, ends with 1 if something is out of date or a page is missing in the map
 //   node tools/meta/dates.mjs --changed COMMIT lists the addresses whose content changed since COMMIT: only these go to IndexNow
@@ -13,7 +13,7 @@ const read = (f) => readFileSync(new URL(f, ROOT), 'utf8');
 /** What a reader sees as this page, and nothing that all pages share. */
 export function content(html) {
   const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html.slice(html.indexOf('<body'));
-  const own = main.replace(/<!-- theme:start -->[\s\S]*?<!-- theme:end -->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const own = main.replace(/<!-- (theme|status):start -->[\s\S]*?<!-- \1:end -->/g, '').replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '');
   const pictures = [...own.matchAll(/<(?:img|video|source|iframe)\b[^>]*?\ssrc="([^"?#]+)/g)].map((m) => m[1]);
   return own.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() + '\n' + pictures.join('\n');
 }

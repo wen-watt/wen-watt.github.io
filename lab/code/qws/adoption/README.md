@@ -74,7 +74,7 @@ P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P
 | **the record** | [`TRUST-1.json`](TRUST-1.json), SHA-256 `61b9728f310d4c8c517bb94cc2c6c65cc9f57cab74af5f9fc487171edfc17185` | 16:28 in New York, 13:28 in California |
 | after | signed by DigiCert and by SSL.com | 21:28:48 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/86043773), with the identity of this repository | 21:28:54 |
-| after | Bitcoin, through OpenTimestamps | sent at 21:28; the block follows some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 21:28, in blocks 981,353, 981,360 and 981,385 |
 
 Version 1.0 of the text and of [its model](trust-model.json) stays as it is. A change is version 1.1, with a record of its own.
 

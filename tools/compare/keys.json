@@ -1,0 +1,618 @@
+{
+ "ecosystems": [
+  {
+   "where": "Bitcoin, spending coins",
+   "now": "secp256k1, with ECDSA or Schnorr signatures",
+   "pq": "None in the network. BIP 360 is a draft: an output without a key on the curve, and no post-quantum signature in it.",
+   "decides": "Who may move a coin.",
+   "src": [
+    [
+     "BIP 360",
+     "cmp-bip360"
+    ],
+    [
+     "Bitcoin Magazine",
+     "qws-8"
+    ]
+   ]
+  },
+  {
+   "where": "Ethereum, accounts",
+   "now": "One private key on an elliptic curve per account",
+   "pq": "Planned. The roadmap wants accounts to choose a quantum-safe signature; no date is confirmed.",
+   "decides": "Who may send from an account.",
+   "src": [
+    [
+     "keys",
+     "cmp-eth-keys"
+    ],
+    [
+     "roadmap",
+     "cmp-eth-pq"
+    ]
+   ]
+  },
+  {
+   "where": "Ethereum, validators",
+   "now": "BLS signatures",
+   "pq": "Planned: hash-based keys in place of BLS. No date is confirmed.",
+   "decides": "Which block the network accepts.",
+   "src": [
+    [
+     "keys",
+     "cmp-eth-keys"
+    ],
+    [
+     "roadmap",
+     "cmp-eth-pq"
+    ]
+   ]
+  },
+  {
+   "where": "Algorand, accounts",
+   "now": "Ed25519 by default",
+   "pq": "Falcon-1024 accounts on mainnet since August 2026, by choice of the holder. State proofs are signed with Falcon since 2022.",
+   "decides": "Who may send from an account.",
+   "src": [
+    [
+     "Algorand, post-quantum",
+     "cmp-algo"
+    ],
+    [
+     "version 5.0.0",
+     "cmp-algo5"
+    ],
+    [
+     "Ed25519 by default",
+     "cmp-algo-default"
+    ]
+   ]
+  },
+  {
+   "where": "Solana, wallets and fees",
+   "now": "Ed25519. Every transfer of WEN, and of any other token here, is signed with it.",
+   "pq": "Target of the core developers: February 2027, starting with ML-DSA-44.",
+   "decides": "Who may send, and who pays the fee.",
+   "src": [
+    [
+     "Solana Foundation",
+     "spq-9"
+    ],
+    [
+     "SIMD-0759",
+     "spq-13"
+    ]
+   ]
+  },
+  {
+   "where": "Solana, passkeys",
+   "now": "P-256, checked by the network since June 2025, inside programs",
+   "pq": "None. P-256 is also a curve.",
+   "decides": "What a smart wallet lets its owner do; the transaction itself still needs Ed25519.",
+   "src": [
+    [
+     "Helius",
+     "qws-23"
+    ]
+   ]
+  },
+  {
+   "where": "Solana, Squads and Vector",
+   "now": "The key of each signer, Ed25519 or another kind",
+   "pq": "ML-DSA-44 and Falcon-512: on December 14, 2026 two of three signers approved one mainnet transaction with them.",
+   "decides": "Whether a shared account may act.",
+   "src": [
+    [
+     "Squads",
+     "sq-1"
+    ],
+    [
+     "Vector",
+     "bs-2"
+    ]
+   ]
+  },
+  {
+   "where": "Solana, key registry",
+   "now": "Ed25519, the key of the wallet",
+   "pq": "The wallet writes down its post-quantum keys in advance.",
+   "decides": "Which new key belongs to an old wallet.",
+   "src": [
+    [
+     "pq-key-registry",
+     "spq-20"
+    ]
+   ]
+  },
+  {
+   "where": "WEN, the token",
+   "now": "No key. The mint key was given up on January 23, 2024, a freeze key never existed, and the program under it has no upgrade key.",
+   "pq": "Nothing to replace in the token. The wallet of a holder follows Solana, see “Solana, wallets and fees”.",
+   "decides": "Nothing: there is no such key.",
+   "src": [
+    [
+     "the mint",
+     "off-5"
+    ],
+    [
+     "its birth, step by step",
+     "qws/protocol/index.html#origin"
+    ]
+   ]
+  },
+  {
+   "where": "QWS, records on Solana devnet",
+   "now": "Falcon-512 or ML-DSA-44, one key pinned to each registry when it is made",
+   "pq": "The same two: they are post-quantum signatures.",
+   "decides": "Whether a batch of one-time records is written. It moves no token and changes no rule.",
+   "src": [
+    [
+     "version 2",
+     "sa-v2-program"
+    ],
+    [
+     "Falcon-512 seal",
+     "sa-v2-falcon"
+    ],
+    [
+     "ML-DSA-44 seal",
+     "sa-v2-mldsa"
+    ]
+   ]
+  },
+  {
+   "where": "QWS, the dates of its decisions",
+   "now": "The keys of others: DigiCert, SSL.com, NIST and the public log of Sigstore",
+   "pq": "No. The second leg is Bitcoin: a path of hashes that needs no key.",
+   "decides": "When a text existed, and nothing about the text.",
+   "src": [
+    [
+     "NIST beacon",
+     "time-5"
+    ],
+    [
+     "the post",
+     "posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html"
+    ],
+    [
+     "the records",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/adoption/README.md"
+    ]
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "name": "WNS, Wen New Standard",
+   "address": "wns1gDLt8fgLcGhWi5MqAqgXpwEP1JftKE9eZnXS1HM",
+   "what": "An open standard for NFTs on Token-2022, by the team of Ovols.",
+   "where": "Solana mainnet",
+   "key": "READ",
+   "read": "WNS",
+   "src": [
+    [
+     "code",
+     "com-12"
+    ],
+    [
+     "review",
+     "wen-program-library-review"
+    ]
+   ]
+  },
+  {
+   "name": "WNS royalties",
+   "address": "diste3nXmK7ddDTs1zb6uday6j4etCa9RChD8fJ1xay",
+   "what": "Pays the makers of WNS assets on every transfer, through a transfer hook.",
+   "where": "Solana mainnet",
+   "key": "READ",
+   "read": "WNS royalties",
+   "src": [
+    [
+     "code",
+     "com-12"
+    ],
+    [
+     "transfer hook",
+     "com-16"
+    ]
+   ]
+  },
+  {
+   "name": "QWS, version 2",
+   "address": "Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3",
+   "what": "Registry and seal in one program: without a post-quantum seal over exactly this batch nothing is written. 42 of 42 bad attempts refused.",
+   "where": "Solana devnet, December 22, 2026",
+   "key": "Nobody: no upgrade key",
+   "src": [
+    [
+     "on devnet",
+     "sa-v2-program"
+    ],
+    [
+     "live page",
+     "qws/index.html#mainnet"
+    ]
+   ]
+  },
+  {
+   "name": "QWS-001, the registry of version 1",
+   "address": "2GZEBjHFcYdE2s2gavz1uVA296meVqanWeSAWic7qo7C",
+   "what": "A proof enters once per sender and epoch; a repeat is refused by name.",
+   "where": "Solana devnet, December 14",
+   "key": "Nobody: no upgrade key",
+   "src": [
+    [
+     "on devnet",
+     "sa-pq3-qws"
+    ]
+   ]
+  },
+  {
+   "name": "qws-pq-verify",
+   "address": "55v22TexRcutk6r7kc8U8LLZNkP36n3tfJxXpfXc99UG",
+   "what": "Checks one Falcon-512 signature over a batch.",
+   "where": "Solana devnet, December 14",
+   "key": "Nobody: no upgrade key",
+   "src": [
+    [
+     "on devnet",
+     "sa-pq3-pqv"
+    ]
+   ]
+  },
+  {
+   "name": "qws-pq-mldsa",
+   "address": "BM98jHBsE1aW8RYg4iniXhjvgFMgxYj9rPSSiQULRN1k",
+   "what": "Checks one ML-DSA-44 signature over the same batch.",
+   "where": "Solana devnet, December 21",
+   "key": "Nobody: no upgrade key",
+   "src": [
+    [
+     "on devnet",
+     "sa-pq5-program"
+    ]
+   ]
+  },
+  {
+   "name": "qws-pq-seal, two deployments",
+   "address": "6nit2tURBFD5skeD6LL74G58TaWT2qpXXAFhmikp9Cni",
+   "what": "Both seals with a pinned key. The bytes on chain are those of a build that anyone can repeat; the earlier deployment is Grau9…",
+   "where": "Solana devnet, December 21",
+   "key": "Nobody: no upgrade key",
+   "src": [
+    [
+     "verifiable build",
+     "sa-pq6-verified"
+    ],
+    [
+     "earlier one",
+     "sa-pq6-program"
+    ]
+   ]
+  },
+  {
+   "name": "43 theorems in Lean 4",
+   "what": "The rule of version 2, proved in a model: no replay, nothing lost, only a sealed batch is written.",
+   "where": "On your own machine, checked by the kernel of Lean",
+   "key": "Anyone may read and repeat it",
+   "src": [
+    [
+     "the proofs",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/README.md"
+    ],
+    [
+     "what they show",
+     "qws/key/index.html#K14"
+    ]
+   ]
+  },
+  {
+   "name": "Protocol 1.2 and fifteen dated decisions",
+   "what": "Who may use QWS, what a proof settles, and who answers for what. One command checks every date.",
+   "where": "In git, with outside witnesses",
+   "key": "A new decision, never a silent change",
+   "src": [
+    [
+     "the protocol",
+     "qws/protocol/index.html"
+    ],
+    [
+     "the check",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/adoption/verify.mjs"
+    ]
+   ]
+  },
+  {
+   "name": "The record of WEN, read every day",
+   "what": "Birth, supply, burn and keys of WEN are read from mainnet and compared with the record.",
+   "where": "GitHub Actions, read-only",
+   "key": "The network answers, not we",
+   "src": [
+    [
+     "the record",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/wen-record.json"
+    ]
+   ]
+  },
+  {
+   "name": "Wen Counter",
+   "what": "A receive-only till in the browser: a shop is paid straight to its own wallet. 57 checks.",
+   "where": "In the browser, Solana Pay",
+   "key": "Open code, Apache-2.0",
+   "src": [
+    [
+     "the tool",
+     "lab/counter.html"
+    ],
+    [
+     "cards",
+     "lab-counter"
+    ]
+   ]
+  },
+  {
+   "name": "Wen Counter Pay for WooCommerce, and a skill for assistants",
+   "what": "The same till as a plugin for a shop, 59 checks, and instructions a digital assistant can follow.",
+   "where": "On the server of the shop",
+   "key": "Open code; receive-only, it holds no key",
+   "src": [
+    [
+     "the plugin",
+     "lab/shop-integration.html"
+    ],
+    [
+     "the skill",
+     "skills/index.html"
+    ],
+    [
+     "cards",
+     "lab-shop-integration"
+    ]
+   ]
+  },
+  {
+   "name": "Wen Open Lab, models 1 to 6",
+   "what": "Receipts, royalties, invoices, a payments bridge, a check of any receipt and of any mint. 41 tests.",
+   "where": "Solana devnet and a local Solana machine",
+   "key": "Open code, Apache-2.0",
+   "src": [
+    [
+     "the Lab",
+     "lab/index.html"
+    ],
+    [
+     "cards",
+     "lab-index"
+    ]
+   ]
+  }
+ ],
+ "live": [
+  {
+   "id": "act",
+   "t": "Keys that can still act on the token",
+   "q": "Read live. A key on the curve is checked with Ed25519; a multisig needs several.",
+   "src": [
+    [
+     "Solana docs, extensions",
+     "com-15"
+    ],
+    [
+     "nine tokens",
+     "compare-wen.html#keys-tokens"
+    ]
+   ]
+  },
+  {
+   "id": "under",
+   "t": "The program under the token: who can replace it",
+   "q": "Read live, from the program and from the account that holds its code.",
+   "src": [
+    [
+     "Solana docs, programs",
+     "cmp-deploy"
+    ],
+    [
+     "token program, last change",
+     "qws-16"
+    ]
+   ]
+  },
+  {
+   "id": "hook",
+   "t": "The program of the transfer hook: who can replace it",
+   "q": "Read live, if the token has one.",
+   "src": [
+    [
+     "transfer hook",
+     "com-16"
+    ]
+   ]
+  },
+  {
+   "id": "sign",
+   "t": "The key that signs a transfer",
+   "both": "Ed25519, for every token on Solana today. The network aims at post-quantum signatures from February 2027.",
+   "src": [
+    [
+     "Solana Foundation",
+     "spq-9"
+    ]
+   ]
+  },
+  {
+   "id": "own",
+   "t": "Programs without an upgrade key, built around it",
+   "wen": "Six on Solana devnet: QWS version 2 and the five programs of version 1. Nobody can change them, we cannot either.",
+   "src": [
+    [
+     "version 2",
+     "sa-v2-program"
+    ],
+    [
+     "QWS-001",
+     "sa-pq3-qws"
+    ],
+    [
+     "all of them",
+     "compare-wen.html#keys-programs"
+    ]
+   ]
+  },
+  {
+   "id": "pq",
+   "t": "Post-quantum keys in use",
+   "wen": "Falcon-512 and ML-DSA-44, each pinned to its registry, on devnet. They seal records; the token itself has no key.",
+   "src": [
+    [
+     "Falcon-512 seal",
+     "sa-v2-falcon"
+    ],
+    [
+     "ML-DSA-44 seal",
+     "sa-v2-mldsa"
+    ]
+   ]
+  },
+  {
+   "id": "once",
+   "t": "A record that counts once",
+   "wen": "A repeated proof is refused by name, REPLAY 1. 42 of 42 bad attempts on version 2 were refused.",
+   "src": [
+    [
+     "the constants",
+     "qws/key/index.html#K8"
+    ],
+    [
+     "the records",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/RECORDS.md"
+    ]
+   ]
+  },
+  {
+   "id": "proof",
+   "t": "A rule that is proved, not only tested",
+   "wen": "43 theorems in Lean 4. The program around them is tested, not proved, and no third-party audit has been made.",
+   "src": [
+    [
+     "the proofs",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/README.md"
+    ],
+    [
+     "where QWS stands",
+     "qws/index.html#status"
+    ]
+   ]
+  },
+  {
+   "id": "date",
+   "t": "Decisions with a date that others hold",
+   "wen": "P13, P14, P15 and the trust proof stand between numbers of NIST, Solana and Bitcoin and signatures of DigiCert and SSL.com.",
+   "src": [
+    [
+     "the post",
+     "posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html"
+    ],
+    [
+     "check them",
+     "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/adoption/verify.mjs"
+    ]
+   ]
+  },
+  {
+   "id": "tools",
+   "t": "Free tools for shops and builders",
+   "wen": "Wen Counter, a plugin for WooCommerce, a skill for assistants, and six open models.",
+   "src": [
+    [
+     "Wen Counter",
+     "lab/counter.html"
+    ],
+    [
+     "cards",
+     "lab-counter"
+    ]
+   ]
+  }
+ ],
+ "cards": {
+  "program": "com-15",
+  "decimals": "saf-17",
+  "supply": "saf-17",
+  "mint": "saf-17",
+  "freeze": "saf-17",
+  "ext": "com-15",
+  "fee": "saf-4",
+  "delegate": "com-15",
+  "hook": "com-16",
+  "frozen": "com-15",
+  "soul": "com-15",
+  "close": "com-15",
+  "pause": "com-15",
+  "meta": "com-15",
+  "ax0": "spq-9",
+  "ax1": "sa-v2-program",
+  "ax2": "lab-counter",
+  "ax3": "qws-repo",
+  "ax4": "qws-7"
+ },
+ "sources": [
+  {
+   "id": "cmp-deploy",
+   "k": "official",
+   "url": "https://solana.com/docs/core/programs/program-deployment",
+   "kicker": "Solana · docs",
+   "title": "Program deployment: who can upgrade a program",
+   "about": "An upgrade needs the upgrade authority; without one the program cannot be changed any more."
+  },
+  {
+   "id": "cmp-bip360",
+   "k": "official",
+   "url": "https://bips.dev/360/",
+   "kicker": "Bitcoin · proposal",
+   "title": "BIP 360: Pay-to-Merkle-Root",
+   "about": "Status Draft. An output type without the key path of Taproot; post-quantum signatures are left to a later proposal."
+  },
+  {
+   "id": "cmp-eth-keys",
+   "k": "official",
+   "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/keys/",
+   "kicker": "Ethereum · docs",
+   "title": "Keys in proof-of-stake Ethereum",
+   "about": "Accounts use a key on an elliptic curve, validators use BLS."
+  },
+  {
+   "id": "cmp-eth-pq",
+   "k": "official",
+   "url": "https://ethereum.org/roadmap/security/quantum-resistance/",
+   "kicker": "Ethereum · roadmap",
+   "title": "Quantum resistance",
+   "about": "What is planned for accounts and validators. The page itself says that no date is confirmed. Read on December 24, 2026."
+  },
+  {
+   "id": "cmp-algo",
+   "k": "official",
+   "url": "https://algorand.co/technology/post-quantum",
+   "kicker": "Algorand",
+   "title": "Post-quantum technology",
+   "about": "State proofs with Falcon since 2022, Falcon-1024 accounts on mainnet in 2026."
+  },
+  {
+   "id": "cmp-algo5",
+   "k": "official",
+   "url": "https://algorand.co/blog/algorand-v5.0.0-is-here.-heres-what-it-means-for-you",
+   "kicker": "Algorand · August 2026",
+   "title": "Version 5.0.0: native Falcon-1024 accounts",
+   "about": "The release that brought these accounts to mainnet. It reached the needed support of the network on August 15."
+  },
+  {
+   "id": "cmp-algo-default",
+   "k": "reference",
+   "url": "https://defillama.com/quantum-readiness/algorand",
+   "kicker": "DefiLlama · quantum readiness",
+   "title": "Algorand: Falcon-1024 accounts by choice",
+   "about": "Ed25519 stays the default; Falcon accounts are opened by those who want them."
+  }
+ ]
+}

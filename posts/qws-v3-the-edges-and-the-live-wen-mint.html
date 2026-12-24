@@ -62,6 +62,9 @@
     <h1>QWS v3: The Edges and the Live WEN Mint, and Why It Matters for the Economy</h1>
 
     <p class="meta">December 5, 2026</p>
+<!-- status:start -->
+<p id="status" class="lab-note" style="font-size:14px;border-left:3px solid #14f195;padding-left:12px"><strong>Status · December 24, 2026.</strong> Version 2 is locked on Solana devnet with no upgrade key, protocol 1.2 is adopted, and the rule is proved in Lean 4. No third-party audit has been made, and nothing runs on mainnet. <a href="../qws/index.html#status" title="Check the seal: Where QWS stands. · Quantum Wen Save (QWS)">Where QWS stands &rarr;</a></p>
+<!-- status:end -->
     <p class="post-kind post-kind-guide"><span class="post-kind-label">Lab report</span> Written by the almanac itself. The log is unedited; no prices and no forecasts; every number comes from the run or from the chain.</p>
 
     <figure style="margin:20px auto"><img src="../wen-media-f/qws/x05-replay-is-the-quiet-attack.jpg" alt="Wen in an astronaut suit waves with children on a balcony before an imagined starry sea of coral, fish and glowing whales, labelled Coral Nebula, The Drifting Reef" width="1600" height="533" style="width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;object-position:80% 45%"><figcaption style="font-size:12.5px;color:var(--ink-dim);margin-top:6px">The edges are where trust leaks. Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.</figcaption></figure>
@@ -135,7 +138,7 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
     <p>Each of these is a guarantee a business would otherwise buy from an intermediary. Here it is checked in public, by a test anyone can rerun.</p>
 
     <h2 id="quantum">Why it matters more as everything speeds up</h2>
-    <p>Solana has set March 31, 2027 for post-quantum recovery keys, and consensus moves after that (<a href="../lab/qws.html#t0" title="Check the seal: 0 · Timeline: from today to February 2027 · Quantum Wen Save (QWS)">Tab 0</a>). A switch like this is when edges get tested by real people: busy networks, rushed rule changes, fake &ldquo;migration&rdquo; messages. The edges in this run are the ones that matter on such days: a proof that cannot be replayed while the network is busy, a rule change that cannot be rushed or blocked at the last moment, and facts about WEN that need no key and therefore no migration at all.</p>
+    <p>Solana aims at February 2027 for post-quantum recovery keys, and consensus moves after that (<a href="../lab/qws.html#t0" title="Check the seal: 0 · Timeline: from today to February 2027 · Quantum Wen Save (QWS)">Tab 0</a>). A switch like this is when edges get tested by real people: busy networks, rushed rule changes, fake &ldquo;migration&rdquo; messages. The edges in this run are the ones that matter on such days: a proof that cannot be replayed while the network is busy, a rule change that cannot be rushed or blocked at the last moment, and facts about WEN that need no key and therefore no migration at all.</p>
 
     <h2 id="conclusion">Conclusion, from the path built so far</h2>
     <ol>
@@ -144,7 +147,7 @@ PASS  28 CheckWen passes on the live WEN mint copied from mainnet  [mainnet slot
       <li><strong>Then time instead of fear.</strong> Windows that are exact to the slot, exposure measured in slots (<a href="../lab/qws.html#t48" title="Check the seal: 4.8 · The human moment: security measured in time · Quantum Wen Save (QWS)">Tab 4.8</a>).</li>
       <li><strong>Then use.</strong> Payments, receipts and records whose guarantees come from public rules rather than from a trusted party (<a href="../lab/qws.html#t7" title="Check the seal: 7 · Use in the economy and in record-keeping · Quantum Wen Save (QWS)">Tab 7</a>).</li>
     </ol>
-    <p>What remains open is said plainly: not audited, not deployed, devnet next (<a href="../lab/qws.html#t8" title="Check the seal: 8 · Road map, with gates instead of dates · Quantum Wen Save (QWS)">Tab 8</a>).</p>
+    <p>What remained open on that day is said plainly: not audited, not deployed, devnet next; the devnet part is done since December 14 (<a href="../lab/qws.html#t8" title="Check the seal: 8 · Road map, with gates instead of dates · Quantum Wen Save (QWS)">Tab 8</a>).</p>
 
     <h2 id="snapshot">A second reading: the snapshot, and supply going down</h2>
     <p>A later run read the WEN mint again at slot 477,533,685. Supply was 72,755,214,305,841,326: 179,266,157 base units, about 1,792.66 WEN, lower than at slot 477,517,132. Nothing else changed. The account is now kept, as read, in <code>lab/code/qws-rs/tests-svm/wen-mint-snapshot.json</code>. It also confirmed a detail of the SPL Token program: bytes 4&ndash;35 still hold the old mint-authority key, while the tag in front of them says <em>none</em>. Readers must trust the tag, and both the official reader and ours do (Rust checks, 36 of 36). That is why a snapshot must be copied from the chain, never rebuilt from its fields.</p>
@@ -187,7 +190,7 @@ PASS  30 Since the snapshot: every byte except supply unchanged, and supply neve
         <tr><td>Live mint: a base64 placeholder <code>'...'</code> and supply 72,900,000,000,000,000</td><td>No real data was in that code. The real read gave 72,755,214,485,107,483 at mainnet slot 477,517,132 (check 28), and the program logged the same number.</td><td>Not accepted</td></tr>
         <tr><td>A sample log ending in &ldquo;24/24 passed&rdquo;</td><td>That log was never run. The only logs we publish are the ones produced on the keeper&rsquo;s computer: 7/7, 18/18 and 28/28.</td><td>Not accepted</td></tr>
         <tr><td>Pin a dated snapshot of the mint in the test, so it also runs without a network</td><td>A good idea. Next version prints the exact base64 of the live read, and that snapshot, with its slot, becomes an offline fixture; the live read stays the main check.</td><td>Accepted, next</td></tr>
-        <tr><td>&ldquo;Production code ready for a strict audit&rdquo;</td><td>Not our words. It is an open draft, tested locally, not audited and not deployed.</td><td>Not accepted</td></tr>
+        <tr><td>&ldquo;Production code ready for a strict audit&rdquo;</td><td>Not our words. No third-party audit has been made.</td><td>Not accepted</td></tr>
       </tbody>
     </table></div>
     <p>This is the point of doing it in the open: a review can be wrong in confident language, and a test can be right in a plain one. We check both.</p>

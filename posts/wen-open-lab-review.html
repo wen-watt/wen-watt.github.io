@@ -95,20 +95,20 @@
 
     <!-- retro:n1 -->
     <aside class="wen-note" aria-label="Did you know?">
-      <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
+      <img loading="lazy" src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>WEN is tied to the Wen New Standard (WNS): an open way to build NFTs on Solana's Token-2022, with royalties enforced by the token itself. <a href="../token-2022-wns-solana-wen.html" title="Read the token: Token-2022, WNS and Wen on Solana: SPL in Practice">Token-2022 and WNS &rarr;</a></p>
     </aside>
 <!-- /retro:n1 --><h2 id="models">The five models, in plain words</h2>
     <ol>
-      <li><strong><a href="../lab/receipt-warranty-wns.html" title="Try the model: Stage 1: NFT Receipts and Warranty Cards">Receipts and warranty cards</a>.</strong> Every purchase becomes a one-of-one token in the buyer's wallet, built with the WNS layout: zero decimals, a supply locked at one, the order's fingerprint and warranty date stored inside the token. Nothing personal goes on-chain. A soulbound version keeps the warranty with the buyer; a transferable one follows the item to its next owner.</li>
-      <li><strong><a href="../lab/creator-royalties-wns.html" title="Try the model: Stage 2: Creator Royalties with WNS Hooks">Creator royalties</a>.</strong> Wen's own invention at work: a transfer hook makes the token itself enforce the creator's share, instead of trusting each marketplace's goodwill.</li>
-      <li><strong><a href="../lab/b2b-invoices-token-2022.html" title="Try the model: Stage 3: B2B Invoices on Solana Token-2022">B2B invoices</a>.</strong> A settlement token that takes a capped fee by itself, accepts only approved companies and refuses any payment without an invoice number.</li>
-      <li><strong><a href="../lab/payments-acquiring-bridge.html" title="Try the model: Stage 4: Solana Pay Bridge for Shops">Payments bridge</a>.</strong> The three jobs of card acquiring — take, confirm, notify — rebuilt on the open Solana Pay standard, from a payment link to a webhook in the shop's order system.</li>
-      <li><strong><a href="../lab/payment-simulator.html" title="Try the model: Stage 5: Card or On-Chain Payment Simulator">Simulator</a>.</strong> Your volume, your card terms, your chain costs: a side-by-side comparison that runs in the browser and shows every formula.</li>
+      <li><strong><a href="../lab/receipt-warranty-wns.html" title="Try the model: Stage 1: NFT Receipts and Warranty Cards on WNS Layout">Receipts and warranty cards</a>.</strong> Every purchase becomes a one-of-one token in the buyer's wallet, built with the WNS layout: zero decimals, a supply locked at one, the order's fingerprint and warranty date stored inside the token. Nothing personal goes on-chain. A soulbound version keeps the warranty with the buyer; a transferable one follows the item to its next owner.</li>
+      <li><strong><a href="../lab/creator-royalties-wns.html" title="Try the model: Stage 2: Creator Royalties With WNS Transfer Hooks, Solana">Creator royalties</a>.</strong> Wen's own invention at work: a transfer hook makes the token itself enforce the creator's share, instead of trusting each marketplace's goodwill.</li>
+      <li><strong><a href="../lab/b2b-invoices-token-2022.html" title="Try the model: Stage 3: B2B Invoice Settlement, Solana Token-2022 Rules">B2B invoices</a>.</strong> A settlement token that takes a capped fee by itself, accepts only approved companies and refuses any payment without an invoice number.</li>
+      <li><strong><a href="../lab/payments-acquiring-bridge.html" title="Try the model: Stage 4: Solana Pay Bridge for E-commerce and Acquiring">Payments bridge</a>.</strong> The three jobs of card acquiring — take, confirm, notify — rebuilt on the open Solana Pay standard, from a payment link to a webhook in the shop's order system.</li>
+      <li><strong><a href="../lab/payment-simulator.html" title="Try the model: Stage 5: Card vs On-chain Payment Cost and Speed Simulator">Simulator</a>.</strong> Your volume, your card terms, your chain costs: a side-by-side comparison that runs in the browser and shows every formula.</li>
     </ol>
 
     <figure>
-      <img src="../wen-media/wen-crypto-buy.jpeg" alt="Wen cat checkout with a receipt token">
+      <img loading="lazy" src="../wen-media/wen-crypto-buy.jpeg" alt="Wen cat checkout with a receipt token">
       <figcaption>Tactile usefulness: a receipt you can hold in your wallet</figcaption>
     </figure>
 
@@ -117,7 +117,7 @@
 
     <h2 id="devnet">Devnet: proof in public</h2>
     <figure>
-      <img src="../wen-media/testing-jup-wen-solana.jpeg" alt="Testing Wen on public devnet">
+      <img loading="lazy" src="../wen-media/testing-jup-wen-solana.jpeg" alt="Testing Wen on public devnet">
       <figcaption>From a local test to a public, clickable proof</figcaption>
     </figure>
     <p>A local test convinces the person who ran it; a public network convinces everyone else. That is why the next stage of the Lab deserves its own attention and its own <a href="../lab/devnet.html" title="Try the model: Stage 6: Run Wen Open Lab Models on Solana Devnet Yourself">page</a>. Devnet is Solana's open test network: it runs the same programs as mainnet, including Token-2022 and the memo program, but its coins have no value, so mistakes cost nothing and experiments are free. The Lab already ships a ready-to-run script that takes two of the models onto devnet. It mints a soulbound receipt for a test buyer and locks its supply at one; then it creates a settlement token with a capped fee and frozen-by-default accounts, opens a buyer and a seller account, approves both, pays an invoice with its number recorded on-chain, and finally tries a payment without an invoice number to show, in public, that it is refused. For every step it prints an explorer link, so the result is not a screenshot or a promise but an address anyone can open. Repeating it takes five commands and about ten minutes: install the project, create a brand-new devnet wallet that will never hold real money, request free test SOL, run the local checks, then run the devnet demo. The script protects the person running it: it refuses any network that is not devnet and stops if the wallet is underfunded. Every run creates fresh addresses, which means the proof can be repeated by anyone, any day, as many times as they like — and independent runs by people who do not know us are worth more than anything we could write. The first public run will be published on the devnet page with its links. One honest limit: the real WEN token exists only on mainnet, so the devnet demo uses clearly labelled test tokens. A model that will touch real WEN goes to mainnet only after its public devnet run and an independent review. Devnet is the bridge between "it works on our machine" and "it works where you can see it", and it is the step that turns the Lab from a well-written page into public evidence. Anyone who opens the links will see the same thing we saw locally: a token with a supply of exactly one, a fee taken by the token itself, an invoice number written on-chain, and a payment refused because it had none.</p>
@@ -128,16 +128,16 @@
     </aside>
 <!-- /retro:tale --><h2 id="next">The next step: pay in WEN, receive a stable coin</h2>
     <figure>
-      <img src="../wen-media/behance-crypto-wen-payment-method.jpeg" alt="Wen as a payment method">
+      <img loading="lazy" src="../wen-media/behance-crypto-wen-payment-method.jpeg" alt="Wen as a payment method">
       <figcaption>The chain of the Lab: receipt → payment → conversion → shop</figcaption>
     </figure>
-    <p>After devnet, the most useful new model is the one that ties the whole chain together. A buyer pays in WEN; in the same transaction a Jupiter swap converts it; the shop receives a stable coin and never carries the price risk. Seen globally, this connects every piece of the Lab into one flow: the <a href="../lab/payments-acquiring-bridge.html" title="Try the model: Stage 4: Solana Pay Bridge for Shops">payments bridge</a> creates the request and confirms it, the conversion protects the merchant, the <a href="../lab/receipt-warranty-wns.html" title="Try the model: Stage 1: NFT Receipts and Warranty Cards">receipt model</a> hands the buyer a proof of purchase, the <a href="../lab/payment-simulator.html" title="Try the model: Stage 5: Card or On-Chain Payment Simulator">simulator</a> shows whether it makes sense for a given shop, and the <a href="../lab/trust.html" title="Check it yourself: Trust Chain: How Wen Open Lab Checks Every Claim About Wen">trust chain</a> keeps every claim checkable. It is also where Wen's own story closes a circle: a coin born from a test of Jupiter's launchpad becomes a way to pay through Jupiter's routing. That is what a universal coin means here — not a promise of value, but a token that can enter any checkout while the shop keeps its books in stable money. Slippage, liquidity and local rules are real limits, and the model will show them as openly as the others.</p>
+    <p>After devnet, the most useful new model is the one that ties the whole chain together. A buyer pays in WEN; in the same transaction a Jupiter swap converts it; the shop receives a stable coin and never carries the price risk. Seen globally, this connects every piece of the Lab into one flow: the <a href="../lab/payments-acquiring-bridge.html" title="Try the model: Stage 4: Solana Pay Bridge for E-commerce and Acquiring">payments bridge</a> creates the request and confirms it, the conversion protects the merchant, the <a href="../lab/receipt-warranty-wns.html" title="Try the model: Stage 1: NFT Receipts and Warranty Cards on WNS Layout">receipt model</a> hands the buyer a proof of purchase, the <a href="../lab/payment-simulator.html" title="Try the model: Stage 5: Card vs On-chain Payment Cost and Speed Simulator">simulator</a> shows whether it makes sense for a given shop, and the <a href="../lab/trust.html" title="Check it yourself: Trust Chain: How Wen Open Lab Checks Every Claim About Wen">trust chain</a> keeps every claim checkable. It is also where Wen's own story closes a circle: a coin born from a test of Jupiter's launchpad becomes a way to pay through Jupiter's routing. That is what a universal coin means here — not a promise of value, but a token that can enter any checkout while the shop keeps its books in stable money. Slippage, liquidity and local rules are real limits, and the model will show them as openly as the others.</p>
 
     <h2 id="trust">Trust by design</h2>
     <p>The Lab rests on four plain principles: open, free, universal, checkable. Code is Apache-2.0, sources are public, the models work with any token and any company, and every key claim across the almanac now has a status in the <a href="../lab/trust.html" title="Check it yourself: Trust Chain: How Wen Open Lab Checks Every Claim About Wen">trust chain</a> — verified, primary source, reported, opinion, unverified, or figures differ. The chain was cross-checked against IQ.wiki and its references, and where sources disagree (the size of the burn, the location of a football tournament) both versions are shown. Across the site, unverified sentences now carry a small mark, and strong "guarantees" were softened to what is true. For companies — and even for new kinds of banks — this is the real invitation: not "trust us", but "check us, for free, in minutes".</p>
 
     <figure>
-      <img src="../wen-media/roadmap-wen-cat-wiki.jpeg" alt="Wen cat wiki of checked facts">
+      <img loading="lazy" src="../wen-media/roadmap-wen-cat-wiki.jpeg" alt="Wen cat wiki of checked facts">
       <figcaption>Every claim with its source</figcaption>
     </figure>
 
@@ -268,7 +268,7 @@
     <ul>
       <li><a href="wen-program-library-review.html" title="Read the token: Wen Program Library Review: Open Code of the Space Cat">Wen Program Library review</a></li>
       <li><a href="solanas-wns-roadmap-how-a-meme-cat-poem.html" title="Read the token: Solana WNS Roadmap: the Wen Cat Poem and Real-World Assets">Solana's WNS roadmap: a meme cat poem and real-world assets</a></li>
-      <li><a href="../spl-solana-program-library-token-2022-wns.html" title="Read the token: SPL, Token-2022 and WNS Explained: Solana and Wen">SPL, Token-2022 and WNS explained</a></li>
+      <li><a href="../spl-solana-program-library-token-2022-wns.html" title="Read the token: SPL Solana Program Library, Token-2022, WNS and Wen Explained">SPL, Token-2022 and WNS explained</a></li>
     </ul>
     
     
@@ -278,7 +278,7 @@
     
     <!-- retro:n2 -->
     <aside class="wen-note" aria-label="Did you know? (2)">
-      <img src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
+      <img loading="lazy" src="../assets/icons/wen-logo-96.png" alt="Wen cat logo" width="36" height="36">
       <p><span class="wen-note-kicker">Did you know? · Wen</span>You can test what you know about Wen in ten questions — every answer comes with a checked fact and a link to read more. <a href="../quiz.html" title="Meet Wen: Wen Quiz: What Do You Know About the Wen Cat and $WEN?">Take the quiz &rarr;</a></p>
     </aside>
 <!-- /retro:n2 -->

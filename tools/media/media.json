@@ -620,7 +620,7 @@
   "link": "posts/outside-the-curve-group-wen-fuzzing-and-the-independent-path.html",
   "series": "Quantum Wen Save",
   "alt": "Wen in a spacesuit waves in a forest of glowing blue and purple mushrooms beneath a waterfall; card: Ed25519",
-  "note": "Safe against known attacks today. Solana plans post-quantum recovery keys by March 31, 2027.",
+  "note": "Safe against known attacks today. Solana plans post-quantum recovery keys by February 2027.",
   "caption": "The technology · Ed25519",
   "keywords": [
    "Wen",
@@ -636,7 +636,7 @@
   ],
   "credit": "Wen Almanac · art made by a biological mind and a digital mind, a first important stage, material for open learning",
   "card": "wen-media-f/qws/two-layers/T02-ed25519.jpg",
-  "detail": "Safe against known attacks today. Solana plans post-quantum recovery keys by March 31, 2027. Click through to the post where we work with it.",
+  "detail": "Safe against known attacks today. Solana plans post-quantum recovery keys by February 2027. Click through to the post where we work with it.",
   "notes": [
    "today's signature",
    "square version: wen-media-f/qws/two-layers/T02-ed25519-sq.jpg"
@@ -1868,7 +1868,7 @@
  {
   "file": "wen-media-f/qws/x03-a-question-for-wen.jpg",
   "alt": "Wen in an astronaut suit waves with children in an imagined city of tree houses, rope bridges and lanterns among giant trees and waterfalls, labelled Verdant Canopy, City in the Giant Trees",
-  "note": "A question for WEN: Will holders be guided to their own recovery keys?. Solana: recovery keys by March 31, 2027 (target).",
+  "note": "A question for WEN: Will holders be guided to their own recovery keys?. Solana: recovery keys by February 2027 (target).",
   "link": "lab/qws.html",
   "series": "Quantum Wen Save",
   "caption": "A question for WEN · Will holders be guided to their own recovery keys?",
@@ -2085,7 +2085,7 @@
  {
   "file": "wen-media-f/qws/qws-02-solana-and-pqc.jpg",
   "alt": "Wen in an astronaut suit rides a glowing ring of light through space, with spiral galaxies, ringed planets, a crystal and a black hole behind",
-  "note": "Quantum Wen Save, Tab 2 · Solana and post-quantum cryptography: Mainnet target: March 31, 2027.",
+  "note": "Quantum Wen Save, Tab 2 · Solana and post-quantum cryptography: Mainnet target: February 2027.",
   "link": "lab/qws.html#t2",
   "series": "Quantum Wen Save",
   "caption": "QWS Tab 2 · Solana and post-quantum cryptography",

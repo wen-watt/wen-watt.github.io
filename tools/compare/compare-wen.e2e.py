@@ -2,8 +2,8 @@
 """Browser test for compare-wen.html with a mocked Solana RPC (needs Playwright for Python).
 Run from the repository root:  python3 -m http.server 8790 &   then   python3 tools/compare/compare-wen.e2e.py
 Checks: SPL and Token-2022 mints are read and compared, powers are flagged, a hostile token name is shown as text,
-wallets and token accounts are refused, bad input sends no request, only getAccountInfo is used, ?mint= repeats, mobile fits. Apache-2.0."""
-import asyncio, json, sys
+wallets and token accounts are refused, bad input sends no request, only getAccountInfo is used, the kind of a key and the upgrade key of a program are read right, every row has a source, ?mint= repeats, mobile fits. Apache-2.0."""
+import asyncio, base64, json, os, re, sys
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8790/'
 SPL = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA'; T22 = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
@@ -23,6 +23,16 @@ DATA = {
  WALLET: {'context': {'slot': 1}, 'value': {'owner': '11111111111111111111111111111111', 'executable': False, 'lamports': 5, 'data': ['', 'base64']}},
  TACC: {'context': {'slot': 1}, 'value': {'owner': SPL, 'executable': False, 'lamports': 5, 'data': {'program': 'spl-token', 'parsed': {'type': 'account', 'info': {}}, 'space': 165}}},
 }
+LOADER = 'BPFLoaderUpgradeab1e11111111111111111111111'; REAL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tokens-record.json')))
+def prog(pd): return {'context': {'slot': 470000003}, 'value': {'owner': LOADER, 'executable': True, 'lamports': 1, 'data': {'program': 'bpf-upgradeable-loader', 'parsed': {'type': 'program', 'info': {'programData': pd}}, 'space': 36}}}
+def code(key): b = b'\3\0\0\0' + (419472000).to_bytes(8, 'little') + (b'\1' + key if key else b'\0' + bytes(32)); return {'context': {'slot': 470000003}, 'value': {'owner': LOADER, 'executable': False, 'lamports': 1, 'data': [base64.b64encode(b).decode(), 'base64']}}
+def b58d(s):
+    n = 0
+    for c in s: n = n * 58 + '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'.index(c)
+    return n.to_bytes(32, 'big')
+UP = REAL['programs']['Token-2022']['upgradeKey']['address']; WUP = REAL['programs']['WNS']['upgradeKey']['address']
+DATA[SPL] = prog('PDSPL'); DATA['PDSPL'] = code(None); DATA[T22] = prog('PDT22'); DATA['PDT22'] = code(b58d(UP)); DATA['HkP11111111111111111111111111111111111111'] = prog('PDHOOK'); DATA['PDHOOK'] = code(b58d(WUP))
+DATA['Frz11111111111111111111111111111111111111'] = {'context': {'slot': 1}, 'value': {'owner': SPL, 'executable': False, 'lamports': 5, 'data': {'program': 'spl-token', 'parsed': {'type': 'multisig', 'info': {'numRequiredSigners': 2, 'numValidSigners': 4, 'signers': []}}, 'space': 355}}}
 DATA['7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr'] = DATA[BONK]; DATA['JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN'] = DATA[BONK]; DATA['EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm'] = DATA[BONK]; DATA['J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn'] = DATA[BONK]
 async def main():
     async with async_playwright() as p:
@@ -65,11 +75,20 @@ async def main():
         lg = await pg.inner_text('#cw-log')
         ck('WNS program checked live', 'WNS program on mainnet: live on mainnet, executable' in lg)
         ck('royalty transfer hook program checked live', 'Royalties through a transfer hook: live on mainnet, executable' in lg)
-        ck('20 almanac facts listed next to the token', await pg.locator('table.cw-rec tbody tr').count() == 20 and await pg.locator('td.cw-none').count() == 20)
+        ck('20 almanac facts listed next to the token', await pg.locator('table.cw-rec tbody tr').count() == 20 and await pg.locator('table.cw-rec td.cw-none').count() == 20)
         ck('live badge on almanac rows', await pg.locator('.cw-st.live').count() == 2)
         await pg.locator('button.cw-q').first.click()
         ck('What it means opens an explanation with a picture story', await pg.locator('tr.cw-explain:not([hidden]) a[href^="image-story/"]').count() == 1)
         ck('static list of 20 facts for readers and search engines', await pg.locator('ol.cw-list li').count() == 20)
+        kt = await pg.inner_text('table.cw-keyt'); rows = pg.locator('table.cw-keyt tbody tr')
+        ck('keys: ten rows, each with a source', await rows.count() == 10 and await pg.locator('table.cw-keyt tbody th .cw-src a').count() >= 10)
+        ck('keys: no key on both tokens, and no upgrade key on the program under them', kt.count('Read live now.') == 2 and kt.count('SPL Token: no upgrade key') == 2)
+        ck('keys: open evidence is named for WEN, the other token is not judged', kt.count('Not checked here') == 6 and 'no third-party audit has been made' in kt)
+        ck('the curve check agrees with the record read on GitHub', await pg.evaluate('(r)=>r.every(([k,v])=>window.__compareWen.onCurve(k)===v)', [[k['address'], k['kind'] == 'Ed25519 key'] for t in REAL['tokens'].values() for k in t['keys'].values() if k['kind'] != 'multisig of the token program'] + [[UP, False], [WUP, True]]))
+        src = open('sources.html', encoding='utf8').read(); ids = set(re.findall(r'id="([^"]+)"', src)); hrefs = await pg.evaluate("[...document.querySelectorAll('#cw-result a, #keys a, ol.cw-list a')].map(a=>a.getAttribute('href'))")
+        ck('every link to a source card leads to a card', len([h for h in hrefs if h.startswith('sources.html#')]) > 60 and not [h for h in hrefs if h.startswith('sources.html#') and h[13:] not in ids], str([h for h in hrefs if h.startswith('sources.html#') and h[13:] not in ids][:4]))
+        ck('every row of the 14 properties has a source', await pg.locator('table.cw-table tr.cw-explain a[href^="sources.html#"]').count() == 14)
+        ck('three static tables: nine tokens, eleven places, thirteen programs and tools', [await pg.locator(f'#{i} tbody tr').count() for i in ('cw-t-tokens', 'cw-t-eco', 'cw-t-prog')] == [9, 11, 13])
         iqt = await pg.inner_text('table.cw-iq')
         ck('IQ.wiki: WEN page found, linked through sources', 'Page found: Wen' in iqt and await pg.locator('table.cw-iq a[href="sources.html#off-10"]').count() == 1)
         ax = pg.locator('table.cw-ax tbody tr')
@@ -103,6 +122,10 @@ async def main():
         t = await pg.inner_text('#cw-result')
         ck('IQ.wiki down: comparison still shown, honest message', 'Could not be checked from this browser' in t and 'Token-2022' in t)
         iq_state['down'] = False
+        kt = await pg.inner_text('table.cw-keyt')
+        ck('keys of a Token-2022 mint: a multisig is named with its numbers', 'Multisig, 2 of 4' in kt)
+        ck('the program under it has an upgrade key, and it is an address of a program', 'Token-2022: upgrade key: ' + UP[:4] in kt and 'An address of a program. It can replace the program.' in kt)
+        ck('the program of the hook has an upgrade key, and it is one Ed25519 key', 'upgrade key: ' + WUP[:4] in kt and 'One Ed25519 key. It can replace the program.' in kt)
         ck('permanent delegate flagged', 'ANY holder' in t)
         ck('transfer hook authority shown', 'Can be changed by' in t)
         ck('0% fee with its authority shown', '0% per transfer' in t and 'Fee can be changed' in t)

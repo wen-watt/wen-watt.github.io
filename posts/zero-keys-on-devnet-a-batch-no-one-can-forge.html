@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html">
 <meta name="description" content="QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.">
 <!-- seo:start -->
-<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, zero keys, devnet run, forged batch, Authority none, PQ-3">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Zero Keys on Solana Devnet: A Batch No One Can Forge · WEN">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg">
 <meta property="article:published_time" content="2026-12-14">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Zero Keys on Devnet: A Batch No One Can Forge", "description": "QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.", "datePublished": "2026-12-14", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier", "articleSection": "Quantum and post-quantum"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Zero Keys on Devnet: A Batch No One Can Forge", "description": "QWS of WEN on Solana devnet: 17 proofs and a Falcon-512 check in one transaction, forged batches refused, both programs locked with no upgrade key.", "datePublished": "2026-12-14", "image": "https://wen-watt.github.io/wen-media-f/qws/pq/01-falcon-in-the-vm.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/zero-keys-on-devnet-a-batch-no-one-can-forge.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, zero keys, devnet run, forged batch, Authority none, PQ-3", "articleSection": "Quantum and post-quantum"}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,9 @@
     <h1>Zero Keys on Devnet: A Batch No One Can Forge</h1>
     <figure style="margin:14px 0"><img src="../wen-media-f/qws/pq/01-falcon-in-the-vm.jpg" alt="Wen in a spacesuit waving beside a gold robot child, elf children and a crowned woman in a forest with lanterns, an eagle and a ship above a waterfall; card: Falcon-512 in the Solana VM" width="1600" height="900" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:13px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</figcaption></figure>
     <p class="lede" style="font-size:18px;color:var(--ink-dim)">This follows <a href="the-divisor-in-motion-one-signature-forty-nine-proofs.html" title="Check the seal: The Divisor in Motion: One Signature, 49 Proofs">The Divisor in Motion</a>. The same check now runs on a real Solana network, and the programs that run it have no key left: nobody, including us, can change them.</p>
+<!-- status:start -->
+<p id="status" class="lab-note" style="font-size:14px;border-left:3px solid #14f195;padding-left:12px"><strong>Status · December 24, 2026.</strong> Version 2 is locked on Solana devnet with no upgrade key, protocol 1.2 is adopted, and the rule is proved in Lean 4. No third-party audit has been made, and nothing runs on mainnet. <a href="../qws/index.html#status" title="Check the seal: Where QWS stands. · Quantum Wen Save (QWS)">Where QWS stands &rarr;</a></p>
+<!-- status:end -->
 
     <h2 id="what">What happened, in one paragraph</h2>
     <p>On Solana devnet, one transaction recorded 17 one-time proofs and, in the same transaction, checked a post-quantum Falcon-512 signature over the digest of exactly those proofs. Two forged versions were sent first: one with a single proof changed, one with seventeen proofs the key never signed. Both were refused with code 4 (BAD_DIGEST), and the registry stayed empty. Then the signed batch went through and the registry held 17 proofs. After that, the upgrade key of both programs was removed for good.</p>
@@ -141,7 +144,7 @@
         <tr><td>7 · No key behind it</td><td>both programs final: Authority: none</td><td><code>solana program show</code></td></tr>
       </tbody>
     </table></div>
-    <p><strong>What the chain does not yet cover.</strong> Holders&rsquo; own wallets still sign with Ed25519 and follow Solana&rsquo;s migration (recovery keys by March 31, 2027). ML-DSA-44 does not fit the VM stack yet; SLH-DSA is sized in the model, not run. So the honest line is: WEN&rsquo;s fixed facts need no migration, and one-time rights can already carry a post-quantum seal on devnet. Not more.</p>
+    <p><strong>What the chain does not yet cover.</strong> Holders&rsquo; own wallets still sign with Ed25519 and follow Solana&rsquo;s migration (recovery keys by February 2027). ML-DSA-44 does not fit the VM stack yet; SLH-DSA is sized in the model, not run. So the honest line is: WEN&rsquo;s fixed facts need no migration, and one-time rights can already carry a post-quantum seal on devnet. Not more.</p>
 
     <p style="border-left:3px solid #3fb950;padding-left:12px"><strong>Trust to trust.</strong> Nothing here asks to be trusted: no key rules the token, a used proof stays used, one slot is shared by the batch (400 / B), and nobody can change the rules. <a href="../lab/qws.html#qws-trust" title="Check the seal: Trust to trust: what never changes · Quantum Wen Save (QWS)">The four constants &rarr;</a></p>
 

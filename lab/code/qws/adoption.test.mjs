@@ -67,11 +67,11 @@ test('the name of P13 stands under both seals on devnet: the keeper record, chec
   assert.ok(new Date(rec.seals[0].time) > new Date('2026-12-23T10:49:03Z'), 'the name went in after the adoption was signed');
 });
 
-test('P13, P14 and P15 stand in blocks of Bitcoin: the finished proofs name them', () => {
+test('P13, P14, P15 and TRUST-1 stand in blocks of Bitcoin: the finished proofs name them', () => {
   const tag = Buffer.from('0588960d73d71901', 'hex'), blocks = (f) => { const b = raw(f), out = []; for (let i = b.indexOf(tag); i >= 0; i = b.indexOf(tag, i + 1)) { let x = 0, s = 0, p = i + tag.length + 1; for (;;) { const v = b[p++]; x += (v & 127) * 2 ** s; s += 7; if (v < 128) break; } out.push(x); } return [...new Set(out)].sort(); };
   for (const c of ['P13', 'P14']) assert.deepEqual(blocks(`./adoption/${c}.json.ots`), [981310, 981312], c);
-  assert.deepEqual(blocks('./adoption/P15.json.ots'), [981322, 981332], 'P15');
-  assert.equal(raw('./adoption/README.md').toString().split('in blocks 981,310 and 981,312').length, 3); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,322 and 981,332'));
+  assert.deepEqual(blocks('./adoption/P15.json.ots'), [981322, 981332], 'P15'); assert.deepEqual(blocks('./adoption/TRUST-1.json.ots'), [981353, 981360, 981385], 'TRUST-1');
+  assert.equal(raw('./adoption/README.md').toString().split('in blocks 981,310 and 981,312').length, 3); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,322 and 981,332')); assert.ok(raw('./adoption/README.md').toString().includes('in blocks 981,353, 981,360 and 981,385'));
 });
 
 test('the trust model says what the three records say, and never calls a date an approval', () => {

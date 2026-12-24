@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://wen-watt.github.io/cn-wen/lab/walkthroughs.html"><link rel="alternate" hreflang="en" href="https://wen-watt.github.io/lab/walkthroughs.html"><link rel="alternate" hreflang="it" href="https://wen-watt.github.io/it-wen/lab/walkthroughs.html"><link rel="alternate" hreflang="zh-CN" href="https://wen-watt.github.io/cn-wen/lab/walkthroughs.html"><link rel="alternate" hreflang="ko" href="https://wen-watt.github.io/ko-wen/lab/walkthroughs.html"><link rel="alternate" hreflang="x-default" href="https://wen-watt.github.io/lab/walkthroughs.html">
 <meta name="description" content="Wen Open Lab 十篇导读：灵魂绑定保修卡、发票付款、版税钩子、Solana Pay、LiteSVM 测试、收据核验器和代币检查器。">
 <!-- seo:start -->
-<meta name="keywords" content="WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source, walkthroughs, Token-2022, WNS, soulbound token">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, 操作讲解, 不可转让代币, LiteSVM">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Wen Open Lab 导读：十个 Token-2022 模型详解">
@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Wen 猫们在烟花下庆祝开放工具">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media/wen-crypto-memecoin-friends.jpeg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wen-watt.github.io/#org", "name": "Wen Almanac", "url": "https://wen-watt.github.io/", "logo": "https://wen-watt.github.io/favicon.ico", "sameAs": ["https://github.com/wen-watt/wen-watt.github.io"]}, {"@type": "TechArticle", "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#page", "name": "Wen Open Lab 导读：十个 Token-2022 模型详解", "headline": "Wen Open Lab 导读：十个 Token-2022 模型详解", "description": "Wen Open Lab 十篇导读：灵魂绑定保修卡、发票付款、版税钩子、Solana Pay、LiteSVM 测试、收据核验器和代币检查器。", "url": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html", "inLanguage": "zh-CN", "isAccessibleForFree": true, "publisher": {"@id": "https://wen-watt.github.io/#org"}, "author": {"@id": "https://wen-watt.github.io/#org"}, "isPartOf": {"@type": "WebSite", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "about": ["Solana Token-2022", "Wen New Standard (WNS)", "Wen"], "image": "https://wen-watt.github.io/wen-media/wen-crypto-memecoin-friends.jpeg", "proficiencyLevel": "Beginner", "hasPart": [{"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code5"}, {"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code6"}, {"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code7"}], "keywords": "WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, Solana Pay, point of sale, open source, walkthroughs, Token-2022, WNS, soulbound token", "articleSection": "Wen Open Lab and Solana Pay"}, {"@type": "SoftwareSourceCode", "name": "模型 5：收据核验器", "description": "根据公开链上数据核验收据 NFT：发行方、独一无二、灵魂绑定、元数据、订单哈希、保修、持有者。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/src/05-verify-receipt.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code5"}, {"@type": "SoftwareSourceCode", "name": "模型 6：铸币检查器", "description": "读取任意代币铸币：程序、铸币与冻结权限、为持有者解释的 Token-2022 扩展。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/src/06-inspect-mint.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code6"}, {"@type": "SoftwareSourceCode", "name": "LiteSVM 中的 Wen Open Lab 测试", "description": "在本地 Solana 虚拟机中对六个 Token-2022 模型进行的 41 项检查。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/test/run-litesvm.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code7"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/cn-wen/lab/"}, {"@type": "ListItem", "position": 3, "name": "Wen Open Lab 导读：十个 Token-2022 模型详解", "item": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wen-watt.github.io/#org", "name": "Wen Almanac", "url": "https://wen-watt.github.io/", "logo": "https://wen-watt.github.io/favicon.ico", "sameAs": ["https://github.com/wen-watt/wen-watt.github.io"]}, {"@type": "TechArticle", "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#page", "name": "Wen Open Lab 导读：十个 Token-2022 模型详解", "headline": "Wen Open Lab 导读：十个 Token-2022 模型详解", "description": "Wen Open Lab 十篇导读：灵魂绑定保修卡、发票付款、版税钩子、Solana Pay、LiteSVM 测试、收据核验器和代币检查器。", "url": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html", "inLanguage": "zh-CN", "isAccessibleForFree": true, "publisher": {"@id": "https://wen-watt.github.io/#org"}, "author": {"@id": "https://wen-watt.github.io/#org"}, "isPartOf": {"@type": "WebSite", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "about": ["Solana Token-2022", "Wen New Standard (WNS)", "Wen"], "image": "https://wen-watt.github.io/wen-media/wen-crypto-memecoin-friends.jpeg", "proficiencyLevel": "Beginner", "hasPart": [{"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code5"}, {"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code6"}, {"@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code7"}], "keywords": "WEN, Wen coin, crypto, Solana, 开放实验室, 收银台, Wen Open Lab, 操作讲解, 不可转让代币, LiteSVM", "articleSection": "Wen Open Lab and Solana Pay"}, {"@type": "SoftwareSourceCode", "name": "模型 5：收据核验器", "description": "根据公开链上数据核验收据 NFT：发行方、独一无二、灵魂绑定、元数据、订单哈希、保修、持有者。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/src/05-verify-receipt.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code5"}, {"@type": "SoftwareSourceCode", "name": "模型 6：铸币检查器", "description": "读取任意代币铸币：程序、铸币与冻结权限、为持有者解释的 Token-2022 扩展。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/src/06-inspect-mint.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code6"}, {"@type": "SoftwareSourceCode", "name": "LiteSVM 中的 Wen Open Lab 测试", "description": "在本地 Solana 虚拟机中对六个 Token-2022 模型进行的 41 项检查。", "codeRepository": "https://github.com/wen-watt/wen-watt.github.io/tree/main/lab/code", "url": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/test/run-litesvm.ts", "programmingLanguage": "TypeScript", "runtimePlatform": "Node.js 20", "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "author": {"@id": "https://wen-watt.github.io/#org"}, "@id": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html#code7"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Wen Open Lab", "item": "https://wen-watt.github.io/cn-wen/lab/"}, {"@type": "ListItem", "position": 3, "name": "Wen Open Lab 导读：十个 Token-2022 模型详解", "item": "https://wen-watt.github.io/cn-wen/lab/walkthroughs.html"}]}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
 <h2 id="w1">1 · 住在钱包里的保修卡</h2>
 <figure><img src="../../wen-media/wen-lab-payment-nft-web3-methon1.jpg" alt="Wen 猫和加密钱包里的灵魂绑定保修卡" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>留在买家手中的收据</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>保修卡可以住在你的钱包里，并拒绝被转卖。</p>
 </aside>
 <p>纸质保修卡会丢，PDF 收据会淹没在收件箱里。Token-2022 把一次购买变成独一无二的代币：零位小数、供应量锁定为 1、细节存放在铸币本身之中，再加上 <code>NonTransferable</code> 扩展让保修留在买家手中。链上只保存订单的 SHA-256 哈希，从不保存订单本身：买家保留 JSON，之后可以证明二者匹配。这与 Wen New Standard（WNS）所用的轻量 NFT 布局相同。</p>
@@ -92,7 +92,7 @@ PASS  M1 nobody can mint a second copy</code></pre>
 <h2 id="w2">2 · 需要发票号的付款</h2>
 <figure><img src="../../wen-media/wen-lab-payment-nft-web3-methon2.jpg" alt="Wen 猫在代币付款前核对发票" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>没有发票号，就没有付款</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (2)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>没有发票号，付款可以拒绝到账。</p>
 </aside>
 <p>会计要花好几个小时去匹配没有参考号的付款。三个 Token-2022 扩展把普通代币变成带规则的结算轨道：收款账户要求备注（<code>MemoTransfer</code>），每个新账户初始冻结、直到发行方批准（<code>DefaultAccountState</code>），代币程序本身预扣有上限的比例手续费（<code>TransferFeeConfig</code>）。不需要任何自定义链上程序。备注必须是紧挨在转账之前的那条指令。</p>
@@ -117,7 +117,7 @@ PASS  M3 fee cap works (fee on 100,000 is 50, not 250)</code></pre>
 <h2 id="w3">3 · NFT 里的版税规则</h2>
 <figure><img src="../../wen-media/wen-lab-payment-nft-web3-methon3.jpg" alt="Wen 猫阅读 NFT 的版税规则" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>转移代币前先读规则</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (3)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>NFT 可以把版税规则装在代币里。</p>
 </aside>
 <p>Token-2022 铸币可以带有 <code>TransferHook</code>：一个程序地址，在每个钱包和市场的每次转移时都会运行。如果程序说不，转移就不会发生。WNS 用它来实现创作者版税。导读展示了每个买家和钱包都应该先做的一步：读取钩子，同时读取它的权限，因为权限决定了明天谁能修改规则。转移带钩子的代币需要使用 <code>TransferChecked</code> 并附上钩子的额外账户。</p>
@@ -141,7 +141,7 @@ PASS  M2 hook program read from the mint = WNS royalty distribution</code></pre>
 <h2 id="w4">4 · 每笔订单一个参考密钥</h2>
 <figure><img src="../../wen-media/wen-lab-payment-nft-web3-methon4.jpg" alt="Wen 猫把一笔 Solana Pay 付款与订单对上" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>那是哪笔订单？密钥知道</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (4)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>小商店不需要顾客数据，就能把每笔付款和订单对上。</p>
 </aside>
 <p>Solana Pay 为每笔订单生成一个新的随机 <code>reference</code> 密钥。钱包把它作为只读账户加入转账，商店就能凭这个密钥找到交易，然后在把订单标记为已付款之前校验收款方、金额、代币、参考号和备注。找到不等于信任：<code>findReference</code> 只说明某笔交易提到了这个密钥；<code>validateTransfer</code> 才检查钱。随后 webhook 通知商店自己的系统，起到银行卡收单回调的作用。</p>
@@ -164,7 +164,7 @@ PASS  M4 every order gets a unique reference</code></pre>
 <h2 id="w5">5 · 不联网测试 Token-2022</h2>
 <figure><img src="../../wen-media/wen-lab-payment-nft-web3-methon5.jpg" alt="Wen 猫在本地 Solana 虚拟机中运行 Token-2022 测试" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>37 项检查，一条命令，无需联网</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (5)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>整个 Solana 运行时可以在一个测试里运行，只需几毫秒。</p>
 </aside>
 <p>LiteSVM 把真实的 SPL Token-2022 和 Memo 程序加载到测试进程中。实验室的测试环境由五个辅助函数组成：<code>send</code>、<code>fund</code>、<code>rent</code>、<code>account</code> 和 <code>check</code>。一个解码器把 <code>@solana/web3.js</code> 交易桥接到 LiteSVM，每次发送后让区块哈希过期，使重复步骤彼此独立，失败则连同日志作为值返回。有用的测试是那些预期被拒绝、并检查解释原因的程序日志的测试。</p>
@@ -191,7 +191,7 @@ ALL CHECKS PASSED</code></pre>
 <h2 id="w6">6 · 五个公式看懂银行卡费用与链上费用</h2>
 <figure><img src="../../wen-media/testing-jup-wen-solana.jpeg" alt="世界地图上的 Wen 网络数字" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>用数字代替观点</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (6)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>在链上，网络费通常是成本中最小的部分。</p>
 </aside>
 <p>实验室的模拟器用五个公开公式比较银行卡收单和链上支付，在浏览器中运行。用示意数据（每月 2,000 笔订单、平均 40 美元、银行卡 2.9% + 0.30 美元、0.5% 拒付且每笔 15 美元、两天结算），银行卡这边每月约花 3,470 美元，约有 5,333 美元在途。链上这边，整月网络费只有 0.02 SOL，几乎全部成本是 0.5% 的法币兑换：400 美元。重点不在谁赢，而在成本究竟在哪里。</p>
@@ -213,7 +213,7 @@ calculation runs in the browser, nothing is sent</code></pre>
 <h2 id="w7">7 · 像机器一样核验保修卡</h2>
 <figure><img src="../../wen-media/wen-space-crypto-cat.jpeg" alt="穿宇航服的 Wen 猫在核验一张卡" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>八个问题，一次 RPC 调用</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (7)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>维修店只凭公开数据，一秒钟就能核验一张保修卡。</p>
 </aside>
 <p>实验室新增：<strong>模型 5</strong>，导读 1 的另一半。一个纯函数接收铸币和持有者账户，回答八个问题：是否为 Token-2022 铸币、是否独一无二、是否灵魂绑定、元数据是否在铸币内、是否由预期商店发行、保修是否仍有效、订单哈希是否与买家订单匹配、是否由预期钱包持有。它返回每项检查及其名称，所以柜台的人看到的是“已过期”或“由他人发行”，而不只是“无效”。一个轻量包装器用一次 RPC 调用读取两个账户。</p>
@@ -241,7 +241,7 @@ PASS  M5 a transferable (not soulbound) card is flagged</code></pre>
 <h2 id="w8">8 · 像审计师一样读懂任何代币</h2>
 <figure><img src="../../wen-media/new-crypto-standarts-wen-1.jpeg" alt="Wen 猫在开放的 Wen Program Library 代码旁" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>谁还能铸造、冻结或转移你的代币？</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (8)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>有些代币允许一把密钥转移或销毁任何持有者的代币。</p>
 </aside>
 <p>实验室新增：<strong>模型 6</strong>，适用于任何铸币的只读检查器。它告诉你是哪个程序拥有该代币、谁还能铸造或冻结、它带有哪些 Token-2022 扩展，并用平实的语言说明每个扩展对持有者意味着什么：能转移或销毁任何人代币的永久委托、转账手续费、转账钩子及谁能修改它、初始冻结的账户、灵魂绑定代币、可以被关闭的铸币。遇到钱包地址它会拒绝，而不是误读。</p>
@@ -269,7 +269,7 @@ PASS  M6 a wallet address is refused, not parsed as a mint</code></pre>
 <h2 id="w9">9 · 任何人都能复现的 devnet 运行</h2>
 <figure><img src="../../wen-media/wen-ufo-style-coin.jpeg" alt="公园里的 Wen 猫，头顶有一个飞碟" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>从一次性钱包到浏览器链接</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (9)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>你可以用一个没有任何价值的钱包，在公共网络上复现实验室的模型。</p>
 </aside>
 <p>本地测试在一台机器上运行；devnet 把同样的指令搬到公共网络，每一步都有公开链接。实验室的 devnet 脚本拒绝在 devnet 之外运行，检查新空钱包的余额，发放一张灵魂绑定收据，然后构建只认发票的结算代币，批准两个账户，用发票号支付一张发票，并展示没有编号的付款被拒绝。每一步都会打印带 <code>?cluster=devnet</code> 的 Solana Explorer 链接。</p>
@@ -291,7 +291,7 @@ payment WITHOUT invoice number was rejected, as designed</code></pre>
 <h2 id="w10">10 · 搜地址，不搜名字</h2>
 <figure><img src="../../wen-media/wen-crypto-memecoin-solana-ecosystem-angel.jpeg" alt="Wen 猫站在悬崖上小心地眺望" loading="lazy" style="max-height:600px;width:auto;margin:0 auto;"><figcaption>名字可以复制，地址不能</figcaption></figure>
 <aside class="wen-note" aria-label="你知道吗？ (10)">
-<img src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
+<img loading="lazy" src="../../assets/icons/wen-logo-96.png" alt="Wen 猫标志" width="36" height="36">
 <p><span class="wen-note-kicker">你知道吗？· Wen</span>任何人都能创建一个与真代币同名、同代码、同标志的代币。</p>
 </aside>
 <p>年鉴的第一条安全规则，变成了任何人都能做的三项检查。一：把铸币地址与官方来源逐字符比对；真正的 WEN 是 <code>WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</code>。二：用导读 8 中的检查器或在浏览器上，查看是哪个程序拥有该铸币、它带有哪些权限。三：真正的团队、空投或客服聊天从不需要助记词。名字、代码和图片只是装饰；地址才是身份。</p>

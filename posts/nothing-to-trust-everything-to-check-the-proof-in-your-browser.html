@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html">
 <meta name="description" content="64 identical digits are the only way in; one changed bit is refused with code 4. The WEN proof, recomputed in your browser, with no key behind it.">
 <!-- seo:start -->
-<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, proof in your browser, SHA-256, 64 of 64, changed batch, code 4">
 <meta property="og:site_name" content="Wen Almanac">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Nothing to Trust, Everything to Check: the WEN Proof Live">
@@ -28,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg">
 <meta property="article:published_time" content="2026-12-19">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Nothing to Trust, Everything to Check: The Proof in Your Browser", "description": "64 identical digits are the only way in; one changed bit is refused with code 4. The WEN proof, recomputed in your browser, with no key behind it.", "datePublished": "2026-12-19", "image": "https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, Lean 4, formal proof, batch constant, QWS-001, nullifier", "articleSection": "Quantum and post-quantum"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Nothing to Trust, Everything to Check: The Proof in Your Browser", "description": "64 identical digits are the only way in; one changed bit is refused with code 4. The WEN proof, recomputed in your browser, with no key behind it.", "datePublished": "2026-12-19", "image": "https://wen-watt.github.io/wen-media-f/qws/cuts/01a-sixty-four.jpg", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/nothing-to-trust-everything-to-check-the-proof-in-your-browser.html", "inLanguage": "en", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, proof in your browser, SHA-256, 64 of 64, changed batch, code 4", "articleSection": "Quantum and post-quantum"}]}</script>
 <!-- seo:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,6 +85,9 @@
     <h1>Nothing to Trust, Everything to Check: The Proof in Your Browser</h1>
     <figure style="margin:14px 0"><img src="../wen-media-f/qws/cuts/01a-sixty-four.jpg" alt="Maki Tao, the boy in the yellow helmet and Wen on a space-station deck by a big monitor; top right, an inset screenshot of the live proof page, case 1: two rows of 64 green hex digits, IDENTICAL: 64 of 64, ACCEPTED." width="2400" height="1350" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:12px;display:block"><figcaption style="font-size:13px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</figcaption></figure>
     <p class="lede" style="font-size:20px;font-weight:700">WEN &middot; nothing to trust, everything to check.</p>
+<!-- status:start -->
+<p id="status" class="lab-note" style="font-size:14px;border-left:3px solid #14f195;padding-left:12px"><strong>Status · December 24, 2026.</strong> Version 2 is locked on Solana devnet with no upgrade key, protocol 1.2 is adopted, and the rule is proved in Lean 4. No third-party audit has been made, and nothing runs on mainnet. <a href="../qws/index.html#status" title="Check the seal: Where QWS stands. · Quantum Wen Save (QWS)">Where QWS stands &rarr;</a></p>
+<!-- status:end -->
     <p class="lede" style="font-size:18px;color:var(--ink-dim)">In a scientific table, identical numbers can expose a copy, and someone has to find it after the money is spent. On WEN&rsquo;s Quantum Wen Save the rule runs the other way, and it runs before anything is written: 64 identical digits are the only way in, and one different bit is refused by the program itself. No person has to catch it. No key can override it.</p>
 
     <h2 id="digits">The digits</h2>

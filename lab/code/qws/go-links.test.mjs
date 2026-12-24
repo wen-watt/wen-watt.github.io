@@ -13,8 +13,10 @@ test('every short link redirects to an existing page and names it canonical', ()
     const [file, anchor] = t.split('#');
     assert.ok(existsSync(new URL(file, root)), `${k} -> ${t}`);
     if (anchor) assert.ok(readFileSync(new URL(file, root), 'utf8').includes(`id="${anchor}"`), `${k} anchor`);
-    const u = 'https://wen-watt.github.io/' + t;
-    assert.ok(page.includes(`<link rel="canonical" href="${u}">`), `${k} canonical`);
-    assert.ok(page.includes(`url=${u}`) && page.includes('noindex'), `${k} refresh, noindex`);
+    const u = 'https://wen-watt.github.io/' + t, own = readFileSync(new URL(file, root), 'utf8').match(/rel="canonical"\s+href="([^"]+)"/)[1];
+    assert.ok(page.includes(`<link rel="canonical" href="${own}">`), `${k}: the canonical address is the one the page gives itself`);
+    assert.ok(page.includes(`content="0; url=${u}"`), `${k}: refresh at once`);
+    // "do not index" beside "the original is there" are two different orders. A redirect needs only the second.
+    assert.ok(!page.includes('noindex'), `${k}: no noindex on a redirect`);
   }
 });

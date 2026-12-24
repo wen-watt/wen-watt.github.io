@@ -35,6 +35,15 @@ test('keywords: the common words first, then the theme; no prices, no repeats', 
   bad('the number', (p) => { const k = p.kw.split(', '); return k.length < 7 || k.length > 14 || new Set(k.map((x) => x.toLowerCase())).size !== k.length; });
   bad('words we do not use', (p) => /price|forecast|prediction|encryption|100x/i.test(p.kw));
 });
+test('no template: no two pages share a row of keywords, and no closing sentence stands under more than three descriptions', () => {
+  const rows = new Map(), last = new Map();
+  for (const p of pages) { const k = p.kw.toLowerCase(), s = p.desc.split(/(?<=[.!?。])\s*/).filter((x) => x).at(-1); rows.set(k, [...(rows.get(k) ?? []), p.f]); last.set(s, [...(last.get(s) ?? []), p.f]); }
+  assert.deepEqual([...rows.values()].filter((v) => v.length > 1), [], 'the same keywords');
+  assert.deepEqual([...last].filter(([, v]) => v.length > 3).map(([s, v]) => [s, v.length]), [], 'the same closing sentence');
+});
+test('pictures wait: after the second one every picture of a page loads only when a reader comes near it', () => {
+  bad('too many pictures at once', (p) => [...p.t.slice(p.t.indexOf('<body')).replace(/<script\b[\s\S]*?<\/script>/g, '').matchAll(/<img [^>]*>/g)].slice(2).some((m) => !/ loading=/.test(m[0])));
+});
 test('Open Graph says the same as the page', () => {
   bad('og:title', (p) => one(p.t, /<meta property="og:title" content="([^"]*)"/) !== p.title);
   bad('og:description', (p) => one(p.t, /<meta property="og:description" content="([^"]*)"/) !== p.desc);

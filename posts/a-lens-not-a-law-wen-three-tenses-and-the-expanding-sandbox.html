@@ -62,6 +62,9 @@
     <h1>A Lens, Not a Law: WEN’s Three Tenses and the Expanding Sandbox</h1>
 
     <p class="meta">December 7, 2026</p>
+<!-- status:start -->
+<p id="status" class="lab-note" style="font-size:14px;border-left:3px solid #14f195;padding-left:12px"><strong>Status · December 24, 2026.</strong> Version 2 is locked on Solana devnet with no upgrade key, protocol 1.2 is adopted, and the rule is proved in Lean 4. No third-party audit has been made, and nothing runs on mainnet. <a href="../qws/index.html#status" title="Check the seal: Where QWS stands. · Quantum Wen Save (QWS)">Where QWS stands &rarr;</a></p>
+<!-- status:end -->
     <p class="post-kind post-kind-guide"><span class="post-kind-label">Almanac guide</span> Written in a deliberately technical register, with the model graph first; a one-minute plain-language reading waits at the foot, for anyone. No prices, no forecasts, no market assessment, nobody named.</p>
 
     <aside class="lab-box" aria-label="Our position" style="border-left:4px solid #5eeae0">
@@ -75,7 +78,7 @@
       <p><strong>1 &middot; Safety by the absence of power.</strong> CheckWen reads the live WEN mint (82 bytes, mainnet slot 477,517,132): a classic SPL Token with no mint authority and no freeze authority. Nobody &mdash; no team, no thief, no quantum computer &mdash; can print more WEN or freeze a holder, because there is no key to do it with; supply can only fall. A verifiable fact, not a promise.</p>
       <p><strong>2 &middot; Engineering checked in the open.</strong> 43 Rust checks, 30 of 30 in LiteSVM (the Solana virtual machine run locally, the live mint included), fuzzing, and measured compute units with a run fingerprint. Every refusal carries an exact code (REPLAY 0x1, FULL 0x2, NOT_WEN 0x14, WINDOW_OPEN 0xe), and the challenge window was tested to open and close on the exact slot. Clone the repository and you get the same result.</p>
       <p><strong>3 &middot; Rules without a ruler.</strong> QWS-001, a nullifier: a proof is used once. QWS-002, t-of-n approvals with a public window and a veto: no change by a single key, nothing early and nothing blocked late &mdash; not a DKG oracle, no transfer hooks, no permanent delegate. On Solana the fee is a fixed 5,000 lamports per signature, half burned, the same for everyone, not a share of the amount (the World Bank put the average cost of sending money home at 6.49% in early 2025; the UN target is under 3%).</p>
-      <p style="margin-bottom:0"><em>The honest limit:</em> an open draft &mdash; not audited, not deployed, devnet not run yet. No whitepaper and no DKG oracle (claims sometimes pinned on us that are not ours). Code Apache-2.0, texts CC BY 4.0. We predict no price and assess no market. Trust through verification: every number here has a source and a test you can re-run.</p>
+      <p style="margin-bottom:0"><em>The honest limit:</em> on Solana devnet only, without a third-party audit. No whitepaper and no DKG oracle (claims sometimes pinned on us that are not ours). Code Apache-2.0, texts CC BY 4.0. We predict no price and assess no market. Trust through verification: every number here has a source and a test you can re-run.</p>
     </div>
 
     <h2 id="ground">The ground we do not touch</h2>
@@ -278,7 +281,7 @@
     <p><strong>Note on this view (the decoding).</strong> Exact here is geometry: seven great circles on a sphere meet pairwise in n(n&minus;1)=42 points and cut it into n&sup2;&minus;n+2=44 cells (the stars are those real intersections); one vector of each point runs along its own circle (a geodesic); the pulsation uses incommensurate frequencies, so it never exactly repeats; the circles pulse a <em>conditional</em> expansion into other planes. A lens is the meaning: this view shows the passage of time, movement and expansion and adds nothing to the model &mdash; Propositions 1&ndash;3, the keyless invariant and E/E1/E2 are unchanged by it, and the plane view and the sphere view are one object in two projections. The animation&rsquo;s clock is not the exposure time of Proposition 1; the visual pulse is not a measured quantity.</p>
 
     <h2 id="limit">The honest limit</h2>
-    <p>The science here is Shor&rsquo;s, unchanged and sourced. The lens is ours, and it is only a lens: it adds a way of seeing, not a result. We do not estimate the probability that P = BQP or that any attack becomes practical, we assess no market, and we make no forecast. Quantum Wen Save is an open, subjective collection of findings built on WEN&rsquo;s architecture: every decision and the way to adopt it are open, under one principle &mdash; study it and use it, openly and for your own benefit. It stays honestly labelled for what it is: an open draft, not audited, not deployed, and devnet is not run yet.</p>
+    <p>The science here is Shor&rsquo;s, unchanged and sourced. The lens is ours, and it is only a lens: it adds a way of seeing, not a result. We do not estimate the probability that P = BQP or that any attack becomes practical, we assess no market, and we make no forecast. Quantum Wen Save is an open, subjective collection of findings built on WEN&rsquo;s architecture: every decision and the way to adopt it are open, under one principle &mdash; study it and use it, openly and for your own benefit. It stays honestly labelled for what it is: work on Solana devnet, without a third-party audit.</p>
 
     <section class="lab-box" aria-label="Quantum Wen Save">
       <h2 style="margin-top:0">Open the model</h2>
