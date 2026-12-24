@@ -1,4 +1,4 @@
-// The 3D scene universe/scene.html is a dated snapshot (December 24, 2026). It must say what the records and the theorem list say, load nothing from outside and store nothing.
+// The 3D scene universe/scene.html is a dated snapshot (December 24, 2026). It must say what the records and the theorem list say, load nothing from another site and store nothing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -23,9 +23,14 @@ test('the scene holds the theorems of its day, with the date of the count', () =
 test('nothing from outside, nothing stored, no hidden part', () => {
   for (const [f, t] of [['scene', scene], ['introduction', intro]]) {
     assert.doesNotMatch(t, /<(script|img|iframe|audio|video|source)\b[^>]*\ssrc=["']?(https?:)?\/\//i, f);
-    assert.doesNotMatch(t, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|crypto\.subtle|PBKDF2|type="password"/, f);
+    assert.doesNotMatch(t, /XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|crypto\.subtle|PBKDF2|type="password"/, f);
     assert.doesNotMatch(t, /[\u0400-\u04FF]/, f);
     assert.ok(t.includes('WEN · nothing to trust, everything to check.') && t.includes('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'), f);
   }
-  assert.deepEqual(readdirSync(join(root, 'universe')).sort(), ['index.html', 'mark.svg', 'orbit.webp', 'scene.html', 'wen.jpg']);
+  // One request of its own: the full model, from the same folder. Every named file stands there, and no file stands there unnamed
+  assert.deepEqual([...(scene + intro).matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]), ["'media/wen-full-27.bin'"]);
+  assert.deepEqual(readdirSync(join(root, 'universe')).sort(), ['index.html', 'mark.svg', 'media', 'orbit.webp', 'scene.html', 'wen.jpg']);
+  assert.deepEqual([...new Set([...scene.matchAll(/media\/([\w.-]+)/g)].map((m) => m[1]))].sort(), readdirSync(join(root, 'universe', 'media')).sort());
+  const full = readFileSync(join(root, 'universe', 'media', 'wen-full-27.bin')).length;
+  assert.ok(scene.includes(`new Uint8Array(${full})`), 'the size of the full model');
 });

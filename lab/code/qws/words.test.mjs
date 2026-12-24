@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 const root = new URL('../../../', import.meta.url);
-const bin = /\.(png|jpe?g|gif|webp|ico|mp4|webm|mov|zip|woff2?|ttf|pdf|ots|tsr|so|wasm|bin|lock)$/i;
+const bin = /\.(png|jpe?g|gif|webp|ico|mp4|webm|mov|wav|zip|woff2?|ttf|pdf|ots|tsr|so|wasm|bin|lock)$/i;
 test('no tracked text file holds Cyrillic letters', () => {
   const files = execFileSync('git', ['-c', 'core.quotePath=false', 'ls-files'], { cwd: new URL('.', root), encoding: 'utf8', maxBuffer: 1e8 }).split('\n').filter((f) => f && !bin.test(f));
   const bad = [];
