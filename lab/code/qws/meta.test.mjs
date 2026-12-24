@@ -92,3 +92,27 @@ test('every picture story has words of its own: what the frame shows, and the fa
 test('IndexNow gets only pages with new content', () => {
   const y = readFileSync(join(root, '.github', 'workflows', 'indexnow.yml'), 'utf8'); assert.ok(y.includes('node tools/meta/dates.mjs --changed "$BASE"')); assert.ok(!/grep -E '\\\.\(html\|/.test(y));
 });
+test('the breadcrumb of a post: home, its theme on topics.html, the post itself; never the home page twice', () => {
+  // On December 20, 2026 the middle step of 84 posts was "Posts" at index.html#post-silence-…, the home page again.
+  const bad = [];
+  for (const { f, t } of pages) {
+    if (!f.startsWith('posts/') || /http-equiv="refresh"|<meta name="robots" content="[^"]*noindex/.test(t)) continue;
+    const can = one(t, /<link[^>]*rel="canonical"[^>]*href="([^"]+)"/);
+    for (const [, j] of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const st = [JSON.parse(j)];
+      while (st.length) {
+        const x = st.pop();
+        if (Array.isArray(x)) { st.push(...x); continue; }
+        if (!x || typeof x !== 'object') continue;
+        if (x['@type'] === 'BreadcrumbList') {
+          const it = x.itemListElement;
+          if (it.at(-1).item !== can) bad.push(`${f}: last step is not the canonical`);
+          if (it.some((i) => /\/index\.html(#|$)/.test(i.item ?? ''))) bad.push(`${f}: a step leads to index.html`);
+          if (it.length === 3 && !/^https:\/\/wen-watt\.github\.io\/topics\.html#[a-z]+$/.test(it[1].item)) bad.push(`${f}: middle step ${it[1].item}`);
+        }
+        st.push(...Object.values(x));
+      }
+    }
+  }
+  assert.deepEqual(bad, []);
+});

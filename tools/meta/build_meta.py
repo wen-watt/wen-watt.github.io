@@ -151,6 +151,10 @@ def head(f, t):
                         if x.get(k) == a and a and a != b: x[k] = b; ch[0] = True
                     if ty != 'WebSite' and (x.get('description') == desc or x.get('name') == title or x.get('headline')) and x.get('keywords') != kw: x['keywords'] = kw; ch[0] = True
                     if ty in ('Article', 'NewsArticle', 'BlogPosting', 'TechArticle') and x.get('articleSection') != th['label']: x['articleSection'] = th['label']; ch[0] = True
+                if ty == 'BreadcrumbList' and f.startswith('posts/') and len(x.get('itemListElement', [])) == 3:
+                    # the middle step of a post is its theme on topics.html: a page of its own, not the home page again
+                    mid = {'@type': 'ListItem', 'position': 2, 'name': th['label'], 'item': f'{SITE}topics.html#{THEME[f]}'}
+                    if x['itemListElement'][1] != mid: x['itemListElement'][1] = mid; ch[0] = True
                 if '@graph' in x: walk(x['@graph'], True)
         walk(d, True)
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>' if ch[0] else m[0]
