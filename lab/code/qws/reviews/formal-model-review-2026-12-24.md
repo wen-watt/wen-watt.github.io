@@ -1,4 +1,4 @@
-# Formal model review of version 2: two answers from ChatGPT (GPT Astra), December 24, 2026 (verbatim)
+# Formal model review of version 2: two answers from a digital mind (AI), December 24, 2026 (verbatim)
 
 We asked five questions about `Sealed.lean` (the questions stand below the answer), and five more about what it proposed ([the second answer](#second-answer)). The answer is a reading by a digital mind (AI) of the source and of the [page of the theorems](https://wen-watt.github.io/qws/theorems/). It did not build the proofs itself, and it is no audit.
 

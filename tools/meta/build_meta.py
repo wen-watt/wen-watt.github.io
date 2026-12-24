@@ -138,6 +138,10 @@ def head(f, t):
     t = put(t, r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{E(title)}">', r'<meta name="keywords" content="[^"]*">')
     t = put(t, r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{E(desc)}">', r'<meta property="og:title" content="[^"]*">')
     if f.startswith('posts/'): t = put(t, r'<meta property="article:section" content="[^"]*">', f'<meta property="article:section" content="{E(th["label"])}">', r'<meta property="og:description" content="[^"]*">')
+    og = one(t, r'<meta\s+property="og:image"\s+content="([^"]*)"')
+    if og and not re.search(r'<meta\s+name="twitter:image"', t):
+        # the picture of a page is named the same way in every place: og:image, twitter:image, JSON-LD
+        t = put(t, r'<meta\s+name="twitter:image"\s+content="[^"]*"\s*/?>', f'<meta name="twitter:image" content="{og}">', r'<meta\s+property="og:image"\s+content="[^"]*"\s*/?>')
     def ld(m):
         try: d = json.loads(m[1])
         except ValueError: return m[0]
@@ -151,6 +155,7 @@ def head(f, t):
                         if x.get(k) == a and a and a != b: x[k] = b; ch[0] = True
                     if ty != 'WebSite' and (x.get('description') == desc or x.get('name') == title or x.get('headline')) and x.get('keywords') != kw: x['keywords'] = kw; ch[0] = True
                     if ty in ('Article', 'NewsArticle', 'BlogPosting', 'TechArticle') and x.get('articleSection') != th['label']: x['articleSection'] = th['label']; ch[0] = True
+                    if ty != 'WebSite' and og and not x.get('image') and not x.get('primaryImageOfPage'): x['image'] = og; ch[0] = True
                 if ty == 'BreadcrumbList' and f.startswith('posts/') and len(x.get('itemListElement', [])) == 3:
                     # the middle step of a post is its theme on topics.html: a page of its own, not the home page again
                     mid = {'@type': 'ListItem', 'position': 2, 'name': th['label'], 'item': f'{SITE}topics.html#{THEME[f]}'}
@@ -296,9 +301,10 @@ def topics():
           "isPartOf": {"@type": "WebSite", "name": "Wen Almanac", "url": SITE}, "keywords": KW['topics.html'],
           "hasPart": [{"@type": "WebPage", "name": v['label'], "url": SITE + 'topics.html#' + k} for k, v in TH.items()]}
     og = re.search(r'<meta property="og:image" content="[^"]*">(\n<meta property="og:image:alt" content="[^"]*">)?', src)[0]
+    ld["image"] = re.search(r'<meta property="og:image" content="([^"]*)"', og)[1]
     hd = (f'<title>{E(TITLE["topics.html"])}</title>\n<link rel="canonical" href="{SITE}topics.html">\n<meta name="description" content="{E(DESC["topics.html"])}">\n<!-- seo:start -->\n'
           f'<meta name="keywords" content="{E(KW["topics.html"])}">\n<meta property="og:site_name" content="Wen Almanac">\n<meta property="og:type" content="website">\n<meta property="og:title" content="{E(TITLE["topics.html"])}">\n'
-          f'<meta property="og:description" content="{E(DESC["topics.html"])}">\n<meta property="og:url" content="{SITE}topics.html">\n{og}\n<meta name="twitter:card" content="summary_large_image">\n'
+          f'<meta property="og:description" content="{E(DESC["topics.html"])}">\n<meta property="og:url" content="{SITE}topics.html">\n{og}\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{ld["image"]}">\n'
           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     top = re.sub(r'<style.*?</style>\s*', '', src[z:src.index('<article')], flags=re.S)
     top = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', top, flags=re.S).replace('</head>', '<style>.chip{display:inline-block;border:1px solid var(--panel-line);border-radius:999px;padding:6px 12px;margin:0 6px 8px 0;text-decoration:none}article section{margin:18px 0}article li{margin:4px 0}</style>\n</head>', 1)
