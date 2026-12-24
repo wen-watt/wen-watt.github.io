@@ -12,3 +12,17 @@ test('no tracked text file holds Cyrillic letters', () => {
   for (const f of files) { let t; try { t = readFileSync(new URL(f, root), 'utf8'); } catch { continue; } if (/[\u0400-\u04FF]/.test(t)) bad.push(f); }
   assert.deepEqual(bad, []);
 });
+test('the two pages of wen-media opened on December 24, 2026 keep the rules; the other three stay out of the sitemap', () => {
+  const map = readFileSync(new URL('sitemap.xml', root), 'utf8'), src = readFileSync(new URL('sources.html', root), 'utf8');
+  for (const n of ['WNS_almanac_EN.html', 'WNS_roadmap_EN.html']) {
+    const t = readFileSync(new URL(`wen-media/${n}`, root), 'utf8'), text = t.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.ok(t.includes(`<link rel="canonical" href="https://wen-watt.github.io/wen-media/${n}">`), `${n}: canonical`);
+    assert.ok(map.includes(`<loc>https://wen-watt.github.io/wen-media/${n}</loc>`), `${n}: sitemap`);
+    assert.match(t, /<meta name="description" content="[^"]*\bWEN\b[^"]*">/, `${n}: description`);
+    assert.doesNotMatch(text, /\bfirst\b/i, `${n}: a claim of being first`);
+    const out = [...t.matchAll(/<a [^>]*href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).filter((u) => !u.startsWith('https://wen-watt.github.io/'));
+    assert.deepEqual(out, [], `${n}: outside links go through sources.html`);
+    for (const [, id] of t.matchAll(/href="\.\.\/sources\.html#([^"]+)"/g)) assert.ok(src.includes(`id="${id}"`), `${n}: card ${id}`);
+  }
+  for (const n of ['token2022-korea-flow-wns-wen-sol.html', 'wen-resource-hub.html', 'index.html']) assert.ok(!map.includes(`/wen-media/${n}</loc>`), n);
+});

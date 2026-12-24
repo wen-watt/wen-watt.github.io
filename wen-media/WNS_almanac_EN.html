@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPL, Token-2022, WNS, WEN, RWA — An Almanac of One Idea</title>
+<link rel="canonical" href="https://wen-watt.github.io/wen-media/WNS_almanac_EN.html">
 <meta name="description" content="A visual, sourced walkthrough of how SPL Token, Token-2022, WNS and WEN relate to real-world-asset tokenization.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +42,7 @@
   <div class="backstory">
     <h2>Backstory: From a Poem to a Protocol</h2>
     <p>Before any of this had a name, Solana's base token standard could only do three things — mint, transfer, and burn. Any more complex behavior — royalties, restricted transfers, confidential balances — had to be bolted on through separate wrapper programs and external metadata accounts. That worked, but it left gaps: royalties could be skipped by trading directly wallet-to-wallet, and every NFT needed several linked accounts just to exist, adding cost and fragility.</p>
-    <p>Token-2022 closed that gap by moving the logic inside the token itself, and <strong>WNS</strong> (Wen New Standard) was the first standard built to use it for NFTs — folding metadata, grouping, and enforceable royalties into a single mint. Its first real test wasn't a financial product at all: in January, Jupiter Exchange's pseudonymous founder "weremeow" wrote a short poem, "A Love Letter to Wen Bros," in response to the community's running joke of asking "wen token?" That poem was minted as a single NFT under the new WNS standard, then fractionalized into a trillion circulating tokens — each one a share of the same original poem, trading like any other token on the network.</p>
+    <p>Token-2022 closed that gap by moving the logic inside the token itself, and <strong>WNS</strong> (Wen New Standard) was built to use it for NFTs — folding metadata, grouping, and enforceable royalties into a single mint. Its test under real use wasn't a financial product at all: on December 23, 2023, Jupiter Exchange's pseudonymous founder "weremeow" posted a short poem, "A Love Letter to Wen Bros," in response to the community's running joke of asking "wen token?" In January 2024 that poem was minted as a single NFT under the new WNS standard, then fractionalized into a trillion circulating tokens — each one a share of the same original poem, trading like any other token on the network.</p>
     <p>It was playful, but it worked under real usage — proving that royalties enforced through Transfer Hooks, and metadata embedded directly at the mint, held up outside a lab. That's the part builders elsewhere paid attention to: not the meme, but the fact that the mechanism underneath it didn't need to be taken on faith. <strong>RWA tokenization</strong> now draws on that same Token-2022 layer directly — Transfer Hooks and Permanent Delegate — for compliance and access logic, following its own, independent course rather than continuing WNS's NFT-specific path.</p>
 
     <div class="glossary">
@@ -59,7 +60,7 @@
       </div>
       <div class="gloss-card">
         <h3>WEN</h3>
-        <p>The token born from weremeow's fractionalized NFT poem — the first live case that proved WNS and Token-2022 extensions hold up under real, everyday usage. <span class="where">Where it applies:</span> a community and cultural asset first; its lasting contribution is as a working proof of practice, not a compliance instrument.</p>
+        <p>The token born from weremeow's fractionalized NFT poem — a live case that put WNS and Token-2022 extensions under real, everyday use, and they held. <span class="where">Where it applies:</span> above all a community and cultural asset; its lasting contribution is as a working proof of practice, not a compliance instrument.</p>
       </div>
       <div class="gloss-card">
         <h3>RWA (Real-World Asset Tokenization)</h3>
@@ -100,7 +101,7 @@
         <p class="node-tag">Put into practice</p>
         <div class="node-card">
           <p class="node-title">WEN</p>
-          <p class="node-note">Weremeow's poem, minted as an NFT and fractionalized into circulating tokens — the first working, real-world test of what WNS could actually do.</p>
+          <p class="node-note">Weremeow's poem, minted as an NFT and fractionalized into circulating tokens — a working, real-world test of what WNS could do.</p>
         </div>
       </div>
     </div>
@@ -137,41 +138,41 @@
 
     <h3>Primary reference</h3>
     <ul>
-      <li><a href="../spl-solana-program-library-token-2022-wns.html">wen-crypto.com — SPL Solana Program Library, Token-2022, WNS</a></li>
+      <li><a href="../spl-solana-program-library-token-2022-wns.html">Wen Almanac — SPL Solana Program Library, Token-2022, WNS</a></li>
     </ul>
 
     <h3>Protocol &amp; documentation</h3>
     <ul>
-      <li><a href="https://solana.com/solutions/token-extensions">solana.com/solutions/token-extensions</a></li>
-      <li><a href="https://solana.com/docs/tokens/extensions">solana.com/docs/tokens/extensions</a></li>
-      <li><a href="https://solana.com/docs/tokens/extensions/transfer-hook">solana.com/docs/tokens/extensions/transfer-hook</a></li>
-      <li><a href="https://github.com/solana-program">github.com/solana-program</a></li>
-      <li><a href="https://crates.io/crates/spl-token-2022">crates.io/crates/spl-token-2022</a></li>
-      <li><a href="https://discuss.jup.ag/t/wen-new-standard-wns-0-0/133">discuss.jup.ag — Wen New Standard (WNS 0.0)</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-2" class="src-ref">solana.com/solutions/token-extensions</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-14" class="src-ref">solana.com/docs/tokens/extensions</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-16" class="src-ref">solana.com/docs/tokens/extensions/transfer-hook</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-10" class="src-ref">github.com/solana-program</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-13" class="src-ref">crates.io/crates/spl-token-2022</a></li>
+      <li><a href="../sources.html#off-11" class="src-ref">discuss.jup.ag — Wen New Standard (WNS 0.0)</a></li>
     </ul>
 
     <h3>Independent technical analysis</h3>
     <ul>
-      <li><a href="https://chainstack.com/solana-transfer-hooks-anchor-token-2022">chainstack.com — Solana Transfer Hooks &amp; Anchor Token-2022</a></li>
-      <li><a href="https://rareskills.io/post/token-2022">rareskills.io — Token-2022</a></li>
-      <li><a href="https://www.quicknode.com/guides/solana-development/spl-tokens/token-2022/overview">quicknode.com — Token-2022 overview</a></li>
-      <li><a href="https://docs.phantom.com/developer-powertools/solana-token-extensions-token22">docs.phantom.com — Solana Token Extensions</a></li>
-      <li><a href="https://phantom.app/learn/crypto-101/solana-token-extensions">phantom.app — Solana Token Extensions</a></li>
-      <li><a href="https://www.gate.com/ru/learn/articles/what-is-wen-all-you-need-to-know-about-wen/5046">gate.com — What is WEN</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-8" class="src-ref">chainstack.com — Solana Transfer Hooks &amp; Anchor Token-2022</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-11" class="src-ref">rareskills.io — Token-2022</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-12" class="src-ref">quicknode.com — Token-2022 overview</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-15" class="src-ref">docs.phantom.com — Solana Token Extensions</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-6" class="src-ref">phantom.app — Solana Token Extensions</a></li>
+      <li><a href="../sources.html#south-korea-cbdc-and-tokenization-8" class="src-ref">gate.com — What is WEN</a></li>
     </ul>
 
     <h3>Origin story &amp; verification</h3>
     <ul>
-      <li><a href="https://www.dlnews.com/articles/defi/jupiter-wen-airdrop-introduces-new-solana-nft-standard/">dlnews.com — Jupiter WEN airdrop introduces new Solana NFT standard</a></li>
-      <li><a href="https://decrypt.co/214282/wen-token-over-million-wallets-eligible-solana-meme-coin-airdrop">decrypt.co — WEN token airdrop</a></li>
-      <li><a href="https://nftnow.com/news/jupiter-exchange-debuts-wen-on-new-token-launchpad/">nftnow.com — Jupiter Exchange debuts WEN</a></li>
-      <li><a href="https://opensea.io/token/solana/WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk">opensea.io — WEN token / NFT record</a></li>
-      <li><a href="https://dappradar.com/dapp/wen">dappradar.com — WEN project page</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-1" class="src-ref">dlnews.com — Jupiter WEN airdrop introduces new Solana NFT standard</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-3" class="src-ref">decrypt.co — WEN token airdrop</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-4" class="src-ref">nftnow.com — Jupiter Exchange debuts WEN</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-5" class="src-ref">opensea.io — WEN token / NFT record</a></li>
+      <li><a href="../sources.html#page-spl-solana-program-library-token-2022-wns-19" class="src-ref">dappradar.com — WEN project page</a></li>
     </ul>
   </div>
 
   <footer>
-    Educational reference material. Compiled from public, independently verifiable sources listed above. Not financial advice.
+    Educational reference material. Compiled from public, independently verifiable sources listed above, each one on <a href="../sources.html">the page of sources</a>. Not financial advice. The same road as five layers: <a href="WNS_roadmap_EN.html">SPL to Token-2022 to WNS to WEN to RWA</a>.
   </footer>
 
 

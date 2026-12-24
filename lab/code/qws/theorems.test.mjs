@@ -27,7 +27,7 @@ test('74 theorems: 44 for version 2, 30 for version 1, and every text that count
     const n = [...rd(f).matchAll(/\b(\d+) theorems\b/g)].map((m) => +m[1]).filter((x) => x > 40);
     assert.ok(n.length && n.every((x) => x === v2 || x === all.length), `${f}: ${n}`);
   }
-  for (const f of ['tools/graphs/build.py', 'qws/falcon-512-ml-dsa-44/index.html', 'tools/qws/invite.json']) assert.ok(rd(f).includes(`${all.length} `), f);
+  for (const f of ['tools/graphs/build.py', 'qws/falcon-512-ml-dsa-44/index.html', 'tools/qws/invite.json', 'assets/js/nav.js']) assert.ok(rd(f).includes(`${all.length} `), f);
 });
 test('every theorem stands on the page with its line and what it needs, and has its plain words', () => {
   const bad = [];

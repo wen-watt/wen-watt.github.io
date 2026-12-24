@@ -17,6 +17,7 @@ Main site: https://wen-watt.github.io/ (canonical). Gateway: https://wen-crypto.
 | D8 | 2026-12-24 | A page with its own text stands on its own: `qws/trust/` is not canonical to the post on dates. A test fails if a run of eight words of the post or of `TRUST-PROOF.md` stands on it. |
 | D9 | 2026-12-21 | The gateway keeps only its own sitemap in its `robots.txt`, and its `llms.txt` is its own map, not a copy of the main site. Its `AI-POLICY.md` is a copy of the original, made by `tools/meta/policy.py`, and a daily check fails when it falls behind (since 2026-12-24). |
 | D10 | 2026-12-23 | Titles and descriptions follow the rules of words of the whole project: no "first" without a measurement, no prices, no forecasts, "signature" and not "encryption". |
+| D11 | 2026-12-24 | Two pages of `wen-media/` are open: `WNS_almanac_EN.html` and `WNS_roadmap_EN.html`. Five sentences that said "first" are rewritten, one date is corrected (the poem came on December 23, 2023, its NFT in January 2024), every outside link goes through `sources.html`, both pages carry a canonical and stand in the sitemap. A test holds it. The other three pages of the folder stay out of the sitemap. |
 
 ## Day by day
 Counted from git for every page that may be indexed, at the end of each day (UTC). "Titles" means pages whose `<title>` changed that day.
@@ -46,11 +47,11 @@ On none of these days did a `lastmod` move for a change of the head alone (D2).
 | A copy of robots, llms and policy on the domain | A zip to put on wen-crypto.com, then: added by hand | The gateway kept its own files (D9). The copy of the policy did not name its original and fell four sections behind; fixed on 2026-12-24. The builder of the gateway would have dropped the hand-written parts; it keeps them now. |
 
 ## Open
-- **2026-12-24 · Five pages in `wen-media/`** have no canonical and do not stand in the sitemap. The folder is kept as it was uploaded (rule L7). The owner opened them on condition that they meet our rules. They do not, yet:
-  - `WNS_almanac_EN.html` and `WNS_roadmap_EN.html`: content of our own, but four sentences say "first" without a measurement, and the sources are linked directly instead of through `sources.html`. To open: rewrite the four sentences, link the sources through `sources.html`, add a canonical, put them in the sitemap.
-  - `token2022-korea-flow-wns-wen-sol.html`: a diagram without any source on the page ("5 independent security audits", "expected February 2027"). Its comments in Russian were translated into English on 2026-12-24 (rule L30). To open: sources for each box.
+- **2026-12-24 · Three pages in `wen-media/`** stay closed (the two WNS pages are open, D11):
+  - `token2022-korea-flow-wns-wen-sol.html`: a diagram without any source on the page ("5 independent security audits", "expected February 2027"). Its comments in Russian were translated into English on 2026-12-24 (rule L30). To open: a source for each box.
   - `wen-resource-hub.html`: a page that says "Content pending" and "TODO". Not to be opened until it has content.
   - `index.html`: an empty file of 0 bytes.
+- **2026-12-24 · One source card leads to a page in Russian**: `sources.html#saf-13` points at `gate.com/ru/alpha/…`, a risk scanner of an exchange. To check: whether the same page without `/ru/` shows the same, then change the address.
 - **2026-12-23 · The drop in Google** noticed on the evening of 2026-12-23. Its cause is not proven. Google's core update of December 2026 ran from December 2 to 18 and a spam update on December 8 and 9; a core update of January 2027 is announced. No further mass change is made while it is read (D4).
 
 ## How to add to this file
