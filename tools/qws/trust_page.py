@@ -47,7 +47,7 @@ def path():
         li += (f'<li id="{st["id"]}"><p class="yr">{E(st["year"])}</p><h3>{E(st["name"])}</h3><p>{E(st["text"])}</p>'
                f'<p class="mv"><span>What moves</span> {E(st["moves"])}</p><p class="mv"><span>Who gives the time</span> {E(st["clock"])}</p>'
                f'<p class="sr">{src_links(st["src"])}</p></li>')
-    return f'<h2 id="path">{E(p["title"])}</h2><p>{E(p["lead"])}</p><ol class="road">{li}</ol>'
+    return f'<h2 id="path">{E(p["title"])}</h2><p>{E(p["lead"])}</p><ol class="road">{li}</ol><p>The same road, the witnesses and the records stand inside a 3D scene: <a href="../../universe/">WEN Universe</a>. It loads only when you enter it.</p>'
 
 
 def system():

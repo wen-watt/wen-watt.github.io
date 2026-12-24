@@ -360,7 +360,7 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Image map
 
-Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 857 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
+Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 858 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
 
 The newest series, one picture of each:
 
