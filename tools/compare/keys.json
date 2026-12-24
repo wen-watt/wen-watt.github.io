@@ -292,7 +292,7 @@
    ]
   },
   {
-   "name": "43 theorems in Lean 4",
+   "name": "44 theorems in Lean 4",
    "what": "The rule of version 2, proved in a model: no replay, nothing lost, only a sealed batch is written.",
    "where": "On your own machine, checked by the kernel of Lean",
    "key": "Anyone may read and repeat it",
@@ -493,7 +493,7 @@
   {
    "id": "proof",
    "t": "A rule that is proved, not only tested",
-   "wen": "43 theorems in Lean 4. The program around them is tested, not proved, and no third-party audit has been made.",
+   "wen": "44 theorems in Lean 4. The program around them is tested, not proved, and no third-party audit has been made.",
    "src": [
     [
      "the proofs",

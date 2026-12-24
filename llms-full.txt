@@ -41,7 +41,7 @@ When citing this almanac, link the specific page and, for facts, the source card
 
 ## Quantum Wen Save (QWS/1): the result (2026-12-22, Solana devnet)
 
-> **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 43 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
+> **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 44 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
 
 In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 
@@ -211,7 +211,8 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 - [QWS for Engineers: The Key and the Message · WEN](https://wen-watt.github.io/qws/key/): Nine short messages in signs and constants, and the key to them: what QWS by WEN writes on Solana devnet, how it is sealed and what was refused.
 - [Quantum Wen Save (QWS): Post-Quantum Records on Solana](https://wen-watt.github.io/qws/): QWS by WEN: one-time records on Solana devnet, sealed by Falcon-512 or ML-DSA-44. 17 records per sealed transaction, 30 Lean theorems, no upgrade key.
 - [Use QWS Today, Open to Everyone: You Are Invited · WEN](https://wen-watt.github.io/qws/start/): An invitation from Wen: take the code, texts, graphs and ideas of Quantum Wen Save for your crypto, model or shop. Name it, check it, and it is yours to use.
-- [Lean 4 Theorems of QWS, One by One: 73 Proofs of the Rule · WEN](https://wen-watt.github.io/qws/theorems/): Lean 4 theorems of Quantum Wen Save (QWS) by WEN, one by one: 43 for version 2 and 30 for version 1, each with its line, its plain words and what it needs.
+- [Lean 4 Theorems of QWS, One by One: Every Proof of the Rule · WEN](https://wen-watt.github.io/qws/theorems/): Every Lean 4 theorem of Quantum Wen Save (QWS) by WEN, one by one, with its line, its plain words and what it needs; any sender allowed, no Ed25519 assumed.
+- [Who Keeps QWS Honest: Dates, Protocols and Records · WEN](https://wen-watt.github.io/qws/trust/): How a decision of QWS by WEN gets its date between NIST, Solana, Bitcoin, DigiCert and SSL.com: nine witnesses, the rules, the records, and the road from SWIFT.
 - [Falcon-512 and ML-DSA-44 on Solana: What WEN QWS Adds](https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/): Falcon-512 and ML-DSA-44 under one rule on Solana devnet: what Quantum Wen Save (QWS) of WEN took, added and left alone, what is proved and what is assumed.
 - [P = BQP and QWS in One Graph: Curve, Waves, Bridge · WEN](https://wen-watt.github.io/lab/live/qws-graph.html): An interactive graph: Shor's elliptic curve, the epochs of Quantum Wen Save (QWS) and the bridge between them. A conditional, not a forecast.
 - [QWS Proof, Live in Your Browser: Digest and Batch · WEN](https://wen-watt.github.io/lab/live/qws-proof-live.html): Live proof for QWS by WEN: the batch digest compared digit by digit, the batch constant 22 against 1,232 bytes, and what never changes.
@@ -363,7 +364,7 @@ Every picture of the site stands in https://wen-watt.github.io/llms-images.txt w
 
 The newest series, one picture of each:
 
-- The two clocks: how a date is proved (1): [Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.](https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg) · on https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html
+- The two clocks: how a date is proved (1): [Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.](https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg) · on https://wen-watt.github.io/qws/trust/
 - Graphs of QWS (11): [Graph: From Shor to QWS: the curve, the waves, the bridge, the sphere · WEN · QWS](https://wen-watt.github.io/wen-media-f/qws/graphs/p-bqp.jpg) · on https://wen-watt.github.io/lab/graphs.html
 - The door: open to everyone (2): [Wen in a white spacesuit with a name plate that reads Wen floats with open arms above the bright edge of the Earth; a white spaceship flies past and leaves streams of light.](https://wen-watt.github.io/wen-media-f/qws/open-space/wen-in-open-space-1200x736.jpg) · on https://wen-watt.github.io/lab/index.html
 - Where to begin (1): [Wen in his spacesuit waves in a meadow of round-roofed cottages while children look up at him. Caption: You are invited. Take it, name it, check it.](https://wen-watt.github.io/wen-media-f/qws/start/01-you-are-invited-1600x900.jpg) · on https://wen-watt.github.io/qws/start/
@@ -468,7 +469,7 @@ Each line was true on its day. Where QWS stands today is said at the top of this
 - The human second (2026-12-11): one human second holds 55 proofs per Solana lane (18.18 ms each, 12,500 E2Ec), 122.5 with a Falcon-512 signature on every batch; the Shor chain link by link; decoded FAQ. /lab/qws.html#qws-hs · /posts/the-human-second-falcon-512-and-the-shor-chain.html
 - QWS on one page (2026-12-12): Shor first, then every constant, formula, Lean proof and Solana VM measurement side by side with its check command; open invitation to review and use. /lab/qws.html#qws-one-page · /posts/please-look-qws-on-one-page-an-open-dish-of-constants-and-proofs.html
 
-## Questions the pages answer (169)
+## Questions the pages answer (174)
 
 Q: What is Wen Counter?
 A: A free, open point of sale that lives in a web page. It shows a Solana Pay QR, checks the chain and marks the sale paid. No server, no app store, no card data, no fee per sale.
@@ -1121,6 +1122,26 @@ Page: https://wen-watt.github.io/qws/theorems/
 Q: What if Falcon-512 or ML-DSA-44 falls one day?
 A: Then the hypothesis hUnforge no longer holds for that seal, and the four theorems that need it say nothing about it any more. The theorems that need no cryptography, such as once_for_all and sealed_only, still hold. A new seal takes the next number in a new program: section 11.6.
 Page: https://wen-watt.github.io/qws/theorems/
+
+Q: Does a date between two clocks prove that a decision is right?
+A: No. It proves when these exact bytes existed, within one or two seconds. Whether the decision is good is a question for the tests, the theorems and the people who read it.
+Page: https://wen-watt.github.io/qws/trust/
+
+Q: Why two timestamp companies and not one?
+A: So that nobody has to believe either of them. They use different keys and different kinds of signature, RSA and an elliptic curve; a false early time would need both, and the public log and Bitcoin as well.
+Page: https://wen-watt.github.io/qws/trust/
+
+Q: Why Bitcoin, if the companies already sign?
+A: Their signatures are classical and can be forged one day. The path into Bitcoin is made of hashes only and is older than any such day.
+Page: https://wen-watt.github.io/qws/trust/
+
+Q: Can I give my own document a date this way?
+A: Yes. The workflow, the record format and the checker are open. Use them, name QWS and its ground WEN, and keep the files public so that others can check you.
+Page: https://wen-watt.github.io/qws/trust/
+
+Q: Did NIST, DigiCert or SSL.com check the protocol?
+A: No. NIST publishes a number for everyone; the two companies signed a fingerprint without seeing the text. They are witnesses of the hour, not judges of the content.
+Page: https://wen-watt.github.io/qws/trust/
 
 Q: Is Falcon-512 a NIST standard?
 A: Not yet. NIST selected Falcon and will publish it as FIPS 206, under the name FN-DSA; its page said “in development” when we read it in December 2026. ML-DSA is a standard: FIPS 204, published on August 13, 2024. ML-DSA-44 is its smallest set of parameters.

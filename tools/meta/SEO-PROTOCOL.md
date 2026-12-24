@@ -1,0 +1,57 @@
+# SEO protocol of the Wen Almanac
+
+One place for every change that search engines see, and for every decision about it. A new question about search goes here first: under **Open**, with its date. When it is settled it gets a number under **Decisions** and its day under **Day by day**. The rule book of titles, descriptions and links is [README.md](README.md); this file is its history and its memory.
+
+Main site: https://wen-watt.github.io/ (canonical). Gateway: https://wen-crypto.com/ (independent, tied by links). Both are open to every reader, human or machine.
+
+## Decisions in force
+| No. | Since | Decision |
+|---|---|---|
+| D1 | 2026-12-24 | Google Search Console is never connected. Indexing stays natural, with IndexNow. This is not proposed again. |
+| D2 | 2026-12-23 | `lastmod` changes only when the words or pictures inside `<main>` change (`tools/meta/dates.mjs`). A menu, a title, keywords, a theme box or JSON-LD do not count. |
+| D3 | 2026-12-23 | IndexNow receives only the pages of D2, never the whole site. |
+| D4 | 2026-12-24 | The titles, descriptions and keywords written on December 23 and 24, 2026 stay. No rollback. After the pass of D5 the rule is quiet: one page at a time, with a reason, and a line here. |
+| D5 | 2026-12-24 | Search words stand first in a title where the name of an article stood first: "Falcon-512, the Batch and the Shor Chain: The Human Second · WEN". 35 posts and sections, by hand in `pages.json`. The `h1` stays the name of the article. |
+| D6 | 2026-12-23 | Every page that may be indexed stands in the sitemap, and the check fails if one is missing. A redirect (`go/`, a moved page) names the original as canonical and carries no `noindex`. Redirects are not in the sitemap. |
+| D7 | 2026-12-24 | The breadcrumb of a post is: Wen Almanac, its theme on `topics.html`, the post. |
+| D8 | 2026-12-24 | A page with its own text stands on its own: `qws/trust/` is not canonical to the post on dates. A test fails if a run of eight words of the post or of `TRUST-PROOF.md` stands on it. |
+| D9 | 2026-12-21 | The gateway keeps only its own sitemap in its `robots.txt`, and its `llms.txt` is its own map, not a copy of the main site. Its `AI-POLICY.md` is a copy of the original, made by `tools/meta/policy.py`, and a daily check fails when it falls behind (since 2026-12-24). |
+| D10 | 2026-12-23 | Titles and descriptions follow the rules of words of the whole project: no "first" without a measurement, no prices, no forecasts, "signature" and not "encryption". |
+
+## Day by day
+Counted from git for every page that may be indexed, at the end of each day (UTC). "Titles" means pages whose `<title>` changed that day.
+
+| Day | What changed | Pages | Titles | Descriptions | Keywords | Link titles | Commit |
+|---|---|---|---|---|---|---|---|
+| 2026-12-18 | A script cut `llms.txt` from 217 lines to 12 and `llms-full.txt` from 1,497 to 12; nobody saw it for six days | 515 | 0 | 0 | 0 | 1,508 | `2e9c4ffa` |
+| 2026-12-19 | The Google list (below) | 515 | 0 | 0 | 0 | 1,508 | |
+| 2026-12-20 | Breadcrumbs on 84 posts (wrong middle step, see 12-24), canonical and Article JSON-LD where missing, one broken JSON-LD fixed | 515 | 0 | 0 | 0 | 1,514 | `a9b8dc5d` (#221) |
+| 2026-12-21 | Gateway: a copy of the AI policy, a line of policy in `robots.txt`, a section in `llms.txt` | 520 | 0 | 0 | 0 | 1,544 | gateway `0d63270`, `a7ab34a` |
+| 2026-12-22 | Small: one title, four descriptions | 523 | 1 | 4 | 1 | 1,557 | |
+| 2026-12-23 | **The large rebuild** at 11:16 UTC: one rule book for every page, keywords in one order, a theme box on 399 pages, a `title` on every link. That evening: true dates back in the sitemap (all 526 pages had carried one date from 11:16 to 20:06 UTC), IndexNow only for new content, 26 pages back in the sitemap of the gateway | 529 | 292 | 370 | 518 | 17,350 | `5ba87343`, `2661bb67`, `d66a602e`, gateway #32 |
+| 2026-12-24 | Second wave: a description of their own for the 303 picture stories, six titles with their search words back, `llms` whole again with a map of 857 pictures; then D5 (35 titles, search words first), D7 (breadcrumbs of 88 posts), D9 (the policy of the gateway); short links without `noindex`; the home page loads its pictures when they are needed | 531 | 36 | 323 | 359 | 17,645 | #299, #300, #301, gateway #33, #34 |
+
+On none of these days did a `lastmod` move for a change of the head alone (D2).
+
+## The Google list of 2026-12-19 and what it was
+| Item of the list | What we answered on 2026-12-20 | What it was |
+|---|---|---|
+| No `sitemap.xml` | It is there | Right: it was there and served, and it is now. |
+| No `robots.txt` | It is there, with the line of the sitemap | Right. |
+| No `llms.txt` | It is there, first heading `# Wen Almanac` | **Half wrong on our side.** From 2026-12-18 21:09 UTC the file was a fragment of 12 to 41 lines without its heading; our answer had come from a copy two months old. Whole again since 2026-12-24 (#299), and a test guards its size and parts. |
+| The newest cards of the home page are hidden | They are not hidden | Right: no `display:none` then or now. But the 21 newest cards loaded their pictures late and 66 older ones at once, about 11 MB: likely what the tool saw. Since 2026-12-24 every picture of the home page loads when it is needed. |
+| Check canonical, Article and BreadcrumbList | Added on 84 posts | Done, with one mistake: the middle step pointed at the home page again (`index.html#post-silence-…`). Fixed on 2026-12-24 (D7). |
+| Title and `h1` of the home page say the same | Left as they are | Kept: they should agree. |
+| Large home page | — | 94 cards, 127 KB of HTML; no need to split it. |
+| A copy of robots, llms and policy on the domain | A zip to put on wen-crypto.com, then: added by hand | The gateway kept its own files (D9). The copy of the policy did not name its original and fell four sections behind; fixed on 2026-12-24. The builder of the gateway would have dropped the hand-written parts; it keeps them now. |
+
+## Open
+- **2026-12-24 · Five pages in `wen-media/`** have no canonical and do not stand in the sitemap. The folder is kept as it was uploaded (rule L7). The owner opened them on condition that they meet our rules. They do not, yet:
+  - `WNS_almanac_EN.html` and `WNS_roadmap_EN.html`: content of our own, but four sentences say "first" without a measurement, and the sources are linked directly instead of through `sources.html`. To open: rewrite the four sentences, link the sources through `sources.html`, add a canonical, put them in the sitemap.
+  - `token2022-korea-flow-wns-wen-sol.html`: a diagram without any source on the page ("5 independent security audits", "expected February 2027"). Its comments in Russian were translated into English on 2026-12-24 (rule L30). To open: sources for each box.
+  - `wen-resource-hub.html`: a page that says "Content pending" and "TODO". Not to be opened until it has content.
+  - `index.html`: an empty file of 0 bytes.
+- **2026-12-23 · The drop in Google** noticed on the evening of 2026-12-23. Its cause is not proven. Google's core update of December 2026 ran from December 2 to 18 and a spam update on December 8 and 9; a core update of January 2027 is announced. No further mass change is made while it is read (D4).
+
+## How to add to this file
+A question: a line under **Open**, with its date and the pages it touches. A decision: the next D-number, its day, one sentence. A change of many pages: a line under **Day by day**, with the numbers that git gives and the pull request. Git keeps the rest.

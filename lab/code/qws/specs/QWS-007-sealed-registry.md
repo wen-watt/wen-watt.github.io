@@ -174,7 +174,7 @@ What this does not do: the program does not know about it. A batch that was seal
 - **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
 - **The Solana VM, for each seal.** 37 batches of 28 records and one of 25 under one key, until all 1,061 places are taken. Seven bad attempts, each refused with its code and no change to the registry. The final bytes equal those rebuilt in JavaScript.
-- **Lean, over every instruction and every reachable state**, 43 theorems with the helpers, standard axioms only:
+- **Lean, over every instruction and every reachable state**, 44 theorems with the helpers (the 44th, `quantum_sender`, since December 24, 2026), standard axioms only:
   - `sealed_only`: every entry came from a recorded step whose seal was accepted over its batch and its sender;
   - `once_for_all`: no proof is recorded twice in one registry, over all senders and all batches;
   - `never_evict`, `replay_refused`, `full_refuses`, `exact_content`;

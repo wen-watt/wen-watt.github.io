@@ -79,6 +79,7 @@
     + '<li><a href="' + p + 'qws/start/">★ · You are invited: start</a></li>'
     + '<li><a href="' + p + 'qws/falcon-512-ml-dsa-44/">★ · Falcon-512 and ML-DSA-44, the facts</a></li>'
     + '<li><a href="' + p + 'qws/theorems/">★ · The theorems, one by one</a></li>'
+    + '<li><a href="' + p + 'qws/trust/">★ · Who keeps us honest: dates and records</a></li>'
     + '<li><a href="' + p + 'lab/graphs.html">★ · Graphs to copy</a></li>';
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];

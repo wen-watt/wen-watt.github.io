@@ -18,11 +18,16 @@ function parse(file) {
   return out;
 }
 const all = data.files.flatMap((f) => parse(f.file).map((t) => ({ ...t, file: f.file, version: f.version })));
-test('73 theorems: 43 for version 2, 30 for version 1, as the status and the README say', () => {
-  assert.equal(all.length, 73);
-  assert.equal(all.filter((t) => t.version === 2).length, 43);
-  assert.ok(page.includes('<strong>73 theorems in Lean 4: 43 for version 2'));
-  assert.ok(rd('tools/qws/status.json').includes('43 theorems in Lean 4'));
+test('74 theorems: 44 for version 2, 30 for version 1, and every text that counts them says the same', () => {
+  assert.equal(all.length, 74);
+  const v2 = all.filter((t) => t.version === 2).length;
+  assert.equal(v2, 44);
+  assert.ok(page.includes(`<strong>${all.length} theorems in Lean 4: ${v2} for version 2`));
+  for (const f of ['tools/qws/status.json', 'tools/compare/keys.json', 'lab/code/qws/result.json', 'lab/code/RESULT.md', 'README.md', 'lab/code/qws/specs/QWS-007-sealed-registry.md']) {
+    const n = [...rd(f).matchAll(/\b(\d+) theorems\b/g)].map((m) => +m[1]).filter((x) => x > 40);
+    assert.ok(n.length && n.every((x) => x === v2 || x === all.length), `${f}: ${n}`);
+  }
+  for (const f of ['tools/graphs/build.py', 'qws/falcon-512-ml-dsa-44/index.html', 'tools/qws/invite.json']) assert.ok(rd(f).includes(`${all.length} `), f);
 });
 test('every theorem stands on the page with its line and what it needs, and has its plain words', () => {
   const bad = [];
@@ -45,10 +50,12 @@ test('only the theorems that the README names as needing cryptography carry a hy
   assert.deepEqual(all.filter((t) => t.needs.length).map((t) => t.name).sort(),
     ['binding', 'binding_many', 'code4', 'every_entry_was_signed', 'nothing_written', 'other_refused', 'pin_binds', 'unpinned_refused']);
 });
-test('the quantum part keeps its limits: a reading of the model, signatures not encryption, no date, no claim that a seal is unbreakable', () => {
-  const q = page.slice(page.indexOf('id="quantum"'), page.indexOf('id="list"'));
-  assert.ok(q.includes('Read from the model, not a new theorem'));
+test('any sender is a theorem; the quantum part is context apart from it: signatures not encryption, no date, no claim that a seal is unbreakable', () => {
+  const sd = page.slice(page.indexOf('id="sender"'), page.indexOf('id="quantum"')), q = page.slice(page.indexOf('id="quantum"'), page.indexOf('id="list"'));
+  assert.ok(sd.includes('quantum_sender') && sd.includes('It needs no cryptography'));
+  assert.ok(all.some((t) => t.name === 'quantum_sender' && t.needs.length === 0));
+  assert.ok(q.includes('It is independent of the theorems, and no theorem uses it'));
   assert.ok(q.includes('nobody can give a date'));
   assert.ok(q.includes('2,330') && q.includes('9n + 2'));
-  assert.doesNotMatch(q, /encrypt|unbreakable|proved unforgeable|quantum-proof/i);
+  assert.doesNotMatch(sd + q, /encrypt|unbreakable|proved unforgeable|quantum-proof/i);
 });

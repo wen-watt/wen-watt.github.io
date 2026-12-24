@@ -40,7 +40,7 @@ Built with Lean 4.36.0 on 2026-12-21 (Linux); `bash check.sh` passes: standard a
 | `pin_once`, `pin_binds`, `unpinned_refused` | PQ-6 (QWS-006): a registry is pinned once; a key whose hash matches the pin is the pinned key; any other key is refused (0x40) |
 | `divisor_17`, `prepare_total` | 657,980 / 17 = 38,704 and 306,660 / 17 = 18,038 (rounded down); 1,086,898 CU of preparation |
 
-### Sealed.lean: version 2, the sealed registry (added 2026-12-22, 15 theorems)
+### Sealed.lean: version 2, the sealed registry (added 2026-12-22, 15 theorems; 16 since 2026-12-24)
 
 QWS-007 over all five instructions and every state they can reach from new accounts. `AxiomsSealed.lean` prints the axioms; `check.sh` covers this file too.
 
@@ -53,6 +53,7 @@ QWS-007 over all five instructions and every state they can reach from new accou
 | `replay_refused`, `full_refuses` | a repeated proof or a batch without room is refused whole |
 | `binding_many`, `every_entry_was_signed` | for a key that signs any number of batches, every entry belongs to a batch the holder signed. These two need `hKey`, `hUnforge` and `hD`, and only for the records of this registry |
 | `two_batches_accepted`, `third_sender_refused`, `write_does_not_make_a_registry` | small runs, computed: the model accepts what it should and refuses what it should |
+| `quantum_sender` | any sender: a record step accepted for whatever sender it names keeps every proof once, and its record carries that sender, its registry, its batch, a key with the hash in the header and a seal accepted over exactly that message. No cryptography; Ed25519 is not assumed anywhere. Proposed by an outside review on 2026-12-24 and proved the same day: [the review](../qws/reviews/formal-model-review-2026-12-24.md) |
 | `step_cases`, `set_same`, `set_other` | helpers |
 
 ### Sorted.lean: the order of the entries (added 2026-12-22, 28 theorems with the helpers)

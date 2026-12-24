@@ -12,6 +12,7 @@ import Sorted
 #print axioms QWS.Sealed.full_refuses
 #print axioms QWS.Sealed.binding_many
 #print axioms QWS.Sealed.every_entry_was_signed
+#print axioms QWS.Sealed.quantum_sender
 #print axioms QWS.Sealed.two_batches_accepted
 #print axioms QWS.Sealed.third_sender_refused
 #print axioms QWS.Sealed.write_does_not_make_a_registry

@@ -349,6 +349,35 @@ def toy : World (List Nat) where
   E _ _ p := p
   verify _ _ sig d := sig == d
 
+/-- ANY SENDER. A record step is accepted for whatever sender number it names: the model authenticates no sender, so
+    an adversary who can act as any account, Ed25519 broken, is already inside it. What such a step can do is still only
+    this: the registry keeps every proof once, and the new record names the sender it was sent with, its registry and its
+    batch, a key with the hash in the header, and a seal accepted over exactly that message. No cryptography is assumed.
+    Statement proposed by an outside review on December 24, 2026; proved here. -/
+theorem quantum_sender (w : World δ) (st st' : State) (T t : List Rec) (h : Reach w st T)
+    (a sender k s : Nat) (b : List Nat) (hs : step w st (.record a sender k s b) = some (st', t)) :
+    (proofsOf a (t ++ T)).Nodup ∧
+    ∀ u ∈ t, u.msg.sender = sender ∧ u.msg.reg = a ∧ u.msg.batch = b ∧
+      ∃ r, st' a = .reg r ∧ w.H r.alg u.keyBytes = r.keyHash ∧ w.verify r.alg u.keyBytes u.sig (w.D u.msg) = true := by
+  have hR : Reach w st' (t ++ T) := Reach.step _ h hs
+  refine ⟨once_for_all w st' (t ++ T) hR a, ?_⟩
+  intro u hu
+  have hf : u.msg.sender = sender ∧ u.msg.reg = a ∧ u.msg.batch = b := by
+    simp only [step] at hs
+    split at hs
+    · split at hs
+      · injection hs with hs
+        injection hs with _ ht
+        subst ht
+        rw [List.mem_singleton] at hu
+        subst hu
+        exact ⟨rfl, rfl, rfl⟩
+      · cases hs
+    · cases hs
+  obtain ⟨r, h1, -, -, -, h2, h3⟩ := every_record_sealed w st' (t ++ T) hR u (List.mem_append_left _ hu)
+  refine ⟨hf.1, hf.2.1, hf.2.2, r, ?_, h2, h3⟩
+  rw [← hf.2.1]; exact h1
+
 def play (st : State) : List Instr → Option (State × List Rec)
   | [] => some (st, [])
   | i :: is => match step toy st i with

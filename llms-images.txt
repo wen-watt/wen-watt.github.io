@@ -8,7 +8,7 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 
 ## The two clocks: how a date is proved (1)
 
-- [Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.](https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg) · on https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html
+- [Wen, a grey and white cat with blue eyes, stands in a white spacesuit and a glass helmet beside a large gold Wen coin. On the left a time line, Between two clocks: Bitcoin, NIST and Solana above the record P13.json, DigiCert, SSL.com, Sigstore and Bitcoin again below it.](https://wen-watt.github.io/wen-media-f/qws/trust/two-clocks-wen.jpg) · on https://wen-watt.github.io/qws/trust/
 
 ## Graphs of QWS (11)
 

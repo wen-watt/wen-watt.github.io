@@ -22,7 +22,7 @@ jobs:
           node-version: 22
       - name: The builders have nothing left to write
         run: |
-          python3 tools/qws/theorems.py && python3 tools/qws/invite.py && python3 tools/qws/status.py && python3 tools/compare/build_compare.py && python3 tools/meta/build_meta.py && python3 tools/meta/llms.py
+          python3 tools/qws/theorems.py && python3 tools/qws/trust_page.py && python3 tools/qws/invite.py && python3 tools/qws/status.py && python3 tools/compare/build_compare.py && python3 tools/meta/build_meta.py && python3 tools/meta/llms.py
           git diff --stat --exit-code || { echo "Run the builders of tools/meta/README.md and commit what they write."; exit 1; }
           node tools/meta/dates.mjs --check
       - name: Every test

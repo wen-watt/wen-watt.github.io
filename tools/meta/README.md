@@ -9,6 +9,8 @@ cd lab/code && node --test qws/meta.test.mjs
 
 Run the command after any other generator (`tools/graphs`, `tools/media`, `tools/qws/theorems.py`, `tools/qws/invite.py`, `tools/qws/status.py`). A second run changes nothing.
 
+The history of every change that search engines see, every decision about it and every open question: [SEO-PROTOCOL.md](SEO-PROTOCOL.md). A new question about search goes there first.
+
 ## The rules
 
 | Part | Rule |
