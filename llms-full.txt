@@ -41,7 +41,7 @@ When citing this almanac, link the specific page and, for facts, the source card
 
 ## Quantum Wen Save (QWS/1): the result (2026-12-22, Solana devnet)
 
-> **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 44 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
+> **Where QWS stands (December 24, 2026).** Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 47 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.
 
 In one QWS-001 registry, a proof enters once per sender and epoch. The entry is 32 bytes: a hash of the proof, the sender, the mint and the epoch. An entry is sealed when conditions S1 to S5 hold. If any instruction of its transaction fails, none of its entries stay.
 

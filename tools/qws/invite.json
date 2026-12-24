@@ -23,7 +23,7 @@
   "economy": ["posts/batch-history-the-economic-mirror-of-presence-in-qws.html", "posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html"],
   "posts": 10,
   "proofs": [
-   ["The theorems, one by one", "qws/theorems/index.html", "74 in Lean 4, each with its line and what it needs"],
+   ["The theorems, one by one", "qws/theorems/index.html", "77 in Lean 4, each with its line and what it needs"],
    ["Where QWS stands", "qws/index.html#status", "version 2 locked on devnet, protocol 1.2, the limits"],
    ["What the network shows", "lab/code/qws-rs/devnet/sealed-on-chain.json", "113 transactions read from devnet without a key, 42 refused"],
    ["The dates of the decisions", "lab/code/qws/adoption/README.md", "between two clocks: node qws/adoption/verify.mjs --net"],

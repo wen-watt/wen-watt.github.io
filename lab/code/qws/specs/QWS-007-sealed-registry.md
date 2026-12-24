@@ -174,11 +174,12 @@ What this does not do: the program does not know about it. A batch that was seal
 - **Every check is watched.** [`sealed-checks.mjs`](../../qws-rs/scripts/sealed-checks.mjs) takes one check at a time out of the code and runs the tests: 47 of 47 times at least one test fails. The list with names is in [`checks.json`](../../qws-rs/qws-sealed/checks.json), with the three checks that stand twice.
 - **Two independent versions of the hashes.** [`qws007.mjs`](../qws007.mjs) is written from this text and shares no code with the program. Both compute the same vectors.
 - **The Solana VM, for each seal.** 37 batches of 28 records and one of 25 under one key, until all 1,061 places are taken. Seven bad attempts, each refused with its code and no change to the registry. The final bytes equal those rebuilt in JavaScript.
-- **Lean, over every instruction and every reachable state**, 44 theorems with the helpers (the 44th, `quantum_sender`, since December 24, 2026), standard axioms only:
+- **Lean, over every instruction and every reachable state**, 47 theorems with the helpers (`quantum_sender`, `quantum_sender_fields`, `record_frame` and `binding_many_before` since December 24, 2026), standard axioms only:
   - `sealed_only`: every entry came from a recorded step whose seal was accepted over its batch and its sender;
   - `once_for_all`: no proof is recorded twice in one registry, over all senders and all batches;
   - `never_evict`, `replay_refused`, `full_refuses`, `exact_content`;
-  - `binding_many`, `every_entry_was_signed`: for a key that signs any number of batches, every entry belongs to a batch the key holder signed. Only these two assume anything about cryptography, by name: about the records of this registry and the messages the holder signed;
+  - `binding_many`, `every_entry_was_signed`: for a key that signs any number of batches, every entry belongs to a batch the key holder signed; `binding_many_before` adds time: each record is a message signed before it. Only these three assume anything about cryptography, by name: about the records of this registry and the messages the holder signed; the order in time comes in with `hUnforge`;
+  - `quantum_sender`, `quantum_sender_fields`, `record_frame`: an accepted record step, whatever sender it names, keeps every proof once, writes one record with every field of its message bound to its registry, and leaves every other account as it was;
   - `place_finds`, `merge_perm`, `merge_asc`: the search and the insertion of the program, as they stand in the code, find exactly what is there and keep the registry sorted;
   - `step_same`, `run_same`, `sorted_content`: the machine with the sorted registry accepts and refuses the same instructions as the machine of the first theorems and holds the same entries, so they are true for it too;
   - `two_batches_accepted`, `sorted_run`: the model does accept, so the theorems are not empty.

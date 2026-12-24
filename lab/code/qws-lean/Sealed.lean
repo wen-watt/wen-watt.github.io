@@ -10,8 +10,10 @@
     verify : the post-quantum check (Falcon-512 or ML-DSA-44; the theorems do not depend on which)
   `write` and `prepare` are modelled wider than the program: they may put any bytes into an account of their type
   and mark a key ready at will. What holds here holds for the narrower program.
-  What is assumed, as named hypotheses and never as `axiom`: only `binding_many` and `every_entry_was_signed` need
-  cryptography (`hKey`, `hUnforge`, `hD`), and only for the records of one registry and the messages its holder signed. The other theorems need none.
+  What is assumed, as named hypotheses and never as `axiom`: only `binding_many`, `binding_many_before` and
+  `every_entry_was_signed` need cryptography (`hKey`, `hUnforge`, `hD`), and only for the records of one registry and the
+  messages its holder signed. The other theorems need no cryptographic security assumption: hashing and the seal check
+  are abstract operations whose results the steps check.
   The model is not the Rust code; the host tests and the run in the VM check the code.
 
   Code Apache-2.0. No third-party security audit has been made.
@@ -196,6 +198,20 @@ theorem step_cases (w : World δ) (st st' : State) (i : Instr) (t : List Rec) (h
       · cases hs
     · cases hs
 
+/-- FRAME. A record instruction for registry `a` leaves every other account exactly as it was, whether it is accepted
+    or refused (a refusal changes nothing). No reachability and no cryptographic security assumption is needed.
+    Statement proposed by an outside review on December 24, 2026; proved here. -/
+theorem record_frame (w : World δ) (st : State) (a sender k s : Nat) (batch : List Nat) (b : Nat) (hne : b ≠ a) :
+    (match step w st (.record a sender k s batch) with
+     | none => st
+     | some (st', _) => st') b = st b := by
+  simp only [step]
+  split
+  · split
+    · exact set_other _ _ _ _ hne
+    · rfl
+  · rfl
+
 /-- EXACT CONTENT. A registry holds exactly the entries of the proofs recorded in it, without repeats and within its
     capacity; an account that is not a registry has no records. The list here is newest first; the program keeps the same
     entries sorted, and `Sorted.lean` shows that this changes nothing. -/
@@ -340,6 +356,30 @@ theorem every_entry_was_signed (w : World δ) (st : State) (T : List Rec) (h : R
   obtain ⟨t, ht, hta, hp, _, _⟩ := sealed_only w st T h a r hr x hx
   exact ⟨t.msg, binding_many w st T h a r hr holder Signed hKey hUnforge hD t ht hta, hta, hp⟩
 
+/-- Before: in the order of the run, record `i` stands at position `2 * i + 1`, and signing may happen at any earlier
+    position. `Signed j m` says that the key holder signed `m` at position `j`. -/
+def Before (Signed : Nat → Msg → Prop) (i : Nat) (m : Msg) : Prop := ∃ j, j < 2 * i + 1 ∧ Signed j m
+
+/-- BINDING IN TIME. The same as `binding_many`, with time: record `i` of the run, counted from the first, is a message
+    the key holder signed before that record. The order is not proved from the program: it comes in with `hUnforge`,
+    which says that the check accepted a digest under the holder's key for record `i` only if the holder signed a
+    message with that digest before it. The theorem carries that order to every record of registry `a`.
+    Statement proposed by an outside review on December 24, 2026; proved here. -/
+theorem binding_many_before (w : World δ) (st : State) (T : List Rec) (h : Reach w st T) (a : Nat) (r : Registry)
+    (hr : st a = .reg r) (holder : List Nat) (Signed : Nat → Msg → Prop)
+    (hKey : ∀ t ∈ T, t.msg.reg = a → w.H r.alg t.keyBytes = r.keyHash → t.keyBytes = holder)
+    (hUnforge : ∀ (i : Nat) (t : Rec), T.reverse[i]? = some t → t.msg.reg = a →
+      w.verify r.alg holder t.sig (w.D t.msg) = true → ∃ m, Before Signed i m ∧ w.D m = w.D t.msg)
+    (hD : ∀ (i : Nat) (t : Rec), T.reverse[i]? = some t → t.msg.reg = a →
+      ∀ m, Before Signed i m → w.D m = w.D t.msg → m = t.msg)
+    (i : Nat) (t : Rec) (ht : T.reverse[i]? = some t) (hta : t.msg.reg = a) : Before Signed i t.msg := by
+  have htT : t ∈ T := List.mem_reverse.1 (List.mem_of_getElem? ht)
+  obtain ⟨r', h1, _, _, _, h5, h6⟩ := every_record_sealed w st T h t htT
+  rw [hta, hr] at h1; injection h1 with h1; subst h1
+  rw [hKey t htT hta h5] at h6
+  obtain ⟨m, hm, he⟩ := hUnforge i t ht hta h6
+  exact hD i t ht hta m hm he ▸ hm
+
 /-! The theorems are not empty: a run in which two batches from two senders are recorded under one key, and in which
     a third sender with an already recorded proof is refused. The functions here are small stand-ins, not cryptography. -/
 
@@ -349,10 +389,12 @@ def toy : World (List Nat) where
   E _ _ p := p
   verify _ _ sig d := sig == d
 
-/-- ANY SENDER. A record step is accepted for whatever sender number it names: the model authenticates no sender, so
-    an adversary who can act as any account, Ed25519 broken, is already inside it. What such a step can do is still only
-    this: the registry keeps every proof once, and the new record names the sender it was sent with, its registry and its
-    batch, a key with the hash in the header, and a seal accepted over exactly that message. No cryptography is assumed.
+/-- ANY SENDER. The model permits arbitrary sender identifiers without requiring transaction-level authentication. This
+    includes the sender-selection capability that a compromise of Ed25519 could provide, subject to the modelled
+    transition rules. Whatever sender it names, an accepted record step can do only this: the registry keeps every proof
+    once, and the new record names that sender, its registry and its batch, a key with the hash in the header, and a seal
+    accepted over exactly that message. It does not say that any sender can get a step accepted. The theorem requires no
+    cryptographic security assumptions; hashing and the seal check are abstract operations whose results the step checks.
     Statement proposed by an outside review on December 24, 2026; proved here. -/
 theorem quantum_sender (w : World δ) (st st' : State) (T t : List Rec) (h : Reach w st T)
     (a sender k s : Nat) (b : List Nat) (hs : step w st (.record a sender k s b) = some (st', t)) :
@@ -377,6 +419,35 @@ theorem quantum_sender (w : World δ) (st st' : State) (T t : List Rec) (h : Rea
   obtain ⟨r, h1, -, -, -, h2, h3⟩ := every_record_sealed w st' (t ++ T) hR u (List.mem_append_left _ hu)
   refine ⟨hf.1, hf.2.1, hf.2.2, r, ?_, h2, h3⟩
   rw [← hf.2.1]; exact h1
+
+/-- ANY SENDER, EVERY FIELD. The same step as `quantum_sender`, with every field of the message named: exactly one record
+    is written, and besides its sender, registry and batch it carries the mint, the algorithm and the epoch of the
+    registry it went into. No assumption about the security of the cryptography is made.
+    Suggested by the same outside review on December 24, 2026; proved here. -/
+theorem quantum_sender_fields (w : World δ) (st st' : State) (T t : List Rec) (h : Reach w st T)
+    (a sender k s : Nat) (b : List Nat) (hs : step w st (.record a sender k s b) = some (st', t)) :
+    t.length = 1 ∧ (proofsOf a (t ++ T)).Nodup ∧
+    ∀ u ∈ t, u.msg.sender = sender ∧ u.msg.reg = a ∧ u.msg.batch = b ∧
+      ∃ r, st' a = .reg r ∧ u.msg.mint = r.mint ∧ u.msg.alg = r.alg ∧ u.msg.epoch = r.epoch ∧
+        w.H r.alg u.keyBytes = r.keyHash ∧ w.verify r.alg u.keyBytes u.sig (w.D u.msg) = true := by
+  have hR : Reach w st' (t ++ T) := Reach.step _ h hs
+  have hone : ∃ m kb sig, t = [⟨m, kb, sig⟩] ∧ m.sender = sender ∧ m.reg = a ∧ m.batch = b := by
+    simp only [step] at hs
+    split at hs
+    · split at hs
+      · injection hs with hs
+        injection hs with _ ht
+        exact ⟨_, _, _, ht.symm, rfl, rfl, rfl⟩
+      · cases hs
+    · cases hs
+  obtain ⟨m, kb, sig, ht, hm1, hm2, hm3⟩ := hone
+  refine ⟨by simp [ht], once_for_all w st' (t ++ T) hR a, ?_⟩
+  intro u hu
+  have hum : u = ⟨m, kb, sig⟩ := by rw [ht, List.mem_singleton] at hu; exact hu
+  obtain ⟨r, h1, h2, h3, h4, h5, h6⟩ := every_record_sealed w st' (t ++ T) hR u (List.mem_append_left _ hu)
+  have hreg : u.msg.reg = a := by rw [hum]; exact hm2
+  refine ⟨by rw [hum]; exact hm1, hreg, by rw [hum]; exact hm3, r, ?_, h2, h3, h4, h5, h6⟩
+  rw [← hreg]; exact h1
 
 def play (st : State) : List Instr → Option (State × List Rec)
   | [] => some (st, [])

@@ -18,10 +18,10 @@ function parse(file) {
   return out;
 }
 const all = data.files.flatMap((f) => parse(f.file).map((t) => ({ ...t, file: f.file, version: f.version })));
-test('74 theorems: 44 for version 2, 30 for version 1, and every text that counts them says the same', () => {
-  assert.equal(all.length, 74);
+test('77 theorems: 47 for version 2, 30 for version 1, and every text that counts them says the same', () => {
+  assert.equal(all.length, 77);
   const v2 = all.filter((t) => t.version === 2).length;
-  assert.equal(v2, 44);
+  assert.equal(v2, 47);
   assert.ok(page.includes(`<strong>${all.length} theorems in Lean 4: ${v2} for version 2`));
   for (const f of ['tools/qws/status.json', 'tools/compare/keys.json', 'lab/code/qws/result.json', 'lab/code/RESULT.md', 'README.md', 'lab/code/qws/specs/QWS-007-sealed-registry.md']) {
     const n = [...rd(f).matchAll(/\b(\d+) theorems\b/g)].map((m) => +m[1]).filter((x) => x > 40);
@@ -48,11 +48,14 @@ test('no words stand for a theorem that Lean does not have, and the page has no 
 });
 test('only the theorems that the README names as needing cryptography carry a hypothesis', () => {
   assert.deepEqual(all.filter((t) => t.needs.length).map((t) => t.name).sort(),
-    ['binding', 'binding_many', 'code4', 'every_entry_was_signed', 'nothing_written', 'other_refused', 'pin_binds', 'unpinned_refused']);
+    ['binding', 'binding_many', 'binding_many_before', 'code4', 'every_entry_was_signed', 'nothing_written', 'other_refused', 'pin_binds', 'unpinned_refused']);
 });
 test('any sender is a theorem; the quantum part is context apart from it: signatures not encryption, no date, no claim that a seal is unbreakable', () => {
   const sd = page.slice(page.indexOf('id="sender"'), page.indexOf('id="quantum"')), q = page.slice(page.indexOf('id="quantum"'), page.indexOf('id="list"'));
-  assert.ok(sd.includes('quantum_sender') && sd.includes('It needs no cryptography'));
+  assert.ok(sd.includes('quantum_sender') && sd.includes('The theorem requires no cryptographic security assumptions.'));
+  assert.ok(sd.includes('It does not say that any sender can get a step accepted'));
+  assert.doesNotMatch(sd, /act as any Solana account|It needs no cryptography/);
+  for (const n of ['quantum_sender_fields', 'record_frame', 'binding_many_before']) assert.ok(all.some((t) => t.name === n), n);
   assert.ok(all.some((t) => t.name === 'quantum_sender' && t.needs.length === 0));
   assert.ok(q.includes('It is independent of the theorems, and no theorem uses it'));
   assert.ok(q.includes('nobody can give a date'));

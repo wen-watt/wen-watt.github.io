@@ -6,7 +6,7 @@
    "version": 2,
    "added": "2026-12-22",
    "title": "Version 2, the sealed registry",
-   "what": "All five instructions of the program (create, open, write, prepare, record) and every state that any run of accepted instructions can reach from new accounts. The sender is a number that nothing authenticates, so every theorem here already allows any sender."
+   "what": "All five instructions of the program (create, open, write, prepare, record) and every state that any run of accepted instructions can reach from new accounts. The model asks for no transaction-level authentication of the sender, so every theorem here holds whatever sender a step names."
   },
   {
    "file": "Sorted.lean",
@@ -56,13 +56,17 @@
     "helper",
     "Only two steps touch a registry: create makes an empty one out of a new account, and an accepted record puts entries in front."
    ],
+   "record_frame": [
+    "main",
+    "A record instruction for one registry leaves every other account exactly as it was, accepted or refused. No reachability and no cryptographic security assumption is needed."
+   ],
    "exact_content": [
     "main",
     "A registry holds exactly the entries of what was recorded in it: no repeats, never over its capacity."
    ],
    "once_for_all": [
     "main",
-    "In one registry no proof is recorded twice, whoever sends it. No cryptography is assumed."
+    "In one registry no proof is recorded twice, whoever sends it. No cryptographic security assumption is made."
    ],
    "every_record_sealed": [
     "main",
@@ -70,7 +74,7 @@
    ],
    "sealed_only": [
     "main",
-    "Every entry was put there by a recorded step whose seal was accepted over exactly its batch and its sender. No cryptography is assumed."
+    "Every entry was put there by a recorded step whose seal was accepted over exactly its batch and its sender. No cryptographic security assumption is made."
    ],
    "never_evict": [
     "main",
@@ -92,9 +96,17 @@
     "main",
     "Every entry in the registry belongs to a batch that the holder of its key signed."
    ],
+   "binding_many_before": [
+    "main",
+    "Binding in time: record i of the run is a message the key holder signed before that record. The order is not proved from the program; it comes in with hUnforge, and the theorem carries it to every record of the registry."
+   ],
    "quantum_sender": [
     "main",
-    "Any sender: a record step accepted for whatever sender it names still keeps every proof once, and its record names that sender, its registry, its batch, a key with the hash in the header and a seal accepted over exactly that message. No cryptography is assumed."
+    "Any sender: an accepted record step, whatever sender it names, still keeps every proof once, and its record names that sender, its registry, its batch, a key with the hash in the header and a seal accepted over exactly that message. No assumption about the security of the cryptography is made."
+   ],
+   "quantum_sender_fields": [
+    "main",
+    "Any sender, every field: an accepted record step writes exactly one record, and besides its sender, registry and batch it carries the mint, algorithm and epoch of its registry. No assumption about the security of the cryptography is made."
    ],
    "two_batches_accepted": [
     "run",

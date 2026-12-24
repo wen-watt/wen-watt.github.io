@@ -4,7 +4,7 @@
   "en": {
    "kicker": "Status · December 24, 2026",
    "title": "Where QWS stands",
-   "text": "Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 44 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.",
+   "text": "Version 2 is complete and locked on Solana devnet: program Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, no upgrade key, 42 of 42 bad attempts refused. Protocol 1.2 is adopted, and outside witnesses hold its date. The proof is the expert opinion on the rule: 47 theorems in Lean 4 that the kernel checks on your own machine. They need no title, no signature and no trust in us. The program around them is tested, not proved, no third-party security audit has been made, and nothing runs on mainnet. Whoever adopts QWS decides that, has it certified where that is required, and answers for it.",
    "links": [
     [
      "Protocol, section 11: proof, decision, responsibility",
@@ -32,7 +32,7 @@
   "it": {
    "kicker": "Stato · 24 dicembre 2026",
    "title": "A che punto è QWS",
-   "text": "La versione 2 è completa e bloccata su Solana devnet: programma Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, nessuna chiave di aggiornamento, 42 tentativi scorretti su 42 respinti. Il protocollo 1.2 è adottato, e testimoni esterni ne tengono la data. La prova è il parere dell’esperto sulla regola: 44 teoremi in Lean 4 che il kernel verifica sul tuo computer. Non chiedono titoli, firme né fiducia in noi. Il programma che li circonda è testato, non dimostrato; nessun audit di sicurezza di terze parti è stato fatto e nulla gira su mainnet. Chi adotta QWS decide, lo fa certificare dove è richiesto e ne risponde.",
+   "text": "La versione 2 è completa e bloccata su Solana devnet: programma Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, nessuna chiave di aggiornamento, 42 tentativi scorretti su 42 respinti. Il protocollo 1.2 è adottato, e testimoni esterni ne tengono la data. La prova è il parere dell’esperto sulla regola: 47 teoremi in Lean 4 che il kernel verifica sul tuo computer. Non chiedono titoli, firme né fiducia in noi. Il programma che li circonda è testato, non dimostrato; nessun audit di sicurezza di terze parti è stato fatto e nulla gira su mainnet. Chi adotta QWS decide, lo fa certificare dove è richiesto e ne risponde.",
    "links": [
     [
      "Protocollo, sezione 11 (inglese)",
@@ -59,7 +59,7 @@
   "zh": {
    "kicker": "状态 · 2026年12月24日",
    "title": "QWS 目前的状态",
-   "text": "第 2 版已完成并锁定在 Solana devnet 上：程序 Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3，没有升级密钥，42 次错误尝试全部被拒绝。协议 1.2 已通过，其日期由外部见证者保存。对规则而言，证明本身就是专家意见：44 条 Lean 4 定理由内核在你自己的电脑上核查，不需要头衔、签名，也不需要信任我们。围绕定理的程序经过测试，但未被证明；没有做过第三方安全审计，也没有任何东西在主网上运行。采用 QWS 的一方自行决定，在需要时取得认证，并承担责任。",
+   "text": "第 2 版已完成并锁定在 Solana devnet 上：程序 Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3，没有升级密钥，42 次错误尝试全部被拒绝。协议 1.2 已通过，其日期由外部见证者保存。对规则而言，证明本身就是专家意见：47 条 Lean 4 定理由内核在你自己的电脑上核查，不需要头衔、签名，也不需要信任我们。围绕定理的程序经过测试，但未被证明；没有做过第三方安全审计，也没有任何东西在主网上运行。采用 QWS 的一方自行决定，在需要时取得认证，并承担责任。",
    "links": [
     [
      "协议第 11 节（英文）",
@@ -86,7 +86,7 @@
   "ko": {
    "kicker": "상태 · 2026년 12월 24일",
    "title": "QWS의 현재 상태",
-   "text": "버전 2는 완성되어 Solana devnet에 잠겨 있습니다. 프로그램 Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, 업그레이드 키 없음, 잘못된 시도 42번 가운데 42번 거부. 프로토콜 1.2가 채택되었고 그 날짜는 외부 증인들이 보관합니다. 규칙에 대해서는 증명이 곧 전문가 의견입니다. Lean 4 정리 44개를 커널이 여러분의 컴퓨터에서 검사하며, 직함도 서명도 우리에 대한 신뢰도 필요하지 않습니다. 정리를 둘러싼 프로그램은 테스트되었지만 증명된 것은 아니며, 제3자 보안 감사는 없었고 메인넷에서 실행되는 것은 없습니다. QWS를 채택하는 쪽이 스스로 결정하고, 필요한 곳에서 인증을 받고, 책임을 집니다.",
+   "text": "버전 2는 완성되어 Solana devnet에 잠겨 있습니다. 프로그램 Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3, 업그레이드 키 없음, 잘못된 시도 42번 가운데 42번 거부. 프로토콜 1.2가 채택되었고 그 날짜는 외부 증인들이 보관합니다. 규칙에 대해서는 증명이 곧 전문가 의견입니다. Lean 4 정리 47개를 커널이 여러분의 컴퓨터에서 검사하며, 직함도 서명도 우리에 대한 신뢰도 필요하지 않습니다. 정리를 둘러싼 프로그램은 테스트되었지만 증명된 것은 아니며, 제3자 보안 감사는 없었고 메인넷에서 실행되는 것은 없습니다. QWS를 채택하는 쪽이 스스로 결정하고, 필요한 곳에서 인증을 받고, 책임을 집니다.",
    "links": [
     [
      "프로토콜 11절 (영어)",
