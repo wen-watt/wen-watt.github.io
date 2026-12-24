@@ -1,0 +1,18 @@
+# Reads the keys behind nine tokens from Solana mainnet for the page compare-wen.html. Read-only; it writes nothing back: the record is printed.
+name: The keys behind nine tokens
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/compare/read-tokens.mjs]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/compare/read-tokens.mjs
