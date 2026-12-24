@@ -18,6 +18,7 @@ Main site: https://wen-watt.github.io/ (canonical). Gateway: https://wen-crypto.
 | D9 | 2026-12-21 | The gateway keeps only its own sitemap in its `robots.txt`, and its `llms.txt` is its own map, not a copy of the main site. Its `AI-POLICY.md` is a copy of the original, made by `tools/meta/policy.py`, and a daily check fails when it falls behind (since 2026-12-24). |
 | D10 | 2026-12-23 | Titles and descriptions follow the rules of words of the whole project: no "first" without a measurement, no prices, no forecasts, "signature" and not "encryption". |
 | D11 | 2026-12-24 | Two pages of `wen-media/` are open: `WNS_almanac_EN.html` and `WNS_roadmap_EN.html`. Five sentences that said "first" are rewritten, one date is corrected (the poem came on December 23, 2023, its NFT in January 2024), every outside link goes through `sources.html`, both pages carry a canonical and stand in the sitemap. A test holds it. The other three pages of the folder stay out of the sitemap. |
+| D12 | 2026-12-25 | The pictures, their alt texts and the titles and descriptions of their pages stay as they are while search engines read the changes of December 23 and 24: no further mass change; one picture or one page is changed only for a reason, one at a time. |
 
 ## Day by day
 Counted from git for every page that may be indexed, at the end of each day (UTC). "Titles" means pages whose `<title>` changed that day.
@@ -47,6 +48,15 @@ On none of these days did a `lastmod` move for a change of the head alone (D2).
 | A copy of robots, llms and policy on the domain | A zip to put on wen-crypto.com, then: added by hand | The gateway kept its own files (D9). The copy of the policy did not name its original and fell four sections behind; fixed on 2026-12-24. The builder of the gateway would have dropped the hand-written parts; it keeps them now. |
 
 ## Open
+- **2026-12-25 · Pictures of Wen in Google Images** (the owner no longer finds them there). Checked on our side, nothing is lost:
+  - `robots.txt` allows every crawler and every path;
+  - the sitemap holds 532 pages with 3,027 picture entries for 858 different pictures, and every file exists;
+  - all 3,960 `<img>` carry `src` and `alt`, with the browser's own `loading="lazy"` and no `data-src`;
+  - no page with pictures carries `noindex`, except the 3D scene and the example post; every canonical points at its own page; the picture stories keep their `ImageObject`;
+  - no picture was removed or renamed since 2026-12-18, except the eight cards of `wen-media-f/qws/proof-live/` replaced on 2026-12-18;
+  - the site was built and published after every merge.
+
+  What did change around the pictures: on 2026-12-23 the 303 picture stories got new alt texts (the same 303 in the gallery), 206 new titles and 303 new descriptions; on 2026-12-24, 279 of those descriptions changed again; both on top of the rebuild of the whole site on 2026-12-23. The cause is not proven (D12).
 - **2026-12-24 · Three pages in `wen-media/`** stay closed (the two WNS pages are open, D11):
   - `token2022-korea-flow-wns-wen-sol.html`: a diagram without any source on the page ("5 independent security audits", "expected February 2027"). Its comments in Russian were translated into English on 2026-12-24 (rule L30). To open: a source for each box.
   - `wen-resource-hub.html`: a page that says "Content pending" and "TODO". Not to be opened until it has content.
