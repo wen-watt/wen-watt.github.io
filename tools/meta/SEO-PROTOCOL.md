@@ -57,6 +57,8 @@ On none of these days did a `lastmod` move for a change of the head alone (D2).
   - the site was built and published after every merge.
 
   What did change around the pictures: on 2026-12-23 the 303 picture stories got new alt texts (the same 303 in the gallery), 206 new titles and 303 new descriptions; on 2026-12-24, 279 of those descriptions changed again; both on top of the rebuild of the whole site on 2026-12-23. The cause is not proven (D12).
+
+  What stood there before, counted from git: from October to 2026-12-22, 60 picture stories ended their description with a run of the word "Wen" ("A Wen Wen Wen Wen…"), and 103 alt texts were shared by two or more pages ("Wen cat artwork from the community archive" on 12, "Wen orbit" on 7) without describing the frame. Both are gone since 2026-12-23: every alt now describes its own frame (rule L19) and no description repeats a word. 47 of the new alt texts do not contain "Wen"; some frames do not show Wen, some call him a cat. The spam update of Google ran on December 8 and 9, while the old texts stood.
 - **2026-12-24 · Three pages in `wen-media/`** stay closed (the two WNS pages are open, D11):
   - `token2022-korea-flow-wns-wen-sol.html`: a diagram without any source on the page ("5 independent security audits", "expected February 2027"). Its comments in Russian were translated into English on 2026-12-24 (rule L30). To open: a source for each box.
   - `wen-resource-hub.html`: a page that says "Content pending" and "TODO". Not to be opened until it has content.
