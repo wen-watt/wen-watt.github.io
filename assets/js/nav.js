@@ -78,6 +78,7 @@
     + '<li><a href="' + p + 'qws/protocol/">★ · The protocol: open rights, one duty</a></li>'
     + '<li><a href="' + p + 'qws/start/">★ · You are invited: start</a></li>'
     + '<li><a href="' + p + 'qws/falcon-512-ml-dsa-44/">★ · Falcon-512 and ML-DSA-44, the facts</a></li>'
+    + '<li><a href="' + p + 'qws/theorems/">★ · The theorems, one by one</a></li>'
     + '<li><a href="' + p + 'lab/graphs.html">★ · Graphs to copy</a></li>';
   for (var qi = 0; qi < QWS_SECTIONS.length; qi++) {
     var qid = QWS_SECTIONS[qi][0];
@@ -113,6 +114,7 @@
     + '      <li class="has-sub' + (onQws ? ' open' : '') + '"><a href="' + qwsBase + '"><strong>&#9883; Q · Quantum Wen Save</strong></a><button type="button" class="sub-toggle" aria-controls="qws-sub" aria-expanded="' + (onQws ? 'true' : 'false') + '" aria-label="Show Quantum Wen Save sections"></button>' + qwsSub + '</li>'
     + '      <li><a href="' + p + 'qws/key/#message"><strong>&#9993; A message about WEN</strong></a></li>'
     + '      <li><a href="' + p + 'qws/protocol/"><strong>&#9878; Rights: one document</strong></a></li>'
+    + '      <li><a href="' + p + 'qws/theorems/"><strong>&#8721; 73 theorems, one by one</strong></a></li>'
     + '      <li><a href="' + p + 'topics.html"><strong>&#128218; WEN by topic: crypto, economy, quantum</strong></a></li>'
     + '      <li><a href="' + p + 'lab/graphs.html"><strong>&#128200; Graphs you can put on your page</strong></a></li>'
     + '      <li><a href="' + p + 'quiz.html"><strong>&#10067; What do you know about Wen?</strong></a></li>'

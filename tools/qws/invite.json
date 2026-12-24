@@ -1,0 +1,35 @@
+{
+ "about": "The cycle of the invitation and the block of questions, notes and proofs on qws/start/. tools/qws/invite.py writes them between the markers cycle:start / cycle:end and ask:start / ask:end. The questions come from the FAQ of the pages of the theme economy, the notes are the ten newest posts by datePublished. lab/code/qws/invite.test.mjs holds both.",
+ "cycle": {
+  "title": "From invitation to responsibility",
+  "lead": "Four steps, always in this order. The first is said plainly. The second and the fourth are written down, in the licence and in the protocol, so that nobody has to sign anything. The third is yours.",
+  "steps": [
+   {"id": "c1", "name": "Invitation", "mark": "informal", "text": "You are welcome. Take the rule, the code, the proofs and the records today, for any use, commercial too. Nobody has to ask, and nobody pays."},
+   {"id": "c2", "name": "Acceptance", "mark": "formal: the licence", "text": "Using it is accepting it. The licence of each file gives the right in the moment you use it: Apache-2.0 for the code, CC BY 4.0 for the texts. One duty comes with it: name QWS, with the codes of the decisions, and its ground, WEN. A copy does not present itself as WEN or as QWS."},
+   {"id": "c3", "name": "Use", "mark": "your choice", "text": "Three ways, alone or together:", "ways": [
+    ["A", "Check by hand", "Run the theorems and the tests on your own machine, and compare the bytes of the program on devnet with your own build."],
+    ["B", "Build on the sealed records", "The records of the devnet runs, the dates between two clocks and the theorems are public data. Cite them, compare them, build on them."],
+    ["C", "Adapt it to your place", "Fit the model to the law of your country, to your supervisor and to the rules of your house, and have it certified where that is required."]
+   ]},
+   {"id": "c4", "name": "Responsibility", "mark": "formal: section 11.7", "text": "Whoever adopts QWS answers for its use: the decision, the way it is built in, the keys, the safety of the deployment and the compliance with the law. The code and the texts are given as they are, without warranty. The one who uses answers for the use, not the one who made it."}
+  ],
+  "engineer": "If a search engine, an analyst or a buyer asks for the word of an engineer with a title: the rule does not need one. It is proved once, for everyone, as theorems that the kernel of Lean checks on any machine, and it ran as a whole cycle on Solana devnet, from the first registry to the program locked with no upgrade key. What the proof does not cover is named in section 11.2, and no third-party security audit has been made.",
+  "planet": "The creator gives the planet; the one who lives on it grows its gardens, its society and its answers, by its own reason, need and task. Use everything with care for the ecology: it is the ground of everything.",
+  "talk": "If you want to develop the project with us, or to talk over the economic side of a use, open an issue in wen-watt/qws with the form \u201cbuild on or work together\u201d. Asking costs nothing and binds you to nothing."
+ },
+ "ask": {
+  "title": "Before you decide: the questions, the newest notes, the proofs",
+  "lead": "What people ask about the economy of a batch, what we wrote last, and where each claim can be checked.",
+  "economy": ["posts/batch-history-the-economic-mirror-of-presence-in-qws.html", "posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html"],
+  "posts": 10,
+  "proofs": [
+   ["The theorems, one by one", "qws/theorems/index.html", "73 in Lean 4, each with its line and what it needs"],
+   ["Where QWS stands", "qws/index.html#status", "version 2 locked on devnet, protocol 1.2, the limits"],
+   ["What the network shows", "lab/code/qws-rs/devnet/sealed-on-chain.json", "113 transactions read from devnet without a key, 42 refused"],
+   ["The dates of the decisions", "lab/code/qws/adoption/README.md", "between two clocks: node qws/adoption/verify.mjs --net"],
+   ["The trust proof", "lab/code/TRUST-PROOF.md", "who keeps us honest, and what each witness assumes"],
+   ["The record of decisions", "lab/code/PROVENANCE.md", "fifteen decisions with bytes, fingerprints and dates"],
+   ["Proof, decision, responsibility", "qws/protocol/index.html#s11-1", "section 11 of the protocol, word for word"]
+  ]
+ }
+}

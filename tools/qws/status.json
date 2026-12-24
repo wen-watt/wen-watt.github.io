@@ -19,8 +19,12 @@
      "lab/code/qws-lean/README.md"
     ],
     [
-     "Start today",
-     "qws/start/index.html"
+     "The theorems, one by one",
+     "qws/theorems/index.html"
+    ],
+    [
+     "From invitation to responsibility",
+     "qws/start/index.html#cycle"
     ]
    ],
    "short": "Version 2 is locked on Solana devnet with no upgrade key, protocol 1.2 is adopted, and the rule is proved in Lean 4. No third-party audit has been made, and nothing runs on mainnet."
@@ -41,6 +45,14 @@
     [
      "Esegui le prove",
      "lab/code/qws-lean/README.md"
+    ],
+    [
+     "I teoremi, uno per uno (inglese)",
+     "qws/theorems/index.html"
+    ],
+    [
+     "Dall’invito alla responsabilità (inglese)",
+     "qws/start/index.html#cycle"
     ]
    ]
   },
@@ -60,6 +72,14 @@
     [
      "运行证明",
      "lab/code/qws-lean/README.md"
+    ],
+    [
+     "逐条定理（英文）",
+     "qws/theorems/index.html"
+    ],
+    [
+     "从邀请到责任（英文）",
+     "qws/start/index.html#cycle"
     ]
    ]
   },
@@ -79,6 +99,14 @@
     [
      "증명 실행하기",
      "lab/code/qws-lean/README.md"
+    ],
+    [
+     "정리 하나하나 (영어)",
+     "qws/theorems/index.html"
+    ],
+    [
+     "초대에서 책임까지 (영어)",
+     "qws/start/index.html#cycle"
     ]
    ]
   }
