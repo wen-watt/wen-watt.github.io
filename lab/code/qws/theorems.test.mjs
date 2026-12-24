@@ -62,3 +62,13 @@ test('any sender is a theorem; the quantum part is context apart from it: signat
   assert.ok(q.includes('2,330') && q.includes('9n + 2'));
   assert.doesNotMatch(sd + q, /encrypt|unbreakable|proved unforgeable|quantum-proof/i);
 });
+test('the data beside the page says the same as the Lean files, and its history ends at today\'s count', () => {
+  const j = JSON.parse(rd('qws/theorems/index.json')), v2 = all.filter((t) => t.version === 2).length;
+  assert.deepEqual([j.counts.all, j.counts.version2, j.counts.version1], [all.length, v2, all.length - v2]);
+  assert.deepEqual(j.theorems.map((t) => `${t.file}:${t.name}:${t.line}`), all.map((t) => `${t.file}:${t.name}:${t.line}`));
+  assert.deepEqual(j.theorems.map((t) => t.needs.join()), all.map((t) => t.needs.join()));
+  const last = data.history.at(-1);
+  assert.deepEqual([last.all, last.version2, j.as_of], [all.length, v2, last.date]);
+  for (const h of data.history) assert.ok(page.includes(`<tr><td>${h.date}</td><td>${h.all}</td><td>${h.version2}</td>`), h.what);
+  assert.ok(page.includes('href="index.json"'));
+});

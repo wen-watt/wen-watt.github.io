@@ -10,6 +10,7 @@ import html, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LEAN = os.path.join(ROOT, 'lab', 'code', 'qws-lean')
 OUT = os.path.join(ROOT, 'qws', 'theorems', 'index.html')
+OUT_JSON = os.path.join(ROOT, 'qws', 'theorems', 'index.json')
 REPO = 'https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/'
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), 'theorems.json'), encoding='utf-8'))
 E = lambda s: html.escape(s, quote=True)
@@ -77,6 +78,7 @@ def page(rows):
         rs = [r for r in rows if r['file'] == f['file']]
         sections += (f'<h3 id="{f["file"][:-5].lower()}">{E(f["title"])}: <code>{f["file"]}</code>, {len(rs)} theorems</h3>'
                      f'<p>{E(f["what"])}</p>' + table(rs))
+    history = ''.join(f"<tr><td>{h['date']}</td><td>{h['all']}</td><td>{h['version2']}</td><td>{E(h['what'])}</td></tr>" for h in DATA['history'])
     needs = ''.join(f'<li><code>{h}</code>: {E(w)}. Needed by {", ".join(f"<code>{r["name"]}</code>" for r in crypto if h in r["needs"])}.</li>'
                     for h, w in DATA['needs'].items())
     title = 'Lean 4 Theorems of QWS, One by One: Every Proof of the Rule · WEN'
@@ -153,6 +155,9 @@ bash check.sh          # builds every theorem; only propext, Classical.choice, Q
     <h2 id="files">Four files</h2>
     <div class="tw" tabindex="0" role="region" aria-label="Files"><table class="th"><thead><tr><th scope="col">File</th><th scope="col">Version</th><th scope="col">Theorems</th><th scope="col">Rules</th><th scope="col">Numbers and runs</th><th scope="col">Helpers</th><th scope="col">Added</th></tr></thead><tbody>{files}</tbody></table></div>
     <p>A rule is a sentence about every run. A number or a small run is computed to the end by the kernel. A helper carries a step of a longer proof.</p>
+    <h3 id="history">How the count grew</h3>
+    <p>A copy of this page from an earlier day shows an earlier count. The list as data, with the same history: <a href="index.json" title="Open the file: index.json">index.json</a>.</p>
+    <div class="tw" tabindex="0" role="region" aria-label="History"><table class="th"><thead><tr><th scope="col">Date</th><th scope="col">All</th><th scope="col">Version 2</th><th scope="col">What came</th></tr></thead><tbody>{history}</tbody></table></div>
 
     <h2 id="needs">What they need, by name</h2>
     <p>No theorem adds an axiom. Where cryptography is needed it stands as a named hypothesis, and only {len(crypto)} theorems carry one:</p>
@@ -208,7 +213,28 @@ def main():
     if changed:
         open(OUT, 'w', encoding='utf-8').write(new)
     v2 = sum(1 for r in rows if r['version'] == 2)
-    print(f'theorems: {len(rows)} ({v2} for version 2), {"written" if changed else "unchanged"}')
+    last = DATA['history'][-1]
+    if (last['all'], last['version2']) != (len(rows), v2):
+        raise SystemExit(f"tools/qws/theorems.json: the last line of history says {last['all']}/{last['version2']}, the Lean files {len(rows)}/{v2}")
+    data = {
+        'about': 'The Lean 4 theorems of Quantum Wen Save (QWS), read from the Lean files by tools/qws/theorems.py. '
+                 'Take the counts from here or from the page, not from an older copy: history says when each count held.',
+        'page': 'https://wen-watt.github.io/qws/theorems/',
+        'as_of': last['date'],
+        'counts': {'all': len(rows), 'version2': v2, 'version1': len(rows) - v2,
+                   'files': {f['file']: sum(1 for r in rows if r['file'] == f['file']) for f in DATA['files']},
+                   'with_named_hypothesis': sum(1 for r in rows if r['needs'])},
+        'history': DATA['history'],
+        'theorems': [{'name': r['name'], 'file': r['file'], 'version': r['version'], 'line': r['line'],
+                      'source': f"{REPO}{r['file']}#L{r['line']}", 'kind': DATA['kinds'][r['kind']],
+                      'needs': r['needs'], 'says': r['plain']} for r in rows],
+        'limits': 'The theorems prove a model of the program, not the Rust code on Solana. No third-party security audit has been made.',
+        'license': 'CC BY 4.0', 'ground': 'WEN on Solana, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'}
+    text = json.dumps(data, ensure_ascii=False, indent=1) + '\n'
+    old_json = open(OUT_JSON, encoding='utf-8').read() if os.path.exists(OUT_JSON) else ''
+    if text != old_json:
+        open(OUT_JSON, 'w', encoding='utf-8').write(text)
+    print(f'theorems: {len(rows)} ({v2} for version 2), {"written" if changed else "unchanged"}; data {"written" if text != old_json else "unchanged"}')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,852 @@
+{
+ "about": "The Lean 4 theorems of Quantum Wen Save (QWS), read from the Lean files by tools/qws/theorems.py. Take the counts from here or from the page, not from an older copy: history says when each count held.",
+ "page": "https://wen-watt.github.io/qws/theorems/",
+ "as_of": "2026-12-24",
+ "counts": {
+  "all": 77,
+  "version2": 47,
+  "version1": 30,
+  "files": {
+   "Sealed.lean": 19,
+   "Sorted.lean": 28,
+   "Binding.lean": 14,
+   "QWS.lean": 16
+  },
+  "with_named_hypothesis": 9
+ },
+ "history": [
+  {
+   "date": "2026-12-11",
+   "all": 16,
+   "version2": 0,
+   "what": "QWS.lean: the batch and the first registry"
+  },
+  {
+   "date": "2026-12-21",
+   "all": 30,
+   "version2": 0,
+   "what": "Binding.lean: the binding and the pinned key"
+  },
+  {
+   "date": "2026-12-22",
+   "all": 73,
+   "version2": 43,
+   "what": "Sealed.lean and Sorted.lean: version 2"
+  },
+  {
+   "date": "2026-12-24",
+   "all": 74,
+   "version2": 44,
+   "what": "quantum_sender, proposed in an outside review"
+  },
+  {
+   "date": "2026-12-24",
+   "all": 77,
+   "version2": 47,
+   "what": "record_frame, binding_many_before and quantum_sender_fields, proposed in its second answer"
+  }
+ ],
+ "theorems": [
+  {
+   "name": "set_same",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 123,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L123",
+   "kind": "helper",
+   "needs": [],
+   "says": "An account reads back what was written into it."
+  },
+  {
+   "name": "set_other",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 124,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L124",
+   "kind": "helper",
+   "needs": [],
+   "says": "Writing one account leaves every other account as it was."
+  },
+  {
+   "name": "step_cases",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 128,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L128",
+   "kind": "helper",
+   "needs": [],
+   "says": "Only two steps touch a registry: create makes an empty one out of a new account, and an accepted record puts entries in front."
+  },
+  {
+   "name": "record_frame",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 204,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L204",
+   "kind": "rule",
+   "needs": [],
+   "says": "A record instruction for one registry leaves every other account exactly as it was, accepted or refused. No reachability and no cryptographic security assumption is needed."
+  },
+  {
+   "name": "exact_content",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 218,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L218",
+   "kind": "rule",
+   "needs": [],
+   "says": "A registry holds exactly the entries of what was recorded in it: no repeats, never over its capacity."
+  },
+  {
+   "name": "once_for_all",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 248,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L248",
+   "kind": "rule",
+   "needs": [],
+   "says": "In one registry no proof is recorded twice, whoever sends it. No cryptographic security assumption is made."
+  },
+  {
+   "name": "every_record_sealed",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 257,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L257",
+   "kind": "rule",
+   "needs": [],
+   "says": "Every recorded step carried the mint, algorithm and epoch of its registry, a key with the hash in the header, and a seal accepted over exactly that message."
+  },
+  {
+   "name": "sealed_only",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 280,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L280",
+   "kind": "rule",
+   "needs": [],
+   "says": "Every entry was put there by a recorded step whose seal was accepted over exactly its batch and its sender. No cryptographic security assumption is made."
+  },
+  {
+   "name": "never_evict",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 296,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L296",
+   "kind": "rule",
+   "needs": [],
+   "says": "After any accepted instruction the header stays, and every earlier entry stays, in the same order."
+  },
+  {
+   "name": "replay_refused",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 308,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L308",
+   "kind": "rule",
+   "needs": [],
+   "says": "A batch with a proof that the registry already holds is refused whole, whoever sends it and whatever the seal."
+  },
+  {
+   "name": "full_refuses",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 320,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L320",
+   "kind": "rule",
+   "needs": [],
+   "says": "A batch that does not fit whole is refused whole."
+  },
+  {
+   "name": "binding_many",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 336,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L336",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hKey",
+    "hUnforge"
+   ],
+   "says": "For a key that signs any number of batches, every recorded step is a message its holder signed: this registry, this sender, this batch."
+  },
+  {
+   "name": "every_entry_was_signed",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 349,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L349",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hKey",
+    "hUnforge"
+   ],
+   "says": "Every entry in the registry belongs to a batch that the holder of its key signed."
+  },
+  {
+   "name": "binding_many_before",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 368,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L368",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hKey",
+    "hUnforge"
+   ],
+   "says": "Binding in time: record i of the run is a message the key holder signed before that record. The order is not proved from the program; it comes in with hUnforge, and the theorem carries it to every record of the registry."
+  },
+  {
+   "name": "quantum_sender",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 399,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L399",
+   "kind": "rule",
+   "needs": [],
+   "says": "Any sender: an accepted record step, whatever sender it names, still keeps every proof once, and its record names that sender, its registry, its batch, a key with the hash in the header and a seal accepted over exactly that message. No assumption about the security of the cryptography is made."
+  },
+  {
+   "name": "quantum_sender_fields",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 427,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L427",
+   "kind": "rule",
+   "needs": [],
+   "says": "Any sender, every field: an accepted record step writes exactly one record, and besides its sender, registry and batch it carries the mint, algorithm and epoch of its registry. No assumption about the security of the cryptography is made."
+  },
+  {
+   "name": "two_batches_accepted",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 469,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L469",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: two batches from two senders are recorded, three entries."
+  },
+  {
+   "name": "third_sender_refused",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 470,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L470",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: a third sender who repeats a proof is refused."
+  },
+  {
+   "name": "write_does_not_make_a_registry",
+   "file": "Sealed.lean",
+   "version": 2,
+   "line": 472,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sealed.lean#L472",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: writing bytes into an account does not make it a registry."
+  },
+  {
+   "name": "getD_get",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 35,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L35",
+   "kind": "helper",
+   "needs": [],
+   "says": "Reading a list by its index."
+  },
+  {
+   "name": "asc_getD",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 37,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L37",
+   "kind": "helper",
+   "needs": [],
+   "says": "In an ascending list a later place holds a larger entry."
+  },
+  {
+   "name": "seek_spec",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 42,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L42",
+   "kind": "helper",
+   "needs": [],
+   "says": "The search by halves keeps its bounds at every step."
+  },
+  {
+   "name": "place_spec",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 80,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L80",
+   "kind": "helper",
+   "needs": [],
+   "says": "The search gives the place of an entry that is there, or the place where it would stand."
+  },
+  {
+   "name": "place_finds",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 90,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L90",
+   "kind": "rule",
+   "needs": [],
+   "says": "In a sorted registry the search says found exactly for the entries that are there."
+  },
+  {
+   "name": "fill_perm",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 118,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L118",
+   "kind": "helper",
+   "needs": [],
+   "says": "The inner loop of the insertion loses nothing."
+  },
+  {
+   "name": "fill_asc",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 131,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L131",
+   "kind": "helper",
+   "needs": [],
+   "says": "The inner loop of the insertion keeps the order."
+  },
+  {
+   "name": "merge_perm",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 172,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L172",
+   "kind": "rule",
+   "needs": [],
+   "says": "The insertion loses nothing and adds nothing but the batch."
+  },
+  {
+   "name": "merge_asc",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 176,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L176",
+   "kind": "rule",
+   "needs": [],
+   "says": "A sorted registry and a sorted batch with nothing in common give a sorted registry."
+  },
+  {
+   "name": "ins_perm",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 192,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L192",
+   "kind": "helper",
+   "needs": [],
+   "says": "Putting one entry into a sorted list loses nothing."
+  },
+  {
+   "name": "sorted_perm",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 200,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L200",
+   "kind": "helper",
+   "needs": [],
+   "says": "Sorting a batch keeps its entries."
+  },
+  {
+   "name": "ins_le",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 204,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L204",
+   "kind": "helper",
+   "needs": [],
+   "says": "Putting one entry into a sorted list keeps it sorted."
+  },
+  {
+   "name": "sorted_le",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 221,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L221",
+   "kind": "helper",
+   "needs": [],
+   "says": "A sorted batch is in order."
+  },
+  {
+   "name": "noTwins_asc",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 225,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L225",
+   "kind": "helper",
+   "needs": [],
+   "says": "No equal neighbours in a sorted list is the same as strictly ascending."
+  },
+  {
+   "name": "asc_nodup",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 243,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L243",
+   "kind": "helper",
+   "needs": [],
+   "says": "A strictly ascending list has no repeats."
+  },
+  {
+   "name": "noTwins_nodup",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 245,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L245",
+   "kind": "rule",
+   "needs": [],
+   "says": "No two equal neighbours in the sorted batch is the same as no proof twice in the batch."
+  },
+  {
+   "name": "Same.left",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 286,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L286",
+   "kind": "helper",
+   "needs": [],
+   "says": "Where the two machines hold no registry, they hold the same account."
+  },
+  {
+   "name": "Same.set",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 294,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L294",
+   "kind": "helper",
+   "needs": [],
+   "says": "Writing the same account in both machines keeps them alike."
+  },
+  {
+   "name": "accepts_iff",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 301,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L301",
+   "kind": "rule",
+   "needs": [],
+   "says": "Both machines ask record the same question."
+  },
+  {
+   "name": "step_same",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 322,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L322",
+   "kind": "rule",
+   "needs": [],
+   "says": "From the same state both machines accept the same instructions, record the same and stay alike."
+  },
+  {
+   "name": "run_same",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 419,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L419",
+   "kind": "rule",
+   "needs": [],
+   "says": "Whatever the sorted machine reaches, the machine of Sealed.lean reaches with the same records."
+  },
+  {
+   "name": "sorted_content",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 431,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L431",
+   "kind": "rule",
+   "needs": [],
+   "says": "The registry of the sorted machine is always sorted, never over its capacity, and holds exactly what was recorded in it."
+  },
+  {
+   "name": "sorted_once_for_all",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 451,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L451",
+   "kind": "rule",
+   "needs": [],
+   "says": "In the sorted machine, too, no proof is recorded twice in one registry, over all senders and all batches."
+  },
+  {
+   "name": "sorted_sealed_only",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 456,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L456",
+   "kind": "rule",
+   "needs": [],
+   "says": "In the sorted machine, too, every entry came from a step with an accepted seal."
+  },
+  {
+   "name": "place_runs",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 478,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L478",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: the search on 2, 3, 5, 7, 11 finds 7, does not find 6 and gives 6 the place 3."
+  },
+  {
+   "name": "merge_runs",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 480,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L480",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: 2, 3, 5, 7, 11 with the batch 1, 6, 8, 12 give 1, 2, 3, 5, 6, 7, 8, 11, 12."
+  },
+  {
+   "name": "sorted_run",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 489,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L489",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: two batches from two senders are recorded, and the entries stand in order."
+  },
+  {
+   "name": "sorted_replay",
+   "file": "Sorted.lean",
+   "version": 2,
+   "line": 491,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Sorted.lean#L491",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: a repeated proof is refused in the sorted machine too."
+  },
+  {
+   "name": "binding",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 52,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L52",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hUnforge"
+   ],
+   "says": "If the seal accepts a batch, that batch is the one the key holder signed."
+  },
+  {
+   "name": "other_refused",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 59,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L59",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hUnforge"
+   ],
+   "says": "Any other batch, with one proof changed, two swapped or foreign, is refused by the seal."
+  },
+  {
+   "name": "code4",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 68,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L68",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hUnforge"
+   ],
+   "says": "The transaction for any other batch fails with code 4, BAD_DIGEST."
+  },
+  {
+   "name": "nothing_written",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 75,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L75",
+   "kind": "rule",
+   "needs": [
+    "hD",
+    "hUnforge"
+   ],
+   "says": "After a refused batch the registry is exactly what it was."
+  },
+  {
+   "name": "swap_differs",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 82,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L82",
+   "kind": "rule",
+   "needs": [],
+   "says": "Two swapped proofs make a different batch."
+  },
+  {
+   "name": "change_differs",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 86,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L86",
+   "kind": "rule",
+   "needs": [],
+   "says": "One changed proof makes a different batch."
+  },
+  {
+   "name": "batch_never_evict",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 90,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L90",
+   "kind": "rule",
+   "needs": [],
+   "says": "A written batch keeps every earlier entry."
+  },
+  {
+   "name": "devnet_0_to_17",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 101,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L101",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: 17 fresh proofs in an empty registry of 64 give 17 entries, as on devnet."
+  },
+  {
+   "name": "devnet_replay",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 107,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L107",
+   "kind": "small run",
+   "needs": [],
+   "says": "Computed: the same 17 sent again are refused as REPLAY."
+  },
+  {
+   "name": "divisor_17",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 115,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L115",
+   "kind": "number",
+   "needs": [],
+   "says": "Compute units per proof at the devnet batch of 17, rounded down: 38,704 for the Falcon-512 check, 18,038 for the prepared ML-DSA-44 check."
+  },
+  {
+   "name": "prepare_total",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 118,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L118",
+   "kind": "number",
+   "needs": [],
+   "says": "The four devnet transactions that prepare an ML-DSA-44 key add up to 1,086,898 CU."
+  },
+  {
+   "name": "pin_once",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 133,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L133",
+   "kind": "rule",
+   "needs": [],
+   "says": "A registry is pinned once: a second pin is refused, 0x44 PIN_EXISTS."
+  },
+  {
+   "name": "pin_binds",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 137,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L137",
+   "kind": "rule",
+   "needs": [
+    "hinj"
+   ],
+   "says": "A key whose hash equals the pin is the pinned key."
+  },
+  {
+   "name": "unpinned_refused",
+   "file": "Binding.lean",
+   "version": 1,
+   "line": 144,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/Binding.lean#L144",
+   "kind": "rule",
+   "needs": [
+    "hinj"
+   ],
+   "says": "Any other key is refused with 0x40 before the seal is checked."
+  },
+  {
+   "name": "fits_22",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 17,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L17",
+   "kind": "number",
+   "needs": [],
+   "says": "A transaction with 22 proofs and one holder fits under the limit of 1,232 bytes."
+  },
+  {
+   "name": "size_22",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 18,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L18",
+   "kind": "number",
+   "needs": [],
+   "says": "That transaction has exactly 1,210 bytes."
+  },
+  {
+   "name": "refuses_23",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 19,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L19",
+   "kind": "number",
+   "needs": [],
+   "says": "With a 23rd proof it no longer fits."
+  },
+  {
+   "name": "batch_bound",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 22,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L22",
+   "kind": "rule",
+   "needs": [],
+   "says": "No transaction with one holder carries more than 22 proofs."
+  },
+  {
+   "name": "holders_bound",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 26,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L26",
+   "kind": "rule",
+   "needs": [],
+   "says": "Each further holder costs about two proofs of room."
+  },
+  {
+   "name": "holders_table",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 29,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L29",
+   "kind": "number",
+   "needs": [],
+   "says": "The bound for 1 to 5 holders: 22, 20, 18, 16, 14."
+  },
+  {
+   "name": "fill_cycle",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 33,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L33",
+   "kind": "number",
+   "needs": [],
+   "says": "A registry of 64 fills in three transactions: 0, 22, 44, 64."
+  },
+  {
+   "name": "tau_3",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 34,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L34",
+   "kind": "number",
+   "needs": [],
+   "says": "Three transactions are needed for 64 entries, not fewer."
+  },
+  {
+   "name": "no_replay",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 53,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L53",
+   "kind": "rule",
+   "needs": [],
+   "says": "A proof already in the registry is refused by name: REPLAY."
+  },
+  {
+   "name": "full_refuses",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 57,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L57",
+   "kind": "rule",
+   "needs": [],
+   "says": "A full registry refuses a new proof: FULL."
+  },
+  {
+   "name": "never_evict",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 62,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L62",
+   "kind": "rule",
+   "needs": [],
+   "says": "A successful insert keeps every entry that was there."
+  },
+  {
+   "name": "capture",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 72,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L72",
+   "kind": "rule",
+   "needs": [],
+   "says": "A successful insert adds exactly one entry."
+  },
+  {
+   "name": "exposure",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 82,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L82",
+   "kind": "rule",
+   "needs": [],
+   "says": "If a risk grows with exposure, a shorter exposure can only lower it."
+  },
+  {
+   "name": "nn_bytes_per_proof",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 88,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L88",
+   "kind": "number",
+   "needs": [],
+   "says": "In a full batch every proof costs 1,210 / 22 = 55 bytes, exactly."
+  },
+  {
+   "name": "nn_lane",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 91,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L91",
+   "kind": "number",
+   "needs": [],
+   "says": "One signature lane at a slot of 400 ms carries 55 proofs a second, exactly."
+  },
+  {
+   "name": "nn_epoch_between",
+   "file": "QWS.lean",
+   "version": 1,
+   "line": 94,
+   "source": "https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws-lean/QWS.lean#L94",
+   "kind": "number",
+   "needs": [],
+   "says": "An epoch of 64 lies between two and three full batches."
+  }
+ ],
+ "limits": "The theorems prove a model of the program, not the Rust code on Solana. No third-party security audit has been made.",
+ "license": "CC BY 4.0",
+ "ground": "WEN on Solana, WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk"
+}

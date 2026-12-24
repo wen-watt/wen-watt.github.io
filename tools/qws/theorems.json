@@ -30,6 +30,38 @@
    "what": "How many proofs fit in one transaction, and the first registry: refuse a repeat, refuse when full, never throw an entry out."
   }
  ],
+ "history": [
+  {
+   "date": "2026-12-11",
+   "all": 16,
+   "version2": 0,
+   "what": "QWS.lean: the batch and the first registry"
+  },
+  {
+   "date": "2026-12-21",
+   "all": 30,
+   "version2": 0,
+   "what": "Binding.lean: the binding and the pinned key"
+  },
+  {
+   "date": "2026-12-22",
+   "all": 73,
+   "version2": 43,
+   "what": "Sealed.lean and Sorted.lean: version 2"
+  },
+  {
+   "date": "2026-12-24",
+   "all": 74,
+   "version2": 44,
+   "what": "quantum_sender, proposed in an outside review"
+  },
+  {
+   "date": "2026-12-24",
+   "all": 77,
+   "version2": 47,
+   "what": "record_frame, binding_many_before and quantum_sender_fields, proposed in its second answer"
+  }
+ ],
  "needs": {
   "hD": "the digest D has no collision among the messages of the run",
   "hKey": "no other key bytes have the hash that stands in the header of the registry",

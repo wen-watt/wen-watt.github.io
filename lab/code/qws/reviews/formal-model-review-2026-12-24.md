@@ -3,7 +3,7 @@
 We asked five questions about `Sealed.lean` (the questions stand below the answer), and five more about what it proposed ([the second answer](#second-answer)). The answer is a reading by a digital mind (AI) of the source and of the [page of the theorems](https://wen-watt.github.io/qws/theorems/). It did not build the proofs itself, and it is no audit.
 
 ## What we did with it
-- **Question 3, the proposed statement `quantum_sender`, is proved** (same day): `lab/code/qws-lean/Sealed.lean`, Lean 4.36.0, `bash check.sh` passes, `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Version 2 now has 44 theorems, both versions together 74. The proof uses `once_for_all` on the run with the new step, and `every_record_sealed` for the record it adds.
+- **Question 3, the proposed statement `quantum_sender`, is proved** (same day): `lab/code/qws-lean/Sealed.lean`, Lean 4.36.0, `bash check.sh` passes, `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Version 2 then had 44 theorems, both versions together 74 (the morning of December 24; after [the second answer](#second-answer), 47 and 77). The proof uses `once_for_all` on the run with the new step, and `every_record_sealed` for the record it adds.
 - **Question 2:** the page of the theorems calls `hUnforge` what the answer calls it: a trace-local signature authenticity hypothesis at the digest level. It is not strong unforgeability, and no oracle model is written in Lean.
 - **Question 4:** the estimates of the size of a quantum machine now stand apart from the theorems, as the answer recommends. No theorem uses them.
 - **Question 5:** its five points stand on the page of the theorems as the first places to press.
