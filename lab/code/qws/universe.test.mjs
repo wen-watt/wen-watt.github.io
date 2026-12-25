@@ -27,8 +27,8 @@ test('nothing from outside, nothing stored, no hidden part', () => {
     assert.doesNotMatch(t, /[\u0400-\u04FF]/, f);
     assert.ok(t.includes('WEN · nothing to trust, everything to check.') && t.includes('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'), f);
   }
-  // One request of its own: the full model, from the same folder. Every named file stands there, and no file stands there unnamed
-  assert.deepEqual([...(scene + intro).matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]), ["'media/wen-full-27.bin'"]);
+  // Two requests of its own: the full model and the chosen language, from the same folder. Every named file stands there, and no file stands there unnamed
+  assert.deepEqual([...(scene + intro).matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]).sort(), ["'media/wen-full-27.bin'", 'files[l]', 'files[l]']);
   assert.deepEqual(readdirSync(join(root, 'universe')).sort(), ['index.html', 'mark.svg', 'media', 'orbit.webp', 'scene.html', 'wen.jpg']);
   assert.deepEqual([...new Set([...scene.matchAll(/media\/([\w.-]+)/g)].map((m) => m[1]))].sort(), readdirSync(join(root, 'universe', 'media')).sort());
   const full = readFileSync(join(root, 'universe', 'media', 'wen-full-27.bin')).length;
@@ -38,4 +38,30 @@ test('nothing from outside, nothing stored, no hidden part', () => {
   assert.ok(guard && scene.indexOf('<script') === guard.index, 'the guard comes first');
   assert.doesNotMatch(scene, /userAgent/, 'the scene does not read or show the browser of the visitor');
   assert.doesNotMatch(guard[1], /=>|`|\?\.|\?\?|\b(let|const|class)\b/);
+});
+test('each language is one file with every string, the numbers of the English text, and a button', () => {
+  const list = ['es', 'it', 'ja', 'ko', 'th', 'zh', 'zh-Hant'], num = (x) => new Set(x.replace(/(\d)[.,](?=\d)/g, '$1').match(/\d+/g) || []);
+  const read = Object.fromEntries(list.map((l) => [l, JSON.parse(rd(`universe/media/lang-${l}.json`))])), keys = Object.keys(read.zh.scene);
+  assert.ok(keys.length > 500);
+  for (const l of list) {
+    assert.doesNotMatch(JSON.stringify(read[l]), /[\u0400-\u04FF]/, l);
+    for (const t of [scene, intro]) assert.ok(t.includes(`<button lang="${l}">`) && (l.includes('-') ? t.includes(`'${l}':'media/lang-${l}.json'`) : t.includes(`${l}:'media/lang-${l}.json'`)), l);
+    for (const k of keys) assert.ok(read[l].scene[k], `${l}: ${k}`);
+  }
+  // The four written on 2026-12-25 keep every number (zh-Hant is made from zh, which shortens some lines)
+  for (const l of ['es', 'ja', 'th']) for (const k of keys) for (const n of num(k)) assert.ok(num(read[l].scene[k]).has(n), `${l}: ${n} in ${k}`);
+});
+test('the section and the home page show the same seven doors, and each door exists in the scene', () => {
+  const home = rd('index.html'), block = home.slice(home.indexOf('id="wen-universe-home"'), home.indexOf('id="wen-open-lab-card"'));
+  const doors = (t) => [...new Set([...t.matchAll(/scene\.html\?open=(\w+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(doors(intro), ['falcon', 'map', 'qws', 'sphere', 'theorems', 'tour', 'trust']); assert.deepEqual(doors(block), doors(intro));
+  for (const d of doors(intro)) assert.ok(scene.includes(`path==='${d}'`), d);
+  assert.ok(intro.includes('Seven doors') && intro.includes('id="faq"') && /No third-party security audit/.test(intro) && block.includes('universe/#faq'));
+  assert.doesNotMatch(block, /<iframe|autoplay/);
+});
+test('every answer names a place to check it, and the markup repeats the page', () => {
+  const faq = intro.slice(intro.indexOf('id="faq"')), items = faq.match(/<details[\s\S]*?<\/details>/g), ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(intro)[1]);
+  const list = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
+  assert.equal(items.length, 13); assert.equal(list.length, 13); assert.equal(new Set(faq.match(/\.\.\/posts\/[\w-]+\.html/g)).size, 12);
+  items.forEach((d, i) => { assert.ok(d.includes('Check it:'), list[i].name); assert.ok(plain(d).includes(list[i].name) && plain(d).includes(list[i].acceptedAnswer.text), list[i].name); });
 });
