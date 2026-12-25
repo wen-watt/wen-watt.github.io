@@ -36,5 +36,6 @@ test('nothing from outside, nothing stored, no hidden part', () => {
   // The guard stands before every other script and keeps to old syntax: it must run where the rest does not parse
   const guard = /<script>\s*(var guardWen=[\s\S]*?)<\/script>/.exec(scene);
   assert.ok(guard && scene.indexOf('<script') === guard.index, 'the guard comes first');
+  assert.doesNotMatch(scene, /userAgent/, 'the scene does not read or show the browser of the visitor');
   assert.doesNotMatch(guard[1], /=>|`|\?\.|\?\?|\b(let|const|class)\b/);
 });

@@ -1,39 +1,35 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.8</title><script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.8.1</title><script>
 var guardWen=(function(){
- var t0=Date.now(),last=t0,size=0,stage='page',log=[],errors=[],gpu='',ended=false,shown=false,box=null,check=/[?&]check\b/.test(location.search)
+ var t0=Date.now(),last=t0,size=0,stage='page',errors=[],ended=false,shown=false,box=null
  var l=(/[?&]lang=(it|zh|ko)\b/.exec(location.search)||[])[1]||'en'
  var words={en:['The connection stopped on the way. Try again, or read without 3D.','This phone or browser did not open the 3D scene. Try again, or read without 3D.','The graphics of this device stopped. Try again, or read without 3D.','Try again','Read without 3D'],
  it:['La connessione si è fermata. Riprova o leggi senza 3D.','Questo telefono o browser non ha aperto la scena 3D. Riprova o leggi senza 3D.','La grafica del dispositivo si è fermata. Riprova o leggi senza 3D.','Riprova','Leggi senza 3D'],
  zh:['连接中途停止。请重试，或阅读非 3D 版。','此手机或浏览器未能打开 3D 场景。请重试，或阅读非 3D 版。','设备的图形功能已停止。请重试，或阅读非 3D 版。','重试','阅读非 3D 版'],
  ko:['연결이 중간에 멈췄습니다. 다시 시도하거나 3D 없이 읽으세요.','이 휴대폰 또는 브라우저에서 3D 장면을 열지 못했습니다. 다시 시도하거나 3D 없이 읽으세요.','기기의 그래픽이 멈췄습니다. 다시 시도하거나 3D 없이 읽으세요.','다시 시도','3D 없이 읽기']}[l]
- function sec(){return ((Date.now()-t0)/1000).toFixed(1)}
- function mark(s){if(s!==stage){stage=s;if(!/%/.test(s))log.push(s+' '+sec());last=Date.now();paint()}}
- function text(){var n=navigator,c=n.connection||{};return ['RC2.8',ended?'open':'stopped at: '+stage,sec()+' s',log.join(', '),gpu||'no graphics yet',(n.deviceMemory?n.deviceMemory+' GB, ':'')+(c.effectiveType||'')+(c.downlink?' '+c.downlink+' Mbit/s':''),innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1),errors.join(' | '),n.userAgent].filter(function(x){return x}).join(' · ')}
+ function mark(s){if(s!==stage){stage=s;last=Date.now()}}
  function link(word,href){var a=document.createElement('a');a.textContent=word;a.href=href;a.style.cssText='color:#87ffe3;margin-right:18px';return a}
  function again(){return location.pathname+'?r='+Date.now()+location.search.slice(1).replace(/(^|&)r=\d+/g,'').replace(/^(?=[^&])/,'&')+location.hash}
  function show(k){
-  if(k!==undefined&&shown||!document.body)return
-  if(box&&k!==undefined){box.parentNode.removeChild(box);box=null}
-  if(!box){box=document.createElement('div');box.id='guard';box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 14px;border:1px solid #87ffe355;border-radius:10px;background:#050b1eee;color:#dff6ff;font:14px/1.45 Arial,sans-serif;text-align:left;user-select:text;-webkit-user-select:text'}
-  var open=document.querySelectorAll('dialog[open]'),host=open.length?open[open.length-1]:document.body;if(box.parentNode!==host)host.appendChild(box)
-  box.innerHTML=''
-  if(k!==undefined){shown=true;box.k=k}
-  if(box.k!==undefined){var p=document.createElement('div');p.textContent=words[box.k];box.appendChild(p);p=document.createElement('div');p.style.margin='8px 0';p.appendChild(link(words[3],again()));p.appendChild(link(words[4],'https://wen-watt.github.io/universe/'+(l==='en'?'':'?lang='+l)));box.appendChild(p)}
-  var s=document.createElement('small');s.style.cssText='display:block;color:#8fa8c4;font-size:11px;overflow-wrap:anywhere';s.textContent=text();box.appendChild(s)
+  if(shown||!document.body)return
+  shown=true
+  box=document.createElement('div');box.id='guard';box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 14px;border:1px solid #87ffe355;border-radius:10px;background:#050b1eee;color:#dff6ff;font:14px/1.45 Arial,sans-serif;text-align:left;'
+  var open=document.querySelectorAll('dialog[open]'),host=open.length?open[open.length-1]:document.body
+  var p=document.createElement('div');p.textContent=words[k];box.appendChild(p);p=document.createElement('div');p.style.margin='8px 0 0';p.appendChild(link(words[3],again()));p.appendChild(link(words[4],'https://wen-watt.github.io/universe/'+(l==='en'?'':'?lang='+l)));box.appendChild(p)
+  host.appendChild(box)
+  // for a developer who looks into the console; nothing on the screen, nothing sent
+  if(window.console)console.info('WEN Universe stopped at: '+stage+(errors.length?' · '+errors.join(' | '):''))
  }
- function paint(){if(check||box)show()}
  function note(m){m=String(m||'').slice(0,160);if(m&&errors.length<4&&errors.indexOf(m)<0)errors.push(m)}
- window.addEventListener('error',function(e){if(e.message){note(e.message);if(!ended&&!window.guardLoader)show(1);else paint()}})
- window.addEventListener('unhandledrejection',function(e){note(e.reason&&e.reason.message||e.reason);paint()})
+ window.addEventListener('error',function(e){if(e.message){note(e.message);if(!ended&&!window.guardLoader)show(1)}})
+ window.addEventListener('unhandledrejection',function(e){note(e.reason&&e.reason.message||e.reason)})
  var timer=setInterval(function(){
-  if(ended){if(!check&&!box)clearInterval(timer);else paint();return}
+  if(ended){clearInterval(timer);return}
   var n=document.getElementsByTagName('*').length
   if(document.hidden||n!==size){size=n;last=Date.now();return}
   var quiet=Date.now()-last,arriving=document.readyState==='loading'
   if(!shown&&quiet>(arriving?25000:15000))show(arriving?0:1)
-  else if(box)paint()
  },1000)
- return {mark:mark,note:note,stop:function(k){show(k)},gpu:function(x){gpu=x;paint()},end:function(){mark('open');ended=true;if(box&&!check){box.parentNode.removeChild(box);box=null}paint()},log:function(x){log.push(x+' '+sec());paint()},check:check}
+ return {mark:mark,note:note,stop:function(k){show(k)},end:function(){ended=true;if(box&&box.parentNode){box.parentNode.removeChild(box)}box=null;shown=false}}
 })()
 </script><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#02040b;color:#f3f7ff;font:15px Arial,sans-serif;user-select:none}canvas,svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#gl{touch-action:none;pointer-events:auto;cursor:grab}#gl:active{cursor:grabbing}
@@ -570,7 +566,6 @@ let w,h,mob,dpr,t=0,selected=-1,mode=1,zoom=1,target=1,yaw=0,goal=0,pitch=0,tilt
 function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
 function glow(c,x,y,r,color,v=1){if(!(r>0)||!Number.isFinite(x+y+r))return;let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');c.globalAlpha=v;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
 const softExt=C.getExtension('WEBGL_debug_renderer_info')
-guardWen.gpu((softExt&&C.getParameter(softExt.UNMASKED_RENDERER_WEBGL)||C.getParameter(C.RENDERER)||'graphics')+', textures '+C.getParameter(C.MAX_TEXTURE_SIZE))
 const softGPU=!!softExt&&/swiftshader|llvmpipe|software/i.test(C.getParameter(softExt.UNMASKED_RENDERER_WEBGL))
 let eco=softGPU,still=matchMedia('(prefers-reduced-motion: reduce)').matches
 function size(){w=max(1,innerWidth);h=max(1,innerHeight);mob=w<901;dpr=min(eco?1:mob?1.5:1.8,devicePixelRatio,Math.sqrt((eco?550000:mob?1150000:2500000)/(w*h)));for(let c of [sky,gl,fx]){c.width=w*dpr;c.height=h*dpr}S.setTransform(dpr,0,0,dpr,0,0);F.setTransform(dpr,0,0,dpr,0,0);C.viewport(0,0,gl.width,gl.height)
@@ -728,12 +723,12 @@ function sleep91(){
  raf91=null
 }
 function recover91(){
- lost91=false;clearTimeout(lost28);guardWen.log('graphics back');if(light28&&Date.now()-light28.at<30000){store27=light28.store;D=store27.D;pictures91.splice(0,2,...light28.pictures);light28.undo()}light28=null
+ lost91=false;clearTimeout(lost28);if(light28&&Date.now()-light28.at<30000){store27=light28.store;D=store27.D;pictures91.splice(0,2,...light28.pictures);light28.undo()}light28=null
  parts.length=0;texes.length=0
  boot91();upload91()
 }
 let light28=null,lost28
-gl.addEventListener('webglcontextlost',e=>{e.preventDefault();lost91=true;alive91=false;sleep91();guardWen.log('graphics lost');clearTimeout(lost28);lost28=setTimeout(()=>{if(lost91)guardWen.stop(2)},6000)})
+gl.addEventListener('webglcontextlost',e=>{e.preventDefault();lost91=true;alive91=false;sleep91();clearTimeout(lost28);lost28=setTimeout(()=>{if(lost91)guardWen.stop(2)},6000)})
 gl.addEventListener('webglcontextrestored',recover91)
 boot91();document.querySelectorAll('.wenMesh').forEach(x=>x.remove());arrivalWen.step(3)
 for(let j=0;j<2;j++){
@@ -2250,8 +2245,8 @@ async function request(){
   clearTimeout(timeout)
   const data=window.DecompressionStream?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):fflate.gunzipSync(bytes)
   await install(data,signal)
-  done=true;guardWen.log('full model')
- }catch(e){error=!signal.aborted;guardWen.log('no full model '+(e&&e.message||''))}finally{clearTimeout(timeout);task=null;show()}
+  done=true
+ }catch(e){error=!signal.aborted;guardWen.note(e&&e.message)}finally{clearTimeout(timeout);task=null;show()}
 }
 btn.onclick=request;show();window.addEventListener('wenlocale',show)
 window.addEventListener('load',()=>{
