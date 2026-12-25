@@ -1,4 +1,41 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.7</title><style>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.8</title><script>
+var guardWen=(function(){
+ var t0=Date.now(),last=t0,size=0,stage='page',log=[],errors=[],gpu='',ended=false,shown=false,box=null,check=/[?&]check\b/.test(location.search)
+ var l=(/[?&]lang=(it|zh|ko)\b/.exec(location.search)||[])[1]||'en'
+ var words={en:['The connection stopped on the way. Try again, or read without 3D.','This phone or browser did not open the 3D scene. Try again, or read without 3D.','The graphics of this device stopped. Try again, or read without 3D.','Try again','Read without 3D'],
+ it:['La connessione si è fermata. Riprova o leggi senza 3D.','Questo telefono o browser non ha aperto la scena 3D. Riprova o leggi senza 3D.','La grafica del dispositivo si è fermata. Riprova o leggi senza 3D.','Riprova','Leggi senza 3D'],
+ zh:['连接中途停止。请重试，或阅读非 3D 版。','此手机或浏览器未能打开 3D 场景。请重试，或阅读非 3D 版。','设备的图形功能已停止。请重试，或阅读非 3D 版。','重试','阅读非 3D 版'],
+ ko:['연결이 중간에 멈췄습니다. 다시 시도하거나 3D 없이 읽으세요.','이 휴대폰 또는 브라우저에서 3D 장면을 열지 못했습니다. 다시 시도하거나 3D 없이 읽으세요.','기기의 그래픽이 멈췄습니다. 다시 시도하거나 3D 없이 읽으세요.','다시 시도','3D 없이 읽기']}[l]
+ function sec(){return ((Date.now()-t0)/1000).toFixed(1)}
+ function mark(s){if(s!==stage){stage=s;if(!/%/.test(s))log.push(s+' '+sec());last=Date.now();paint()}}
+ function text(){var n=navigator,c=n.connection||{};return ['RC2.8',ended?'open':'stopped at: '+stage,sec()+' s',log.join(', '),gpu||'no graphics yet',(n.deviceMemory?n.deviceMemory+' GB, ':'')+(c.effectiveType||'')+(c.downlink?' '+c.downlink+' Mbit/s':''),innerWidth+'x'+innerHeight+' @'+(window.devicePixelRatio||1),errors.join(' | '),n.userAgent].filter(function(x){return x}).join(' · ')}
+ function link(word,href){var a=document.createElement('a');a.textContent=word;a.href=href;a.style.cssText='color:#87ffe3;margin-right:18px';return a}
+ function again(){return location.pathname+'?r='+Date.now()+location.search.slice(1).replace(/(^|&)r=\d+/g,'').replace(/^(?=[^&])/,'&')+location.hash}
+ function show(k){
+  if(k!==undefined&&shown||!document.body)return
+  if(box&&k!==undefined){box.parentNode.removeChild(box);box=null}
+  if(!box){box=document.createElement('div');box.id='guard';box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:99;padding:12px 14px;border:1px solid #87ffe355;border-radius:10px;background:#050b1eee;color:#dff6ff;font:14px/1.45 Arial,sans-serif;text-align:left;user-select:text;-webkit-user-select:text'}
+  var open=document.querySelectorAll('dialog[open]'),host=open.length?open[open.length-1]:document.body;if(box.parentNode!==host)host.appendChild(box)
+  box.innerHTML=''
+  if(k!==undefined){shown=true;box.k=k}
+  if(box.k!==undefined){var p=document.createElement('div');p.textContent=words[box.k];box.appendChild(p);p=document.createElement('div');p.style.margin='8px 0';p.appendChild(link(words[3],again()));p.appendChild(link(words[4],'https://wen-watt.github.io/universe/'+(l==='en'?'':'?lang='+l)));box.appendChild(p)}
+  var s=document.createElement('small');s.style.cssText='display:block;color:#8fa8c4;font-size:11px;overflow-wrap:anywhere';s.textContent=text();box.appendChild(s)
+ }
+ function paint(){if(check||box)show()}
+ function note(m){m=String(m||'').slice(0,160);if(m&&errors.length<4&&errors.indexOf(m)<0)errors.push(m)}
+ window.addEventListener('error',function(e){if(e.message){note(e.message);if(!ended&&!window.guardLoader)show(1);else paint()}})
+ window.addEventListener('unhandledrejection',function(e){note(e.reason&&e.reason.message||e.reason);paint()})
+ var timer=setInterval(function(){
+  if(ended){if(!check&&!box)clearInterval(timer);else paint();return}
+  var n=document.getElementsByTagName('*').length
+  if(document.hidden||n!==size){size=n;last=Date.now();return}
+  var quiet=Date.now()-last,arriving=document.readyState==='loading'
+  if(!shown&&quiet>(arriving?25000:15000))show(arriving?0:1)
+  else if(box)paint()
+ },1000)
+ return {mark:mark,note:note,stop:function(k){show(k)},gpu:function(x){gpu=x;paint()},end:function(){mark('open');ended=true;if(box&&!check){box.parentNode.removeChild(box);box=null}paint()},log:function(x){log.push(x+' '+sec());paint()},check:check}
+})()
+</script><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#02040b;color:#f3f7ff;font:15px Arial,sans-serif;user-select:none}canvas,svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#gl{touch-action:none;pointer-events:auto;cursor:grab}#gl:active{cursor:grabbing}
 header,footer,nav,.row{display:flex;align-items:center;gap:10px}header,footer{position:absolute;left:4%;right:4%;justify-content:space-between}header{top:4%}footer{bottom:4%;pointer-events:none}button{color:inherit;cursor:pointer;border:1px solid #b6daff35;background:#0c1532b8;backdrop-filter:blur(12px);border-radius:40px;padding:12px 17px;font:inherit;pointer-events:auto}button:hover,button.on{border-color:#77ecff;color:#9ef6ff;background:#193a55cc}header strong{font-size:24px;letter-spacing:3px}small,label{font:11px monospace;letter-spacing:2px;color:#9ecce3}header small{border-left:1px solid #ffffff55;padding-left:16px}
 #labels button{position:absolute;transform:translate(-50%,-50%);padding:10px 17px;font-size:14px;white-space:nowrap;text-align:left}button i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);margin-right:9px}aside{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(340px,34%);padding:26px;background:linear-gradient(135deg,#132543ee,#070c23ec);border:1px solid #9fc1ff40;border-radius:24px;backdrop-filter:blur(16px)}h2{font-size:30px;margin:16px 0 8px}p{line-height:1.55;color:#c6d6f1}b{color:#96f5ff}nav{background:#081229bd;padding:5px;border-radius:50px;border:1px solid #bee5ff30;position:absolute;left:50%;transform:translateX(-50%);gap:1px}nav button{background:none;border-color:transparent;font-size:13px}nav button.on{background:#b2f5ff;color:#072539}#close{float:right;padding:4px 9px;margin-top:-7px}.logo{font-size:32px;color:#7ceaff;text-shadow:0 0 16px #36dcff}#hint{font:13px Arial;color:#abc1dd;letter-spacing:0}
@@ -266,9 +303,10 @@ body.uClean :is(header,footer,#labels,#links,#access95,#rail,#panel,#caption,#gr
 const arrivalWen=(()=>{
  const d=document.getElementById('arrival'),q=x=>d.querySelector(x),still=matchMedia('(prefers-reduced-motion: reduce)').matches
  const words={en:['Opening the universe','Interface ready','Model received','Geometry ready','Scene ready','This scene needs WebGL. Enable hardware acceleration or continue without 3D.','The scene could not load. Reload or continue without 3D.','Read without 3D ↗'],it:['Apertura dell’universo','Interfaccia pronta','Modello ricevuto','Geometria pronta','Scena pronta','Questa scena richiede WebGL. Attiva l’accelerazione grafica o continua senza 3D.','Caricamento non riuscito. Ricarica o continua senza 3D.','Leggi senza 3D ↗'],zh:['正在打开宇宙','界面已就绪','模型数据已接收','几何结构已就绪','场景已就绪','需要 WebGL。请启用硬件加速或阅读非 3D 版。','无法加载场景。请重新加载或阅读非 3D 版。','阅读非 3D 版 ↗'],ko:['우주를 여는 중','인터페이스 준비 완료','모델 수신 완료','기하 구조 준비 완료','장면 준비 완료','WebGL이 필요합니다. 그래픽 가속을 켜거나 3D 없이 읽으세요.','장면을 불러오지 못했습니다. 새로고침하거나 3D 없이 읽으세요.','3D 없이 읽기 ↗']}
- const key=new URLSearchParams(location.search).get('lang'),lang=Object.hasOwn(words,key)?key:'en',labels=words[lang]
+ const key=new URLSearchParams(location.search).get('lang'),lang=words[key]?key:'en',labels=words[lang]
  const slow=setTimeout(()=>{if(!d.open)return;q('.exitline').hidden=false;link()},8000)
- d.lang=lang;d.oncancel=e=>e.preventDefault();d.showModal()
+ d.lang=lang;d.oncancel=e=>e.preventDefault();try{d.showModal()}catch(e){d.setAttribute('open','');guardWen.note(e.message)}
+ window.guardLoader=true
  const bg=q('canvas').getContext('2d'),spiral=q('.orbit canvas'),c=spiral.getContext('2d')
  let seed=2026
  function r(){return (seed=seed*16807%2147483647)/2147483647}
@@ -292,7 +330,7 @@ const arrivalWen=(()=>{
  phase.textContent=labels[0]
  let share=0
  const more={en:'Receiving the model',it:'Ricezione del modello',zh:'正在接收模型',ko:'모델 수신 중'}[lang]
- function part(n,of){share=n/of;if(n===of)step(2);live()}
+ function part(n,of){share=n/of;guardWen.mark(Math.round(share*100)+' % of the model');if(n===of)step(2);live()}
  function live(){if(pos!==1||failed||share===1)return;phase.textContent=more+' · '+Math.round(share*100)+' %';arc.style.strokeDashoffset=3-share}
  function link(){const a=q('.exitline a');a.textContent=labels[7];a.href='https://wen-watt.github.io/universe/?lang='+lang}
  function advance(){
@@ -301,12 +339,12 @@ const arrivalWen=(()=>{
  ratio.textContent=fraction;ratio.setAttribute('aria-valuenow',pos);ratio.setAttribute('aria-valuetext',fraction)
  phase.textContent=labels[pos];arc.style.strokeDashoffset=4-pos;spiral.style.opacity=.53+.1175*pos
  live()
- setTimeout(()=>{busy=false;if(failed)return;if(pos===4){done=true;clearTimeout(slow);window.removeEventListener('error',error);d.close();d.remove();spiral.width=0;if(bg)bg.canvas.width=0;openRoute?.();wake91()}else advance()},still?0:pos===4?265:200)
+ setTimeout(()=>{busy=false;if(failed)return;if(pos===4){done=true;guardWen.end();clearTimeout(slow);window.removeEventListener('error',error);d.close();d.remove();spiral.width=0;if(bg)bg.canvas.width=0;openRoute?.();wake91()}else advance()},still?0:pos===4?265:200)
  }
- function step(n){target=Math.max(target,n);advance()}
+ function step(n){guardWen.mark(['','interface','model','geometry','first frame'][n]);target=Math.max(target,n);advance()}
  function fail(noGL=false){
  if(done||failed)return
- failed=true;clearTimeout(slow);d.setAttribute('aria-busy','false');phase.textContent=labels[noGL?5:6];q('.exitline').hidden=false;link()
+ failed=true;clearTimeout(slow);guardWen.stop(1);d.setAttribute('aria-busy','false');phase.textContent=labels[noGL?5:6]
  }
  function error(e){if(e.message==='Uncaught Error: WebGL unavailable'||e.error?.message==='WebGL unavailable'){e.preventDefault();fail(true)}else if(e.message)fail()}
  window.addEventListener('error',error)
@@ -525,12 +563,14 @@ const modules=[
 ['Left','ML-DSA-44','Left paw','A separate registry in the same experiment checked 17 records with ML-DSA-44. This run used about 43% more compute units.','319,121 CU  /  1,230 bytes'],
 ['Helmet','Sphere','Geometry','Seven great circles form 42 intersections and divide the sphere into 44 regions. Rotate the sphere to follow the paths.','44 regions · 3.2 s cycle']]
 const hol=document.getElementById('hol')
-const C=gl.getContext('webgl',{alpha:true,antialias:innerWidth>800,preserveDrawingBuffer:true}),F=fx.getContext('2d'),S=sky.getContext('2d'),pi=Math.PI,TAU=2*pi,{sin,cos,abs,min,max}=Math
+gl.addEventListener('webglcontextcreationerror',e=>guardWen.note(e.statusMessage||'graphics refused'))
+const C=gl.getContext('webgl',{alpha:true,antialias:innerWidth>800,preserveDrawingBuffer:true})||gl.getContext('webgl')||gl.getContext('experimental-webgl'),F=fx.getContext('2d'),S=sky.getContext('2d'),pi=Math.PI,TAU=2*pi,{sin,cos,abs,min,max}=Math
 if(!C){arrivalWen.fail(true);throw Error('WebGL unavailable')}
 let w,h,mob,dpr,t=0,selected=-1,mode=1,zoom=1,target=1,yaw=0,goal=0,pitch=0,tilt=0,cx=0,cy=0,paused=false,auto=false,seed=42,stars=[]
 function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
 function glow(c,x,y,r,color,v=1){if(!(r>0)||!Number.isFinite(x+y+r))return;let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');c.globalAlpha=v;c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.globalAlpha=1}
 const softExt=C.getExtension('WEBGL_debug_renderer_info')
+guardWen.gpu((softExt&&C.getParameter(softExt.UNMASKED_RENDERER_WEBGL)||C.getParameter(C.RENDERER)||'graphics')+', textures '+C.getParameter(C.MAX_TEXTURE_SIZE))
 const softGPU=!!softExt&&/swiftshader|llvmpipe|software/i.test(C.getParameter(softExt.UNMASKED_RENDERER_WEBGL))
 let eco=softGPU,still=matchMedia('(prefers-reduced-motion: reduce)').matches
 function size(){w=max(1,innerWidth);h=max(1,innerHeight);mob=w<901;dpr=min(eco?1:mob?1.5:1.8,devicePixelRatio,Math.sqrt((eco?550000:mob?1150000:2500000)/(w*h)));for(let c of [sky,gl,fx]){c.width=w*dpr;c.height=h*dpr}S.setTransform(dpr,0,0,dpr,0,0);F.setTransform(dpr,0,0,dpr,0,0);C.viewport(0,0,gl.width,gl.height)
@@ -632,7 +672,7 @@ if(pulse.z>=0. && pulse.z<1.3){
  rgb+=vec3(.28,1.,.89)*wave*(1.-smoothstep(.43,1.3,u));
 }
 gl_FragColor=vec4(rgb+(1.-clamp(rgb,0.,1.))*eye100,1.);}`)
-C.linkProgram(pr);C.useProgram(pr);C.enable(C.DEPTH_TEST)
+C.linkProgram(pr);if(!C.getProgramParameter(pr,C.LINK_STATUS)&&!C.isContextLost())throw Error('program: '+C.getProgramInfoLog(pr));C.useProgram(pr);C.enable(C.DEPTH_TEST)
 uni=n=>C.getUniformLocation(pr,n),starClock100=uni('starClock100'),danceLoc=uni('dance'),limbLoc=uni('limb'),pulseLoc=uni('pulse'),cam=uni('cam'),rot=uni('rot'),anim=uni('anim'),extra=uni('extra'),pivot=uni('pivot'),color=uni('color'),active=uni('active')
 createParts26(D,bytes,parts)
 }
@@ -688,10 +728,12 @@ function sleep91(){
  raf91=null
 }
 function recover91(){
- lost91=false;parts.length=0;texes.length=0
+ lost91=false;clearTimeout(lost28);guardWen.log('graphics back');if(light28&&Date.now()-light28.at<30000){store27=light28.store;D=store27.D;pictures91.splice(0,2,...light28.pictures);light28.undo()}light28=null
+ parts.length=0;texes.length=0
  boot91();upload91()
 }
-gl.addEventListener('webglcontextlost',e=>{e.preventDefault();lost91=true;alive91=false;sleep91()})
+let light28=null,lost28
+gl.addEventListener('webglcontextlost',e=>{e.preventDefault();lost91=true;alive91=false;sleep91();guardWen.log('graphics lost');clearTimeout(lost28);lost28=setTimeout(()=>{if(lost91)guardWen.stop(2)},6000)})
 gl.addEventListener('webglcontextrestored',recover91)
 boot91();document.querySelectorAll('.wenMesh').forEach(x=>x.remove());arrivalWen.step(3)
 for(let j=0;j<2;j++){
@@ -2182,6 +2224,7 @@ async function install(data,signal){
   }
  }catch(e){drop(nextParts,nextTex);throw e}
  const prev=parts,old=texes.splice(0,2,...nextTex)
+ light28={at:Date.now(),store:store27,pictures:[...pictures91],undo(){done=false;error=true;show()}};setTimeout(()=>{light28=null},30000)
  store27=model;D=model.D;parts=nextParts;pictures91.splice(0,2,...imgs)
  drop(prev,old)
 }
@@ -2207,12 +2250,12 @@ async function request(){
   clearTimeout(timeout)
   const data=window.DecompressionStream?new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):fflate.gunzipSync(bytes)
   await install(data,signal)
-  done=true
- }catch{error=!signal.aborted}finally{clearTimeout(timeout);task=null;show()}
+  done=true;guardWen.log('full model')
+ }catch(e){error=!signal.aborted;guardWen.log('no full model '+(e&&e.message||''))}finally{clearTimeout(timeout);task=null;show()}
 }
 btn.onclick=request;show();window.addEventListener('wenlocale',show)
 window.addEventListener('load',()=>{
- if(location.protocol==='file:'||navigator.connection?.saveData)return
+ if(location.protocol==='file:'||navigator.connection?.saveData||navigator.deviceMemory<=2)return
  setTimeout(()=>{if(!task&&!done&&!error&&!document.hidden)request()},300)
 },{once:true})
 })()
