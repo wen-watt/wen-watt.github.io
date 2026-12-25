@@ -1,6 +1,6 @@
 # Wen Almanac, the image map
 
-> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 870 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
+> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 872 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
 
 Last updated: 2026-12-25. Art of Wen, made by a biological mind and a digital mind, is CC BY 4.0 with credit "Source: Wen Almanac (wen-watt.github.io)". Community pictures belong to their makers.
 
@@ -174,7 +174,7 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [A row of identical cat figures in knitted purple suits stands with children and elves under falling green code.](https://wen-watt.github.io/wen-media-f/qws/batch/17-spot-a-clone.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in his spacesuit flies laughing through golden sparks along the Milky Way; Maki Tao and the boy in golden armour fly on his left, the enchantress raises her staff on his right.](https://wen-watt.github.io/wen-media-f/qws/batch/19-gravity-without-oxygen.jpg) · on https://wen-watt.github.io/lab/qws.html
 
-## More pictures of QWS (63)
+## More pictures of QWS (65)
 
 - [Wen in an astronaut suit waves with children on a glass walkway above floating castles and airships; card: why Wen checks its own paws, the highest authority is the one anyone can check](https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg) · on https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html
 - [An elliptic curve drawn over the real numbers with two points, the line through them and their sum, beside the same curve over a finite field as scattered points; title: not a theory, a theorem](https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg) · on https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html
@@ -223,6 +223,8 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [Wen in an astronaut suit waves with children in an imagined city of tree houses, rope bridges and lanterns among giant trees and waterfalls, labelled Verdant Canopy, City in the Giant Trees](https://wen-watt.github.io/wen-media-f/qws/qws-15-use-in-the-economy.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in an astronaut suit waves with children on a balcony above imagined floating ice islands, frozen waterfalls and an ice bridge, labelled Glacier Crown, Frozen Sky Kingdom](https://wen-watt.github.io/wen-media-f/qws/qws-16-road-map.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in an astronaut suit waves with children on a glass walkway above imagined floating castles, airships and fiery birds in the clouds, labelled Emberwild Isles, Where the Phoenixes Rise](https://wen-watt.github.io/wen-media-f/qws/qws-17-how-we-got-here.jpg) · on https://wen-watt.github.io/lab/qws.html
+- [Nine chapters of one story on common lines: a cracked curve for 1994, five points of light for the minds, a grid of 77 points, 28 rows inside a ring, a shield, two lattices in a closed circle, nine named witnesses, a check mark and the face of Wen drawn in points.](https://wen-watt.github.io/wen-media-f/qws/universe/how-a-rule-got-sealed.jpg) · on https://wen-watt.github.io/wen-media.html
+- [The nine chapters of How a rule got sealed in two columns for a phone: signs drawn in points of light, gold numbers and short texts, with the face of Wen in the last frame.](https://wen-watt.github.io/wen-media-f/qws/universe/how-a-rule-got-sealed-phone.jpg) · on https://wen-watt.github.io/wen-media.html
 - [Wen in his white spacesuit stands among glowing orbits; labels name Falcon-512, ML-DSA-44, the sphere and the QWS waves. Caption: Walk through a technology instead of reading about it.](https://wen-watt.github.io/wen-media-f/qws/universe/01-wen-universe-main-view.jpg) · on https://wen-watt.github.io/wen-media.html
 - [The words WEN and QUANTUM WEN SAVE shine out of falling streams of light. Caption: It opens like a film, Quantum Wen Save.](https://wen-watt.github.io/wen-media-f/qws/universe/02-wen-universe-opening.jpg) · on https://wen-watt.github.io/wen-media.html
 - [Wen stands in a large glass bowl, two loops of blue light cross at his feet. Caption: Past, now, goal, three tenses in one space.](https://wen-watt.github.io/wen-media-f/qws/universe/03-wen-universe-qws-waves.jpg) · on https://wen-watt.github.io/wen-media.html
