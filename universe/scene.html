@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.9</title><script>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,indexifembedded,follow"><title>WEN Universe · RC2.9.1</title><script>
 var guardWen=(function(){
  var t0=Date.now(),last=t0,size=0,stage='page',errors=[],ended=false,shown=false,box=null
  var l=(/[?&]lang=(it|zh-Hant|zh|ko|es|ja|th)\b/.exec(location.search)||[])[1]||'en'
@@ -2102,6 +2102,18 @@ codes.forEach((code,i)=>{const btn=document.createElement('button');btn.textCont
 @media(max-width:620px){header .row{gap:2px}header #uMenu b{display:none}header button,#aboutV,#batchV,#localeBtn{font-size:12px;padding:7px 4px!important}#laser{font-size:0}#localeBtn span{font-size:15px}#batchNav a{padding:8px 4px}}
 @media(max-width:365px){#localeBtn span{font-size:13px}#spin{font-size:0}#spin:after{font-size:13px;content:"↻"}}
 @media(max-width:390px){#access95{gap:5px;font-size:10px}#access95 button{font-size:10px;padding:9px 4px}}
+</style><style>#langBox p{margin:8px 0 15px}#langBox label{display:block;color:#92ffdb;font:13px monospace}
+#langBox form{display:flex;gap:8px;margin-top:8px}
+#langBox input{width:0;flex:1;min-width:0;border:1px solid #56c8b798;background:#01161e;color:#d7faff;border-radius:8px;padding:12px;font:16px monospace}
+
+#langBox output{display:block;min-height:30px;margin-top:8px;color:#ffdfac}
+#langBox #rrLang{margin-top:5px}
+#langBox [hidden]{display:none!important}
+#langBox #glyph{display:grid;place-items:center;margin:18px auto 0;width:43px;height:43px;background:transparent;color:#8edad0;padding:0}
+#glyph svg{position:static;height:23px;width:23px}
+#langBox #gateArea{text-align:center;padding-top:14px}
+#langBox input{letter-spacing:.27em}
+#langBox input:focus{outline:1px solid #8dffe9}
 </style><style>.wenCredit{flex:1 0 100%;width:100%;font:13px/1.6 system-ui;color:#c3deda;overflow-wrap:anywhere;border-top:1px solid #61dbba38;margin-top:12px;padding-top:12px}.wenCredit strong{color:#9ef2d5;font-weight:500}#ribbon .authorNote{font-size:.82em;color:#adffe4;line-height:1.4}</style><style>
 #langBox{margin:auto;max-height:92dvh;overflow:auto;box-sizing:border-box;letter-spacing:normal;font:15px system-ui;z-index:99999}
 #langBox button,.lngMini,#localeBtn{cursor:pointer;border-radius:9px;border:1px solid #468b82;color:#bcffed;background:#072932;padding:9px 12px}
@@ -2121,13 +2133,16 @@ html:lang(th) body *,#choices [lang=th],#arrival:lang(th) *{letter-spacing:norma
 <button id="langClose" style="float:right" aria-label="Close">×</button>
 <h2 id="langTitle">Languages</h2>
 <div id="choices"><button lang="en">English</button><button lang="it">Italiano</button><button lang="zh">中文</button><button lang="ko">한국어</button><button lang="es">Español</button><button lang="ja">日本語</button><button lang="zh-Hant">繁體中文</button><button lang="th">ไทย</button></div>
-</dialog>
+<button id="glyph" aria-label="CE" aria-expanded="false" aria-controls="gateArea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 2.5C9.2 6 8 9.3 8 13c0 4.2 2.2 7.1 4 8.5c1.8-1.4 4-4.3 4-8.5 0-3.7-1.2-7-4-10.5Z"/><path d="M12 7v14.5"/></svg></button>
+<div id="gateArea" hidden><label for="accessField">CE · PIN</label>
+<form id="checkLang" autocomplete="off"><input type="password" id="accessField" maxlength="64" required autocomplete="off" autocapitalize="off" spellcheck="false"><button aria-label="Enter">→</button></form>
+<output id="langNote" aria-live="polite"></output></div></dialog>
 <script>
 ;if(!arrivalWen.failed)(()=>{
 const all=window.wenLangs||{},files={it:'media/lang-it.json',es:'media/lang-es.json',zh:'media/lang-zh.json','zh-Hant':'media/lang-zh-Hant.json',ja:'media/lang-ja.json',ko:'media/lang-ko.json',th:'media/lang-th.json'}, $=id=>document.getElementById(id)
-const dlg=$('langBox')
+const dlg=$('langBox'),gate=$('gateArea'),glyph=$('glyph'),field=$('accessField'),note=$('langNote'),form=$('checkLang')
 const home=false,menu=$('localeBtn'),buttons=[...$('choices').children]
-let active='en',dict=new Map(),cached=new WeakMap()
+let active='en',version=0,dict=new Map(),cached=new WeakMap()
 const norm=x=>x.trim().replace(/\s+/g,' ')
 function tr(x){
  if(active==='en')return x
@@ -2168,18 +2183,21 @@ const observer=new MutationObserver(records=>{
  for(const r of records)for(const n of r.addedNodes)if(n.isConnected)walk(n)
 })
 observer.observe(document.body,{subtree:true,childList:true})
+function reset(){
+ version++;field.value='';gate.hidden=true;glyph.setAttribute('aria-expanded','false');note.textContent=''
+}
 const switches=[menu]
 for(const anchor of document.querySelectorAll('.rr-head [data-exit],#exitV')){
  let b=document.createElement('button');b.className='lngMini';anchor.before(b);switches.push(b)
 }
 for(const b of switches)b.onclick=()=>{
- dlg.showModal();buttons.find(b=>b.lang===active)?.focus()
+ reset();dlg.showModal();buttons.find(b=>b.lang===active)?.focus()
 }
 // A language is one file of this folder, read when it is chosen. If it does not come, the words stay as they are
 let turn=0
 async function apply(l,first){
  const mine=++turn
- if(l!=='en'&&!all[l]){
+ if(l!=='en'&&l!=='ru'&&!all[l]){
   const b=buttons.find(b=>b.lang===l),name=b.textContent.replace('↻ ','');b.textContent=name+' …'
   try{const res=await fetch(files[l],{credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error();all[l]=await res.json();b.textContent=name}
   catch{b.textContent='↻ '+name;return}
@@ -2192,8 +2210,9 @@ async function apply(l,first){
  document.documentElement.lang=l
  walk(document.body)
  if(!home)document.querySelectorAll('#ribbon,#info>div[lang],.tags97').forEach(n=>n.lang=l)
- for(let b of switches){b.textContent='∞ '+(l==='zh-Hant'?'繁':l.toUpperCase());b.title=tr('Languages');b.setAttribute('aria-label',b.title)}
+ for(let b of switches){b.textContent='∞ '+(l==='ru'?'◇':l==='zh-Hant'?'繁':l.toUpperCase());b.title=tr('Languages');b.setAttribute('aria-label',b.title)}
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===l)))
+ if(l!=='ru')delete all.ru
  if(home)for(const a of document.querySelectorAll('a[href*="scene.html"]')){
   let u=new URL(a.href);u.searchParams.set('lang',l);a.href=u.href
  }
@@ -2203,7 +2222,26 @@ async function apply(l,first){
 }
 buttons.forEach(b=>b.onclick=()=>apply(b.lang))
 $('langClose').onclick=()=>dlg.close()
+dlg.onclose=reset
 dlg.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();dlg.close()}}
+glyph.onclick=()=>{if(gate.hidden){gate.hidden=false;glyph.setAttribute('aria-expanded','true');field.focus()}else reset()}
+const dec=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0))
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(gate.hidden)return
+ const ticket=++version,secret=new TextEncoder().encode(field.value.trim().toLowerCase());field.value=''
+ if(!crypto.subtle){note.textContent='HTTPS / localhost';return}
+ note.textContent='⋯'
+ let pack
+ try{const res=await fetch('media/leaf.json',{credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error();pack=await res.json()}catch{if(ticket===version)note.textContent='↻';return}
+ try{
+ const seed=await crypto.subtle.importKey('raw',secret,'PBKDF2',false,['deriveKey']);secret.fill(0)
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:dec(pack[0]),iterations:1000000,hash:'SHA-256'},seed,{name:'AES-GCM',length:256},false,['decrypt'])
+ const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(pack[1])},key,dec(pack[2]))
+ if(version!==ticket||!dlg.open)return
+ all.ru={scene:JSON.parse(new TextDecoder().decode(raw))};apply('ru')
+ }catch{if(ticket===version){note.textContent={it:'PIN errato',es:'PIN incorrecto',zh:'PIN 错误','zh-Hant':'PIN 錯誤',ja:'PIN が違います',ko:'PIN 오류',th:'PIN ไม่ถูกต้อง'}[active]||'Incorrect PIN';field.focus()}}
+}
 const requested=new URLSearchParams(location.search).get('lang')
 apply(buttons.some(b=>b.lang===requested)?requested:'en',true)
 })()
