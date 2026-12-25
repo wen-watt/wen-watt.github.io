@@ -20,15 +20,19 @@ test('the scene holds the theorems of its day, with the date of the count', () =
   const now = JSON.parse(rd('qws/theorems/index.json')), day = now.history.filter((h) => h.date <= '2026-12-24').at(-1);
   assert.ok(words.includes('as of December 24, 2026') && words.includes(`${day.all} total`) && words.includes(`${day.version2} version 2`));
 });
-test('nothing from outside, nothing stored, no hidden part', () => {
+test('nothing from outside, nothing stored, one sealed language', () => {
   for (const [f, t] of [['scene', scene], ['introduction', intro]]) {
     assert.doesNotMatch(t, /<(script|img|iframe|audio|video|source)\b[^>]*\ssrc=["']?(https?:)?\/\//i, f);
-    assert.doesNotMatch(t, /XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|crypto\.subtle|PBKDF2|type="password"/, f);
+    assert.doesNotMatch(t, /XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie/, f);
     assert.doesNotMatch(t, /[\u0400-\u04FF]/, f);
     assert.ok(t.includes('WEN · nothing to trust, everything to check.') && t.includes('WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk'), f);
   }
-  // Two requests of its own: the full model and the chosen language, from the same folder. Every named file stands there, and no file stands there unnamed
-  assert.deepEqual([...(scene + intro).matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]).sort(), ["'media/wen-full-27.bin'", 'files[l]', 'files[l]']);
+  // Requests of its own: the full model, the chosen language and the sealed one, from the same folder. Every named file stands there, and no file stands there unnamed
+  assert.deepEqual([...(scene + intro).matchAll(/fetch\(([^,)]*)/g)].map((m) => m[1]).sort(), ["'media/leaf.json'", "'media/wen-full-27.bin'", 'files[l]', 'files[l]']);
+  // One more language opens with a code. The file is sealed (PBKDF2, AES-GCM), the page does not name the code and holds no word of it
+  const leaf = JSON.parse(rd('universe/media/leaf.json'));
+  assert.ok(leaf.length === 3 && leaf.every((x) => /^[A-Za-z0-9+/]+=*$/.test(x)) && Buffer.from(leaf[0], 'base64').length === 16 && Buffer.from(leaf[1], 'base64').length === 12);
+  assert.ok(scene.includes('iterations:1000000') && !/PBKDF2|type="password"/.test(intro));
   assert.deepEqual(readdirSync(join(root, 'universe')).sort(), ['index.html', 'mark.svg', 'media', 'orbit.webp', 'scene.html', 'wen.jpg']);
   assert.deepEqual([...new Set([...scene.matchAll(/media\/([\w.-]+)/g)].map((m) => m[1]))].sort(), readdirSync(join(root, 'universe', 'media')).sort());
   const full = readFileSync(join(root, 'universe', 'media', 'wen-full-27.bin')).length;
