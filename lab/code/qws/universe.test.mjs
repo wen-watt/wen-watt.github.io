@@ -69,3 +69,20 @@ test('every answer names a place to check it, and the markup repeats the page', 
   assert.equal(items.length, 13); assert.equal(list.length, 13); assert.equal(new Set(faq.match(/\.\.\/posts\/[\w-]+\.html/g)).size, 12);
   items.forEach((d, i) => { assert.ok(d.includes('Check it:'), list[i].name); assert.ok(plain(d).includes(list[i].name) && plain(d).includes(list[i].acceptedAnswer.text), list[i].name); });
 });
+test('the story of the seal says what the records say, with its limits', () => {
+  const t = plain(intro.slice(intro.indexOf('id="sealed"'), intro.indexOf('id="explore"'))), day = JSON.parse(rd('qws/theorems/index.json')).history.filter((h) => h.date <= '2026-12-24').at(-1);
+  assert.equal((intro.match(/<article class="st">/g) || []).length, 9);
+  for (const w of [`${day.all} theorems`, 'They speak about a model of the program', '42 bad attempts on Solana devnet, 42 refused', 'not a standards body', 'They did not check or approve QWS', 'tested, not proved', 'no third-party security audit has been made', 'name QWS and its ground, WEN']) assert.ok(t.includes(w), w);
+  assert.equal(198 + 46 * 22, 1210); assert.equal(readdirSync(join(root, 'lab/code/qws/specs')).filter((f) => /^QWS-\d+/.test(f)).length, 7);
+});
+test('eight tabs, the comparison last, and the numbers of their sources', () => {
+  const x = intro.slice(intro.indexOf('id="explore"'), intro.indexOf('id="faq"')), tabs = [...x.matchAll(/role="tab" id="tab-(\w+)"/g)].map((m) => m[1]), r = JSON.parse(rd('lab/code/qws/result.json')), k = JSON.parse(rd('tools/compare/keys.json'));
+  assert.deepEqual(tabs, [...x.matchAll(/class="xp-p" id="x-(\w+)"/g)].map((m) => m[1])); assert.equal(tabs.length, 8); assert.equal(tabs.at(-1), 'compare');
+  const tiles = (id) => [...x.slice(x.indexOf(`id="x-${id}"`)).split('</div></div>')[0].matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]);
+  assert.deepEqual(tiles('constants'), [r.K, r.L, r.W].map((v) => Object.keys(v).length));
+  assert.deepEqual(tiles('compare').slice(1), [k.ecosystems.length, k.programs.length]);
+  assert.equal((x.match(/<i>/g) || []).length, 15);
+  // Every string of the page outside the English parts has its translation
+  const home = Object.keys(JSON.parse(rd('universe/media/lang-it.json')).home);
+  for (const l of ['es', 'ja', 'ko', 'th', 'zh', 'zh-Hant']) { const o = JSON.parse(rd(`universe/media/lang-${l}.json`)).home; for (const q of home) assert.ok(o[q], `${l}: ${q}`); }
+});
