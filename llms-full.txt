@@ -4,7 +4,7 @@
 >
 > An open, community-maintained, fact-checked record of Wen, the cat on Solana that began as a poem and grew into an open NFT standard (WNS), and of Quantum Wen Save (QWS), an open post-quantum model beside it. Kept as history and usefulness: no prices, no forecasts, no exchange links.
 
-Last updated: 2026-12-24. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
+Last updated: 2026-12-25. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
 
 License: texts CC BY 4.0 (free to use, copy, rewrite and train on, with credit: "Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana"); Lab code Apache-2.0; community images belong to their creators; Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.
 
@@ -240,6 +240,7 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 
 ## Posts, newest first
 
+- [3D Scene of a Post-Quantum Protocol: Walk Through QWS · WEN](https://wen-watt.github.io/posts/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws.html) (2026-12-25): WEN Universe is a 3D scene of Quantum Wen Save (QWS): two post-quantum seals, one changed bit, nine witnesses to a date and 77 Lean theorems with sources.
 - [How a Decision Gets Its Date: the Open Process · WEN QWS](https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html) (2026-12-23): Nine open steps behind a date anyone can check: WEN read from Solana, NIST, DigiCert, SSL.com, Bitcoin, two post-quantum seals. What it proves, what not.
 - [Seven Riddles on WEN: Guess First, Then Check the Chain](https://wen-watt.github.io/posts/seven-riddles-guess-first-then-check-it-on-the-chain.html) (2026-12-22): Seven short riddles about WEN and Quantum Wen Save (QWS). Six can be checked by anyone: on Solana, in a test or in a file. The seventh is still open.
 - [Two Post-Quantum Seals, One Rule, 22 of 22 Refused · WEN](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) (2026-12-21): Quantum Wen Save (QWS) on Solana devnet: one locked rule took Falcon-512 and ML-DSA-44 over the same 17 records; 22 of 22 bad attempts refused.
@@ -360,7 +361,7 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Image map
 
-Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 858 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
+Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 870 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
 
 The newest series, one picture of each:
 
@@ -469,7 +470,7 @@ Each line was true on its day. Where QWS stands today is said at the top of this
 - The human second (2026-12-11): one human second holds 55 proofs per Solana lane (18.18 ms each, 12,500 E2Ec), 122.5 with a Falcon-512 signature on every batch; the Shor chain link by link; decoded FAQ. /lab/qws.html#qws-hs · /posts/the-human-second-falcon-512-and-the-shor-chain.html
 - QWS on one page (2026-12-12): Shor first, then every constant, formula, Lean proof and Solana VM measurement side by side with its check command; open invitation to review and use. /lab/qws.html#qws-one-page · /posts/please-look-qws-on-one-page-an-open-dish-of-constants-and-proofs.html
 
-## Questions the pages answer (174)
+## Questions the pages answer (186)
 
 Q: What is Wen Counter?
 A: A free, open point of sale that lives in a web page. It shows a Solana Pay QR, checks the chain and marks the sale paid. No server, no app store, no card data, no fee per sale.
@@ -1166,6 +1167,54 @@ Page: https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/
 Q: Has it been audited?
 A: No third-party security audit has been made. It runs on Solana devnet and not on mainnet.
 Page: https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/
+
+Q: Has anyone outside checked this?
+A: No third-party security audit has been made, and we say so openly. What you get instead is the material for your own check: the programs on Solana devnet have no upgrade key, the rule is proved in Lean 4, every run has its record, and nine outside witnesses hold the dates. A witness confirms a time. It approves nothing.
+Page: https://wen-watt.github.io/universe/
+
+Q: How can I know you did not backdate a decision?
+A: Each record holds numbers that nobody could know before their minute: a pulse of the NIST beacon and a slot of Solana. Right after them DigiCert and SSL.com signed the time of the finished record, and its fingerprint went under blocks of Bitcoin. The record cannot be older than the first group or younger than the second.
+Page: https://wen-watt.github.io/universe/
+
+Q: What was really run on the network?
+A: On Solana devnet one locked rule accepted Falcon-512 at 223,143 compute units and ML-DSA-44 at 319,121, over the same 17 records, one registry per seal. All 22 bad attempts were refused with the expected code, and nothing of them was written.
+Page: https://wen-watt.github.io/universe/
+
+Q: Why two seals and not one?
+A: Because the rule should not depend on one algorithm. Falcon-512 is the compact one. ML-DSA-44 is the published NIST standard: run the naive way it spent the whole budget and failed, and with a prepared key it passed. The failure stands in the record too.
+Page: https://wen-watt.github.io/universe/
+
+Q: What happens if I change one bit?
+A: The program compares the whole digest. The signed batch gives 64 of 64 equal digits and is written. With one bit of one proof changed, 3 of 64 digits still match, by chance. The program answers with code 4 and writes nothing.
+Page: https://wen-watt.github.io/universe/
+
+Q: Can the authors change the program later?
+A: No. The upgrade key of the devnet programs was removed for good, so nobody can change them, and that includes us. An error found later would mean a new program at a new address, never a quiet repair.
+Page: https://wen-watt.github.io/universe/
+
+Q: What is proved, and what is only measured?
+A: Proved in Lean 4: the rules of the model, for example that a second use is refused and that a full registry evicts nothing. Measured: bytes and compute units of real transactions. Assumed, and named: the strength of SHA-256 and of the two signature schemes. That the Rust program follows the model is tested, not proved.
+Page: https://wen-watt.github.io/universe/
+
+Q: Which technologies are inside?
+A: Ten, from the reason to the lock: Shor’s algorithm, Ed25519, Falcon-512, ML-DSA-44, the prepared key, the digest, code 4, the pinned key, the registry of used records, and a program without an upgrade key. The verifiers are open work by Blueshift, and we credit it.
+Page: https://wen-watt.github.io/universe/
+
+Q: Why put many records under one signature?
+A: A post-quantum signature is expensive to check, and it is checked once per batch. In the Solana VM one Falcon-512 check cost 602,760 compute units. Shared by 49 records, that is about 12,301 for each. The size of a transaction sets the limit.
+Page: https://wen-watt.github.io/universe/
+
+Q: Is a batch a new idea?
+A: No. Banks have worked this way for decades: SWIFT was founded in 1973, clearing houses settle in windows. What differs here is the trigger. A QWS batch waits for no clock. It ends when the bytes of one transaction are full, at 22 records without a post-quantum seal.
+Page: https://wen-watt.github.io/universe/
+
+Q: What can I check in five minutes, without a wallet?
+A: Start with WEN itself. The network shows that its token has no mint key and no freeze key. Then take the riddles: six of the seven answers lead to a transaction, a test or a file.
+Page: https://wen-watt.github.io/universe/
+
+Q: Is there one page with the whole model?
+A: Yes. It goes from the algebra through the digest to the registry, and each number names the test that produces it. It also keeps the day when both verifiers failed on the 4,096-byte stack frame of the VM. We wrote that down as it happened.
+Page: https://wen-watt.github.io/universe/
 
 ## Checked facts, from the quiz (270)
 

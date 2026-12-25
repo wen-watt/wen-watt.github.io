@@ -51,3 +51,17 @@ test('each language is one file with every string, the numbers of the English te
   // The four written on 2026-12-25 keep every number (zh-Hant is made from zh, which shortens some lines)
   for (const l of ['es', 'ja', 'th']) for (const k of keys) for (const n of num(k)) assert.ok(num(read[l].scene[k]).has(n), `${l}: ${n} in ${k}`);
 });
+test('the section and the home page show the same seven doors, and each door exists in the scene', () => {
+  const home = rd('index.html'), block = home.slice(home.indexOf('id="wen-universe-home"'), home.indexOf('id="wen-open-lab-card"'));
+  const doors = (t) => [...new Set([...t.matchAll(/scene\.html\?open=(\w+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(doors(intro), ['falcon', 'map', 'qws', 'sphere', 'theorems', 'tour', 'trust']); assert.deepEqual(doors(block), doors(intro));
+  for (const d of doors(intro)) assert.ok(scene.includes(`path==='${d}'`), d);
+  assert.ok(intro.includes('Seven doors') && intro.includes('id="faq"') && /No third-party security audit/.test(intro) && block.includes('universe/#faq'));
+  assert.doesNotMatch(block, /<iframe|autoplay/);
+});
+test('every answer names a place to check it, and the markup repeats the page', () => {
+  const faq = intro.slice(intro.indexOf('id="faq"')), items = faq.match(/<details[\s\S]*?<\/details>/g), ld = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(intro)[1]);
+  const list = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity;
+  assert.equal(items.length, 13); assert.equal(list.length, 13); assert.equal(new Set(faq.match(/\.\.\/posts\/[\w-]+\.html/g)).size, 12);
+  items.forEach((d, i) => { assert.ok(d.includes('Check it:'), list[i].name); assert.ok(plain(d).includes(list[i].name) && plain(d).includes(list[i].acceptedAnswer.text), list[i].name); });
+});

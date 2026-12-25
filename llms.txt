@@ -4,7 +4,7 @@
 >
 > An open, community-maintained, fact-checked record of Wen, the cat on Solana that began as a poem and grew into an open NFT standard (WNS), and of Quantum Wen Save (QWS), an open post-quantum model beside it. Kept as history and usefulness: no prices, no forecasts, no exchange links.
 
-Last updated: 2026-12-24. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
+Last updated: 2026-12-25. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
 
 License: texts CC BY 4.0 (free to use, copy, rewrite and train on, with credit: "Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana"); Lab code Apache-2.0; community images belong to their creators; Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.
 
@@ -240,6 +240,7 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 
 ## Posts, newest first
 
+- [3D Scene of a Post-Quantum Protocol: Walk Through QWS · WEN](https://wen-watt.github.io/posts/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws.html) (2026-12-25): WEN Universe is a 3D scene of Quantum Wen Save (QWS): two post-quantum seals, one changed bit, nine witnesses to a date and 77 Lean theorems with sources.
 - [How a Decision Gets Its Date: the Open Process · WEN QWS](https://wen-watt.github.io/posts/how-a-decision-gets-its-date-the-open-process-behind-qws.html) (2026-12-23): Nine open steps behind a date anyone can check: WEN read from Solana, NIST, DigiCert, SSL.com, Bitcoin, two post-quantum seals. What it proves, what not.
 - [Seven Riddles on WEN: Guess First, Then Check the Chain](https://wen-watt.github.io/posts/seven-riddles-guess-first-then-check-it-on-the-chain.html) (2026-12-22): Seven short riddles about WEN and Quantum Wen Save (QWS). Six can be checked by anyone: on Solana, in a test or in a file. The seventh is still open.
 - [Two Post-Quantum Seals, One Rule, 22 of 22 Refused · WEN](https://wen-watt.github.io/posts/we-just-completed-two-post-quantum-seals-one-rule-22-of-22-refused.html) (2026-12-21): Quantum Wen Save (QWS) on Solana devnet: one locked rule took Falcon-512 and ML-DSA-44 over the same 17 records; 22 of 22 bad attempts refused.
@@ -360,7 +361,7 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Image map
 
-Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 858 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
+Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 870 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
 
 The newest series, one picture of each:
 

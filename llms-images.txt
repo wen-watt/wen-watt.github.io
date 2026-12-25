@@ -1,8 +1,8 @@
 # Wen Almanac, the image map
 
-> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 858 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
+> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 870 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
 
-Last updated: 2026-12-24. Art of Wen, made by a biological mind and a digital mind, is CC BY 4.0 with credit "Source: Wen Almanac (wen-watt.github.io)". Community pictures belong to their makers.
+Last updated: 2026-12-25. Art of Wen, made by a biological mind and a digital mind, is CC BY 4.0 with credit "Source: Wen Almanac (wen-watt.github.io)". Community pictures belong to their makers.
 
 The text of the site: https://wen-watt.github.io/llms.txt · the long form: https://wen-watt.github.io/llms-full.txt
 
@@ -174,7 +174,7 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [A row of identical cat figures in knitted purple suits stands with children and elves under falling green code.](https://wen-watt.github.io/wen-media-f/qws/batch/17-spot-a-clone.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in his spacesuit flies laughing through golden sparks along the Milky Way; Maki Tao and the boy in golden armour fly on his left, the enchantress raises her staff on his right.](https://wen-watt.github.io/wen-media-f/qws/batch/19-gravity-without-oxygen.jpg) · on https://wen-watt.github.io/lab/qws.html
 
-## More pictures of QWS (50)
+## More pictures of QWS (63)
 
 - [Wen in an astronaut suit waves with children on a glass walkway above floating castles and airships; card: why Wen checks its own paws, the highest authority is the one anyone can check](https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg) · on https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html
 - [An elliptic curve drawn over the real numbers with two points, the line through them and their sum, beside the same curve over a finite field as scattered points; title: not a theory, a theorem](https://wen-watt.github.io/wen-media-f/qws/theorem-curve-x.jpg) · on https://wen-watt.github.io/posts/not-a-theory-a-theorem-probability-and-time-in-qws.html
@@ -223,9 +223,22 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [Wen in an astronaut suit waves with children in an imagined city of tree houses, rope bridges and lanterns among giant trees and waterfalls, labelled Verdant Canopy, City in the Giant Trees](https://wen-watt.github.io/wen-media-f/qws/qws-15-use-in-the-economy.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in an astronaut suit waves with children on a balcony above imagined floating ice islands, frozen waterfalls and an ice bridge, labelled Glacier Crown, Frozen Sky Kingdom](https://wen-watt.github.io/wen-media-f/qws/qws-16-road-map.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in an astronaut suit waves with children on a glass walkway above imagined floating castles, airships and fiery birds in the clouds, labelled Emberwild Isles, Where the Phoenixes Rise](https://wen-watt.github.io/wen-media-f/qws/qws-17-how-we-got-here.jpg) · on https://wen-watt.github.io/lab/qws.html
+- [Wen in his white spacesuit stands among glowing orbits; labels name Falcon-512, ML-DSA-44, the sphere and the QWS waves. Caption: Walk through a technology instead of reading about it.](https://wen-watt.github.io/wen-media-f/qws/universe/01-wen-universe-main-view.jpg) · on https://wen-watt.github.io/wen-media.html
+- [The words WEN and QUANTUM WEN SAVE shine out of falling streams of light. Caption: It opens like a film, Quantum Wen Save.](https://wen-watt.github.io/wen-media-f/qws/universe/02-wen-universe-opening.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Wen stands in a large glass bowl, two loops of blue light cross at his feet. Caption: Past, now, goal, three tenses in one space.](https://wen-watt.github.io/wen-media-f/qws/universe/03-wen-universe-qws-waves.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Wen stands inside a sphere of seven thin glowing circles. Caption: Seven circles, 42 nodes, 44 regions.](https://wen-watt.github.io/wen-media-f/qws/universe/04-wen-universe-sphere.jpg) · on https://wen-watt.github.io/posts/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws.html
+- [Wen beside a dark green panel about Falcon-512 with a moving graph. Caption: The first seal, 17 records, one signature.](https://wen-watt.github.io/wen-media-f/qws/universe/05-wen-universe-falcon-512.jpg) · on https://wen-watt.github.io/posts/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws.html
+- [Wen beside a dark green panel about ML-DSA-44 with a moving graph. Caption: The second seal, another lattice, the same 17 records.](https://wen-watt.github.io/wen-media-f/qws/universe/06-wen-universe-ml-dsa-44.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Wen looks toward a dark green panel with the heading A name before issuance. Caption: Write the name down before the issuance.](https://wen-watt.github.io/wen-media-f/qws/universe/07-wen-universe-name-before-issuance.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Wen looks toward a dark green panel with the heading Three tenses. Caption: A possible future becomes a recorded past.](https://wen-watt.github.io/wen-media-f/qws/universe/08-wen-universe-three-tenses.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Wen looks toward a dark green panel with the heading One changed bit. Caption: Change one bit and the fingerprint changes.](https://wen-watt.github.io/wen-media-f/qws/universe/09-wen-universe-one-changed-bit.jpg) · on https://wen-watt.github.io/wen-media.html
+- [A dark green panel named Trust Road shows 09 witnesses, 03 decisions and 01 document. Caption: How do you check a date? Nine witnesses.](https://wen-watt.github.io/wen-media-f/qws/universe/10-wen-universe-trust-road.jpg) · on https://wen-watt.github.io/posts/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws.html
+- [A dark green panel named Theorems shows 77, 47 and 30. Caption: 77 theorems, each one linked to its source.](https://wen-watt.github.io/wen-media-f/qws/universe/11-wen-universe-theorems.jpg) · on https://wen-watt.github.io/wen-media.html
+- [Golden text with the title The light of a single record scrolls away into a dark space. Caption: No time for a paper? Read it like a story.](https://wen-watt.github.io/wen-media-f/qws/universe/12-wen-universe-light-of-a-record.jpg) · on https://wen-watt.github.io/wen-media.html
 - [Outside the curve group — WEN, the curve family, fuzzing, and the independent path](https://wen-watt.github.io/wen-media-f/qws/wen-curve-group-x.jpg) · on https://wen-watt.github.io/posts/batch-in-the-world-of-tokens-presence-not-a-ranking.html
 - [Wen in an astronaut suit waves with children on a balcony above terraced garden towers and waterfalls; card: no master key, nothing to steal; open, tested, free](https://wen-watt.github.io/wen-media-f/qws/x06-no-master-key-x.jpg) · on https://wen-watt.github.io/posts/no-key-is-the-key-december-3-6-2026-overlaid-on-wen.html
 - [Graph: P = BQP and the curve in QWS](https://wen-watt.github.io/wen-media-f/qws/graph/p-bqp-qws.jpg) · on https://wen-watt.github.io/lab/live/qws-graph.html
+- [Wen, a white cat with orange ears in a white spacesuit, stands in a dark starry space inside glowing orbits; labels around him name Falcon-512, ML-DSA-44, the sphere and the QWS waves.](https://wen-watt.github.io/wen-media-f/qws/universe/cover.jpg) · on https://wen-watt.github.io/universe/
 
 ## Wandering Wen: places on Earth (21)
 
@@ -566,7 +579,7 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [What does the Lab's B2B settlement token refuse?](https://wen-watt.github.io/image-story/wen-lab-saga-03-city-of-towers-friend.html): The kitten in a spacesuit walks beside a green creature with three eyes and huge ears across the square of a space port · https://wen-watt.github.io/wen-media/wen-lab-saga-03-city-of-towers-friend.jpeg
 - [How fast is a payment final in the Lab's Solana Pay bridge?](https://wen-watt.github.io/image-story/wen-lab-saga-02-cockpit-hyperspace.html): The grey tabby kitten in a spacesuit sits at the controls of a spaceship, streaks of starlight outside the window · https://wen-watt.github.io/wen-media/wen-lab-saga-02-cockpit-hyperspace.jpeg
 
-## Other pictures of the gallery and the articles (358)
+## Other pictures of the gallery and the articles (357)
 
 - [How to find the Wen contract ID in open sources: the CoinMarketCap listing, the official X account and the official links](https://wen-watt.github.io/wen-media/wen-crypto-id-contract-best-world-crypto.jpeg) · on https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html
 - [Smart Wen orbit holds strong: original Wen cat meme artwork, full quality](https://wen-watt.github.io/wen-media/crypto-cat-memecoin-wen-in-space.jpeg) · on https://wen-watt.github.io/posts/wen-open-lab-ten-walkthroughs.html
@@ -925,4 +938,3 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [Wen arrives on Earth: an astronaut cat carried by blue energy beams from spaceships, guided down by a second Wen](https://wen-watt.github.io/wen-media-f/compare-wen-arrives-og.jpg) · on https://wen-watt.github.io/posts/compare-wen-with-any-solana-token.html
 - [Wen in a space suit waves on the way down to Earth; a second Wen in a knitted suit lights the way from a landing pad](https://wen-watt.github.io/wen-media-f/compare-wen-arrives-alt.jpg) · on https://wen-watt.github.io/posts/compare-wen-with-any-solana-token.html
 - [Poster of the video Compare WEN: read the chain, open your mind](https://wen-watt.github.io/assets/media/compare-wen-yt-poster.jpg) · on https://wen-watt.github.io/posts/compare-wen-with-any-solana-token.html
-- [WEN inside a glass bowl between the two loops of QWS](https://wen-watt.github.io/universe/orbit.webp) · on https://wen-watt.github.io/universe/
