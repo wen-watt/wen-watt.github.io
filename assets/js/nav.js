@@ -152,7 +152,7 @@
     + '    <a href="' + p + 'lab/qws.html">&#9883; Quantum Wen Save (QWS)</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/index.html">&#9733; Wen Open Lab</a><span class="sep">○</span>'
     + '    <a href="' + p + 'about-wen-token-wen-coin-crypto.html#wen-crypto">What is Wen</a><span class="sep">○</span>'
-    + '    <a href="' + p + 'index.html#post-silence-a-pause-to-grow-oxygen-where-there-is-none">Posts</a><span class="sep">○</span>'
+    + '    <a href="' + p + 'index.html#posts">Posts</a><span class="sep">○</span>'
     + '    <a href="' + p + 'qws/key/#message">The message</a><span class="sep">○</span>'
     + '    <a href="' + p + 'lab/live/qws-proof-live.html">Proof, live</a><span class="sep">○</span>'
     + '    <a href="' + p + 'sources.html">Sources &amp; verification</a><span class="sep">○</span>'
