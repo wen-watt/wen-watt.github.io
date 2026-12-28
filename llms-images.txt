@@ -1,6 +1,6 @@
 # Wen Almanac, the image map
 
-> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 878 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
+> Every picture of https://wen-watt.github.io/ with the words that stand under it on its page. 882 pictures. The words say what the frame shows; they are written for people who cannot see it, and for digital readers.
 
 Last updated: 2026-12-28. Art of Wen, made by a biological mind and a digital mind, is CC BY 4.0 with credit "Source: Wen Almanac (wen-watt.github.io)". Community pictures belong to their makers.
 
@@ -174,7 +174,7 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [A row of identical cat figures in knitted purple suits stands with children and elves under falling green code.](https://wen-watt.github.io/wen-media-f/qws/batch/17-spot-a-clone.jpg) · on https://wen-watt.github.io/lab/qws.html
 - [Wen in his spacesuit flies laughing through golden sparks along the Milky Way; Maki Tao and the boy in golden armour fly on his left, the enchantress raises her staff on his right.](https://wen-watt.github.io/wen-media-f/qws/batch/19-gravity-without-oxygen.jpg) · on https://wen-watt.github.io/lab/qws.html
 
-## More pictures of QWS (71)
+## More pictures of QWS (75)
 
 - [A round hall under the stars: at the left a golden scale of wheels and crystals, at the right a great lens that shows three worlds in one spiral; Wen, the enchantress and the boy look up.](https://wen-watt.github.io/wen-media-f/qws/year/02-the-scale.jpg) · on https://wen-watt.github.io/truth/2026/
 - [Wen in an astronaut suit waves with children on a glass walkway above floating castles and airships; card: why Wen checks its own paws, the highest authority is the one anyone can check](https://wen-watt.github.io/wen-media-f/qws/wen-checks-its-own-paws-x.jpg) · on https://wen-watt.github.io/posts/why-wen-checks-its-own-paws-doc-zero.html
@@ -243,6 +243,10 @@ The text of the site: https://wen-watt.github.io/llms.txt · the long form: http
 - [Graph: P = BQP and the curve in QWS](https://wen-watt.github.io/wen-media-f/qws/graph/p-bqp-qws.jpg) · on https://wen-watt.github.io/lab/live/qws-graph.html
 - [Wen, a white cat with orange ears in a white spacesuit, stands in a dark starry space inside glowing orbits; labels around him name Falcon-512, ML-DSA-44, the sphere and the QWS waves.](https://wen-watt.github.io/wen-media-f/qws/universe/cover.jpg) · on https://wen-watt.github.io/universe/
 - [Wen carries his helmet and waves; around him a melting golden clock, gears, floating stairs and waterfalls, the enchantress with her staff and Maki Tao.](https://wen-watt.github.io/wen-media-f/qws/year/03-the-clock.jpg) · on https://wen-watt.github.io/post-quantum/
+- [Chart: bitcoin issued by block height. A blue curve rises steeply to about 20 million by block one million and then runs almost flat to 20,999,999.9769 at block 6,929,999; four points are labelled: block 981,349 on December 23, 2026, the 10th halving at 2,100,000, the 23rd halving at 4,830,000 and the last subsidy of 1 satoshi.](https://wen-watt.github.io/wen-media-f/qws/time/issuance-by-height.png) · on https://wen-watt.github.io/post-quantum/
+- [Chart: a time line from 2024 to 2036. NIST points at August 13, 2024 (FIPS 204) and October 27, 2026 (IR 8547, final), and a band from 2030, when ECDSA, EdDSA and RSA are deprecated, to after 2035, when they are disallowed; a Bitcoin point at February 11, 2026 (BIP-361 assigned, a draft); a Solana point at its target of February 2027; a box lists what has no date.](https://wen-watt.github.io/wen-media-f/qws/time/ownership-calendar.png) · on https://wen-watt.github.io/post-quantum/
+- [Chart: three horizontal bars for one Bitcoin spend with one input and two outputs: Schnorr 154 vbytes in gray, Falcon-512 530 vbytes, 3.44 times, in blue, and ML-DSA-44 1,072 vbytes, 6.96 times, in orange.](https://wen-watt.github.io/wen-media-f/qws/time/spend-size.png) · on https://wen-watt.github.io/post-quantum/
+- [Chart: compute units per record on Solana devnet, version 2, in pairs of bars for Falcon-512 in blue and ML-DSA-44 in orange: 177,377 and 272,812 for 1 record, 17,328 and 27,935 for 10 records, 6,839 and 10,260 for 28 records.](https://wen-watt.github.io/wen-media-f/qws/time/one-seal-shared.png) · on https://wen-watt.github.io/post-quantum/
 - [A castle of pink crystal towers with a golden gate stands on a floating island above rose clouds; at the right a second island with a bridge.](https://wen-watt.github.io/wen-media-f/qws/year/04-the-gate.jpg) · on https://wen-watt.github.io/truth/
 - [Wen in his white spacesuit floats in dark space beside the words Trust You Can Compute, from SWIFT to WEN Universe.](https://wen-watt.github.io/wen-media-f/qws/year/cover-trust-you-can-compute.jpg) · on https://wen-watt.github.io/truth/
 - [Seen from behind, Wen and the boy in golden armour look at a stone arch with a swirling light inside; the enchantress lifts her staff, Maki Tao flies above a violet starry sky.](https://wen-watt.github.io/wen-media-f/qws/year/01-the-arch.jpg) · on https://wen-watt.github.io/truth/2026/

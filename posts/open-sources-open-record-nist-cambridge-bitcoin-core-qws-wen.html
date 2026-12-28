@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>NIST, Cambridge, Bitcoin Core: Open Sources, Open Record · WEN</title>
+<link rel="canonical" href="https://wen-watt.github.io/posts/open-sources-open-record-nist-cambridge-bitcoin-core-qws-wen.html">
+<meta name="description" content="NIST dates 2030 and 2035, Cambridge estimates mining at 138 TWh a year, Bitcoin Core fixes issuance by height. What QWS and WEN leave open to use.">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, NIST IR 8547, Cambridge, Bitcoin Core, open use, Apache-2.0">
+<meta name="robots" content="max-image-preview:large">
+<!-- seo:start -->
+<meta property="og:site_name" content="Wen Almanac">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NIST, Cambridge, Bitcoin Core: Open Sources, Open Record · WEN">
+<meta property="og:description" content="NIST dates 2030 and 2035, Cambridge estimates mining at 138 TWh a year, Bitcoin Core fixes issuance by height. What QWS and WEN leave open to use.">
+<meta property="article:section" content="Quantum and post-quantum">
+<meta property="og:url" content="https://wen-watt.github.io/posts/open-sources-open-record-nist-cambridge-bitcoin-core-qws-wen.html">
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/time/ownership-calendar.png">
+<meta property="og:image:alt" content="Chart: a time line from 2024 to 2036. NIST points at August 13, 2024 (FIPS 204) and October 27, 2026 (IR 8547, final), and a band from 2030, when ECDSA, EdDSA and RSA are deprecated, to after 2035, when they are disallowed; a Bitcoin point at February 11, 2026 (BIP-361 assigned, a draft); a Solana point at its target of February 2027; a box lists what has no date.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/time/ownership-calendar.png">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>article table{width:100%;border-collapse:collapse;margin:14px 0}article th,article td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--panel-line)}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Open Sources, Open Record: What NIST, Cambridge and Bitcoin Core Say, and What QWS and WEN Leave Open to Use", "description": "NIST dates 2030 and 2035, Cambridge estimates mining at 138 TWh a year, Bitcoin Core fixes issuance by height. What QWS and WEN leave open to use.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://wen-watt.github.io/wen-media-f/qws/time/ownership-calendar.png", "author": {"@type": "Organization", "name": "Wen"}, "publisher": {"@type": "Organization", "name": "Wen Almanac"}, "mainEntityOfPage": "https://wen-watt.github.io/posts/open-sources-open-record-nist-cambridge-bitcoin-core-qws-wen.html", "inLanguage": "en", "articleSection": "Quantum and post-quantum", "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, NIST IR 8547, Cambridge, Bitcoin Core, open use, Apache-2.0"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Quantum and post-quantum", "item": "https://wen-watt.github.io/topics.html#quantum"}, {"@type": "ListItem", "position": 3, "name": "Open Sources, Open Record: What NIST, Cambridge and Bitcoin Core Say, and What QWS and WEN Leave Open to Use", "item": "https://wen-watt.github.io/posts/open-sources-open-record-nist-cambridge-bitcoin-core-qws-wen.html"}]}</script>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+    <h1>Open Sources, Open Record: What NIST, Cambridge and Bitcoin Core Say, and What QWS and WEN Leave Open to Use</h1>
+
+    <p class="meta">December 28, 2026</p>
+    <p class="lede">This is the short form of a section, and it stays tied to it: <a href="../post-quantum/" title="Check the seal: Post-Quantum Transition: Time, Ownership and the Record"><strong>Time and Ownership: the post-quantum transition</strong></a>. Everything below rests on open sources, each named with its date. We rank nobody, and we add no date of our own.</p>
+
+    <h2 id="sources">What the open sources say</h2>
+    <ul>
+      <li><a href="../sources.html#pqt-1" title="Check the source: IR 8547: Transition to Post-Quantum Cryptography Standards (final)">NIST, IR 8547</a>, final since October 27, 2026: ECDSA, EdDSA and RSA are deprecated after 2030 and disallowed after 2035 under NIST standards. <a href="../sources.html#nist-fips-2024" title="Check the source: FIPS 203, 204 and 205 approved (August 13, 2024)">FIPS 204</a> (August 13, 2024) is ML-DSA, a post-quantum signature standard; <a href="../sources.html#nist-fips-206" title="Check the source: FALCON selected, to be published as FIPS 206 (in development)">FIPS 206</a>, FN-DSA, the standard name for Falcon, is in development.</li>
+      <li><a href="../sources.html#pqt-6" title="Check the source: Cambridge Digital Mining Industry Report">Cambridge</a>, in its 2025 survey of digital mining, puts the electricity of Bitcoin mining at about 138 TWh a year. It is their estimate, with its date. More or less electricity changes kilowatt-hours, not the rule of issuance.</li>
+      <li><a href="../sources.html#pqt-2" title="Check the source: GetBlockSubsidy: the subsidy of a block">Bitcoin Core</a> computes the subsidy of a block from its height alone: 50 BTC, halved every 210,000 blocks, 20,999,999.9769 BTC in all, the last subsidy in block 6,929,999.</li>
+      <li><a href="../sources.html#pqt-5" title="Check the source: Measuring Bitcoin’s quantum-exposed supply">Glassnode</a> counts 6.04 million BTC, 30.2% of the issued supply, held where the public key is already in view.</li>
+      <li><a href="../sources.html#spq-9" title="Check the source: The roadmap moves to February 2027">Solana</a> targets February 2027 for post-quantum signatures on mainnet, starting with ML-DSA-44.</li>
+      <li>Bitcoin has drafts that are still open: <a href="../sources.html#cmp-bip360" title="Check the source: BIP 360: Pay-to-Merkle-Root">BIP-360</a>, <a href="../sources.html#pqt-3" title="Check the source: BIP 361: Post Quantum Migration and Legacy Signature Sunset">BIP-361</a> and the proposal <a href="../sources.html#pqt-4" title="Check the source: Consensus cleanup soft fork (BIP 54)">BIP-54</a>.</li>
+    </ul>
+    <p>None of these sources checked, reviewed or endorsed QWS or WEN. We cite them; they did not cite us.</p>
+
+    <figure><a href="../wen-media-f/qws/time/ownership-calendar.png" title="Open the picture: Chart: a time line from 2024 to 2036. NIST points at August 13, 2024 (FIPS 204) and…"><img src="../wen-media-f/qws/time/ownership-calendar.png" alt="Chart: a time line from 2024 to 2036. NIST points at August 13, 2024 (FIPS 204) and October 27, 2026 (IR 8547, final), and a band from 2030, when ECDSA, EdDSA and RSA are deprecated, to after 2035, when they are disallowed; a Bitcoin point at February 11, 2026 (BIP-361 assigned, a draft); a Solana point at its target of February 2027; a box lists what has no date." width="1600" height="900" style="max-width:100%;height:auto;border-radius:12px"></a><figcaption>Dates as their authors published them. FIPS 206, BIP-360 and BIP-54 have no date yet, and no date is known for a quantum computer.</figcaption></figure>
+
+    <h2 id="together">Read together</h2>
+    <p>A quantum computer would not move the date of the last bitcoin: that date is fixed by block height. What it could reach is the signature that says whose a coin is. That the change of signatures comes is said in the documents above; when and how is theirs to decide. Our logic does not lay the path. It states what the published plans already make necessary for those who follow them.</p>
+
+    <h2 id="open">What QWS and WEN leave open, and what that already gives</h2>
+    <p>One small job sits inside this change: to write down, once, under a post-quantum seal, that something was there at a certain time. Its stage is finished on Solana devnet, and every part is open. Openness and use stand side by side.</p>
+    <table><thead><tr><th>Part</th><th>What is open</th><th>What the finished stage gives today</th></tr></thead><tbody>
+<tr><td><strong>The rule</strong></td><td><a href="../lab/code/qws/specs/QWS-007-sealed-registry.md" title="Open the file: QWS-007-sealed-registry.md">QWS-007, revision 4</a>, Apache-2.0</td><td>one entry per proof in a registry, written only under an accepted Falcon-512 or ML-DSA-44 seal, never removed</td></tr>
+<tr><td><strong>The program</strong></td><td>qws-sealed in Rust, with a build that anyone can repeat</td><td>runs on Solana devnet with <code>Authority: none</code>; <a href="../lab/code/qws-rs/devnet/sealed-on-chain.json" title="Open the file: sealed-on-chain.json">42 of 42 bad attempts refused</a></td></tr>
+<tr><td><strong>The proof</strong></td><td><a href="../qws/theorems/" title="Check the seal: Lean 4 Theorems of QWS, One by One: Every Proof of the Rule">77 Lean 4 theorems</a>, 47 for version 2</td><td>the rule checked on your own machine, every assumption named</td></tr>
+<tr><td><strong>The dates</strong></td><td><a href="../qws/trust/" title="Check the seal: Who Keeps QWS Honest: Dates, Protocols and Records">P13, P14, P15 and TRUST-1</a></td><td>decisions whose date we cannot move, checked by one command</td></tr>
+<tr><td><strong>The ground</strong></td><td><a href="../about.html#wen-record" title="Meet Wen: WEN, read from the network every day · Who Is Wen? The Cat Behind Wen Crypto ($WEN) on Solana">WEN</a>, mint and freeze authority none</td><td>a token nobody can print more of or freeze, read from mainnet every day</td></tr>
+<tr><td><strong>The rights</strong></td><td><a href="../qws/protocol/" title="Check the seal: QWS Rights in One Document: Open Use, Protocol 1.2">protocol 1.2</a>, Apache-2.0 and CC BY 4.0</td><td>any use, commercial too, nothing to sign or pay; one duty: name QWS and its ground, WEN</td></tr>
+<tr><td><strong>The invitation</strong></td><td><a href="../qws/start/" title="Check the seal: Use QWS Today, Open to Everyone: You Are Invited">take it, name it, check it</a></td><td>three steps and one line to copy</td></tr>
+</tbody></table>
+    <p>Not given yet, and named: nothing runs on mainnet, no third-party security audit has been made, the step from the Lean model to the Rust program is tested, not proved, and Falcon-512 is not yet a final standard. Whether any of it is useful to you is your decision; whoever adopts it decides, has it certified where that is required and carries the responsibility (<a href="../qws/protocol/#s11-7" title="Check the seal: 11.7 Responsibility. · QWS Rights in One Document">section 11.7</a>).</p>
+
+    <h2 id="next">Where to go from here</h2>
+    <p><a href="../post-quantum/" title="Check the seal: Post-Quantum Transition: Time, Ownership and the Record"><strong>The whole section: Time and Ownership</strong></a>, with the eight statements, the table of heights, the calendar, the size of one spend and every sealed record · <a href="../qws/start/" title="Check the seal: Use QWS Today, Open to Everyone: You Are Invited">You are invited: start today</a> · <a href="../qws/protocol/" title="Check the seal: QWS Rights in One Document: Open Use, Protocol 1.2">the rights in one document</a> · <a href="../qws/theorems/" title="Check the seal: Lean 4 Theorems of QWS, One by One: Every Proof of the Rule">the theorems</a></p>
+
+    <p><strong>WEN · nothing to trust, everything to check.</strong></p>
+    <p>WEN contract, and how to check it: <a href="how-to-check-wen-token-contract-address.html" title="Check it yourself: How to Check the Real Wen ($WEN) Contract Address on Solana"><code>WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk</code></a></p>
+    <p class="meta">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0). Check it yourself… welcome to the world of WEN.</p>
+    <!-- theme:start --><section class="lab-box theme-next" aria-label="More on this theme"><h2 style="margin-top:0;font-size:1.1rem">More on this theme: <a href="../topics.html#quantum" title="Check the seal: Quantum and post-quantum · WEN by Topic">Quantum and post-quantum</a></h2><p style="margin:0 0 6px">What a quantum computer changes for crypto keys, and how records of WEN on Solana are sealed.</p><ul style="margin:0"><li><a href="march-2027-seen-from-today-a-dated-timeline-for-wen.html" title="Check the seal: March 2027, Seen From Today: A Dated Timeline for WEN Holders">March 2027, Seen From Today: A Dated Timeline for WEN Holders</a></li><li><a href="qws-in-litesvm-18-of-18-what-each-check-proves.html" title="Check the seal: QWS in LiteSVM, 18 of 18: What Each Check Proves">QWS in LiteSVM, 18 of 18: What Each Check Proves</a></li><li><a href="solana-sets-a-post-quantum-date-what-it-means-for-wen.html" title="Check the seal: Solana Sets a Post-Quantum Date: What It Means for WEN">Solana Sets a Post-Quantum Date: What It Means for WEN</a></li><li><a href="qws-self-audit-eight-mistakes-and-their-guards.html" title="Check the seal: QWS Self-Audit: Eight Mistakes and Their Guards">QWS Self-Audit: Eight Mistakes and Their Guards</a></li></ul></section><!-- theme:end -->
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261223e" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
