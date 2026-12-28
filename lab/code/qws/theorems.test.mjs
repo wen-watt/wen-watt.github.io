@@ -23,7 +23,7 @@ test('77 theorems: 47 for version 2, 30 for version 1, and every text that count
   const v2 = all.filter((t) => t.version === 2).length;
   assert.equal(v2, 47);
   assert.ok(page.includes(`<strong>${all.length} theorems in Lean 4: ${v2} for version 2`));
-  for (const f of ['tools/qws/status.json', 'tools/compare/keys.json', 'lab/code/qws/result.json', 'lab/code/RESULT.md', 'README.md', 'lab/code/qws/specs/QWS-007-sealed-registry.md']) {
+  for (const f of ['tools/qws/status.json', 'tools/compare/keys.json', 'lab/code/qws/result.json', 'lab/code/RESULT.md', 'README.md', 'lab/code/qws/specs/QWS-007-sealed-registry.md', 'qws/index.html', 'lab/qws.html', 'qws/key/index.html']) {
     const n = [...rd(f).matchAll(/\b(\d+) theorems\b/g)].map((m) => +m[1]).filter((x) => x > 40);
     assert.ok(n.length && n.every((x) => x === v2 || x === all.length), `${f}: ${n}`);
   }

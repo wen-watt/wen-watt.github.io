@@ -990,7 +990,7 @@ A: No. It has a fixed number of places, 64 in these runs. A full registry answer
 Page: https://wen-watt.github.io/qws/
 
 Q: What does “used once” mean exactly?
-A: Once per sender, per epoch, in one registry. The same sender repeating a batch is refused with REPLAY 1, recorded on both deployments. The seal covers the program, the mint, the registry, the epoch, the count and the proofs in order, but it does not name the sender. So a reader checks the sender too.
+A: Once per sender, per epoch, in one registry. The same sender repeating a batch is refused with REPLAY 1, recorded on both deployments. The seal covers the program, the mint, the registry, the epoch, the count and the proofs in order, but it does not name the sender. So a reader checks the sender too. That is version 1: in version 2 the seal names the sender, and the same seal sent from another address is refused.
 Page: https://wen-watt.github.io/qws/
 
 Q: What is stored on chain?
@@ -1006,11 +1006,11 @@ A: It does not travel in it. The signature is written to its own account first: 
 Page: https://wen-watt.github.io/qws/
 
 Q: Does Lean prove the Rust program?
-A: No, Lean proves the rule in a model: 30 theorems, no added axioms. The program is covered by other checks: 14,333 refusals on the host, runs in the Solana VM, 44 of 44 refusals on devnet across two deployments, and a hash that ties the bytes on chain to the source. Those are tests, not a proof.
+A: No, Lean proves the rule in a model: 77 theorems, 47 of them for version 2, no added axioms. The program is covered by other checks: 14,333 refusals on the host, runs in the Solana VM, on devnet 44 of 44 refusals for version 1 across two deployments and 42 of 42 for version 2, and a hash that ties the bytes on chain to the source. Those are tests, not a proof.
 Page: https://wen-watt.github.io/qws/
 
 Q: How do the checks work together?
-A: As a chain of conditions, not as a sum. Each check is deterministic: the same input gives the same answer to anyone. Each new check adds a condition, and one failed condition is enough to refuse. The cases multiply: 11 bad attempts × 2 seals × 2 deployments = 44, all refused. How it was checked.
+A: As a chain of conditions, not as a sum. Each check is deterministic: the same input gives the same answer to anyone. Each new check adds a condition, and one failed condition is enough to refuse. The cases multiply: 11 bad attempts × 2 seals × 2 deployments = 44, all refused, in version 1; in version 2, 21 bad attempts × 2 seals = 42, all refused. How it was checked.
 Page: https://wen-watt.github.io/qws/
 
 Q: What did you complete?
