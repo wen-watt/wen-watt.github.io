@@ -31,7 +31,10 @@ Run the command after any other generator (`tools/graphs`, `tools/media`, `tools
 The heading of a page (`h1`) stays the name of the article. The title may be shorter than the name.
 
 ## Dates of the sitemap, and what goes to IndexNow
-- `node tools/meta/dates.mjs` runs last, after `build_meta.py`. A page gets today's date only when its own words or pictures changed. A new menu, title, keyword or theme box does not count.
+- `python3 tools/media/picture_dates.py` gives a new picture its day (the first commit that holds it); `build_meta.py` writes it as `uploadDate`. It runs before `build_meta.py`.
+- `python3 tools/media/gallery_words.py` writes what the gallery pictures without a page of their own show, from `tools/media/gallery-words.json`.
+- A film in the sitemap carries `video:publication_date`. A picture has no date tag in a sitemap; its day stands in the structured data of the page.
+- `node tools/meta/dates.mjs` runs last, after `build_meta.py`, and writes the same day as `dateModified` into the page. A page gets today's date only when its own words or pictures changed. A new menu, title, keyword or theme box does not count.
 - Google uses `lastmod` only while it is accurate, and IndexNow asks not to submit pages whose content is the same. On December 23, 2026 a rebuild had given all 526 pages one day; the true dates are back, and a test holds them.
 - `nav.js?v=` stays as it is when only the menu changes. The browser keeps a file from GitHub Pages for ten minutes, and a new number would touch every page.
 - Titles and descriptions of old pages are not rewritten in bulk. One page at a time, with a reason. On December 23, 2026 one rebuild had changed 284 titles in a day. Six of them had lost words that people look for, such as Solana Program Library; those words are back since December 24.

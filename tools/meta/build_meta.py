@@ -7,7 +7,7 @@ Running it twice changes nothing the second time; lab/code/qws/meta.test.mjs hol
 """
 import collections, html, json, os, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE)); os.chdir(ROOT)
-TH = json.load(open(HERE + '/themes.json')); PG = json.load(open(HERE + '/pages.json'))
+TH = json.load(open(HERE + '/themes.json')); PG = json.load(open(HERE + '/pages.json')); DAY = json.load(open('tools/media/picture-dates.json', encoding='utf-8'))   # the day each picture came to this site
 SITE = 'https://wen-watt.github.io/'; CORE = ['WEN', 'Wen coin', 'crypto', 'Solana']
 E = lambda s: html.escape(s, quote=True); U = html.unescape
 strip = lambda s: re.sub(r'\s+', ' ', U(re.sub(r'<[^>]+>', ' ', s))).strip()
@@ -138,6 +138,8 @@ def head(f, t):
     t = put(t, r'<meta\s+property="og:title"\s+content="[^"]*"\s*/?>', f'<meta property="og:title" content="{E(title)}">', r'<meta name="keywords" content="[^"]*">')
     t = put(t, r'<meta\s+property="og:description"\s+content="[^"]*"\s*/?>', f'<meta property="og:description" content="{E(desc)}">', r'<meta property="og:title" content="[^"]*">')
     if f.startswith('posts/'): t = put(t, r'<meta property="article:section" content="[^"]*">', f'<meta property="article:section" content="{E(th["label"])}">', r'<meta property="og:description" content="[^"]*">')
+    # search engines may show the pictures of this site in full size; without this line they show a small one
+    if not re.search(r'<meta\s+name="robots"', t): t = put(t, r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="max-image-preview:large">', r'<meta name="keywords" content="[^"]*">')
     og = one(t, r'<meta\s+property="og:image"\s+content="([^"]*)"')
     if og and not re.search(r'<meta\s+name="twitter:image"', t):
         # the picture of a page is named the same way in every place: og:image, twitter:image, JSON-LD
@@ -156,11 +158,15 @@ def head(f, t):
                     if ty != 'WebSite' and (x.get('description') == desc or x.get('name') == title or x.get('headline')) and x.get('keywords') != kw: x['keywords'] = kw; ch[0] = True
                     if ty in ('Article', 'NewsArticle', 'BlogPosting', 'TechArticle') and x.get('articleSection') != th['label']: x['articleSection'] = th['label']; ch[0] = True
                     if ty != 'WebSite' and og and not x.get('image') and not x.get('primaryImageOfPage'): x['image'] = og; ch[0] = True
+                if ty == 'ImageObject':
+                    day = DAY.get((x.get('contentUrl') or x.get('url') or '').replace(SITE, ''))
+                    if day and x.get('uploadDate') != day: x['uploadDate'] = day; ch[0] = True
                 if ty == 'BreadcrumbList' and f.startswith('posts/') and len(x.get('itemListElement', [])) == 3:
                     # the middle step of a post is its theme on topics.html: a page of its own, not the home page again
                     mid = {'@type': 'ListItem', 'position': 2, 'name': th['label'], 'item': f'{SITE}topics.html#{THEME[f]}'}
                     if x['itemListElement'][1] != mid: x['itemListElement'][1] = mid; ch[0] = True
-                if '@graph' in x: walk(x['@graph'], True)
+                for k, v in x.items():
+                    if isinstance(v, (dict, list)): walk(v, k == '@graph')
         walk(d, True)
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>' if ch[0] else m[0]
     h = t.index('</head>')
@@ -301,9 +307,11 @@ def topics():
           "isPartOf": {"@type": "WebSite", "name": "Wen Almanac", "url": SITE}, "keywords": KW['topics.html'],
           "hasPart": [{"@type": "WebPage", "name": v['label'], "url": SITE + 'topics.html#' + k} for k, v in TH.items()]}
     og = re.search(r'<meta property="og:image" content="[^"]*">(\n<meta property="og:image:alt" content="[^"]*">)?', src)[0]
+    was = re.search(r'"dateModified": "([^"]*)"', T['topics.html'])      # the day belongs to tools/meta/dates.mjs
+    if was: ld["dateModified"] = was[1]
     ld["image"] = re.search(r'<meta property="og:image" content="([^"]*)"', og)[1]
     hd = (f'<title>{E(TITLE["topics.html"])}</title>\n<link rel="canonical" href="{SITE}topics.html">\n<meta name="description" content="{E(DESC["topics.html"])}">\n<!-- seo:start -->\n'
-          f'<meta name="keywords" content="{E(KW["topics.html"])}">\n<meta property="og:site_name" content="Wen Almanac">\n<meta property="og:type" content="website">\n<meta property="og:title" content="{E(TITLE["topics.html"])}">\n'
+          f'<meta name="keywords" content="{E(KW["topics.html"])}">\n<meta name="robots" content="max-image-preview:large">\n<meta property="og:site_name" content="Wen Almanac">\n<meta property="og:type" content="website">\n<meta property="og:title" content="{E(TITLE["topics.html"])}">\n'
           f'<meta property="og:description" content="{E(DESC["topics.html"])}">\n<meta property="og:url" content="{SITE}topics.html">\n{og}\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{ld["image"]}">\n'
           f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n')
     top = re.sub(r'<style.*?</style>\s*', '', src[z:src.index('<article')], flags=re.S)
