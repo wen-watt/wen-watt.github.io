@@ -97,7 +97,7 @@
      318988
     ]
    },
-   "text": "17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry.",
+   "text": "Version 1: 17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry.",
    "src": [
     "qws-rs/devnet/pq6-devnet-keeper.json",
     "qws-rs/devnet/pq6-devnet-6nit2t-keeper.json"

@@ -51,7 +51,7 @@ Source: [`pq6-sizes.json`](qws/pq6-sizes.json), [`batch-constant.mjs`](qws/batch
 ### K5 · Work on devnet
 `F 223143, 223287 | M 319121, 318988`
 
-17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry.
+Version 1: 17 records with a seal, both keys prepared and pinned, on two deployments: Falcon-512 used 223,143 and 223,287 compute units, ML-DSA-44 319,121 and 318,988. The two seals covered the same 17 records, each in its own registry.
 
 Source: [`pq6-devnet-keeper.json`](qws-rs/devnet/pq6-devnet-keeper.json), [`pq6-devnet-6nit2t-keeper.json`](qws-rs/devnet/pq6-devnet-6nit2t-keeper.json)
 
