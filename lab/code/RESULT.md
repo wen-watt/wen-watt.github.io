@@ -72,7 +72,7 @@ Source: [`pq6-devnet-6nit2t-keeper.json`](qws-rs/devnet/pq6-devnet-6nit2t-keeper
 ### K8 · Refusals
 `11 x 2 x 2 = 44/44 | codes 4, 40h, 44h, 45h, 1`
 
-11 bad attempts, 2 seals, 2 deployments: 44 of 44 refused with the expected code. 4 is another batch or a seal that does not verify, 0x40 another key, 0x44 a second pin, 0x45 a pin without the registry's signature, 1 a repeat. The registries read 0, 0, 17, 17.
+Version 1: 11 bad attempts, 2 seals, 2 deployments: 44 of 44 refused with the expected code. 4 is another batch or a seal that does not verify, 0x40 another key, 0x44 a second pin, 0x45 a pin without the registry's signature, 1 a repeat. The registries read 0, 0, 17, 17. Version 2 refused 42 of 42, K14.
 
 Source: [`pq6-devnet-keeper.json`](qws-rs/devnet/pq6-devnet-keeper.json), [`pq6-devnet-6nit2t-keeper.json`](qws-rs/devnet/pq6-devnet-6nit2t-keeper.json)
 
@@ -107,7 +107,7 @@ Source: [`pq3-devnet-keeper.json`](qws-rs/devnet/pq3-devnet-keeper.json), [`pq5-
 ### K13 · Proved in a model
 `Lean: 16 + 14 | assume: D, key hash, one signed D`
 
-30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is covered in the model of version 2, K14.
+Version 1: 30 Lean 4 theorems, 16 in QWS.lean and 14 in Binding.lean, checked by the kernel without added axioms. They speak about a model. Three things are assumed by name: D has no collision, the key hash has no collision, and the seal accepts one digest, the signed one. A key that signs many batches is covered in the model of version 2, K14: 77 theorems in all, 47 for version 2.
 
 Source: [`QWS.lean`](qws-lean/QWS.lean), [`Binding.lean`](qws-lean/Binding.lean)
 

@@ -282,7 +282,7 @@ def topics():
     chips = ' '.join(f'<a class="chip" href="#{k}">{E(v["label"])}</a>' for k, v in TH.items()) + ' <a class="chip" href="#rules">How we write</a>'
     pages = collections.defaultdict(list)
     for f in live:
-        if '/' not in f and f not in ('topics.html',) or f.startswith(('lab/', 'qws/', 'skills/', 'truth/')) or f in ('wandering-wen/index.html', 'wen-says/index.html', 'image-story/index.html'): pages[THEME[f]].append(f)
+        if '/' not in f and f not in ('topics.html',) or f.startswith(('lab/', 'qws/', 'skills/', 'truth/', 'post-quantum/')) or f in ('wandering-wen/index.html', 'wen-says/index.html', 'image-story/index.html'): pages[THEME[f]].append(f)
     pics = collections.defaultdict(list)
     for f in live:
         if f.startswith('image-story/') and 'index' not in f: pics[THEME[f]].append(f)

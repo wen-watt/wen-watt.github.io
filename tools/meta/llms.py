@@ -15,7 +15,7 @@ for u in URLS:
 line = lambda f, d='': f'- [{PAGES[f]["title"]}]({PAGES[f]["url"]}){d}: {PAGES[f]["desc"]}'
 en = [f for f in PAGES if not re.match(r'(it|cn|ko)-wen/', f)]
 about = [f for f in en if '/' not in f] + [f for f in en if f.startswith(('truth/', 'wen-says/', 'skills/'))]
-qws = [f for f in en if f.startswith('qws/')] + [f for f in en if f in ('lab/qws.html', 'lab/graphs.html') or f.startswith('lab/live/')]
+qws = [f for f in en if f.startswith(('qws/', 'post-quantum/'))] + [f for f in en if f in ('lab/qws.html', 'lab/graphs.html') or f.startswith('lab/live/')]
 lab = [f for f in en if f.startswith('lab/') and f not in qws]
 posts = sorted((f for f in en if f.startswith('posts/')), key=lambda f: PAGES[f]['date'], reverse=True)
 story = json.loads(rd('tools/media/image-stories.json')); stories = [f for f in en if f.startswith('image-story/') and not f.endswith('index.html')]

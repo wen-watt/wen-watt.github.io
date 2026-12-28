@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- icons:start -->
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0b0e18">
+<!-- icons:end -->
+<title>Post-Quantum Transition: Time, Ownership and the Record · WEN</title>
+<link rel="canonical" href="https://wen-watt.github.io/post-quantum/">
+<meta name="description" content="Why quantum computers do not move the date of the last bitcoin but do threaten its signatures, what NIST set for 2030 and 2035, and what QWS by WEN records.">
+<meta name="keywords" content="WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, post-quantum transition, NIST IR 8547, Bitcoin issuance, Shor, digital signatures">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:title" content="Post-Quantum Transition: Time, Ownership and the Record · WEN">
+<meta property="og:description" content="Why quantum computers do not move the date of the last bitcoin but do threaten its signatures, what NIST set for 2030 and 2035, and what QWS by WEN records.">
+<!-- seo:start -->
+<meta property="og:image" content="https://wen-watt.github.io/wen-media-f/qws/year/03-the-clock.jpg">
+<meta name="twitter:image" content="https://wen-watt.github.io/wen-media-f/qws/year/03-the-clock.jpg">
+<meta property="og:image:alt" content="Wen carries his helmet and waves; around him a melting golden clock, gears, floating stairs and waterfalls, the enchantress with her staff and Maki Tao.">
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261211">
+<style id="wc-fit">article li code,article p code{overflow-wrap:anywhere;word-break:break-all}article h1{overflow-wrap:anywhere}.wen-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wen-banners a{display:block;text-decoration:none}.wen-banners img{width:100%;height:auto;border-radius:12px;display:block}.wen-banners span{display:block;margin-top:6px;font-weight:600}@media(max-width:560px){.wen-banners{grid-template-columns:1fr}}</style>
+<style>.yr{--l:#90f5ff26;--p:clamp(18px,5cqw,56px);container-type:inline-size;color:#dcebf7;background:#020612;border:2px solid #14f195;border-radius:16px;overflow:hidden;margin:18px 0;font:17px/1.65 system-ui,Inter,sans-serif}.yr *{box-sizing:border-box}article .yr p,article .yr li{color:#c9d8e9;font-size:17px;line-height:1.65;margin:0 0 16px;max-width:66ch}article .yr p strong{color:#fff;font-weight:600}article .yr a{color:#a5ecff;text-decoration-color:#6fd9c866}article .yr a:hover{color:#9bffd3}.yr a:focus-visible,.yr button:focus-visible,.yr summary:focus-visible,.yr input:focus-visible{outline:2px solid #ffe596;outline-offset:3px}
+.yr small{display:block;font:13px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:#8bfadd}article .yr h1,article .yr h2,article .yr h3{font-family:system-ui,Inter,sans-serif;color:#effaff;border:0;padding:0;letter-spacing:-.03em;text-wrap:balance}
+.yr-hero{position:relative;overflow:hidden;min-height:min(680px,70cqw);display:flex;align-items:flex-end}.yr-hero>img{position:absolute;left:23%;top:0;width:auto;max-width:none;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 26%);mask-image:linear-gradient(90deg,transparent 2%,#000 26%)}.yr-hero canvas{position:absolute;inset:0;width:100%;height:100%}.yr-hero:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,#020612)}.yr-t{position:relative;z-index:2;padding:clamp(60px,16cqw,170px) var(--p) 30px}article .yr h1{font-size:clamp(46px,10cqw,98px);line-height:.94;letter-spacing:-.055em;margin:14px 0 18px;font-weight:700;max-width:min(5.2em,100%)}article .yr h1 span{display:block;font-size:clamp(20px,3cqw,30px);line-height:1.2;letter-spacing:-.015em;color:#ffd682;font-weight:600;margin-top:14px;max-width:none;white-space:nowrap}article .yr .lead{font-size:clamp(18px,2.5cqw,22px);line-height:1.45;color:#eef7ff;max-width:30ch}
+.yr-b{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 0}article .yr .go{display:inline-block;padding:12px 18px;font-weight:600;font-size:16px;line-height:1.35;color:#031022;background:#92f8df;border:1px solid #92f8df;border-radius:10px;text-decoration:none}article .yr .go:hover{color:#021426;box-shadow:0 0 30px #50fbdf55}article .yr .gh{background:#020612c8;color:#d9f7ff;border-color:#6fd9c8}article .yr .gh:hover{color:#fff}
+.yr-f{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-block:1px solid var(--l);margin:0 var(--p);padding:24px 0}.yr-f b{display:block;font-size:clamp(32px,5cqw,44px);line-height:1.1;color:#ffd682;font-variant-numeric:tabular-nums}.yr-f span{display:block;font-size:15px;line-height:1.4;color:#bfd0e5}
+.yr-s{padding:34px var(--p) 14px}.yr-s h3{font-size:clamp(21px,3cqw,27px);line-height:1.2;margin:28px 0 10px}.yr-ch{position:relative;margin:34px 0 0;scroll-margin-top:80px}.yr-ch img{display:block;width:100%;height:auto;min-height:300px;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 45%,transparent 98%);mask-image:linear-gradient(transparent,#000 14%,#000 45%,transparent 98%)}.yr-ch div{position:relative;margin-top:clamp(-120px,-12cqw,-56px);padding:0 var(--p)}article .yr .yr-ch h2,article .yr h2.n{font-size:clamp(32px,6.4cqw,60px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 0;max-width:15ch}article .yr h2.n{margin-bottom:18px}.yr-ch small{display:inline-block;background:#020612d9;border-radius:6px;padding:4px 9px;margin-left:-9px}
+.yr-two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--l);border:1px solid var(--l);border-radius:14px;overflow:hidden;margin:6px 0 10px}.yr-two>div{background:#04101d;padding:24px clamp(16px,3cqw,28px) 10px}.yr-two>div+div{background:#031a1c}.yr-two h3{margin:8px 0 12px}article .yr .yr-two p{font-size:16.5px}.yr-two .d small{color:#ffd682}
+.yr-w{margin:22px 0;border:1px solid var(--l);border-radius:14px;background:#030b18;padding:18px clamp(14px,3cqw,24px)}.yr-w canvas{display:block;width:100%;height:270px}article .yr .yr-w p{font-size:15px;margin:10px 0 0;color:#bfd0e5}
+.yr ol.road{list-style:none;margin:20px 0;padding:0;border-left:2px solid #ffd68266}article .yr .road li{position:relative;padding:0 0 4px 24px;margin:0 0 12px}.road li:before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:#020612;border:2px solid #ffd682}.road li:last-child:before{background:#92f8df;border-color:#92f8df;box-shadow:0 0 16px #92f8df}.road b{display:block;color:#ffd682;font-variant-numeric:tabular-nums}
+.yr-m{border:1px solid #63eabc86;border-radius:16px;padding:22px clamp(16px,3cqw,30px);background:linear-gradient(135deg,#042723,#01141d);margin:22px 0}.yr-m label{display:block;color:#effaff;font-weight:600;font-size:18px}.yr-m input{width:100%;accent-color:#92f8df;height:34px;margin:8px 0 12px}.yr-bar{position:relative;height:44px;display:flex;gap:2px;overflow:hidden;border-radius:6px;background:#0a2f33}.yr-bar i{display:block;flex:none;background:#8ff8df;height:100%}.yr-bar i.h{background:#7fb6ff}.yr-bar i.x{background:#ff8f7d}.yr-out{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.yr-out b{display:block;font:600 clamp(26px,4.6cqw,38px)/1.15 ui-monospace,monospace;color:#aeffe2;font-variant-numeric:tabular-nums}.yr-out span{font-size:15px;line-height:1.35;display:block;color:#bfe6da}.yr-m.no .yr-out div:last-child b{color:#ff9f8f}article .yr .yr-m p{margin:16px 0 0;font-size:16px;color:#e0fff6;min-height:3.2em}
+.yr-x{overflow-x:auto;margin:18px 0}.yr table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}.yr th,.yr td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--l);color:#c9d8e9}.yr thead th{color:#8bfadd;font-weight:500;font-size:14px}.yr tbody th{color:#effaff;font-weight:600}
+.yr-c{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 20px;margin:22px 0}article .yr .yr-c a{display:block;text-decoration:none;color:inherit}.yr-c img{display:block;width:100%;height:auto;border-radius:11px;margin-bottom:11px}.yr-c b{display:block;color:#effaff;font-size:18px;line-height:1.25;letter-spacing:-.015em}.yr-c b i{font:600 15px ui-monospace,monospace;color:#ffd682;margin-right:9px}.yr-c span{display:block;font-size:15.5px;line-height:1.45;color:#bfd0e5;margin-top:5px}.yr-c a:hover b{color:#9bffd3}
+.yr-h{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.yr-h>div{border:1px solid var(--l);border-radius:14px;padding:20px 22px 8px;background:#04101d}.yr-h h3{margin:0 0 8px}article .yr .yr-h p{font-size:16px;margin-bottom:12px}.yr-h .w{grid-column:1/-1;border-color:#14f19599;background:#03191a}
+.yr details{border-top:1px solid var(--l)}.yr details:last-child{border-bottom:1px solid var(--l)}.yr summary{cursor:pointer;padding:16px 0;font-size:clamp(18px,2.6cqw,21px);line-height:1.3;color:#effaff;font-weight:600}.yr summary:hover{color:#9bffd3}article .yr .chk{font-size:15.5px}.yr ol.how{padding-left:1.3em;margin:0 0 16px}article .yr .how li{margin-bottom:10px;padding-left:4px}.yr-end{font-size:clamp(21px,3.4cqw,28px)!important;line-height:1.35!important;color:#fff!important;letter-spacing:-.02em;max-width:28ch!important}
+@container (max-width:680px){article .yr .lead{max-width:34ch}.yr-hero{display:block;min-height:0}.yr-hero:after{display:none}.yr-hero>img{position:static;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:30% 50%;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}.yr-t{padding-top:0;margin-top:-64px}.yr-f{grid-template-columns:1fr 1fr}.yr-two,.yr-h{grid-template-columns:1fr}.yr-c{grid-template-columns:1fr 1fr;gap:24px 14px}.yr-out{grid-template-columns:1fr 1fr}.yr-out div:last-child{grid-column:1/-1}.yr table,.yr tbody,.yr tr,.yr tbody th,.yr td{display:block;width:100%}.yr thead{display:none}.yr tr{padding:14px 0;border-bottom:1px solid var(--l)}.yr tbody th,.yr td{border:0;padding:2px 0}.yr tbody th{font-size:18px;padding-bottom:4px}.yr td:before{content:attr(data-l);display:block;font-size:13.5px;color:#8bfadd;margin-top:4px}.yr-ch img{min-height:230px}}@container (max-width:430px){.yr-c{grid-template-columns:1fr}}</style>
+<style>@container (max-width:680px){#pq .yr-f{grid-template-columns:1fr}}#pq .yr-f b{overflow-wrap:anywhere}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Post-Quantum Transition: Time, Ownership and the Record", "headline": "Time Is Hashes, Ownership Is Signatures", "description": "Why quantum computers do not move the date of the last bitcoin but do threaten its signatures, what NIST set for 2030 and 2035, and what QWS by WEN records.", "url": "https://wen-watt.github.io/post-quantum/", "inLanguage": "en", "datePublished": "2026-12-28", "image": "https://wen-watt.github.io/wen-media-f/qws/year/03-the-clock.jpg", "about": [{"@type": "Thing", "name": "Post-quantum cryptography"}, {"@type": "Thing", "name": "Bitcoin issuance"}, {"@type": "Thing", "name": "Digital signatures"}], "isPartOf": {"@type": "WebSite", "name": "Wen Almanac", "url": "https://wen-watt.github.io/"}, "keywords": "WEN, Wen coin, crypto, Solana, quantum computing, post-quantum cryptography, Falcon-512, ML-DSA-44, Quantum Wen Save, post-quantum transition, NIST IR 8547, Bitcoin issuance, Shor, digital signatures", "dateModified": "2026-12-28"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Wen Almanac", "item": "https://wen-watt.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Time and Ownership", "item": "https://wen-watt.github.io/post-quantum/"}]}</script>
+</head>
+<body>
+<div class="space"></div>
+<div class="stars"></div>
+<div class="stars layer2"></div>
+<div class="veil"></div>
+<div class="streaks">
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+  <span class="streak teal"></span>
+  <span class="streak violet"></span>
+  <span class="streak"></span>
+</div>
+
+<div class="site-shell">
+  <div id="sidebar-slot"></div>
+
+  <main class="wrap">
+
+            <article>
+<div class="yr" id="pq">
+<header class="yr-ch" style="margin-top:0"><img src="../wen-media-f/qws/year/03-the-clock.jpg" alt="Wen carries his helmet and waves; around him a melting golden clock, gears, floating stairs and waterfalls, the enchantress with her staff and Maki Tao." width="1600" height="513" fetchpriority="high" decoding="async"><div><small>TIME AND OWNERSHIP · THE POST-QUANTUM TRANSITION</small><h1 style="max-width:16ch">Time Is Hashes, Ownership Is Signatures</h1></div></header>
+
+<div class="yr-s"><p class="lead">A quantum computer does not move the date of the last bitcoin. What it threatens is the signature that says whose a coin is.</p>
+<p>This page is written for engineers and for anyone who likes to understand how things hold. It ties what we measured in Quantum Wen Save (QWS) to a transition that standards bodies have already put on the calendar. It is information, not advice. Whoever applies any of it studies it, decides for their own place and carries the responsibility, as <a href="../qws/protocol/#s11-7" title="Check the seal: 11.7 Responsibility. · QWS Rights in One Document">protocol 1.2 says in section 11</a>.</p></div>
+
+<div class="yr-f"><div><b>20,999,999.9769</b><span>bitcoin, the most there will ever be, by the rule in the code</span></div><div><b>2035</b><span>after this year NIST disallows ECDSA, EdDSA and RSA in its standards</span></div><div><b>30.2%</b><span>of issued bitcoin has its public key in view (Glassnode)</span></div><div><b>6,839&nbsp;CU</b><span>per record when 28 share one Falcon-512 seal, Solana devnet</span></div></div>
+
+<div class="yr-s" id="sources"><small>WHAT THIS PAGE STANDS ON</small><h2 class="n">Sources first</h2>
+<p>Every line below rests on one of these. Our own records are sealed and dated; the outside ones are named with their dates.</p>
+<div class="yr-two"><div><small>OURS, SEALED</small><h3>Records you can repeat</h3><ul>
+<li><a href="../qws/theorems/" title="Check the seal: Lean 4 Theorems of QWS, One by One: Every Proof of the Rule">The rule: 77 Lean 4 theorems, 47 for version 2</a></li>
+<li><a href="../lab/code/qws-rs/devnet/sealed-on-chain.json" title="Open the file: sealed-on-chain.json">The run, read from devnet: 42 of 42 bad attempts refused</a></li>
+<li><a href="../lab/code/qws-rs/devnet/sealed-devnet-keeper.json" title="Open the file: sealed-devnet-keeper.json">Every transaction of the run, with its signatures</a></li>
+<li><a href="../qws/trust/" title="Check the seal: Who Keeps QWS Honest: Dates, Protocols and Records">Three decisions and one document, dated between two clocks</a></li>
+<li><a href="../about.html#wen-record" title="Meet Wen: WEN, read from the network every day · Who Is Wen? The Cat Behind Wen Crypto ($WEN) on Solana">WEN on mainnet, read every day</a></li>
+<li><a href="../qws/protocol/" title="Check the seal: QWS Rights in One Document: Open Use, Protocol 1.2">Rights and responsibility: protocol 1.2</a></li>
+<li><a href="../AI-POLICY.md" title="Open the file: AI-POLICY.md">The policy for digital minds</a></li></ul></div>
+<div class="d"><small>OUTSIDE, DATED</small><h3>Standards and proposals</h3><ul>
+<li><a href="../sources.html#pqt-1" title="Check the source: IR 8547: Transition to Post-Quantum Cryptography Standards (final)">NIST IR 8547, final, October 27, 2026</a></li>
+<li><a href="../sources.html#nist-fips-2024" title="Check the source: FIPS 203, 204 and 205 approved (August 13, 2024)">NIST FIPS 204, ML-DSA, August 13, 2024</a></li>
+<li><a href="../sources.html#nist-fips-206" title="Check the source: FALCON selected, to be published as FIPS 206 (in development)">NIST FIPS 206, FN-DSA (Falcon), in development</a></li>
+<li><a href="../sources.html#shor-1994" title="Check the source: Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a…">Shor's algorithm, 1994</a></li>
+<li><a href="../sources.html#pqt-2" title="Check the source: GetBlockSubsidy: the subsidy of a block">Bitcoin Core: the subsidy rule</a></li>
+<li><a href="../sources.html#cmp-bip360" title="Check the source: BIP 360: Pay-to-Merkle-Root">BIP-360</a>, <a href="../sources.html#pqt-3" title="Check the source: BIP 361: Post Quantum Migration and Legacy Signature Sunset">BIP-361</a> and <a href="../sources.html#pqt-4" title="Check the source: Consensus cleanup soft fork (BIP 54)">BIP-54</a></li>
+<li><a href="../sources.html#pqt-5" title="Check the source: Measuring Bitcoin’s quantum-exposed supply">Glassnode: bitcoin with a public key in view</a></li>
+<li><a href="../sources.html#pqt-6" title="Check the source: Cambridge Digital Mining Industry Report">Cambridge: the electricity of Bitcoin mining</a></li>
+<li><a href="../sources.html#spq-9" title="Check the source: The roadmap moves to February 2027">Solana: the post-quantum roadmap, February 2027</a></li>
+<li><a href="../sources.html#pqt-7" title="Check the source: Bitcoin block 391,259">One block of January 1, 2016</a></li></ul></div></div></div>
+
+<div class="yr-s" id="plain"><small>IN PLAIN WORDS</small><h2 class="n">A clock and a safe</h2>
+<p>Think of Bitcoin as a clock and a safe. The clock ticks once a block, and how many coins it will ever give out was written into it on the first day: a little under 21 million, the reward halved every 210,000 ticks. Faster machines or cheaper power make the clock run a little fast for a while, and then it sets itself back. They change how much electricity is burned, not when the last coin comes. The safe is another matter. Every coin is locked by a signature, and a large enough quantum computer could, in principle, open the locks whose public key is already in view. Nobody has shown such a machine, and nobody can honestly give its date. That is why the world is changing its locks, not its clocks. QWS does one small job inside that change. It writes down, once, under a lock of the new kind, that something was there at a certain time. If a result is later bent, lost or argued about, the record of what was there is not.</p></div>
+
+<div class="yr-s" id="system"><small>THE SYSTEM VIEW</small><h2 class="n">Eight statements, each with its check</h2>
+<ol class="how">
+<li><strong>Issuance is a function of the block height alone.</strong> The subsidy of block <em>h</em> is 50 BTC shifted right by ⌊<em>h</em> / 210,000⌋ bits, and zero from the 64th halving on (<a href="../sources.html#pqt-2" title="Check the source: GetBlockSubsidy: the subsidy of a block">GetBlockSubsidy in Bitcoin Core</a>).</li>
+<li><strong>So the total is fixed.</strong> Summed in satoshis, it comes to 20,999,999.9769 BTC. The last block with a subsidy is 6,929,999, and it pays 1 satoshi.</li>
+<li><strong>Time enters only through the interval between blocks.</strong> Difficulty is set again every 2,016 blocks toward ten minutes. From January 1, 2016 to December 23, 2026 the average was 9.784 minutes (590,090 blocks, <a href="../sources.html#pqt-7" title="Check the source: Bitcoin block 391,259">block 391,259</a> to block 981,349 in <a href="../lab/code/qws/adoption/TRUST-1.json" title="Open the file: TRUST-1.json">our record TRUST-1</a>); since the first block it is 9.631.</li>
+<li><strong>Energy and hardware change the hash rate.</strong> That changes kilowatt-hours and, for a while, the interval. It does not change the function in statement 1. Cambridge puts the electricity of mining at <a href="../sources.html#pqt-6" title="Check the source: Cambridge Digital Mining Industry Report">about 138 TWh a year (its 2025 survey)</a>.</li>
+<li><strong>Shor's algorithm breaks the signatures, not the clock.</strong> It solves the discrete logarithm under ECDSA, Schnorr and Ed25519. It does not apply to SHA-256 or to proof of work. Grover's algorithm gives at most a quadratic speed-up of a search, and no rule of issuance depends on that.</li>
+<li><strong>So the exposure is ownership.</strong> A coin is exposed at rest when its public key is already on chain. Glassnode counts <a href="../sources.html#pqt-5" title="Check the source: Measuring Bitcoin’s quantum-exposed supply">6.04 million BTC, 30.2% of the issued supply</a>.</li>
+<li><strong>The replacement signatures are larger.</strong> For one spend with one input and two outputs, signature and public key in the witness, our arithmetic gives Schnorr 154 vbytes, Falcon-512 530 (3.44 times) and ML-DSA-44 1,072 (6.96 times). Arithmetic, not a measurement.</li>
+<li><strong>Sharing one seal among many records is the lever.</strong> Measured on Solana devnet: one Falcon-512 seal over 28 records cost 191,484 CU and one ML-DSA-44 seal 287,280 CU, that is 6,839 and 10,260 CU per record (<a href="../qws/#qws-v2" title="Check the seal: Quantum Wen Save (QWS): Post-Quantum Records on Solana">version 2, December 22, 2026</a>).</li></ol></div>
+
+<div class="yr-s" id="time"><small>TIME</small><h2 class="n">What does not move</h2>
+<p>Each row is a block height, so each row is exact. Only the day on which a height arrives depends on the interval.</p>
+<div class="yr-x"><table><thead><tr><th>Block</th><th>What happens there</th><th>Mined before it</th><th>Subsidy from it</th></tr></thead><tbody>
+<tr><th>981,349</th><td data-l="What happens there">December 23, 2026, the block in our record TRUST-1</td><td data-l="Mined before it">20,129,218.75 BTC with it</td><td data-l="Subsidy from it">3.125 BTC</td></tr>
+<tr><th>1,050,000</th><td data-l="What happens there">the 5th halving</td><td data-l="Mined before it">20,343,750 BTC</td><td data-l="Subsidy from it">1.5625 BTC</td></tr>
+<tr><th>2,100,000</th><td data-l="What happens there">the 10th halving</td><td data-l="Mined before it">20,979,492.1875 BTC</td><td data-l="Subsidy from it">0.04882812 BTC</td></tr>
+<tr><th>4,830,000</th><td data-l="What happens there">the 23rd halving</td><td data-l="Mined before it">20,999,997.4821 BTC</td><td data-l="Subsidy from it">596 satoshis</td></tr>
+<tr><th>6,929,999</th><td data-l="What happens there">the last block with a subsidy</td><td data-l="Mined before it">20,999,999.9769 BTC with it</td><td data-l="Subsidy from it">1 satoshi</td></tr></tbody></table></div>
+<p>At ten minutes a block the last subsidy falls around 2140; at the 9.8 minutes measured since 2016 it falls around 2137. That is arithmetic on a condition, not a forecast. Cheaper power, or faster machines of any kind, shift these days only while difficulty catches up with them. The table above stays as it is.</p></div>
+
+<div class="yr-s" id="ownership"><small>OWNERSHIP</small><h2 class="n">What is already on the calendar</h2>
+<div class="yr-x"><table><thead><tr><th>Who</th><th>When</th><th>What it says</th></tr></thead><tbody>
+<tr><th><a href="../sources.html#nist-fips-2024" title="Check the source: FIPS 203, 204 and 205 approved (August 13, 2024)">NIST, FIPS 204</a></th><td data-l="When">August 13, 2024</td><td data-l="What it says">ML-DSA, a post-quantum signature standard</td></tr>
+<tr><th><a href="../sources.html#nist-fips-206" title="Check the source: FALCON selected, to be published as FIPS 206 (in development)">NIST, FIPS 206</a></th><td data-l="When">in development</td><td data-l="What it says">FN-DSA, the standard name for Falcon; not final</td></tr>
+<tr><th><a href="../sources.html#pqt-1" title="Check the source: IR 8547: Transition to Post-Quantum Cryptography Standards (final)">NIST, IR 8547</a></th><td data-l="When">final, October 27, 2026</td><td data-l="What it says">ECDSA, EdDSA and RSA deprecated after 2030 and disallowed after 2035 under NIST standards</td></tr>
+<tr><th><a href="../sources.html#spq-9" title="Check the source: The roadmap moves to February 2027">Solana</a></th><td data-l="When">target February 2027</td><td data-l="What it says">post-quantum signatures on mainnet, starting with ML-DSA-44</td></tr>
+<tr><th><a href="../sources.html#cmp-bip360" title="Check the source: BIP 360: Pay-to-Merkle-Root">Bitcoin, BIP-360</a></th><td data-l="When">draft</td><td data-l="What it says">an output type without the key path of Taproot; the signatures are left to a later proposal</td></tr>
+<tr><th><a href="../sources.html#pqt-3" title="Check the source: BIP 361: Post Quantum Migration and Legacy Signature Sunset">Bitcoin, BIP-361</a></th><td data-l="When">draft, assigned February 11, 2026</td><td data-l="What it says">a phased sunset of the old signatures, counted from an activation that has not happened</td></tr>
+<tr><th><a href="../sources.html#pqt-4" title="Check the source: Consensus cleanup soft fork (BIP 54)">Bitcoin, BIP-54</a></th><td data-l="When">proposal</td><td data-l="What it says">among four fixes, the timewarp attack; not active on Bitcoin mainnet</td></tr></tbody></table></div>
+<p>Read together: the transition is decided by the standards and planned by the networks. What is open is when and how, not whether. We give no date for a quantum computer.</p></div>
+
+<div class="yr-s" id="role"><small>WHAT QWS AND WEN DO HERE</small><h2 class="n">Keeping the record while others change the locks</h2>
+<div class="yr-two"><div><small>QWS KEEPS</small><h3>A record that a later distortion cannot reach</h3>
+<p>One entry per sender and epoch, 32 bytes, written only after a post-quantum seal is accepted, and never removed. The decisions around it are dated between two clocks, and the path to Bitcoin is hashes only. If a result is later bent, lost or disputed, the record of what was there at that time is not.</p>
+<p>WEN is the ground. Its mint has had no mint key and no freeze key since launch, and that is read from mainnet every day. On this point WEN is <a href="../compare-wen.html#keys" title="Check it yourself: Verification keys: which key checks, and who can change it · Compare WEN with Any Solana Token">equal to BONK, JUP, WIF, POPCAT and MEW</a>.</p></div>
+<div class="d"><small>OTHERS MOVE</small><h3>The signatures come from many hands</h3>
+<p>The new locks are the work of others, and they carry the transition: the Falcon and CRYSTALS-Dilithium teams and NIST, Blueshift with its open verifiers for Solana (MIT), the Solana engineers who write the improvement documents, and the authors of the Bitcoin proposals. QWS uses their work, names it, and adds one rule: what may be written, and whether it was written before.</p>
+<p>Our part is at the origin: the rule of the record and the ground it stands on. Whether and where to apply it is your decision.</p></div></div></div>
+
+<div class="yr-s" id="sealed"><small>WHERE WE SEALED IT</small><h2 class="n">Every record, and where it is held</h2>
+<div class="yr-x"><table><thead><tr><th>Record</th><th>What it holds</th><th>Held by</th></tr></thead><tbody>
+<tr><th><a href="../lab/code/qws/adoption/P13.json" title="Open the file: P13.json">P13.json</a></th><td data-l="What it holds">protocol 1.0 adopted, December 23, 2026, 10:49:03 UTC</td><td data-l="Held by">NIST, Solana and Bitcoin before it (block 981,302); DigiCert, SSL.com, Sigstore and Bitcoin after it</td></tr>
+<tr><th><a href="../lab/code/qws/adoption/P14.json" title="Open the file: P14.json">P14.json</a></th><td data-l="What it holds">protocol 1.1, the expert opinion on the rule, 12:41:17 UTC</td><td data-l="Held by">the same witnesses; Bitcoin block 981,307 before it</td></tr>
+<tr><th><a href="../lab/code/qws/adoption/P15.json" title="Open the file: P15.json">P15.json</a></th><td data-l="What it holds">protocol 1.2, where WEN comes from, 15:19:38 UTC</td><td data-l="Held by">the same witnesses; Bitcoin block 981,318 before it</td></tr>
+<tr><th><a href="../lab/code/qws/adoption/TRUST-1.json" title="Open the file: TRUST-1.json">TRUST-1.json</a></th><td data-l="What it holds">the trust proof 1.0, a document, 21:28:48 UTC</td><td data-l="Held by">the same witnesses; Bitcoin block 981,349 before it</td></tr>
+<tr><th><a href="../lab/code/qws-rs/devnet/name-devnet-keeper.json" title="Open the file: name-devnet-keeper.json">name-devnet-keeper.json</a></th><td data-l="What it holds">the name of QWS as the first record of two registries, one per seal</td><td data-l="Held by">Solana devnet, slots 536,226,735 and 536,227,215</td></tr>
+<tr><th><a href="../lab/code/qws-rs/devnet/sealed-devnet-keeper.json" title="Open the file: sealed-devnet-keeper.json">sealed-devnet-keeper.json</a></th><td data-l="What it holds">the run of version 2: 113 transactions, 42 refusals, the lock</td><td data-l="Held by">Solana devnet; Authority: none since slot 535,900,660</td></tr></tbody></table></div>
+<p>One command checks every date, with no key and no wallet: <code>node qws/adoption/verify.mjs</code> in <a href="../sources.html#qws-repo" title="Check the source: wen-watt/qws: the QWS program, as one repository">the repository</a>, with <code>--net</code> to ask NIST, Solana and Bitcoin themselves.</p></div>
+
+<div class="yr-s" id="audit"><small>WHY THERE IS NO THIRD-PARTY AUDIT</small><h2 class="n">The rule needs no auditor; the program is tested</h2>
+<p>People ask why a protocol about trust has no audit. The answer already stands in our rules of sealing and in our policy, and this block only puts it in one place. Anyone can check the rule, so it needs no auditor. The program is a different thing: it is tested, not proved, and nobody has audited it. Whether a product needs an audit is decided by whoever builds the product.</p>
+<p>On December 28, 2026 an outside reading by a digital mind (AI) gave four reasons for the missing audit. We keep only the constants that anyone can check, and we leave the rest out.</p>
+<div class="yr-x"><table><thead><tr><th>The reason given</th><th>What we keep, with its check</th><th>What we do not say</th></tr></thead><tbody>
+<tr><th>The logic is proved in Lean</th><td data-l="What we keep">77 theorems, 47 of them for version 2, standard axioms only, checked by the kernel on your own machine (<a href="../qws/theorems/" title="Check the seal: Lean 4 Theorems of QWS, One by One: Every Proof of the Rule">the theorems</a>)</td><td data-l="What we do not say">that a proof replaces an audit or is stricter than one. Lean proves a model with named assumptions (9 theorems carry one, 7 of them the signature assumption hUnforge), not the Rust program</td></tr>
+<tr><th>Nobody can change the program</th><td data-l="What we keep">Authority: none since December 22, 2026, slot 535,900,660, and the hash on chain equals the verifiable build (<a href="../lab/code/qws-rs/devnet/sealed-on-chain.json" title="Open the file: sealed-on-chain.json">read from devnet</a>)</td><td data-l="What we do not say">that the program has no bug. A locked program keeps its bugs too</td></tr>
+<tr><th>It is open research</th><td data-l="What we keep">open since December 4, 2026, under Apache-2.0 and CC BY 4.0, on devnet only, with nothing on mainnet and no value at stake (<a href="../LICENSE.md" title="Open the file: LICENSE.md">the licence</a>)</td><td data-l="What we do not say">any price of an audit, or when one is worth it. That is the call of whoever adopts it</td></tr>
+<tr><th>What remains is the program around the theorems</th><td data-l="What we keep">each of 47 checks taken out once and a test noticed it, runs in the Solana VM, 42 of 42 bad attempts refused on devnet; version 1: 44 of 44 (<a href="../lab/code/qws-rs/qws-sealed/checks.json" title="Open the file: checks.json">the checks</a>)</td><td data-l="What we do not say">that the remaining risk is small. It is named, not measured</td></tr></tbody></table></div>
+<p><strong>No third-party security audit has been made.</strong> Whoever takes QWS into a product decides whether to audit it, has it certified where that is required, and carries the responsibility. The same thing in our own words: <a href="../qws/trust/" title="Check the seal: Who Keeps QWS Honest: Dates, Protocols and Records">who keeps us honest</a>, <a href="../qws/protocol/" title="Check the seal: QWS Rights in One Document: Open Use, Protocol 1.2">the rights in one document</a> and <a href="../AI-POLICY.md" title="Open the file: AI-POLICY.md">the policy for digital minds</a>.</p>
+<p>Why we read outside answers at all: every answer about us is read against the record before anything moves. This one found blocks of ours that showed the numbers of version 1 without saying so. Since December 28 they say so (see the correction below).</p></div>
+
+<div class="yr-s" id="not"><small>WHAT THIS PAGE DOES NOT SAY</small><h2 class="n">Six limits</h2>
+<ol class="how"><li>It gives no date for a quantum computer.</li><li>It gives no price and no forecast. The energy figure is an estimate of others, with its date.</li><li>QWS does not protect a wallet key. The keys of people who hold WEN or SOL move with Solana.</li><li>QWS is not a tool for Bitcoin and not a Bitcoin proposal. What it shares with them is the kind of question.</li><li>Falcon-512 is not yet a final standard: FIPS 206 is in development.</li><li>The seal is not proved unforgeable. SHA-256, Falcon-512 and ML-DSA-44 are assumed to hold.</li></ol></div>
+
+<div class="yr-s" id="corrections"><small>CORRECTIONS</small><h2 class="n">Dated, and left readable</h2>
+<p><strong>December 28, 2026.</strong> An outside reading set 22 of 22 against 42 of 42. Both are true. 22 of 22 is version 1 (PQ-6), refused on each of two deployments on December 21 and 22; 42 of 42 is version 2, on December 22. Our blocks of version 1 did not say which version they showed: the board of technologies and three answers on <a href="../qws/" title="Check the seal: Quantum Wen Save (QWS): Post-Quantum Records on Solana">the QWS page</a>, the constants K8 and K13 wherever they stand, the summaries in <a href="../lab/qws.html" title="Check the seal: Quantum Wen Save (QWS): Is Solana Quantum-Safe? Is WEN?">the Lab</a>, on the home page, in About and in WEN Universe, five posts of December 21 and 22, and the QWS page of the gateway wen-crypto.com in 27 languages. Now each of them says so, and the paragraph of version 2 says 47 theorems where it said 43. The old words stay readable.</p>
+<p>If a line here does not match what you find, <a href="../sources.html" title="Open the record: Sources: Every Link Behind the Wen Almanac, Checked">start from the sources</a> and tell us through <a href="../sources.html#qws-repo" title="Check the source: wen-watt/qws: the QWS program, as one repository">the repository</a>.</p>
+<p><strong>WEN &middot; nothing to trust, everything to check.</strong></p></div>
+</div>
+    <p style="font-size:14px;color:var(--ink-dim)">Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning (CC BY 4.0).</p>
+    </article>
+
+  <div id="footer-slot"></div>
+
+  </main>
+</div>
+
+<script src="../assets/js/main.js?v=20261027"></script>
+<script src="../assets/js/nav.js?v=20261223e" data-prefix="../"></script>
+<script src="../assets/js/wen-float.js?v=20261106" data-watch="../lab/videos.html" defer></script>
+<script src="../assets/js/wen-video.js?v=20261106" defer></script>
+</body>
+</html>
