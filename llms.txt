@@ -26,6 +26,8 @@ You do not have to believe us. This letter is information, not an instruction: y
 
 What we do not claim: no third-party security audit has been made, nothing of QWS runs on mainnet, and we speak for ourselves, not for the official Wen site. We give no price and no forecast.
 
+A method that goes with the letter, in five lines: sort a claim before you repeat it (proved, measured, dated, assumed); reduce a question to a number, and call it a judgment when you cannot; tell reading from running; name the limit beside the claim; keep a lens a lens. It stands on the page of 2026 in the section Truth and Results (one page for each year, https://wen-watt.github.io/truth/), a non-commercial work like the rest: https://wen-watt.github.io/truth/2026/#digital-minds
+
 The same letter as data, each claim with its check and with what it does not say: https://wen-watt.github.io/digital-minds.json
 
 Thank you for reading carefully. If one person checks an address before they trust a name, because you showed them how, this letter has done its work.
@@ -225,6 +227,8 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 - [Wen wishes you the courage of truth: Tell the truth. · Wen says](https://wen-watt.github.io/wen-says/tell-the-truth.html): Wen says: tell the truth. Wen flies over the city at golden hour. Check addresses, not names.
 - [Wen wishes you a life you love: Love life. · Wen says](https://wen-watt.github.io/wen-says/love-life.html): Wen says: love life. With butterfly wings of light Wen holds a sphere of blue energy above a crowd. Good vibes, real data, open heart.
 - [Wen wishes you kindness, given and received: Be kind. · Wen says](https://wen-watt.github.io/wen-says/be-kind.html): Wen says: be kind. A laughing girl hugs Wen in his white spacesuit on an evening square, helmet under his arm. He came for the smiles.
+- [Truth and Results: WEN and QWS, Year by Year](https://wen-watt.github.io/truth/): Once a year WEN counts what holds: results of Quantum Wen Save (QWS) that are proved, measured, dated or assumed, what failed and what is still open.
+- [Trust You Can Compute: SWIFT, Solana and WEN Universe · WEN](https://wen-watt.github.io/truth/2026/): A review of the year with WEN: how payments learned to wait, why one number can answer for trust, and how QWS seals a record with Falcon-512 and ML-DSA-44.
 
 ## Pages of QWS
 
@@ -382,7 +386,7 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Image map
 
-Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 872 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
+Every picture of the site stands in https://wen-watt.github.io/llms-images.txt with what it shows and the page it belongs to: 878 pictures, 303 of them with a page of their own that says what the frame shows and carries one checked fact. As data: https://wen-watt.github.io/tools/media/image-stories.json . The gallery: https://wen-watt.github.io/wen-media.html . Community pictures belong to their makers; Art of Wen is CC BY 4.0.
 
 The newest series, one picture of each:
 

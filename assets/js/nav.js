@@ -114,6 +114,7 @@
     + '      <li><a href="' + p + 'about-wen-token-wen-coin-crypto.html#wen-crypto">About Wen token, WEN coin crypto</a></li>'
     + '      <li class="has-sub' + (inLab ? ' open' : '') + '"><a href="' + labBase + 'index.html"><strong>&#9733; Wen Open Lab</strong></a><button type="button" class="sub-toggle" aria-controls="lab-sub" aria-expanded="' + (inLab ? 'true' : 'false') + '" aria-label="Show Wen Open Lab stages"></button>' + labSub + '</li>'
     + '      <li class="has-sub' + (onQws ? ' open' : '') + '"><a href="' + qwsBase + '"><strong>&#9883; Q · Quantum Wen Save</strong></a><button type="button" class="sub-toggle" aria-controls="qws-sub" aria-expanded="' + (onQws ? 'true' : 'false') + '" aria-label="Show Quantum Wen Save sections"></button>' + qwsSub + '</li>'
+    + '      <li><a href="' + p + 'truth/"><strong>&#9670; Truth and Results, year by year</strong></a></li>'
     + '      <li><a href="' + p + 'universe/"><strong>&#10022; University QWS WEN: the 3D Universe</strong></a></li>'
     + '      <li><a href="' + p + 'qws/key/#message"><strong>&#9993; A message about WEN</strong></a></li>'
     + '      <li><a href="' + p + 'qws/protocol/"><strong>&#9878; Rights: one document</strong></a></li>'
@@ -257,6 +258,10 @@
     } else if (/\/image-story\//.test(window.location.pathname)) {
       trail.push(['Image stories', p + 'image-story/index.html']);
       if (here !== 'index.html') trail.push([title, null]);
+    } else if (/\/truth\//.test(window.location.pathname)) {
+      trail.push(['Truth and Results', p + 'truth/']);
+      var year = window.location.pathname.match(/\/truth\/(\d{4})\//);
+      if (year) trail.push([year[1], null]);
     } else if (/\/posts\//.test(window.location.pathname)) {
       trail.push(['Posts', p + 'navigation.html']);
       trail.push([title, null]);

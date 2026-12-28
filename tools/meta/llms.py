@@ -14,7 +14,7 @@ for u in URLS:
     PAGES[f] = dict(url=loc, t=t, title=G(t, r'<title>(.*?)</title>'), h1=re.sub('<[^>]+>', '', G(t, r'<h1[^>]*>(.*?)</h1>')), desc=G(t, r'name="description"\s+content="([^"]*)"'), date=ld[1] if ld else '', img=[html.unescape(x).replace(S, '') for x in re.findall(r'<image:loc>([^<]+)', u)])
 line = lambda f, d='': f'- [{PAGES[f]["title"]}]({PAGES[f]["url"]}){d}: {PAGES[f]["desc"]}'
 en = [f for f in PAGES if not re.match(r'(it|cn|ko)-wen/', f)]
-about = [f for f in en if '/' not in f] + [f for f in en if f.startswith(('wen-says/', 'skills/'))]
+about = [f for f in en if '/' not in f] + [f for f in en if f.startswith(('truth/', 'wen-says/', 'skills/'))]
 qws = [f for f in en if f.startswith('qws/')] + [f for f in en if f in ('lab/qws.html', 'lab/graphs.html') or f.startswith('lab/live/')]
 lab = [f for f in en if f.startswith('lab/') and f not in qws]
 posts = sorted((f for f in en if f.startswith('posts/')), key=lambda f: PAGES[f]['date'], reverse=True)

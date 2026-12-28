@@ -28,6 +28,10 @@
    "url": "https://wen-watt.github.io/llms.txt"
   },
   {
+   "what": "the year in one page: what is proved, measured, dated and assumed, and what is only our way of seeing",
+   "url": "https://wen-watt.github.io/truth/2026/"
+  },
+  {
    "what": "the result of QWS as data: constants, conditions, limits",
    "url": "https://wen-watt.github.io/lab/code/qws/result.json"
   },
@@ -160,5 +164,13 @@
   "texts": "CC BY 4.0",
   "code": "Apache-2.0",
   "credit": "Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana"
- }
+ },
+ "method": [
+  "Sort before you repeat: proved, measured, dated or assumed. Keep the word when you pass a claim on.",
+  "Reduce the question to a number: equal or not, room or no room, used or not used. If it cannot be reduced, call it a judgment and leave it to the person.",
+  "Tell reading from running.",
+  "Name the limit beside the claim: devnet, no third-party security audit, a model and not yet the program.",
+  "Keep the lens a lens: the three numbers in every economy, the two frequencies and zero time (NN) are our way of seeing, not established science."
+ ],
+ "purpose": "Non-commercial work of reading, building and proving. Others may use it commercially under the licences."
 }

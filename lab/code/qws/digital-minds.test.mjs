@@ -35,3 +35,8 @@ test('no picture of the gallery has the old general words', () => {
   const W = JSON.parse(rd('tools/media/gallery-words.json')), g = rd('wen-media.html') + rd('originals.html'); assert.ok(Object.keys(W).length > 330);
   assert.ok(!/alt="[^"]*(community archive|original Wen cat meme artwork)"/.test(g)); for (const w of Object.values(W)) assert.ok(w.split(' ').length >= 7, w);
 });
+test('Truth and Results: every year of the section stands in the map, on the section page, and the menu leads there', () => {
+  const years = [...map.matchAll(/<loc>https:\/\/wen-watt\.github\.io\/truth\/(\d{4})\/</g)].map((m) => m[1]), hub = rd('truth/index.html'), home = rd('index.html'); assert.ok(years.includes('2026') && map.includes(`<loc>${S}truth/</loc>`));
+  for (const y of years) { assert.ok(existsSync(new URL(`truth/${y}/index.html`, root)), y); assert.ok(hub.includes(`href="${y}/"`), `${y} is not on the section page`); }
+  assert.ok(home.includes(`href="truth/${years.sort().at(-1)}/"`), 'the block on the home page leads to the newest year'); assert.ok(home.indexOf('id="truth-home"') < home.indexOf('id="wen-universe-home"')); assert.ok(rd('assets/js/nav.js').includes("'truth/\""));
+});
