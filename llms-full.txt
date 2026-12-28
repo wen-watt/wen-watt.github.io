@@ -1203,7 +1203,7 @@ A: Each record holds numbers that nobody could know before their minute: a pulse
 Page: https://wen-watt.github.io/universe/
 
 Q: What was really run on the network?
-A: On Solana devnet one locked rule accepted Falcon-512 at 223,143 compute units and ML-DSA-44 at 319,121, over the same 17 records, one registry per seal. All 22 bad attempts were refused with the expected code, and nothing of them was written.
+A: In version 1, on Solana devnet on December 21, one locked rule accepted Falcon-512 at 223,143 compute units and ML-DSA-44 at 319,121, over the same 17 records, one registry per seal. All 22 bad attempts were refused with the expected code, and nothing of them was written. Version 2, locked since December 22, refused 42 of 42 and seals 28 records for 191,484 and 287,280.
 Page: https://wen-watt.github.io/universe/
 
 Q: Why two seals and not one?
