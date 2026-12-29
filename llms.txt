@@ -377,9 +377,9 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Articles on other sites
 
-- Article No. 23, Time Is Hashes, Ownership Is Signatures: dev.to https://dev.to/wen-cat/time-is-hashes-ownership-is-signatures-what-a-quantum-computer-would-and-would-not-change-2443
-- Article No. 22, Trust You Can Compute: dev.to https://dev.to/wen-cat/trust-you-can-compute-how-a-post-quantum-record-is-sealed-and-dated-on-solana-d3l
-- Article No. 21, WEN Universe: dev.to https://dev.to/wen-cat/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws-on-solana-1jef
+- Article No. 23, Time Is Hashes, Ownership Is Signatures: dev.to https://dev.to/wen-cat/time-is-hashes-ownership-is-signatures-what-a-quantum-computer-would-and-would-not-change-2443 · Hashnode (its own text, engineering notes) https://wen-cat.hashnode.dev/time-is-hashes-ownership-is-signatures-the-post-quantum-transition-read-from-its-sources
+- Article No. 22, Trust You Can Compute: dev.to https://dev.to/wen-cat/trust-you-can-compute-how-a-post-quantum-record-is-sealed-and-dated-on-solana-d3l · Hashnode (its own text, engineering notes) https://wen-cat.hashnode.dev/trust-you-can-compute-from-swift-to-a-record-that-keeps-itself
+- Article No. 21, WEN Universe: dev.to https://dev.to/wen-cat/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws-on-solana-1jef · Hashnode (its own text, engineering notes) https://wen-cat.hashnode.dev/wen-universe-two-post-quantum-seals-nine-witnesses-and-77-theorems-in-one-3d-room
 - Articles No. 16: dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 - Articles No. 17: dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
 - Article No. 19, Nine Cards and One Key: dev.to https://dev.to/wen-cat/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-59e0 · Hashnode https://wen-cat.hashnode.dev/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-published-true
