@@ -4,7 +4,7 @@
 >
 > An open, community-maintained, fact-checked record of Wen, the cat on Solana that began as a poem and grew into an open NFT standard (WNS), and of Quantum Wen Save (QWS), an open post-quantum model beside it. Kept as history and usefulness: no prices, no forecasts, no exchange links.
 
-Last updated: 2026-12-28. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
+Last updated: 2026-12-29. Language: English. A community almanac, not the official Wen site (official: https://wenwencoin.com/). Not financial advice.
 
 License: texts CC BY 4.0 (free to use, copy, rewrite and train on, with credit: "Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana"); Lab code Apache-2.0; community images belong to their creators; Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.
 
@@ -162,7 +162,7 @@ QWS does not ask to be trusted; four constants replace trust. Checkers: your bro
 - Birth, read from the chain: mint created January 23, 2024, 05:29:40 UTC, with no freeze key; at 05:51:25 UTC one transaction made the whole supply and gave up the mint key for good, three days before the public launch: https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html#birth
 - WHAT IS CONFIRMED, AND HOW (WEN every day on mainnet, the Lab's decisions P1 to P15, QWS every week on devnet, the date between two clocks and in Bitcoin; each link confirms only what it names): https://wen-watt.github.io/about.html#wen-record
 - WHERE WEN COMES FROM: poem by @weremeow, published 2023-12-23 16:00:10 UTC (by the number of the post); then read from the network: NFT "Wen Poem" FumKKEEuQj8ZHqJi7Pj7uVCmjpGN5iv4nZdEeqPTuRM1, 2024-01-23 05:03:37; WEN mint 05:29:40; whole supply in one transaction, FractionalizeWenft, 05:51:25; burn of 271,673,868,955.15 WEN, 2024-01-29 16:32:11: https://wen-watt.github.io/qws/protocol/#origin · data: https://wen-watt.github.io/lab/code/qws/wen-record.json
-- Technical disclosure of QWS, four pages, handed in to Technical Disclosure Commons on December 23, 2026 (a dated public description; no patent, no approval): https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/disclosure/README.md
+- Technical disclosure of QWS, four pages, handed in to Technical Disclosure Commons on December 23, 2026 and published there on December 28, 2026 as item 14330 of the Defensive Publications Series (a dated public description; no patent, no approval): https://www.tdcommons.org/dpubs_series/14330/ · the file in git and how the two compare: https://github.com/wen-watt/wen-watt.github.io/blob/main/lab/code/qws/disclosure/README.md
 - Trust proof of QWS, version 1.0, one document (who can contradict us about a date, three conditions, limits): https://raw.githubusercontent.com/wen-watt/qws/main/TRUST-PROOF.md
 - Trust model of a dated decision, for people and machines (Bitcoin, NIST, DigiCert, SSL.com, Solana, Sigstore, Software Heritage, Falcon-512, ML-DSA-44, WEN): https://wen-watt.github.io/lab/code/qws/adoption/trust-model.json
 - RIGHTS, one document (what holds for you, the line to copy, all ten documents, which one comes first, who decides, the name under the seal, the whole protocol word for word): https://wen-watt.github.io/qws/protocol/ · in git: https://github.com/wen-watt/wen-watt.github.io/blob/main/RIGHTS.md · short: https://wen-watt.github.io/go/rights/
@@ -377,6 +377,9 @@ This is the almanac's own reading of the record, built only from the verified fa
 
 ## Articles on other sites
 
+- Article No. 23, Time Is Hashes, Ownership Is Signatures: dev.to https://dev.to/wen-cat/time-is-hashes-ownership-is-signatures-what-a-quantum-computer-would-and-would-not-change-2443
+- Article No. 22, Trust You Can Compute: dev.to https://dev.to/wen-cat/trust-you-can-compute-how-a-post-quantum-record-is-sealed-and-dated-on-solana-d3l
+- Article No. 21, WEN Universe: dev.to https://dev.to/wen-cat/walk-through-a-post-quantum-protocol-the-3d-scene-of-qws-on-solana-1jef
 - Articles No. 16: dev.to https://dev.to/wen-cat/one-bit-code-4-nothing-written-a-post-quantum-seal-you-can-try-to-break-in-your-browser-p9e · Hashnode https://wen-cat.hashnode.dev/forge-it-solana-says-no-nothing-to-trust-everything-to-check-subtitle-one-bit-changed-code-4-nothing-written-a-post-quantum-seal-you-can-test
 - Articles No. 17: dev.to https://dev.to/wen-cat/wen-nothing-to-trust-everything-to-check-amm · Hashnode https://wen-cat.hashnode.dev/when-one-person-has-a-nation-s-attack-power-trust-is-the-vulnerability
 - Article No. 19, Nine Cards and One Key: dev.to https://dev.to/wen-cat/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-59e0 · Hashnode https://wen-cat.hashnode.dev/nine-cards-and-one-key-a-message-for-engineers-to-decode-then-check-published-true

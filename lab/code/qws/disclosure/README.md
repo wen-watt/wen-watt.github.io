@@ -17,8 +17,26 @@
 ## What happened, by date
 | Date | Event |
 |---|---|
-| December 23, 2026 | Handed in to Technical Disclosure Commons, Defensive Publications Series. The archive confirmed it by mail on the same day and gave it the number **15747**. The posting is up to the archive |
-| open | The address of the posted document. When it is there, its file is compared with the one here and the address is added |
+| December 23, 2026 | Handed in to Technical Disclosure Commons, Defensive Publications Series. The archive confirmed it by mail on the same day and gave it the number **15747**. |
+| December 28, 2026 | **Published by the archive**: [Defensive Publications Series, item 14330](https://www.tdcommons.org/dpubs_series/14330/), with [the posted file](https://www.tdcommons.org/cgi/viewcontent.cgi?article=15747&context=dpubs_series) (PDF, CC BY 4.0). The number 15747 stands in the address of the file. |
+
+## The posted file and the file here
+Compared on December 29, 2026. The text of the posted file was read through a fetch tool and set beside the file here; it was not compared byte by byte.
+
+| | The file here | The file at the archive |
+|---|---|---|
+| Pages | 4 | 5: a cover page of the archive, then the same four pages |
+| Title | One-time records on a public ledger under a post-quantum seal, with a named origin before an irreversible act | the same |
+| Author | Wen Open Lab | the same line on our first page; the archive's own fields read "Wen Open Lab Wen's". We asked the archive to write Wen Open Lab |
+| Date in the text | December 23, 2026 | the same; the archive adds its date of publication, December 28, 2026 |
+| Lines added | none | a head ("Published by Technical Disclosure Commons, 2026") and a foot ("Defensive Publications Series, Art. 14330") on each page |
+| Theorems named | 73, the count of December 23, 2026 | the same. Today's count, with its history: [the theorems](https://wen-watt.github.io/qws/theorems/#history) |
+| Commits named | `add58b5d…` of wen-watt/qws, `8d04b0ff…` of the main repository | the same |
+| SHA-256 | `a6db43c8…6aac` | other bytes, because the archive adds a page and two lines to each page. The fingerprint names the file here; the address names the file there |
+
+**To compare it yourself:** download both, then read pages 2 to 5 of the posted file beside pages 1 to 4 of the file here.
+
+**To cite it,** as the archive recommends, with its author field as it stands today: Wen's, Wen Open Lab, "One-time records on a public ledger under a post-quantum seal, with a named origin before an irreversible act", Technical Disclosure Commons, (December 28, 2026), https://www.tdcommons.org/dpubs_series/14330
 
 ## What it is, and what it is not
 - It is a public description with a date. Whoever examines a later patent application can find it and use it as earlier knowledge.
