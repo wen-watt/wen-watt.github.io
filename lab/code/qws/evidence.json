@@ -19,6 +19,7 @@
     { "about": "a weakness in QWS", "door": "private reporting, with no secret in the text", "url": "https://github.com/wen-watt/qws/security/advisories/new" }
   ],
   "doors_note": "GitHub tells the maintainers by its own mail, and the answer stays in the open. No personal name and no private address stand behind the project.",
+  "verify": { "text": "To confirm in the open that the account wen-watt answers, that its maintainers can write to wen-watt/qws and that they control what the two sites serve, ask for a check in an issue", "doc": "lab/code/PROJECT-VERIFICATION.md", "form": "https://github.com/wen-watt/qws/issues/new?template=4-confirm-who-answers.yml", "log": "lab/code/ACCESS-CHECKS.md", "limit": "It shows access on the day of the check, not the legal identity of anyone." },
   "words": [
     { "word": "proved", "means": "a theorem about the model, checked by the kernel of Lean 4" },
     { "word": "measured", "means": "a run or a read of the network, with its record in git" },
@@ -238,13 +239,13 @@
   ],
   "layout": [
     { "repo": "wen-watt/wen-watt.github.io", "lines": [
-      ["posts/", "dated posts"], ["truth/", "Truth and Results, one page per year"], ["post-quantum/", "Time and Ownership"], ["qws/", "QWS live, key, protocol, theorems, trust, start"], ["universe/", "the 3D scene"], ["lab/", "the Wen Open Lab; lab/code holds the QWS code, Lean and the records (Apache-2.0)"], ["wen-media-f/", "Art of Wen pictures and films (CC BY 4.0)"], ["wen-media/", "community pictures (their creators')"], ["tools/", "generators and checks"], [".github/workflows/", "WEN read every day, the mint every week, records, links, Lean, IndexNow"], ["sources.html", "every outside link"], ["llms.txt, sitemap.xml, robots.txt", "maps for machines"]
+      ["posts/", "dated posts"], ["truth/", "Truth and Results, one page per year"], ["post-quantum/", "Time and Ownership"], ["qws/", "QWS live, key, protocol, theorems, trust, start"], ["universe/", "the 3D scene"], ["lab/", "the Wen Open Lab; lab/code holds the QWS code, Lean and the records (Apache-2.0)"], ["wen-media-f/", "Art of Wen pictures and films (CC BY 4.0)"], ["wen-media/", "community pictures (their creators')"], ["tools/", "generators and checks"], [".github/workflows/", "WEN read every day, the mint every week, records, links, Lean, IndexNow"], ["sources.html", "every outside link"], ["access-checks.txt", "the lines of the access checks, served by the site"], ["llms.txt, sitemap.xml, robots.txt", "maps for machines"]
     ] },
     { "repo": "wen-watt/qws", "lines": [
-      ["RESULT.md", "the result: K1 to K14, S1 to S5, L1 to L8, W1 to W13"], ["RECORDS.md", "the records of every run in one readable file"], ["qws/", "result.json, the JavaScript model, the specifications QWS-001 to QWS-007, the tests"], ["qws-rs/", "the programs, LiteSVM runs, devnet scripts and records"], ["qws-lean/", "the Lean 4 theorems and check.sh"]
+      ["RESULT.md", "the result: K1 to K14, S1 to S5, L1 to L8, W1 to W13"], ["RECORDS.md", "the records of every run in one readable file"], ["qws/", "result.json, the JavaScript model, the specifications QWS-001 to QWS-007, the tests"], ["qws-rs/", "the programs, LiteSVM runs, devnet scripts and records"], ["qws-lean/", "the Lean 4 theorems and check.sh"], ["PROJECT-VERIFICATION.md", "who answers for the project, and how to confirm it"], ["ACCESS-CHECKS.md", "the log of the access checks"]
     ] },
     { "repo": "wen-watt/wen-crypto", "lines": [
-      ["xx/", "the gateway in 27 languages, a QWS page in each"], ["AI-POLICY.md", "a copy of the original, checked every day"], ["CNAME", "wen-crypto.com"], ["LICENSE.md", "the licences, as in the main repository"]
+      ["xx/", "the gateway in 27 languages, a QWS page in each"], ["AI-POLICY.md", "a copy of the original, checked every day"], ["CNAME", "wen-crypto.com"], ["LICENSE.md", "the licences, as in the main repository"], ["access-checks.txt", "the same lines, served by the project's own domain"]
     ] }
   ],
   "changes": "This document is built from lab/code/qws/evidence.json by tools/qws/evidence.py. Its numbers come from the records, and lab/code/qws/evidence.test.mjs fails when one of them differs. A change is a new commit with its date; what stood before stays readable in git."

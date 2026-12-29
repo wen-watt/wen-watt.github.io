@@ -57,7 +57,8 @@ def build(mirror=None):
     for w in E['where']: L.append(f'| {w["url"]} | {w["what"]} | {w["note"]}' + (f'; source: {w["repo"]}' if w['repo'] and w['repo'] != w['url'] else '') + ' |')
     L += ['', '**Three doors, and one for a weakness:**', '| About | Where to write |', '|---|---|']
     for d in E['doors']: L.append(f'| {d["about"]} | [{d["door"]}]({d["url"]}) |')
-    L += ['', E['doors_note'], '']
+    v = E['verify']
+    L += ['', E['doors_note'], '', f'**Who answers.** {v["text"]}: {link(v["doc"], m, "Project verification")}, [the form]({v["form"]}), {link(v["log"], m, "the log of checks")}. {v["limit"]}', '']
     L += ['## 2. The ground: the licence',
           f'What holds for you, the line to copy and who decides stand in {link("RIGHTS.md", m, "Rights: one document")}; which licence holds for which file stands in {link("LICENSE.md", m, "the licence")}. They are not copied here, so that two texts cannot drift apart. If two texts differ, the licence of the file comes first, then the protocol, then everything else, this document too.', '',
           '**Name the base, then build on it.** Every use is welcome, commercial too. In an act that cannot be undone, name QWS and its decisions, and the ground, WEN. WEN itself stays free of any condition.', '']

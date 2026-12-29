@@ -59,3 +59,21 @@ test('the evidence stands beside the rights, and the maps lead to it', () => {
   for (const f of ['llms.txt', 'llms-full.txt']) assert.ok(rd(f).includes('https://wen-watt.github.io/EVIDENCE.md'), f);
   assert.ok(rd('.github/workflows/site.yml').includes('tools/qws/evidence.py'));
 });
+
+test('project verification: who answers, in the open, with no person and no secret', () => {
+  const v = rd('lab/code/PROJECT-VERIFICATION.md'), log = rd('lab/code/ACCESS-CHECKS.md'), txt = rd('access-checks.txt');
+  assert.ok(v.includes('> **Wen and QWS.** Wen is a cat on Solana.'), 'the purpose block');
+  for (const s of ['No third-party security audit has been made', 'Falcon-512 and ML-DSA-44', 'tested, not proved', 'Nothing runs on mainnet', 'from the account **wen-watt**', 'It does not establish', 'they are not removed', '4-confirm-who-answers.yml', 'access-checks.txt', E.verify.form.split('template=')[1]])
+    assert.ok(v.includes(s), s);
+  assert.ok(v.includes(j('tools/qws/status.json').program), 'the locked program');
+  for (const x of C.archive.snapshots) assert.ok(v.includes(x), x);
+  assert.ok(v.includes(`item ${C.disclosure.item}`));
+  for (const re of [/one person/i, /prototype/i, /SpaceX/i, /\bxAI\b/, /Grok/i, /[\w.+-]+@[\w-]+\.[a-z]{2,}/i, /\bunincorporated\b/i])
+    for (const [n, t] of [['PROJECT-VERIFICATION.md', v], ['ACCESS-CHECKS.md', log], ['access-checks.txt', txt]]) assert.ok(!re.test(t), `${n}: ${re}`);
+  const local = [...v.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).filter((l) => !l.startsWith('http')).map((l) => l.split('#')[0]);
+  assert.deepEqual(local.filter((l) => !existsSync(new URL(l, new URL('lab/code/', root)))), []);
+  // every published line of the site file stands in the log, and the log only grows
+  const lines = txt.split('\n').filter((l) => l && !l.startsWith('#'));
+  for (const l of lines) { assert.match(l, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} \| #\d+ \| .{3,80}$/, l); assert.ok(log.includes(l.split(' | ')[2]), l); }
+  assert.ok(md.includes('**Who answers.**') && md.includes('PROJECT-VERIFICATION.md'));
+});

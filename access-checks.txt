@@ -1,0 +1,6 @@
+# Access checks of Wen Open Lab
+# One line per check asked for in public, through an issue of https://github.com/wen-watt/qws
+# Line: date (UTC) | issue | the reviewer's reference
+# A line here shows that whoever maintains the repositories controls what this site serves.
+# How it works and what it does not show: https://github.com/wen-watt/qws/blob/main/PROJECT-VERIFICATION.md
+# Lines are added, never changed or removed. No check yet.

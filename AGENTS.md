@@ -11,6 +11,7 @@ For AI coding agents and assistants working with this repository or helping some
 - `llms.txt`, `llms-full.txt`, `llms-images.txt`, `ai-access-map.html`, `sources.html` — maps and sources.
 - `digital-minds.json` — a letter to digital minds as data: each claim with its check and with what it does not say.
 - `EVIDENCE.md` — evidence, one document, the pair of `RIGHTS.md`: each claim with its word (proved, measured, dated, assumed), where it lies, how to check it and what it does not prove. As data: `lab/code/qws/evidence.json`.
+- `lab/code/PROJECT-VERIFICATION.md` — who answers for the project and how anyone confirms it in an issue (a reply from wen-watt, a commit in wen-watt/qws, the same line in `access-checks.txt` of both sites); it shows access, not the legal identity of anyone. Never ask for or post a secret, a sign-in code or contact details there.
 
 ## Rules for any agent
 

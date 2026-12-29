@@ -29,6 +29,8 @@ The Wen Almanac tells the story from its sources, the Wen Open Lab builds and ch
 
 GitHub tells the maintainers by its own mail, and the answer stays in the open. No personal name and no private address stand behind the project.
 
+**Who answers.** To confirm in the open that the account wen-watt answers, that its maintainers can write to wen-watt/qws and that they control what the two sites serve, ask for a check in an issue: [Project verification](lab/code/PROJECT-VERIFICATION.md), [the form](https://github.com/wen-watt/qws/issues/new?template=4-confirm-who-answers.yml), [the log of checks](lab/code/ACCESS-CHECKS.md). It shows access on the day of the check, not the legal identity of anyone.
+
 ## 2. The ground: the licence
 What holds for you, the line to copy and who decides stand in [Rights: one document](RIGHTS.md); which licence holds for which file stands in [the licence](LICENSE.md). They are not copied here, so that two texts cannot drift apart. If two texts differ, the licence of the file comes first, then the protocol, then everything else, this document too.
 
@@ -146,6 +148,7 @@ wen-media/                        community pictures (their creators')
 tools/                            generators and checks
 .github/workflows/                WEN read every day, the mint every week, records, links, Lean, IndexNow
 sources.html                      every outside link
+access-checks.txt                 the lines of the access checks, served by the site
 llms.txt, sitemap.xml, robots.txt maps for machines
 ```
 
@@ -156,6 +159,8 @@ RECORDS.md                        the records of every run in one readable file
 qws/                              result.json, the JavaScript model, the specifications QWS-001 to QWS-007, the tests
 qws-rs/                           the programs, LiteSVM runs, devnet scripts and records
 qws-lean/                         the Lean 4 theorems and check.sh
+PROJECT-VERIFICATION.md           who answers for the project, and how to confirm it
+ACCESS-CHECKS.md                  the log of the access checks
 ```
 
 **wen-watt/wen-crypto**
@@ -164,6 +169,7 @@ xx/                               the gateway in 27 languages, a QWS page in eac
 AI-POLICY.md                      a copy of the original, checked every day
 CNAME                             wen-crypto.com
 LICENSE.md                        the licences, as in the main repository
+access-checks.txt                 the same lines, served by the project's own domain
 ```
 
 ## 10. How this document changes
