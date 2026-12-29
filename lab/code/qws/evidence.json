@@ -1,0 +1,251 @@
+{
+  "format": "WEN/evidence/v1",
+  "written": "2026-12-29",
+  "title": "Evidence: one document",
+  "pairs_with": "RIGHTS.md",
+  "paths": "Relative to https://github.com/wen-watt/wen-watt.github.io unless they begin with https://.",
+  "nature": "Information, not advice. Each line states what was proved, measured, dated or assumed, where it lies and how to check it yourself. Nothing here ranks a network, a signature or a project, and nothing here asks you to trust us.",
+  "purpose": "The Wen Almanac tells the story from its sources, the Wen Open Lab builds and checks. The work is non-commercial: we sell nothing, run no ads and no analytics, ask for no money, no wallet and no keys, and publish no prices or forecasts. The licences let anyone build on it, commercially too.",
+  "where": [
+    { "what": "The canonical site: the Wen Almanac, the Wen Open Lab and QWS", "url": "https://wen-watt.github.io/", "repo": "https://github.com/wen-watt/wen-watt.github.io", "note": "every change public and dated, since June 29, 2026" },
+    { "what": "The project's own domain: a short gateway in 27 languages that leads to the canonical site", "url": "https://wen-crypto.com/", "repo": "https://github.com/wen-watt/wen-crypto", "note": "GitHub Pages, CNAME wen-crypto.com, HTTPS enforced; tied to the canonical site by links only" },
+    { "what": "The mirror of QWS: code, records of every run, Lean theorems", "url": "https://github.com/wen-watt/qws", "repo": "https://github.com/wen-watt/qws", "note": "Apache-2.0; changes go to main directly" },
+    { "what": "Not ours: the site of the WEN token itself", "url": "https://wenwencoin.com/", "repo": "", "note": "we do not keep it and do not speak for its team" }
+  ],
+  "doors": [
+    { "about": "the WEN token itself", "door": "its official account on X, @wenwencoin", "url": "https://x.com/wenwencoin" },
+    { "about": "a line of the almanac that is wrong or out of date, or a run of your own", "door": "the issue tracker of the almanac, which collects and checks what is written about Wen", "url": "https://github.com/wen-watt/wen-watt.github.io/issues" },
+    { "about": "QWS: build on it, work together, two works look alike, a line does not match its source", "door": "the three issue forms of its repository (rule R7 of the protocol, one door)", "url": "https://github.com/wen-watt/qws/issues/new/choose" },
+    { "about": "a weakness in QWS", "door": "private reporting, with no secret in the text", "url": "https://github.com/wen-watt/qws/security/advisories/new" }
+  ],
+  "doors_note": "GitHub tells the maintainers by its own mail, and the answer stays in the open. No personal name and no private address stand behind the project.",
+  "words": [
+    { "word": "proved", "means": "a theorem about the model, checked by the kernel of Lean 4" },
+    { "word": "measured", "means": "a run or a read of the network, with its record in git" },
+    { "word": "dated", "means": "a date fixed by outside witnesses that publish their own numbers" },
+    { "word": "assumed", "means": "taken as it is published (SHA-256, Falcon-512, ML-DSA-44), or a hypothesis named in a theorem (hUnforge)" }
+  ],
+  "reading": [
+    "Keep the word when you pass a claim on: proved, measured, dated or assumed.",
+    "Mark every line you check as run (you ran it) or read (you read it in a record). They are not the same.",
+    "Read in this order: lab/code/RESULT.md, the specification QWS-007, the Lean model, the program, the host test, the devnet records and their offline check, the limits.",
+    "Every document has a border: what it does not prove stands in the same line."
+  ],
+  "levels": ["the network", "the Solana virtual machine", "the code", "a measurement", "the page", "the process", "you, on your own machine"],
+  "claims": [
+    {
+      "id": "wen-keys",
+      "claim": "No key can mint or freeze WEN.",
+      "word": "measured",
+      "how": "read from Solana mainnet",
+      "where": ["lab/code/qws/wen-record.json"],
+      "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+      "often": "every day at 04:41 UTC, and the mint again every Monday",
+      "check": ["https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-record.yml", "https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-mint.yml"],
+      "does_not_say": "That WEN is the only token without keys: others have none either. At its creation the mint had a key for 21 minutes and 45 seconds; it was given up in the transaction that made the whole supply."
+    },
+    {
+      "id": "wen-origin",
+      "claim": "The NFT of the poem, the mint, the whole supply and the burn stand in the network with their slots and times.",
+      "word": "measured",
+      "how": "read from Solana mainnet and compared with the record",
+      "where": ["lab/code/qws/wen-record.json", "tools/read-wen-record.mjs"],
+      "slots": [243540252, 243543442, 243544015, 243547157, 244885537],
+      "supply_now": { "raw": "72754991789663106", "decimals": 5, "slot": 485044439 },
+      "often": "every day at 04:41 UTC",
+      "check": ["https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-wen-record.yml"],
+      "does_not_say": "The date of the poem comes from the number of a post on X, not from the network. Which rights went with the gift of the poem is not known to us."
+    },
+    {
+      "id": "qws-locked",
+      "claim": "Version 2 of QWS runs on Solana devnet, and no key can change its program.",
+      "word": "measured",
+      "how": "read from devnet without a key",
+      "where": ["lab/code/qws-rs/devnet/sealed-on-chain.json", "lab/code/qws-rs/devnet/on-chain.mjs"],
+      "program": "Hbbwe9sVaBj2XFKz3S6GBXme7CPZadNKi4ruuJ557Us3",
+      "programData": "9zurb4jGCYu7djhbwFEkHq59MXGdgUDMPapyBV4MiuCf",
+      "slot": 535900660,
+      "sha256": "64facbc8395e5dc03595bcd9fca00d559b9744aaa649ce3b3b1b1afe484956e2",
+      "often": "every Wednesday, in the mirror",
+      "check": ["https://github.com/wen-watt/qws/actions/workflows/devnet-programs.yml", {"text": "the verifiable build, release qws-sealed-devnet", "url": "https://github.com/wen-watt/qws/releases"}],
+      "does_not_say": "Nothing of QWS runs on mainnet. Devnet can be reset; the records in git stay."
+    },
+    {
+      "id": "refused",
+      "claim": "Every one of the 42 bad attempts of the devnet run was refused with the expected code.",
+      "word": "measured",
+      "how": "a run on devnet, with every transaction in git, checked again without the network",
+      "where": ["lab/code/qws-rs/devnet/sealed-devnet-keeper.json", "lab/code/qws-rs/devnet/sealed-check.mjs"],
+      "refused": [42, 42],
+      "transactions": 113,
+      "often": "the record is fixed; the offline check runs with the tests",
+      "check": ["node lab/code/qws-rs/devnet/sealed-check.mjs"],
+      "does_not_say": "That no other bad attempt exists. The 42 are the attempts that were written and run."
+    },
+    {
+      "id": "size",
+      "claim": "28 records fit in one legacy transaction of 1,221 bytes; on devnet they took 191,484 CU under Falcon-512 and 287,280 CU under ML-DSA-44.",
+      "word": "measured",
+      "how": "two transactions on devnet, December 22, 2026",
+      "where": ["lab/code/qws-rs/devnet/sealed-devnet-keeper.json", "lab/code/RESULT.md#k14--version-2-on-devnet-locked"],
+      "records": [28, 1221],
+      "cu": [191484, 287280],
+      "often": "the record is fixed",
+      "check": ["lab/code/qws-rs/devnet/sealed-devnet-keeper.json"],
+      "does_not_say": "Numbers of devnet on that day, not of mainnet. In the Solana VM, with 1,008 entries already there, the same transaction took other numbers: they stand in K14."
+    },
+    {
+      "id": "once",
+      "claim": "A proof enters a registry once, whoever sends it: a second sender with a fresh seal of its own is refused with 0x5A, before the seal is checked.",
+      "word": "proved",
+      "how": "proved in the model, measured on the host and on devnet",
+      "where": ["lab/code/qws-lean/Sealed.lean", "lab/code/qws-lean/Sorted.lean", "lab/code/qws-rs/qws-sealed/tests/host.rs", "lab/code/TECHNICAL-REVIEW.md"],
+      "theorems": ["once_for_all", "replay_refused", "third_sender_refused", "sorted_once_for_all", "sorted_replay"],
+      "host_test": "both_seals_two_batches_exact_bytes",
+      "often": "the Lean check on every change of the model; the host test with the programs",
+      "check": ["bash lab/code/qws-lean/check.sh", "lab/code/TECHNICAL-REVIEW.md"],
+      "does_not_say": "That the Rust program does what the model says: no proof of that exists. The bytes of the registry after each step are not recorded."
+    },
+    {
+      "id": "theorems",
+      "claim": "77 theorems in Lean 4, 47 of them for version 2, are checked by the kernel; 9 of them carry a named hypothesis.",
+      "word": "proved",
+      "how": "the kernel of Lean 4, with the standard axioms only",
+      "where": ["lab/code/qws-lean/", "qws/theorems/index.json"],
+      "counts": { "all": 77, "version2": 47, "version1": 30, "with_named_hypothesis": 9 },
+      "often": "on every change of the model",
+      "check": ["bash lab/code/qws-lean/check.sh", "https://wen-watt.github.io/qws/theorems/"],
+      "does_not_say": "The theorems speak of the model, with their assumptions named. SHA-256, Falcon-512 and ML-DSA-44 are assumed as published. The seal is not proved unforgeable."
+    },
+    {
+      "id": "tests",
+      "claim": "Every pull request runs the builders, the tests of the model and of the pages, and a browser test, and is not merged when one fails.",
+      "word": "measured",
+      "how": "GitHub Actions on every pull request and push",
+      "where": [".github/workflows/site.yml", "lab/code/qws/"],
+      "often": "on every pull request",
+      "check": ["cd lab/code && node --test qws/*.test.mjs", "https://github.com/wen-watt/wen-watt.github.io/actions/workflows/site.yml"],
+      "does_not_say": "A test checks what it names. Passing tests are not an audit."
+    },
+    {
+      "id": "dates",
+      "claim": "The decisions P13, P14 and P15 and the document TRUST-1 lie between two clocks: public numbers of NIST, Solana and Bitcoin inside the record, signatures of DigiCert, SSL.com and Sigstore after it, and then Bitcoin blocks.",
+      "word": "dated",
+      "how": "outside witnesses, checked again by one command",
+      "where": ["lab/code/qws/adoption/", "lab/code/TRUST-PROOF.md"],
+      "records": ["P13", "P14", "P15", "TRUST-1"],
+      "often": "every Monday, with the network",
+      "check": ["node lab/code/qws/adoption/verify.mjs", "https://github.com/wen-watt/wen-watt.github.io/actions/workflows/verify-records.yml"],
+      "does_not_say": "The witnesses prove a date. None of them read, checked or approved a text."
+    },
+    {
+      "id": "decisions",
+      "claim": "Fifteen decisions, P1 to P15, each with its date, its bytes and its fingerprint.",
+      "word": "dated",
+      "how": "merge times of GitHub, SHA-256, git objects and slots",
+      "where": ["lab/code/PROVENANCE.md", "lab/code/qws/provenance.json"],
+      "often": "with the tests",
+      "check": ["node --test lab/code/qws/provenance.test.mjs"],
+      "does_not_say": "A date of ours shows when we wrote something. It does not show that nobody had the idea earlier."
+    },
+    {
+      "id": "archive",
+      "claim": "Software Heritage keeps both repositories with their whole history.",
+      "word": "dated",
+      "how": "visits of the public archive of source code",
+      "where": ["lab/code/PROVENANCE.md"],
+      "snapshots": ["swh:1:snp:79570325d03c2984d93b6a61531b9ebc7db2b0ca", "swh:1:snp:e3f1159ef217a6c327a295bbc0d9ff302ea52ec8"],
+      "often": "on a release and on a change of PROVENANCE.md",
+      "check": ["https://archive.softwareheritage.org/swh:1:snp:79570325d03c2984d93b6a61531b9ebc7db2b0ca", "https://archive.softwareheritage.org/swh:1:snp:e3f1159ef217a6c327a295bbc0d9ff302ea52ec8"],
+      "does_not_say": "An archive keeps bytes and the day it saw them. It checks nothing."
+    },
+    {
+      "id": "disclosure",
+      "claim": "The method is described in four pages in a public archive: Technical Disclosure Commons, item 14330, published on December 28, 2026.",
+      "word": "dated",
+      "how": "a public archive",
+      "where": ["lab/code/qws/disclosure/README.md"],
+      "item": 14330,
+      "often": "once",
+      "check": [{"text": "item 14330 of Technical Disclosure Commons", "url": "https://www.tdcommons.org/dpubs_series/14330/"}],
+      "does_not_say": "Not a patent, not a registration and not an approval. The archive adds a cover, a head and a foot, so the bytes of its PDF differ from ours."
+    },
+    {
+      "id": "sources",
+      "claim": "Every outside fact on the site has its card on one page, and every outside link of the site goes through it.",
+      "word": "measured",
+      "how": "a test over every page, and a check of the links every Monday",
+      "where": ["sources.html"],
+      "often": "on every pull request, and the links every Monday",
+      "check": [{"text": "the page of sources", "url": "https://wen-watt.github.io/sources.html"}, "https://github.com/wen-watt/wen-watt.github.io/actions/workflows/check-links.yml"],
+      "does_not_say": "A card says where a fact comes from. It does not make the source agree with us."
+    }
+  ],
+  "policies": [
+    { "doc": "LICENSE.md", "where": "LICENSE.md", "says": "which licence holds for which file: code Apache-2.0; texts, specifications and the Art of Wen pictures CC BY 4.0; wen-media/ belongs to its creators; no right in the character, the poem or the name WEN", "force": "licence" },
+    { "doc": "LICENSE and NOTICE of the code", "where": "lab/code/NOTICE", "says": "NOTICE names QWS, WEN and the makers of the two verifiers (MIT, not changed) and travels with every copy of the code", "force": "licence" },
+    { "doc": "RIGHTS.md", "where": "RIGHTS.md", "says": "all rights in one document: where WEN comes from, what holds for you, the line to copy, the documents of the rights, who decides in eight lines", "force": "rule and map" },
+    { "doc": "PROTOCOL.md, version 1.2", "where": "lab/code/PROTOCOL.md", "says": "section 0: where WEN comes from; the rules; the record before an act that cannot be undone; section 9: time between two clocks; section 11: proof, decision, responsibility", "force": "rule; what is a duty and what is a request is marked" },
+    { "doc": "EVIDENCE.md", "where": "EVIDENCE.md", "says": "this document: every claim with its word, its place, how often it is checked, the command and what it does not prove", "force": "evidence" },
+    { "doc": "DOC_ZERO.md", "where": "DOC_ZERO.md", "says": "five principles, seven levels of confirmation, what we do not speak about", "force": "rule" },
+    { "doc": "CONTRIBUTING.md", "where": "CONTRIBUTING.md", "says": "how to propose a change: checks, the safeguards, a failing test first", "force": "rule" },
+    { "doc": "AGENTS.md", "where": "AGENTS.md", "says": "rules for AI agents: name the base, do not clone, read only, devnet first", "force": "rule" },
+    { "doc": "AI-POLICY.md", "where": "AI-POLICY.md", "says": "learn from WEN, do not clone it; the word digital mind; a chain of five checks", "force": "a rule about names; the rest is a request" },
+    { "doc": "OPEN-USE.md", "where": "https://github.com/wen-watt/qws/blob/main/OPEN-USE.md", "says": "open use, and keeping WEN as it is; six rules of safety", "force": "rule" },
+    { "doc": "SECURITY.md", "where": "https://github.com/wen-watt/qws/blob/main/SECURITY.md", "says": "devnet only, no audit, private reporting, no bounty; a fix is a new program at a new address", "force": "rule" },
+    { "doc": "PROVENANCE.md", "where": "lab/code/PROVENANCE.md", "says": "fifteen decisions, P1 to P15: date, bytes, fingerprint, slot", "force": "evidence" },
+    { "doc": "TRUST-PROOF.md", "where": "lab/code/TRUST-PROOF.md", "says": "the date of a record between two clocks, with Bitcoin after", "force": "evidence" },
+    { "doc": "RESULT.md and RECORDS.md", "where": "lab/code/RESULT.md", "says": "constants K1 to K14, conditions S1 to S5, limits L1 to L8, where to look W1 to W13; the records of every run", "force": "evidence" },
+    { "doc": "DEVNET-STAGE.md, MAINNET-SCOPE.md, REVIEW.md", "where": "lab/code/DEVNET-STAGE.md", "says": "how it was checked on devnet, what mainnet would and would not protect, an invitation to check", "force": "rule and limits" },
+    { "doc": "TECHNICAL-REVIEW.md and its run", "where": "lab/code/TECHNICAL-REVIEW.md", "says": "one case in five steps, with the model, the host test and the devnet transactions; the run of December 29, 2026", "force": "evidence" },
+    { "doc": "The technical disclosure", "where": "lab/code/qws/disclosure/README.md", "says": "the method in four pages, published by Technical Disclosure Commons as item 14330", "force": "a dated public description" },
+    { "doc": "Privacy and cookies", "where": "privacy-policy-cookie-policy.html", "says": "a static site; no cookies of our own; three small settings stay in your browser; no analytics, no ads; not financial advice", "force": "rule" },
+    { "doc": "How we write", "where": "topics.html#rules", "says": "titles, words, links, alt texts; no prices and no praise that cannot be checked", "force": "rule, held by a test" },
+    { "doc": "Five rules of the year", "where": "truth/index.html", "says": "four words for every result; a failure stands beside a success; a closed year is not rewritten", "force": "rule" },
+    { "doc": "CITATION.cff", "where": "CITATION.cff", "says": "how to cite QWS", "force": "request" },
+    { "doc": "Maps for machines", "where": "llms.txt", "says": "access is open; what lies where; a letter to digital minds with every claim and its check (digital-minds.json)", "force": "map" }
+  ],
+  "adding": [
+    { "step": "A line of the almanac is wrong or out of date", "how": "an issue in the tracker of the almanac", "where": "https://github.com/wen-watt/wen-watt.github.io/issues", "text": "the tracker of the almanac" },
+    { "step": "A line about QWS does not match its source", "how": "the form \"A line does not match its source\"", "where": "https://github.com/wen-watt/qws/issues/new/choose", "text": "the forms of QWS" },
+    { "step": "Build on QWS, or work together", "how": "the form \"I build on QWS, or I want to work together\"", "where": "https://github.com/wen-watt/qws/issues/new/choose", "text": "the forms of QWS" },
+    { "step": "Two works look alike, or somebody was earlier", "how": "the form \"Two works look alike, or somebody was earlier\"; the comparison is public: the older date first, then the bytes and the rule, then the path from draft to run", "where": "lab/code/PROVENANCE.md" },
+    { "step": "A change of code or text", "how": "an issue, a branch, a test that fails without the change, the checks, a pull request; nothing is merged on a failing test", "where": "CONTRIBUTING.md" },
+    { "step": "A weakness", "how": "private reporting only, with no secret in the text", "where": "https://github.com/wen-watt/qws/security/advisories/new", "text": "private reporting" },
+    { "step": "A new decision", "how": "a new P-code with its date, bytes and fingerprint; a new version of the protocol gets a new number and new witnesses of time", "where": "lab/code/PROVENANCE.md" },
+    { "step": "An error in something published", "how": "a dated correction; the old words stay readable", "where": "truth/index.html", "text": "Truth and Results" },
+    { "step": "An outside reading, a digital mind (AI) among them", "how": "only what holds when checked is taken, without the name of who wrote it; forecasts and rankings are left out, and we say why", "where": "post-quantum/index.html#readings", "text": "an example: the readings of Time and Ownership" },
+    { "step": "Build your own", "how": "Name the base, then build on it: the line to copy, the codes of the decisions, the ground WEN", "where": "RIGHTS.md#the-line-to-copy" }
+  ],
+  "chain": {
+    "rule": "A proof enters a registry once, whoever sends it.",
+    "links": [
+      { "link": "Rule", "what": "the entry e2 names the proof, the mint and the epoch, and not the sender", "word": "", "where": "lab/code/qws/specs/QWS-007-sealed-registry.md" },
+      { "link": "Model", "what": "once_for_all (no cryptographic assumption), replay_refused, third_sender_refused; for the sorted store sorted_once_for_all, sorted_replay", "word": "proved", "where": "lab/code/qws-lean/Sealed.lean" },
+      { "link": "Program", "what": "step 6 of record answers 0x5A REPLAY, before the seal is checked at step 8", "word": "", "where": "lab/code/qws-rs/qws-sealed/src/lib.rs" },
+      { "link": "Host", "what": "a second sender with a fresh seal gets REPLAY, under both seals; the bytes of the registry are compared exactly", "word": "measured", "where": "lab/code/qws-rs/qws-sealed/tests/host.rs" },
+      { "link": "Devnet", "what": "December 22, 2026, both seals: 0x5A at 2,522 and 12,318 CU; the 25 fresh records of the second sender were accepted", "word": "measured", "where": "lab/code/qws-rs/devnet/sealed-devnet-keeper.json" },
+      { "link": "Open", "what": "no proof that the Rust program does what the model says; the bytes of the registry are not recorded after each step; no third-party security audit", "word": "", "where": "lab/code/TECHNICAL-REVIEW.md" }
+    ]
+  },
+  "limits": [
+    "Everything of QWS runs on Solana devnet; nothing on mainnet.",
+    "No third-party security audit has been made.",
+    "Lean proves the model with named assumptions, not the Rust program.",
+    "SHA-256, Falcon-512 and ML-DSA-44 are taken as published.",
+    "NIST, DigiCert, SSL.com, Sigstore and Bitcoin prove a date; none of them checked or approved anything.",
+    "Readings by digital minds (AI) are kept word for word in lab/code/qws/reviews/ and are not an audit."
+  ],
+  "layout": [
+    { "repo": "wen-watt/wen-watt.github.io", "lines": [
+      ["posts/", "dated posts"], ["truth/", "Truth and Results, one page per year"], ["post-quantum/", "Time and Ownership"], ["qws/", "QWS live, key, protocol, theorems, trust, start"], ["universe/", "the 3D scene"], ["lab/", "the Wen Open Lab; lab/code holds the QWS code, Lean and the records (Apache-2.0)"], ["wen-media-f/", "Art of Wen pictures and films (CC BY 4.0)"], ["wen-media/", "community pictures (their creators')"], ["tools/", "generators and checks"], [".github/workflows/", "WEN read every day, the mint every week, records, links, Lean, IndexNow"], ["sources.html", "every outside link"], ["llms.txt, sitemap.xml, robots.txt", "maps for machines"]
+    ] },
+    { "repo": "wen-watt/qws", "lines": [
+      ["RESULT.md", "the result: K1 to K14, S1 to S5, L1 to L8, W1 to W13"], ["RECORDS.md", "the records of every run in one readable file"], ["qws/", "result.json, the JavaScript model, the specifications QWS-001 to QWS-007, the tests"], ["qws-rs/", "the programs, LiteSVM runs, devnet scripts and records"], ["qws-lean/", "the Lean 4 theorems and check.sh"]
+    ] },
+    { "repo": "wen-watt/wen-crypto", "lines": [
+      ["xx/", "the gateway in 27 languages, a QWS page in each"], ["AI-POLICY.md", "a copy of the original, checked every day"], ["CNAME", "wen-crypto.com"], ["LICENSE.md", "the licences, as in the main repository"]
+    ] }
+  ],
+  "changes": "This document is built from lab/code/qws/evidence.json by tools/qws/evidence.py. Its numbers come from the records, and lab/code/qws/evidence.test.mjs fails when one of them differs. A change is a new commit with its date; what stood before stays readable in git."
+}

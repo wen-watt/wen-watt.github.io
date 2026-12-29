@@ -56,6 +56,7 @@ Write the decisions that you really use. With code, keep the NOTICE file as well
 | 7 | [AI-POLICY.md](AI-POLICY.md) | learn from WEN, do not clone it; what an assistant should decline | a rule about names; the rest is a request |
 | 8 | [Falcon-512 and ML-DSA-44](https://wen-watt.github.io/qws/falcon-512-ml-dsa-44/) | the two seals: taken, added, left alone, assumed | facts with sources |
 | 9 | [The technical disclosure](lab/code/qws/disclosure/README.md) | the work described in four pages, handed in to a public archive on December 23, 2026 and published there on December 28, 2026 as [item 14330 of Technical Disclosure Commons](https://www.tdcommons.org/dpubs_series/14330/), so that it stays open to everyone | a dated public description; no patent, no registration, no approval |
+| 10 | [EVIDENCE.md](EVIDENCE.md) | every claim of the project with its word (proved, measured, dated, assumed), where it lies, how often it is checked, how to check it yourself and what it does not prove; the policies and their force; how anyone adds or corrects | evidence |
 
 **If two texts differ,** the licence of the file comes first, then the protocol, then this page and everything else. A sentence somewhere that sounds stricter or wider does not change them. Tell us, and we correct it.
 

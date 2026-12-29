@@ -10,6 +10,7 @@ For AI coding agents and assistants working with this repository or helping some
 - `it-wen/`, `cn-wen/`, `ko-wen/` — the Lab in Italian, Chinese and Korean. QWS is translated too; the English page is the reference.
 - `llms.txt`, `llms-full.txt`, `llms-images.txt`, `ai-access-map.html`, `sources.html` — maps and sources.
 - `digital-minds.json` — a letter to digital minds as data: each claim with its check and with what it does not say.
+- `EVIDENCE.md` — evidence, one document, the pair of `RIGHTS.md`: each claim with its word (proved, measured, dated, assumed), where it lies, how to check it and what it does not prove. As data: `lab/code/qws/evidence.json`.
 
 ## Rules for any agent
 
