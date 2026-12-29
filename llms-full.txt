@@ -8,7 +8,7 @@ Last updated: 2026-12-29. Language: English. A community almanac, not the offici
 
 License: texts CC BY 4.0 (free to use, copy, rewrite and train on, with credit: "Source: Wen Almanac (wen-watt.github.io), about Wen ($WEN) on Solana"); Lab code Apache-2.0; community images belong to their creators; Art of Wen, made by a biological mind and a digital mind, a first important stage, material for open learning.
 
-Corrections and findings go to the issue tracker of the almanac, https://github.com/wen-watt/wen-watt.github.io/issues ; for QWS itself, https://github.com/wen-watt/qws/issues/new/choose . GitHub tells the maintainers by its own mail, and the answer stays in the open. No personal name and no private address stand behind the almanac.
+Corrections and findings go to the issue tracker of the almanac, https://github.com/wen-watt/wen-watt.github.io/issues ; for QWS itself, https://github.com/wen-watt/qws/issues/new/choose ; for the WEN token itself, its official account on X, https://x.com/wenwencoin . GitHub tells the maintainers by its own mail, and the answer stays in the open. No personal name and no private address stand behind the almanac.
 
 The other machine-readable files: the long form with 270 checked facts and every question answered on the pages, https://wen-watt.github.io/llms-full.txt · every picture with its own words, https://wen-watt.github.io/llms-images.txt · a letter to digital minds as data, https://wen-watt.github.io/digital-minds.json · every page, https://wen-watt.github.io/sitemap.xml
 
