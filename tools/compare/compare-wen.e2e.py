@@ -134,7 +134,11 @@ async def main():
         ck('hostile token name stays text', await pg.evaluate('window.__xss') == 0 and await pg.locator('#cw-result img').count() == 0)
         for addr, txt, name in [(WALLET, 'Not a token mint', 'wallet refused'), (TACC, 'token account, not a mint', 'token account refused'),
                                 ('1111111111111111111111111111111111111111111', 'No account at this address', 'missing account explained')]:
-            await pg.fill('#cw-mint', addr); await pg.click('#cw-run'); await pg.wait_for_timeout(500)
+            await pg.fill('#cw-mint', addr); await pg.click('#cw-run')
+            try:  # wait for the answer itself, not for a fixed half second: a slow runner once missed it (2026-12-29)
+                await pg.wait_for_function('t => (document.querySelector("#cw-log") || {innerText: ""}).innerText.includes(t)', arg=txt, timeout=8000)
+            except Exception:
+                pass
             ck(name, txt in await pg.inner_text('#cw-log'))
         before = len(methods); await pg.fill('#cw-mint', 'hello'); await pg.click('#cw-run'); await pg.wait_for_timeout(300)
         ck('bad input refused with no request', 'not a Solana address' in await pg.inner_text('#cw-log') and len(methods) == before)
