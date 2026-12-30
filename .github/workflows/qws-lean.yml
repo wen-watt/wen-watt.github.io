@@ -19,3 +19,22 @@ jobs:
           echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
       - name: Build every theorem, standard axioms only, no sorry
         run: bash lab/code/qws-lean/check.sh
+  kernels:
+    # Second opinions: Lean's kernel replayed twice and four kernels implemented apart from it,
+    # and a false theorem that every one of them must refuse. The record of a run: lab/code/qws-lean/KERNELS.md.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Lean 4.36.0 (its distribution carries con-leche, con-ron, nanoda, leanchecker, lean4export)
+        run: |
+          curl -sSL -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: lean4lean for Lean 4.36.0 (branch arena-v4.36.0, pinned)
+        run: |
+          git clone -q https://github.com/digama0/lean4lean /tmp/lean4lean
+          git -C /tmp/lean4lean checkout -q 932afa1419f8c9f21717cb01578cdd4d709df6be
+          (cd /tmp/lean4lean && lake build lean4lean)
+          echo "LEAN4LEAN=/tmp/lean4lean/.lake/build/bin/lean4lean" >> "$GITHUB_ENV"
+      - name: Six checkers accept the 77 theorems, and each refuses a false one
+        run: bash lab/code/qws-lean/kernels.sh --negative
