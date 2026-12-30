@@ -111,7 +111,7 @@
       "id": "theorems",
       "claim": "77 theorems in Lean 4, 47 of them for version 2, are checked by the kernel; 9 of them carry a named hypothesis.",
       "word": "proved",
-      "how": "the kernel of Lean 4, with the standard axioms only; on 2026-12-30 the same proofs were also accepted by six checkers (Lean's kernel replayed twice, and con-leche, con-ron, nanoda and lean4lean, implemented apart from it), and all six refused a false theorem slipped past the kernel (kernels.sh --negative)",
+      "how": "the kernel of Lean 4, with the standard axioms only; on 2026-12-30 the same proofs were also accepted by six checkers (Lean's kernel replayed twice, and con-leche, con-ron, nanoda and lean4lean, implemented apart from it), in three lines of design; all six refused a false theorem slipped past the kernel, and the axiom gate refused a proof resting on an extra axiom (kernels.sh --negative)",
       "where": ["lab/code/qws-lean/", "lab/code/qws-lean/KERNELS.md", "qws/theorems/index.json"],
       "counts": { "all": 77, "version2": 47, "version1": 30, "with_named_hypothesis": 9 },
       "often": "on every change of the model",

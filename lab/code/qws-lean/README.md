@@ -12,7 +12,7 @@ lake build                  # every theorem must pass the Lean kernel
 lake env lean Axioms.lean   # and AxiomsSealed.lean; only propext, Classical.choice, Quot.sound may appear
 ```
 
-**Second opinions (2026-12-30).** The same 77 theorems are also accepted by six checkers: Lean's kernel, replayed twice from scratch, and four kernels implemented apart from it (con-leche, con-ron, nanoda, lean4lean). All six refuse a false theorem slipped past the kernel: [KERNELS.md](KERNELS.md). Rerun: `bash kernels.sh --negative`.
+**Second opinions (2026-12-30).** The same 77 theorems are also accepted by six checkers: Lean's kernel, replayed twice from scratch, and four kernels implemented apart from it (con-leche, con-ron, nanoda, lean4lean), in three lines of design. All six refuse a false theorem slipped past the kernel, and a proof that rests on an extra axiom is refused by the axiom gate: [KERNELS.md](KERNELS.md). Rerun: `bash kernels.sh --negative`.
 
 | Theorem | What it says |
 |---|---|
