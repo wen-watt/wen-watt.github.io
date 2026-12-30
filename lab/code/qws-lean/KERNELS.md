@@ -10,7 +10,7 @@ Rerun: `bash kernels.sh --negative` in this folder (about twenty minutes on an o
 
 Lean 4.36.0 (commit `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), Linux x86_64. Repository revision tested: `ace2046b6049f5f2beab11377dc41d787cad817d` of wen-watt/qws (the Lean files are the same in `lab/code/qws-lean/` of the main repository, and have not changed since).
 
-The export: lean4export 3.1.0 wrote the four modules `QWS`, `Binding`, `Sealed`, `Sorted` and everything they import (the core library `Init`) into one file of 6,580,429 lines, SHA-256 `67dbc711559e4006c0c1f94949fbc3d70aca803ab75d40363f29bc569fb1d2c6`. Two exports in a row gave the same file, so a rerun can compare its hash with this one (`kernels.sh` prints it). All 77 named theorems are in it, beside 174 theorems that Lean generates for our definitions. The export declares four axioms: `propext`, `Classical.choice`, `Quot.sound`, and `sorryAx`, which lives in `Init` as the axiom behind `sorry`.
+The export: lean4export 3.1.0 wrote the four modules `QWS`, `Binding`, `Sealed`, `Sorted` and everything they import (the core library `Init`) into one file of 6,580,429 lines, SHA-256 `67dbc711559e4006c0c1f94949fbc3d70aca803ab75d40363f29bc569fb1d2c6`. Every export so far gave the same file: three on our machine and one on GitHub's (`ubuntu-24.04`, the CI run of the same day), so a rerun can compare its hash with this one (`kernels.sh` prints it). All 77 named theorems are in it, beside 174 theorems that Lean generates for our definitions. The export declares four axioms: `propext`, `Classical.choice`, `Quot.sound`, and `sorryAx`, which lives in `Init` as the axiom behind `sorry`.
 
 | Checker | Written in | Line of design | Input | Verdict | Time |
 |---|---|---|---|---|---|
@@ -74,7 +74,7 @@ A digital mind (AI) read this file the day it was written and answered seven que
 | Count lines of design, not checkers: lean4lean shares the algorithm of Lean's kernel, con-ron is a port of con-leche | the table and the sentence below it: six checkers, four implementations apart from Lean's C++ kernel, three lines of design | its count left con-leche out as a line of its own; con-leche and con-ron are line 2 |
 | Add a control that type-checks but rests on a forbidden axiom | the axiom control above, run by `kernels.sh --negative` | its example of a "substituted eliminator": in Lean that needs an axiom or a switched-off kernel, which the two controls already cover |
 | Pin the runner and check the hash of the tools | both workflows run on `ubuntu-24.04` and check the SHA-256 of the Lean 4.36.0 archive, which holds every checker but lean4lean | its call to pin lean4lean: it was pinned already, at commit `932afa14` |
-| Name the export and its integrity | the SHA-256 of the export, the same on two runs | — |
+| Name the export and its integrity | the SHA-256 of the export, the same on every run, on our machine and on GitHub's | — |
 | Write down that the axioms are assumed consistent | the fourth line of "It does not show" | — |
 | nanoda's note "Unable to print axioms" is harmless | agreed; the axioms of the export are now named above | — |
 | The note of con-leche on `Lean.Syntax` does not weaken the check | agreed for our theorems | its reason: the export readers read lean4export records, not source text; the note says that one nested type of `Init` is rebuilt inside the checker |
