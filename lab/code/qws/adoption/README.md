@@ -89,7 +89,7 @@ Version 1.0 of the text and of [its model](trust-model.json) stays as it is. A c
 | **the record** | [`KERNELS-1.json`](KERNELS-1.json), SHA-256 `8455d2d6eac7aea3ba8ac40c7c8b23fccaddabd52be4e4ac073a6ed0130c27fd` | 6:55 in New York, 3:55 in California |
 | after | signed by DigiCert and by SSL.com | 11:55:33 and 11:55:34 |
 | after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/88883775), with the identity of this repository | 11:55:42 |
-| after | Bitcoin, through OpenTimestamps | sent at 11:55; the block comes some hours later |
+| after | Bitcoin, through OpenTimestamps | sent at 11:55, in blocks 982,304, 982,305 and 982,313 |
 
 Version 1.0 of KERNELS.md stays as it is. A change is version 1.1, with a record of its own.
 
