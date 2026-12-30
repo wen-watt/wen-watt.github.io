@@ -80,12 +80,11 @@ def recs(R):
     for r in R:
         f = f'lab/code/qws/adoption/{r["name"]}'
         files = ' '.join(f'<a href="../../{f}{x}">{x.lstrip(".")}</a>' for x in ('.json', '.digicert.tsr', '.sslcom.tsr', '.json.ots', '.sigstore.json'))
-        rows += (f'<tr id="r-{r["name"].lower()}"><th scope="row">{E(r["name"])}<br><small>{E(r["kind"])}</small></th><td>{E(r["what"])}</td>'
+        rows += (f'<tr id="r-{r["name"].lower()}"><th scope="row">{E(r["name"])}<br><small>{E(r["kind"])}, {r["day"]}</small></th><td>{E(r["what"])}</td>'
                  f'<td><a href="{A(r["nist"]["pulse"])}">NIST {r["nist"]["time"]}</a><br>Solana slot {r["solana"]["slot"]:,}, {r["solana"]["time"]}<br>Bitcoin block {r["bitcoinBefore"]:,}</td>'
-                 f'<td>DigiCert and SSL.com {r["signed"]}<br>Sigstore entry {r["log"]["index"]}, {r["log"]["time"]}<br>Bitcoin {", ".join(f"{b:,}" for b in r["blocks"])}</td>'
+                 f'<td>DigiCert and SSL.com {r["signed"]}<br>Sigstore entry {r["log"]["index"]}, {r["log"]["time"]}<br>Bitcoin {", ".join(f"{b:,}" for b in r["blocks"]) if r["blocks"] else "block to come, from the calendar servers"}</td>'
                  f'<td>{r["window"]["solana"]:g} s after Solana<br>{r["window"]["nist"]:g} s after NIST</td><td><code>{r["sha256"][:16]}…</code><br>{files}</td></tr>')
-    day = R[0]['day']
-    return (f'<h2 id="records">The records</h2><p>{E(D["records_lead"])} Times are UTC, {day}.</p><div class="tw" tabindex="0" role="region" aria-label="Records">'
+    return (f'<h2 id="records">The records</h2><p>{E(D["records_lead"])} Times are UTC.</p><div class="tw" tabindex="0" role="region" aria-label="Records">'
             '<table class="th"><thead><tr><th scope="col">Code</th><th scope="col">What it fixes</th><th scope="col">Not before</th><th scope="col">Not after, and kept</th>'
             f'<th scope="col">Window</th><th scope="col">Fingerprint and files</th></tr></thead><tbody>{rows}</tbody></table></div>')
 

@@ -106,10 +106,10 @@ test('TRUST-1: the trust proof has its date, one second wide, and version 1.0 st
 });
 test('one command checks every date: right as it stands, wrong when a byte is changed', async (t) => {
   const { RECORDS, offline } = await import('./adoption/verify.mjs'), { cpSync, mkdtempSync, writeFileSync, rmSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path');
-  assert.deepEqual(RECORDS, ['P13', 'P14', 'P15', 'TRUST-1']); const all = RECORDS.map(offline); for (const o of all) assert.ok(o.line.every(([ok]) => ok !== false), o.name);
-  assert.deepEqual(all.map((o) => [o.window.nist, o.window.solana]), [[123, 2], [77, 2], [98, 2], [108, 1]]);
+  assert.deepEqual(RECORDS, ['P13', 'P14', 'P15', 'TRUST-1', 'KERNELS-1']); const all = RECORDS.map(offline); for (const o of all) assert.ok(o.line.every(([ok]) => ok !== false), o.name);
+  assert.deepEqual(all.map((o) => [o.window.nist, o.window.solana]), [[123, 2], [77, 2], [98, 2], [108, 1], [94, 1]]);
   assert.deepEqual(all[2].blocks.map((x) => [x.height, x.root.slice(0, 8)]), [[981322, '7aa92726'], [981332, '2ea34d5e']], 'the same roots as the client of OpenTimestamps');
-  const md = raw('./reviews/open-eyes-2026-12-23.md').toString(); for (const o of all) assert.ok(md.includes(`| ${o.name} | ${o.window.nist} seconds | ${o.window.solana} second${o.window.solana === 1 ? '' : 's'} |`), o.name);
+  const md = raw('./reviews/open-eyes-2026-12-23.md').toString(); for (const o of all.filter((x) => x.day === '2026-12-23')) assert.ok(md.includes(`| ${o.name} | ${o.window.nist} seconds | ${o.window.solana} second${o.window.solana === 1 ? '' : 's'} |`), o.name);
   const d = mkdtempSync(join(tmpdir(), 'dates-')); t.after(() => rmSync(d, { recursive: true, force: true })); const run = () => spawnSync('node', [join(d, 'verify.mjs')], { encoding: 'utf8' });
   cpSync(at('./adoption'), d, { recursive: true }); assert.equal(run().status, 0);
   const s = JSON.parse(raw('./adoption/P15.sigstore.json')); s.dsseEnvelope.signatures[0].sig = JSON.parse(raw('./adoption/P14.sigstore.json')).dsseEnvelope.signatures[0].sig; writeFileSync(join(d, 'P15.sigstore.json'), JSON.stringify(s)); const x = run(); assert.equal(x.status, 1); assert.match(x.stdout, /WRONG the public log/);
@@ -119,4 +119,12 @@ test('KERNELS-1: the record of the second opinions is a document and no decision
   const k = raw('../qws-lean/KERNELS.md').toString(), w = raw('./adoption/witness.mjs').toString();
   assert.ok(w.includes("'KERNELS-1': { path: 'qws-lean/KERNELS.md', version: '1.0'"));
   for (const x of ['Version 1.0.', 'It is a document and no decision', '[`KERNELS-1`](../qws/adoption/README.md)', 'none has been made']) assert.ok(k.includes(x), x);
+});
+test('KERNELS-1: the second opinions have their date, one second wide, and version 1.0 stays the text that was dated', () => {
+  const b = raw('./adoption/KERNELS-1.json'), j = JSON.parse(b), h = '8455d2d6eac7aea3ba8ac40c7c8b23fccaddabd52be4e4ac073a6ed0130c27fd', at = new Date('2026-12-30T11:55:33Z'), f = (p) => j.files.find((x) => x.path === p).sha256; assert.equal(sha(b), h);
+  assert.deepEqual([j.format, j.document, j.version, j.decision], ['QWS/document/v0', 'KERNELS-1', '1.0', undefined]); assert.deepEqual(j.foundation, FOUNDATION); assert.ok(j.statement.startsWith('This is a document and no decision'));
+  for (const v of Object.values(j.notBefore)) assert.ok(new Date(v.time) <= at); assert.equal((at - new Date(j.notBefore.solana.time)) / 1000, 0);
+  for (const p of ['qws-lean/KERNELS.md', 'qws-lean/kernels.sh', 'qws-lean/check.sh', 'qws-lean/Sealed.lean', 'qws-lean/Sorted.lean']) assert.equal(sha(raw(`../${p}`)), f(p), `${p}: version 1.0 is frozen; a change is a new version with a new record`);
+  for (const s of ['digicert', 'sslcom']) assert.ok(raw(`./adoption/KERNELS-1.${s}.tsr`).includes(Buffer.from(h, 'hex')), s);
+  assert.ok(raw('./adoption/KERNELS-1.json.ots').includes(Buffer.from(h, 'hex'))); assert.ok(raw('./adoption/README.md').toString().includes(h));
 });

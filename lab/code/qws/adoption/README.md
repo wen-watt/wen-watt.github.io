@@ -78,6 +78,21 @@ P13 holds version 1.0 of the protocol and stays as it is. P14 adds section 11, P
 
 Version 1.0 of the text and of [its model](trust-model.json) stays as it is. A change is version 1.1, with a record of its own.
 
+## KERNELS-1, the second opinions as a document
+[`KERNELS.md`](../../qws-lean/KERNELS.md) says that the 77 theorems of the Lean model were accepted by six checkers in three lines of design, that every one of them refused a false theorem slipped past the kernel, that the axiom gate refused a proof resting on an extra axiom, and what this does not show. It is a document and no decision: it adds no right and takes none. Its date was made by the same workflow, and the record names the exact bytes of the twelve files of the Lean folder and of the files that every record names.
+
+| Clock | Value | Time (UTC) |
+|---|---|---|
+| before | block 982,301 of Bitcoin | December 30, 2026, 11:51:42 by the clock of its miner |
+| before | [pulse 2,086,156](https://beacon.nist.gov/beacon/2.0/chain/2/pulse/2086156) of NIST | 11:54:00 |
+| before | final block of Solana mainnet, slot 487,785,208 | 11:55:33 |
+| **the record** | [`KERNELS-1.json`](KERNELS-1.json), SHA-256 `8455d2d6eac7aea3ba8ac40c7c8b23fccaddabd52be4e4ac073a6ed0130c27fd` | 6:55 in New York, 3:55 in California |
+| after | signed by DigiCert and by SSL.com | 11:55:33 and 11:55:34 |
+| after | the [public log of Sigstore](https://github.com/wen-watt/wen-watt.github.io/attestations/88883775), with the identity of this repository | 11:55:42 |
+| after | Bitcoin, through OpenTimestamps | sent at 11:55; the block comes some hours later |
+
+Version 1.0 of KERNELS.md stays as it is. A change is version 1.1, with a record of its own.
+
 ## What the clocks do not do
 NIST, DigiCert and SSL.com did not check, sign or approve a protocol. NIST publishes a new random number every minute for everyone, and we copied it. The two servers signed a fingerprint with their time, as they do for anyone who asks; the text was not sent to them. All this proves a date and nothing else.
 
@@ -100,7 +115,7 @@ node qws/adoption/verify.mjs --net    # and asks NIST, Solana mainnet and Bitcoi
 The same runs [once a week in public](https://github.com/wen-watt/wen-watt.github.io/actions/workflows/verify-records.yml). Or step by step, with the tools of others:
 ```bash
 cd qws/adoption            # in the main repository: lab/code/qws/adoption
-sha256sum P13.json P14.json P15.json
+sha256sum P13.json P14.json P15.json TRUST-1.json KERNELS-1.json
 openssl ts -verify -data P13.json -in P13.digicert.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
 openssl ts -reply -in P13.digicert.tsr -text | grep "Time stamp"
 node --test ../adoption.test.mjs

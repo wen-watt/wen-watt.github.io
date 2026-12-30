@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// One command that checks the date of every record in this folder: P13, P14, P15 and the document TRUST-1.
+// One command that checks the date of every record in this folder: P13, P14, P15 and the documents TRUST-1 and KERNELS-1.
 //   node qws/adoption/verify.mjs          without the network: fingerprints, both timestamps (openssl), the path to Bitcoin, the signature of the public log
 //   node qws/adoption/verify.mjs --net    and asks NIST, Solana mainnet and Bitcoin whether they still give the numbers that stand in the records
 // It reads only: no key, no wallet, nothing is sent. It ends with 1 if anything differs. What it cannot check it says.
@@ -8,7 +8,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const at = (f) => fileURLToPath(new URL(f, import.meta.url)), raw = (f) => readFileSync(at(f)), sha = (b) => createHash('sha256').update(b).digest(), hex = (b) => Buffer.from(b).toString('hex');
-export const RECORDS = readdirSync(at('.')).filter((f) => /^(P\d+|TRUST-\d+)\.json$/.test(f)).map((f) => f.slice(0, -5)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+export const RECORDS = readdirSync(at('.')).filter((f) => /^(P\d+|TRUST-\d+|KERNELS-\d+)\.json$/.test(f)).map((f) => f.slice(0, -5)).sort((a, b) => JSON.parse(raw(`./${a}.json`)).written.utc.localeCompare(JSON.parse(raw(`./${b}.json`)).written.utc)); // in the order they were written
 const CA = ['/etc/ssl/certs/ca-certificates.crt', '/etc/ssl/cert.pem', '/etc/pki/tls/certs/ca-bundle.crt'].find((f) => existsSync(f));
 
 /** The time in an RFC 3161 token, and whether it speaks about these bytes. */
@@ -49,7 +49,7 @@ export function offline(name) {
   const g = log(name, d); say(g.signed && g.same && g.within, `the public log of Sigstore, entry ${g.index}: signed for ${g.workflow.replace(/^URI:https:\/\/github\.com\//, '')}`);
   const c = bitcoin(`./${name}.json.ots`, d); say(c.blocks.length ? true : null, c.blocks.length ? `the path of hashes ends in Bitcoin, ${c.blocks.map((x) => `block ${x.height}`).join(' and ')}` : 'no block of Bitcoin yet: the path is with the calendar servers');
   const clock = (x) => new Date(x).toISOString().slice(11, 19);
-  return { name, r, line, blocks: c.blocks, window: { nist: (last - T('nist')) / 1000, solana: (last - T('solana')) / 1000 }, from: clock(T('solana')), pulse: clock(T('nist')), to: clock(last) };
+  return { name, r, line, blocks: c.blocks, day: new Date(last).toISOString().slice(0, 10), window: { nist: (last - T('nist')) / 1000, solana: (last - T('solana')) / 1000 }, from: clock(T('solana')), pulse: clock(T('nist')), to: clock(last) };
 }
 async function ask(url, body) {
   for (let n = 0; ; n += 1) {
@@ -72,8 +72,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [ok, t] of all) { console.log(`  ${ok === null ? 'open ' : ok ? 'ok   ' : 'WRONG'} ${t}`); bad += ok === false; open += ok === null; }
     rows.push(o);
   }
-  console.log('\nNot older than the newest number inside, not younger than the last of the two signatures (UTC, December 23, 2026):');
-  for (const o of rows) console.log(`  ${o.name.padEnd(8)} Solana ${o.from} → ${o.to}: ${o.window.solana} s   NIST ${o.pulse} → ${o.to}: ${o.window.nist} s`);
+  console.log('\nNot older than the newest number inside, not younger than the last of the two signatures (UTC):');
+  for (const o of rows) console.log(`  ${o.name.padEnd(9)} ${o.day}  Solana ${o.from} → ${o.to}: ${o.window.solana} s   NIST ${o.pulse} → ${o.to}: ${o.window.nist} s`);
   console.log(`\n${bad ? `${bad} WRONG` : 'nothing wrong'}, ${open} open. ${net ? '' : 'Add --net to ask NIST, Solana and Bitcoin themselves. '}A date is proved here and nothing else: nobody named above has checked or approved a text.`);
   console.log('Not checked here: the chain of the log certificate up to Sigstore. For that: gh attestation verify P15.json --repo wen-watt/wen-watt.github.io');
   process.exit(bad ? 1 : 0);

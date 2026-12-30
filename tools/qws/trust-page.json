@@ -106,9 +106,9 @@
     "id": "st-decisions",
     "year": "December 23, 2026",
     "name": "Decisions between two clocks",
-    "moves": "the decisions that carry rights, and one document",
+    "moves": "the decisions that carry rights, and two documents",
     "clock": "NIST, Solana and Bitcoin before; DigiCert, SSL.com, Sigstore and Bitcoin after",
-    "text": "P13, P14, P15 and TRUST-1: each got a window of one or two seconds that the project cannot move.",
+    "text": "P13, P14, P15, TRUST-1 and KERNELS-1: each got a window of one or two seconds that the project cannot move.",
     "src": [
      "records"
     ]
@@ -289,7 +289,7 @@
    ]
   ]
  },
- "records_lead": "Four records so far: three decisions that carry rights, and one document that is no decision. Each line below is computed from the files of the folder by the same code that checks them.",
+ "records_lead": "Five records so far: three decisions that carry rights, and two documents that are no decision. Each line below is computed from the files of the folder by the same code that checks them.",
  "attacks": [
   [
    "To claim an older date",
