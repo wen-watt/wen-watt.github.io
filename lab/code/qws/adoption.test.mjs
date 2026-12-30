@@ -115,3 +115,8 @@ test('one command checks every date: right as it stands, wrong when a byte is ch
   const s = JSON.parse(raw('./adoption/P15.sigstore.json')); s.dsseEnvelope.signatures[0].sig = JSON.parse(raw('./adoption/P14.sigstore.json')).dsseEnvelope.signatures[0].sig; writeFileSync(join(d, 'P15.sigstore.json'), JSON.stringify(s)); const x = run(); assert.equal(x.status, 1); assert.match(x.stdout, /WRONG the public log/);
   cpSync(at('./adoption'), d, { recursive: true }); writeFileSync(join(d, 'P14.json'), raw('./adoption/P14.json').toString().replace('version 1.1', 'version 1.2')); assert.notEqual(run().status, 0, 'one changed word');
 });
+test('KERNELS-1: the record of the second opinions is a document and no decision, at version 1.0', () => {
+  const k = raw('../qws-lean/KERNELS.md').toString(), w = raw('./adoption/witness.mjs').toString();
+  assert.ok(w.includes("'KERNELS-1': { path: 'qws-lean/KERNELS.md', version: '1.0'"));
+  for (const x of ['Version 1.0.', 'It is a document and no decision', '[`KERNELS-1`](../qws/adoption/README.md)', 'none has been made']) assert.ok(k.includes(x), x);
+});

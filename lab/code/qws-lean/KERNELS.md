@@ -2,6 +2,8 @@
 
 > **Wen and QWS.** Wen is a cat on Solana. Its token has had no mint key and no freeze key since launch: nobody can print more of it or freeze it. QWS carries that idea from a token to a record: a receipt, a warranty or a pass that counts once, with no key behind the rule. Home: [wen-watt.github.io](https://wen-watt.github.io/) · the one WEN contract and how to check it: [`WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk`](https://wen-watt.github.io/posts/how-to-check-wen-token-contract-address.html). QWS does not touch the token; its devnet runs use a test mint.
 
+Version 1.0. It is a document and no decision: it adds no right and takes none. It has a date of its own, made in the same way as the date of the trust proof: [`KERNELS-1`](../qws/adoption/README.md). A change of this text is a new version with a new record.
+
 `check.sh` asks Lean's own kernel whether the 77 theorems hold, with the standard axioms only. A proof assistant is as sound as its kernel, so Lean is designed to be checked again by kernels written independently of it, and the Lean 4.36.0 distribution carries several. This file records one run of all of them over the same theorems, and two controls: a false theorem that every one of them must refuse, and a proof resting on an extra axiom that the axiom gate must refuse.
 
 Rerun: `bash kernels.sh --negative` in this folder (about twenty minutes on an ordinary machine).
